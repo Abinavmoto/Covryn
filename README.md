@@ -4,6 +4,8 @@
 
 [Repository](https://github.com/Abinavmoto/FliterRs) · [Measured benchmarks](BENCHMARKS.md) · [Compatibility](docs/COMPATIBILITY.md)
 
+[![Verify and build wheels](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml/badge.svg)](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml)
+
 The project targets repeated, small dense estimation problems: object tracking, sensor-data replay and related workloads. The batch path validates a model once and runs the sequence in Rust. Python users keep NumPy inputs and receive the same four output arrays as the supported FilterPy batch workflow.
 
 Version 0.1.0 is a bounded implementation: **not a complete FilterPy clone, a general drop-in replacement, or a validated hardware-control component**. See [the exact compatibility contract](docs/COMPATIBILITY.md).
@@ -26,7 +28,13 @@ The opportunity is compatibility, measurable performance and convenient Python p
 
 The Rust core uses `f64`, nalgebra, a Cholesky solve and the Joseph covariance update. The batch function owns its inputs before releasing the Python interpreter. It does not claim zero-copy operation or allocation-free execution.
 
-## Build and use from Python
+## Install a prebuilt Python wheel
+
+The [verify workflow](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml) builds CPython 3.12 wheels for Linux x86-64, Windows x86-64 and macOS Apple Silicon. Every uploaded wheel passes an isolated import/smoke check, 27 Python numerical tests and the native Rust checks on its runner. Linux wheels use manylinux 2.28 for glibc-based systems with glibc 2.28 or newer.
+
+Open a successful run for the commit you want, download its matching `wheel-cp312-...` artifact, and extract the ZIP. In a Python 3.12 virtual environment, install the extracted `.whl` file with `python -m pip install <wheel-file>`. This route does not require a Rust compiler. See [the installation guide](docs/INSTALLATION.md) for exact platform selection and commands. GitHub requires sign-in to download workflow artifacts; artifacts expire after 90 days.
+
+## Build and use from Python source
 
 Install a Rust toolchain and Python 3.10 or newer. From the extracted project directory, preferably in a virtual environment:
 
@@ -85,13 +93,13 @@ No result here establishes a speedup for a whole robot, camera pipeline, neural 
 
 The upstream repository was cloned at commit `5df4e095fac07684a05c495bd72d3424f7c68c9c`. The behavioral oracle is released package 1.4.5; development code is not silently substituted. `upstream.lock.json` records both, and Cargo.lock records native dependencies. An explicit `FILTERPY_UPSTREAM_PATH` can select another oracle; benchmark metadata records its path/revision.
 
-The included GitHub Actions workflow runs Linux/macOS/Windows checks on pushes and pull requests. Only the local environment recorded in the verification report was actually executed during creation; the workflow is not evidence of remote CI passing.
+Linux, macOS and Windows source-install checks passed for commit `1ca4813` in [run 49214293022](https://github.com/Abinavmoto/FliterRs/actions/runs/49214293022). The current workflow also builds, installs and tests the actual platform wheel before uploading it. The [Actions page](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml) records the outcome for each commit; the [verification report](verification/README.md) separates that evidence from local benchmark results.
 
 ## Next evidence to collect
 
 1. Measure this API in a real tracking or sensor-replay application, including the whole pipeline.
 2. Compare with vectorized/Numba baselines and existing Rust filters before extending the implementation.
-3. Build tested Windows/macOS/Linux wheels, including ARM64 where needed.
+3. Extend wheel coverage to other Python versions, Intel Macs and Linux ARM64 when requested.
 4. Add compatibility requested by users: time-varying batch models, EKF/UKF or fixed-size buffers, based on actual needs.
 
 A measured speed advantage is useful engineering evidence, not a standalone business model.
