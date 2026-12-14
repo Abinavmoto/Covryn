@@ -46,6 +46,6 @@ No no_std, allocation-free, hard real-time, microcontroller, GPU, functional-saf
 
 ## Verification limits
 
-Tests use released FilterPy plus independent scalar calculations and covariance invariants. They are representative checks, not a proof for all inputs. Ill-conditioned models require their own accuracy evaluation. Only the environment listed in the verification report was executed during creation; the CI configuration describes additional checks to run.
+Tests use released FilterPy plus independent scalar calculations and covariance invariants. They are representative checks, not a proof for all inputs. Ill-conditioned models require their own accuracy evaluation. The [verification report](../verification/README.md) records completed local and cross-platform checks; the [Actions results](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml) identify the tested commit and outcome of each wheel build.
 
 For the diagnostic oracle, FilterPy 1.4.5 receives its supported flat state form. Its Mahalanobis property converts a one-element matrix to float for column states, which newer NumPy rejects. The candidate is still tested with column states against the real upstream flat-state result; no reference algorithm or tolerance is changed.
