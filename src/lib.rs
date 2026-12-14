@@ -5,8 +5,17 @@
 pub mod kalman;
 pub mod noise;
 
-pub use kalman::{rts_smoother, BatchResult, FilterError, KalmanFilter, SmootherResult};
-pub use noise::q_discrete_white_noise;
+#[cfg(feature = "tracking")]
+pub mod tracking;
+
+pub use kalman::{
+    rts_smoother, BatchResult, FilterError, Innovation, KalmanFilter, SmootherResult,
+    UpdateOutcome, UpdateStatus,
+};
+pub use noise::{q_continuous_white_noise, q_discrete_white_noise};
 
 #[cfg(feature = "python")]
 mod python;
+
+#[cfg(all(feature = "python", feature = "tracking"))]
+mod python_tracking;

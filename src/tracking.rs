@@ -1,0 +1,1115 @@
+//! Timestamped, class-aware tracking of externally supplied detections.
+//!
+//! Each track has state `[cx, vx, cy, vy, width, height]`. Association uses a
+//! four-dimensional innovation gate and global minimum-cost assignment. The
+//! assignment first maximizes the number of valid matches, then minimizes
+//! their total normalized innovation squared (NIS). Detector confidence is
+//! reported as metadata; it is never converted into measurement covariance.
+//!
+//! This module provides motion-based identities, without appearance features
+//! or re-identification. Ambiguous crossings and long occlusions can change
+//! identities. It uses bounded, heap-allocated storage and makes no hard
+//! real-time or allocation-free guarantee.
+
+use crate::kalman::ensure_finite_matrix;
+use crate::{q_continuous_white_noise, FilterError, KalmanFilter};
+use nalgebra::{DMatrix, DVector};
+use std::error::Error;
+use std::fmt;
+
+/// Hard limits bound the association matrix and track storage. Configure lower
+/// limits for a smaller working set; storage grows with active tracks.
+pub const MAX_TRACKER_CAPACITY: usize = 1024;
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct BoundingBox {
+    pub x_min: f64,
+    pub y_min: f64,
+    pub x_max: f64,
+    pub y_max: f64,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Detection {
+    pub bbox: BoundingBox,
+    /// Finite confidence in [0, 1]. No confidence threshold is applied here.
+    pub confidence: f64,
+    pub class_id: Option<u32>,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TrackerConfig {
+    pub max_tracks: usize,
+    pub max_detections: usize,
+    /// Expire when time since the last matched detection is strictly greater
+    /// than this duration. Zero prevents persistence across positive gaps.
+    pub max_age_s: f64,
+    /// Total observations, including birth, required for confirmation.
+    pub min_hits: usize,
+    pub max_mahalanobis_squared: f64,
+    /// Center acceleration noise intensity, in coordinate units squared / s^3.
+    pub acceleration_spectral_density: f64,
+    /// Width/height random-walk intensity, in coordinate units squared / s.
+    pub size_spectral_density: f64,
+    /// Positive diagonal variance for observations [cx, cy, width, height].
+    pub measurement_variance: f64,
+    /// Initial center velocity variance, in coordinate units squared / s^2.
+    pub initial_velocity_variance: f64,
+}
+
+impl Default for TrackerConfig {
+    fn default() -> Self {
+        Self {
+            max_tracks: 256,
+            max_detections: 256,
+            max_age_s: 1.0,
+            min_hits: 2,
+            max_mahalanobis_squared: 16.0,
+            acceleration_spectral_density: 25.0,
+            size_spectral_density: 4.0,
+            measurement_variance: 4.0,
+            initial_velocity_variance: 100.0,
+        }
+    }
+}
+
+impl TrackerConfig {
+    fn validate(&self) -> Result<(), TrackingError> {
+        if !(1..=MAX_TRACKER_CAPACITY).contains(&self.max_tracks) {
+            return Err(TrackingError::InvalidConfig(
+                "max_tracks must be in 1..=1024",
+            ));
+        }
+        if !(1..=MAX_TRACKER_CAPACITY).contains(&self.max_detections) {
+            return Err(TrackingError::InvalidConfig(
+                "max_detections must be in 1..=1024",
+            ));
+        }
+        if self.min_hits == 0 {
+            return Err(TrackingError::InvalidConfig("min_hits must be positive"));
+        }
+        for (name, value) in [
+            ("max_age_s", self.max_age_s),
+            ("max_mahalanobis_squared", self.max_mahalanobis_squared),
+            (
+                "acceleration_spectral_density",
+                self.acceleration_spectral_density,
+            ),
+            ("size_spectral_density", self.size_spectral_density),
+            ("initial_velocity_variance", self.initial_velocity_variance),
+        ] {
+            if !value.is_finite() || value < 0.0 {
+                return Err(TrackingError::InvalidConfig(name));
+            }
+        }
+        if !self.measurement_variance.is_finite() || self.measurement_variance <= 0.0 {
+            return Err(TrackingError::InvalidConfig(
+                "measurement_variance must be finite and positive",
+            ));
+        }
+        Ok(())
+    }
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct TrackedObject {
+    pub id: u64,
+    pub bbox: BoundingBox,
+    pub class_id: Option<u32>,
+    /// Confidence of the last associated detection; retained on predictions.
+    pub confidence: f64,
+    pub last_seen_s: f64,
+    /// Time since birth. Time since observation is timestamp_s - last_seen_s.
+    pub age_s: f64,
+    /// Total associated observations, including the detection that created it.
+    pub hits: usize,
+    pub confirmed: bool,
+    /// True for a matched detection or birth in the current frame.
+    pub observed: bool,
+    pub velocity_x: f64,
+    pub velocity_y: f64,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum TrackingError {
+    InvalidConfig(&'static str),
+    InvalidInput(&'static str),
+    CapacityExceeded {
+        kind: &'static str,
+        limit: usize,
+        requested: usize,
+    },
+    IdExhausted,
+    CounterOverflow(&'static str),
+    Numerical(FilterError),
+}
+
+impl fmt::Display for TrackingError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::InvalidConfig(message) => write!(f, "invalid tracker configuration: {message}"),
+            Self::InvalidInput(message) => write!(f, "invalid tracking input: {message}"),
+            Self::CapacityExceeded {
+                kind,
+                limit,
+                requested,
+            } => write!(
+                f,
+                "{kind} capacity {limit} exceeded by requested count {requested}"
+            ),
+            Self::IdExhausted => f.write_str("track ID space exhausted"),
+            Self::CounterOverflow(name) => write!(f, "{name} overflowed"),
+            Self::Numerical(error) => write!(f, "tracking numerical error: {error}"),
+        }
+    }
+}
+
+impl Error for TrackingError {
+    fn source(&self) -> Option<&(dyn Error + 'static)> {
+        match self {
+            Self::Numerical(error) => Some(error),
+            _ => None,
+        }
+    }
+}
+
+impl From<FilterError> for TrackingError {
+    fn from(error: FilterError) -> Self {
+        Self::Numerical(error)
+    }
+}
+
+#[derive(Clone, Debug)]
+struct Track {
+    id: u64,
+    filter: KalmanFilter,
+    class_id: Option<u32>,
+    confidence: f64,
+    created_s: f64,
+    last_seen_s: f64,
+    hits: usize,
+    observed: bool,
+}
+
+/// A bounded tracker accepting strictly increasing timestamps in seconds.
+///
+/// Every successful update returns all active tracks in ID order, including
+/// tentative tracks and unmatched predictions. A whole frame is transactional:
+/// an error preserves states, IDs, expiry decisions and the previous timestamp.
+#[derive(Clone, Debug)]
+pub struct MultiObjectTracker {
+    config: TrackerConfig,
+    tracks: Vec<Track>,
+    last_timestamp_s: Option<f64>,
+    next_id: u64,
+}
+
+impl MultiObjectTracker {
+    pub fn new(config: TrackerConfig) -> Result<Self, TrackingError> {
+        config.validate()?;
+        Ok(Self {
+            config,
+            tracks: Vec::new(),
+            last_timestamp_s: None,
+            next_id: 1,
+        })
+    }
+
+    /// Clear all tracks and the timestamp, restarting IDs at 1. IDs from before
+    /// a reset belong to a different tracking session.
+    pub fn reset(&mut self) {
+        self.tracks.clear();
+        self.last_timestamp_s = None;
+        self.next_id = 1;
+    }
+
+    pub fn update(
+        &mut self,
+        timestamp_s: f64,
+        detections: &[Detection],
+    ) -> Result<Vec<TrackedObject>, TrackingError> {
+        if !timestamp_s.is_finite() || timestamp_s < 0.0 {
+            return Err(TrackingError::InvalidInput(
+                "timestamp_s must be finite and nonnegative",
+            ));
+        }
+        if self
+            .last_timestamp_s
+            .is_some_and(|previous| timestamp_s <= previous)
+        {
+            return Err(TrackingError::InvalidInput(
+                "timestamps must be strictly increasing",
+            ));
+        }
+        if detections.len() > self.config.max_detections {
+            return Err(TrackingError::CapacityExceeded {
+                kind: "detections",
+                limit: self.config.max_detections,
+                requested: detections.len(),
+            });
+        }
+        let measurements: Vec<_> = detections
+            .iter()
+            .map(measurement)
+            .collect::<Result<_, _>>()?;
+        let mut working = self.clone();
+        let result = working.update_validated(timestamp_s, detections, &measurements)?;
+        *self = working;
+        Ok(result)
+    }
+
+    fn update_validated(
+        &mut self,
+        timestamp_s: f64,
+        detections: &[Detection],
+        measurements: &[DVector<f64>],
+    ) -> Result<Vec<TrackedObject>, TrackingError> {
+        // Expired tracks cannot be associated; avoid constructing a transition
+        // across an arbitrarily long gap for tracks that will be removed.
+        self.tracks
+            .retain(|track| timestamp_s - track.last_seen_s <= self.config.max_age_s);
+        if let Some(previous) = self.last_timestamp_s {
+            if !self.tracks.is_empty() {
+                let (f, q) = process_model(timestamp_s - previous, &self.config)?;
+                for track in &mut self.tracks {
+                    track.filter.set_process_model(f.clone(), q.clone())?;
+                    track.filter.predict(None, None, 1.0)?;
+                }
+            }
+        }
+
+        let assignments = associate(&self.tracks, detections, measurements, &self.config)?;
+        let mut matched = vec![false; detections.len()];
+        for (track, assignment) in self.tracks.iter_mut().zip(assignments) {
+            track.observed = assignment.is_some();
+            if let Some(index) = assignment {
+                track.filter.update(Some(&measurements[index]))?;
+                track.hits = track
+                    .hits
+                    .checked_add(1)
+                    .ok_or(TrackingError::CounterOverflow("track hit count"))?;
+                track.last_seen_s = timestamp_s;
+                track.confidence = detections[index].confidence;
+                track.class_id = track.class_id.or(detections[index].class_id);
+                matched[index] = true;
+            } else {
+                track.filter.update(None)?;
+            }
+        }
+
+        let requested = self.tracks.len() + matched.iter().filter(|&&value| !value).count();
+        if requested > self.config.max_tracks {
+            return Err(TrackingError::CapacityExceeded {
+                kind: "tracks",
+                limit: self.config.max_tracks,
+                requested,
+            });
+        }
+        for (index, detection) in detections.iter().enumerate() {
+            if !matched[index] {
+                let following_id = self
+                    .next_id
+                    .checked_add(1)
+                    .ok_or(TrackingError::IdExhausted)?;
+                self.tracks.push(Track {
+                    id: self.next_id,
+                    filter: birth_filter(&measurements[index], &self.config)?,
+                    class_id: detection.class_id,
+                    confidence: detection.confidence,
+                    created_s: timestamp_s,
+                    last_seen_s: timestamp_s,
+                    hits: 1,
+                    observed: true,
+                });
+                self.next_id = following_id;
+            }
+        }
+        let results = self
+            .tracks
+            .iter()
+            .map(|track| tracked_object(track, timestamp_s, &self.config))
+            .collect::<Result<Vec<_>, _>>()?;
+        self.last_timestamp_s = Some(timestamp_s);
+        Ok(results)
+    }
+}
+
+fn measurement(detection: &Detection) -> Result<DVector<f64>, TrackingError> {
+    if !detection.confidence.is_finite() || !(0.0..=1.0).contains(&detection.confidence) {
+        return Err(TrackingError::InvalidInput(
+            "confidence must be finite and in [0, 1]",
+        ));
+    }
+    let b = detection.bbox;
+    if [b.x_min, b.y_min, b.x_max, b.y_max]
+        .iter()
+        .any(|value| !value.is_finite())
+    {
+        return Err(TrackingError::InvalidInput(
+            "box coordinates must be finite",
+        ));
+    }
+    let width = b.x_max - b.x_min;
+    let height = b.y_max - b.y_min;
+    if !width.is_finite() || !height.is_finite() || width <= 0.0 || height <= 0.0 {
+        return Err(TrackingError::InvalidInput(
+            "boxes must have finite positive width and height",
+        ));
+    }
+    // Taking half of each endpoint avoids overflowing their sum.
+    Ok(DVector::from_vec(vec![
+        b.x_min * 0.5 + b.x_max * 0.5,
+        b.y_min * 0.5 + b.y_max * 0.5,
+        width,
+        height,
+    ]))
+}
+
+fn birth_filter(z: &DVector<f64>, config: &TrackerConfig) -> Result<KalmanFilter, TrackingError> {
+    let x = DVector::from_vec(vec![z[0], 0.0, z[1], 0.0, z[2], z[3]]);
+    let p = DMatrix::from_diagonal(&DVector::from_vec(vec![
+        config.measurement_variance,
+        config.initial_velocity_variance,
+        config.measurement_variance,
+        config.initial_velocity_variance,
+        config.measurement_variance,
+        config.measurement_variance,
+    ]));
+    let mut h = DMatrix::zeros(4, 6);
+    for (row, col) in [0, 2, 4, 5].into_iter().enumerate() {
+        h[(row, col)] = 1.0;
+    }
+    Ok(KalmanFilter::new(
+        x,
+        p,
+        DMatrix::identity(6, 6),
+        DMatrix::zeros(6, 6),
+        h,
+        DMatrix::identity(4, 4) * config.measurement_variance,
+    )?)
+}
+
+fn process_model(
+    dt: f64,
+    config: &TrackerConfig,
+) -> Result<(DMatrix<f64>, DMatrix<f64>), TrackingError> {
+    let mut f = DMatrix::identity(6, 6);
+    f[(0, 1)] = dt;
+    f[(2, 3)] = dt;
+    let centers = q_continuous_white_noise(2, dt, config.acceleration_spectral_density, 2, true)?;
+    let mut q = DMatrix::zeros(6, 6);
+    for row in 0..4 {
+        for col in 0..4 {
+            q[(row, col)] = centers[(row, col)];
+        }
+    }
+    q[(4, 4)] = config.size_spectral_density * dt;
+    q[(5, 5)] = q[(4, 4)];
+    ensure_finite_matrix("tracker process covariance", &q)?;
+    Ok((f, q))
+}
+
+fn tracked_object(
+    track: &Track,
+    timestamp_s: f64,
+    config: &TrackerConfig,
+) -> Result<TrackedObject, TrackingError> {
+    let x = track.filter.x();
+    let bbox = BoundingBox {
+        x_min: x[0] - x[4] * 0.5,
+        y_min: x[2] - x[5] * 0.5,
+        x_max: x[0] + x[4] * 0.5,
+        y_max: x[2] + x[5] * 0.5,
+    };
+    if x[4] <= 0.0
+        || x[5] <= 0.0
+        || [bbox.x_min, bbox.y_min, bbox.x_max, bbox.y_max]
+            .iter()
+            .any(|v| !v.is_finite())
+        || bbox.x_max <= bbox.x_min
+        || bbox.y_max <= bbox.y_min
+    {
+        return Err(FilterError::Numerical(
+            "tracker produced an unrepresentable or nonpositive box",
+        )
+        .into());
+    }
+    Ok(TrackedObject {
+        id: track.id,
+        bbox,
+        class_id: track.class_id,
+        confidence: track.confidence,
+        last_seen_s: track.last_seen_s,
+        age_s: timestamp_s - track.created_s,
+        hits: track.hits,
+        confirmed: track.hits >= config.min_hits,
+        observed: track.observed,
+        velocity_x: x[1],
+        velocity_y: x[3],
+    })
+}
+
+struct Projection {
+    mean: DVector<f64>,
+    lower: DMatrix<f64>,
+}
+
+impl Projection {
+    fn new(filter: &KalmanFilter) -> Result<Self, TrackingError> {
+        let mean = filter.h() * filter.x();
+        if mean.iter().any(|value| !value.is_finite()) {
+            return Err(FilterError::NonFinite("tracker projected measurement").into());
+        }
+        let cross = filter.p() * filter.h().transpose();
+        let mut covariance = filter.h() * cross + filter.r();
+        for row in 0..4 {
+            for col in 0..row {
+                let average = covariance[(row, col)] * 0.5 + covariance[(col, row)] * 0.5;
+                covariance[(row, col)] = average;
+                covariance[(col, row)] = average;
+            }
+        }
+        ensure_finite_matrix("tracker innovation covariance", &covariance)?;
+        let factor = covariance
+            .cholesky()
+            .ok_or(FilterError::SingularInnovation)?;
+        Ok(Self {
+            mean,
+            lower: factor.l(),
+        })
+    }
+
+    fn distance(&self, z: &DVector<f64>) -> Result<f64, TrackingError> {
+        let residual = z - &self.mean;
+        let whitened = self
+            .lower
+            .solve_lower_triangular(&residual)
+            .ok_or(FilterError::SingularInnovation)?;
+        let distance = whitened.norm_squared();
+        if !distance.is_finite() {
+            return Err(FilterError::Numerical("tracker innovation distance overflowed").into());
+        }
+        Ok(distance)
+    }
+}
+
+fn associate(
+    tracks: &[Track],
+    detections: &[Detection],
+    measurements: &[DVector<f64>],
+    config: &TrackerConfig,
+) -> Result<Vec<Option<usize>>, TrackingError> {
+    let rows = tracks.len();
+    let detections_count = detections.len();
+    if rows == 0 || detections_count == 0 {
+        return Ok(vec![None; rows]);
+    }
+    let columns = detections_count + rows;
+    // NaN marks an unavailable edge only while constructing this private
+    // matrix. The assignment solver receives finite costs exclusively.
+    let mut costs = vec![f64::NAN; rows * columns];
+    for (row, track) in tracks.iter().enumerate() {
+        let projection = Projection::new(&track.filter)?;
+        for (col, detection) in detections.iter().enumerate() {
+            if matches!((track.class_id, detection.class_id), (Some(a), Some(b)) if a != b) {
+                continue;
+            }
+            let distance = projection.distance(&measurements[col])?;
+            if distance <= config.max_mahalanobis_squared {
+                costs[row * columns + col] = distance;
+            }
+        }
+    }
+    assign_with_unmatched(&mut costs, rows, detections_count)
+}
+
+fn assign_with_unmatched(
+    costs: &mut [f64],
+    rows: usize,
+    detections: usize,
+) -> Result<Vec<Option<usize>>, TrackingError> {
+    let columns = detections + rows;
+    let mut scale = 1.0_f64;
+    for row in 0..rows {
+        for col in 0..detections {
+            let cost = costs[row * columns + col];
+            if !cost.is_nan() {
+                if !cost.is_finite() || cost < 0.0 {
+                    return Err(FilterError::Numerical("invalid tracker association cost").into());
+                }
+                scale = scale.max(cost);
+            }
+        }
+    }
+    // Every valid edge costs <=1. One extra dummy costs > the sum of all
+    // possible valid edges, giving cardinality priority over distance.
+    let dummy_cost = rows as f64 + 1.0;
+    let invalid_cost = 2.0 * dummy_cost + 1.0;
+    for row in 0..rows {
+        for col in 0..columns {
+            let cost = &mut costs[row * columns + col];
+            *cost = if col >= detections {
+                dummy_cost
+            } else if cost.is_nan() {
+                invalid_cost
+            } else {
+                *cost / scale
+            };
+        }
+    }
+    minimum_cost_assignment(costs, rows, columns)?
+        .into_iter()
+        .enumerate()
+        .map(|(row, col)| {
+            if col >= detections {
+                Ok(None)
+            } else if costs[row * columns + col] < dummy_cost {
+                Ok(Some(col))
+            } else {
+                Err(FilterError::Numerical("assignment selected an unavailable edge").into())
+            }
+        })
+        .collect()
+}
+
+/// Rectangular shortest-augmenting-path Hungarian algorithm, rows <= columns.
+/// Rows/columns are one-indexed internally; column zero is the augmenting root.
+fn minimum_cost_assignment(
+    costs: &[f64],
+    rows: usize,
+    columns: usize,
+) -> Result<Vec<usize>, TrackingError> {
+    let mut u = vec![0.0; rows + 1];
+    let mut v = vec![0.0; columns + 1];
+    let mut matched_row = vec![0; columns + 1];
+    let mut predecessor = vec![0; columns + 1];
+    for row in 1..=rows {
+        matched_row[0] = row;
+        let mut col = 0;
+        let mut minimum = vec![f64::INFINITY; columns + 1];
+        let mut used = vec![false; columns + 1];
+        loop {
+            used[col] = true;
+            let current_row = matched_row[col];
+            let mut delta = f64::INFINITY;
+            let mut next_col = 0;
+            for candidate in 1..=columns {
+                if !used[candidate] {
+                    let reduced = costs[(current_row - 1) * columns + candidate - 1]
+                        - u[current_row]
+                        - v[candidate];
+                    if reduced < minimum[candidate] {
+                        minimum[candidate] = reduced;
+                        predecessor[candidate] = col;
+                    }
+                    if minimum[candidate] < delta {
+                        delta = minimum[candidate];
+                        next_col = candidate;
+                    }
+                }
+            }
+            if !delta.is_finite() {
+                return Err(FilterError::Numerical(
+                    "tracker assignment has no finite augmentation",
+                )
+                .into());
+            }
+            for candidate in 0..=columns {
+                if used[candidate] {
+                    u[matched_row[candidate]] += delta;
+                    v[candidate] -= delta;
+                } else {
+                    minimum[candidate] -= delta;
+                }
+            }
+            col = next_col;
+            if matched_row[col] == 0 {
+                break;
+            }
+        }
+        loop {
+            let previous = predecessor[col];
+            matched_row[col] = matched_row[previous];
+            col = previous;
+            if col == 0 {
+                break;
+            }
+        }
+    }
+    let mut assignments = vec![0; rows];
+    for col in 1..=columns {
+        if matched_row[col] != 0 {
+            assignments[matched_row[col] - 1] = col - 1;
+        }
+    }
+    Ok(assignments)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn detection(cx: f64, cy: f64, width: f64, height: f64, class_id: Option<u32>) -> Detection {
+        Detection {
+            bbox: BoundingBox {
+                x_min: cx - width * 0.5,
+                y_min: cy - height * 0.5,
+                x_max: cx + width * 0.5,
+                y_max: cy + height * 0.5,
+            },
+            confidence: 0.9,
+            class_id,
+        }
+    }
+
+    fn box_at(cx: f64) -> Detection {
+        detection(cx, 0.0, 10.0, 20.0, Some(1))
+    }
+
+    fn assert_unchanged(actual: &MultiObjectTracker, before: &MultiObjectTracker) {
+        assert_eq!(actual.config, before.config);
+        assert_eq!(actual.last_timestamp_s, before.last_timestamp_s);
+        assert_eq!(actual.next_id, before.next_id);
+        assert_eq!(actual.tracks.len(), before.tracks.len());
+        for (a, b) in actual.tracks.iter().zip(&before.tracks) {
+            assert_eq!(
+                (
+                    a.id,
+                    a.class_id,
+                    a.confidence,
+                    a.created_s,
+                    a.last_seen_s,
+                    a.hits,
+                    a.observed
+                ),
+                (
+                    b.id,
+                    b.class_id,
+                    b.confidence,
+                    b.created_s,
+                    b.last_seen_s,
+                    b.hits,
+                    b.observed
+                )
+            );
+            assert_eq!(a.filter.x(), b.filter.x());
+            assert_eq!(a.filter.p(), b.filter.p());
+            assert_eq!(a.filter.f(), b.filter.f());
+            assert_eq!(a.filter.q(), b.filter.q());
+            assert_eq!(a.filter.h(), b.filter.h());
+            assert_eq!(a.filter.r(), b.filter.r());
+            assert_eq!(a.filter.x_prior(), b.filter.x_prior());
+            assert_eq!(a.filter.p_prior(), b.filter.p_prior());
+            assert_eq!(a.filter.x_post(), b.filter.x_post());
+            assert_eq!(a.filter.p_post(), b.filter.p_post());
+            assert_eq!(a.filter.y(), b.filter.y());
+            assert_eq!(a.filter.s(), b.filter.s());
+            assert_eq!(a.filter.k(), b.filter.k());
+            assert_eq!(a.filter.log_likelihood(), b.filter.log_likelihood());
+            assert_eq!(a.filter.mahalanobis(), b.filter.mahalanobis());
+        }
+    }
+
+    fn assign(raw: &[Vec<Option<f64>>]) -> Vec<Option<usize>> {
+        let rows = raw.len();
+        let detections = raw.first().map_or(0, Vec::len);
+        let columns = detections + rows;
+        let mut costs = vec![f64::NAN; rows * columns];
+        for (row, values) in raw.iter().enumerate() {
+            for (col, &value) in values.iter().enumerate() {
+                if let Some(value) = value {
+                    costs[row * columns + col] = value;
+                }
+            }
+        }
+        assign_with_unmatched(&mut costs, rows, detections).unwrap()
+    }
+
+    fn brute_force(raw: &[Vec<Option<f64>>]) -> (usize, f64) {
+        fn visit(
+            raw: &[Vec<Option<f64>>],
+            row: usize,
+            used: &mut [bool],
+            count: usize,
+            cost: f64,
+            best: &mut (usize, f64),
+        ) {
+            if row == raw.len() {
+                if count > best.0 || (count == best.0 && cost < best.1) {
+                    *best = (count, cost);
+                }
+                return;
+            }
+            visit(raw, row + 1, used, count, cost, best);
+            for col in 0..used.len() {
+                if let Some(value) = raw[row][col] {
+                    if !used[col] {
+                        used[col] = true;
+                        visit(raw, row + 1, used, count + 1, cost + value, best);
+                        used[col] = false;
+                    }
+                }
+            }
+        }
+        let mut best = (0, f64::INFINITY);
+        let mut used = vec![false; raw.first().map_or(0, Vec::len)];
+        visit(raw, 0, &mut used, 0, 0.0, &mut best);
+        best
+    }
+
+    #[test]
+    fn assignment_maximizes_valid_cardinality_before_distance() {
+        let raw = vec![vec![Some(1.0), Some(2.0)], vec![Some(1.1), None]];
+        // Greedy would take row0->col0 and lose the second valid match.
+        assert_eq!(assign(&raw), vec![Some(1), Some(0)]);
+        assert_eq!(
+            assign(&[vec![Some(1.0)], vec![Some(0.5)]]),
+            vec![None, Some(0)]
+        );
+    }
+
+    #[test]
+    fn rectangular_assignment_matches_brute_force_on_small_cases() {
+        for rows in 1..=4 {
+            for columns in 0..=4 {
+                for seed in 0..20 {
+                    let raw: Vec<Vec<_>> = (0..rows)
+                        .map(|row| {
+                            (0..columns)
+                                .map(|col| {
+                                    let value = row * 17 + col * 13 + seed * 7 + row * col * 3;
+                                    if value % 4 == 0 {
+                                        None
+                                    } else {
+                                        Some((value % 11) as f64 / 3.0)
+                                    }
+                                })
+                                .collect()
+                        })
+                        .collect();
+                    let result = assign(&raw);
+                    let count = result.iter().filter(|value| value.is_some()).count();
+                    let cost: f64 = result
+                        .iter()
+                        .enumerate()
+                        .filter_map(|(row, &col)| col.map(|col| raw[row][col].unwrap()))
+                        .sum();
+                    let best = brute_force(&raw);
+                    assert_eq!(count, best.0, "rows={rows}, columns={columns}, seed={seed}");
+                    assert!(
+                        (cost - best.1).abs() < 1e-12,
+                        "cost={cost}, best={best:?}, rows={rows}, columns={columns}, seed={seed}"
+                    );
+                    for (index, col) in result.iter().enumerate() {
+                        if col.is_some() {
+                            assert!(!result[..index].contains(col));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn reordered_detections_and_short_occlusion_preserve_ids() {
+        let mut tracker = MultiObjectTracker::new(TrackerConfig::default()).unwrap();
+        let first = tracker.update(0.0, &[box_at(0.0), box_at(100.0)]).unwrap();
+        assert_eq!(first.iter().map(|t| t.id).collect::<Vec<_>>(), vec![1, 2]);
+        assert!(first
+            .iter()
+            .all(|t| t.observed && !t.confirmed && t.hits == 1));
+        let second = tracker.update(0.1, &[box_at(100.2), box_at(0.2)]).unwrap();
+        assert_eq!(second.len(), 2);
+        assert!(second
+            .iter()
+            .all(|t| t.confirmed && t.hits == 2 && t.observed));
+        assert!(second[0].bbox.x_max < 50.0 && second[1].bbox.x_min > 50.0);
+        let missing = tracker.update(0.2, &[box_at(100.4)]).unwrap();
+        assert!(!missing[0].observed);
+        assert_eq!(missing[0].hits, 2);
+        assert_eq!(missing[0].last_seen_s, 0.1);
+        assert_eq!(missing[0].age_s, 0.2);
+        assert!(missing[0].velocity_x > 0.0);
+        assert!(missing[1].observed);
+        let returned = tracker.update(0.3, &[box_at(0.6), box_at(100.6)]).unwrap();
+        assert_eq!(returned.len(), 2);
+        assert_eq!(
+            (returned[0].id, returned[0].hits, returned[0].observed),
+            (1, 3, true)
+        );
+    }
+
+    #[test]
+    fn expiry_is_strict_and_reset_starts_a_new_id_session() {
+        let mut tracker = MultiObjectTracker::new(TrackerConfig {
+            max_age_s: 0.5,
+            ..TrackerConfig::default()
+        })
+        .unwrap();
+        tracker.update(0.0, &[box_at(0.0)]).unwrap();
+        assert_eq!(tracker.update(0.5, &[]).unwrap()[0].id, 1);
+        let reborn = tracker.update(0.5001, &[box_at(0.0)]).unwrap();
+        assert_eq!(reborn.len(), 1);
+        assert_eq!((reborn[0].id, reborn[0].hits, reborn[0].age_s), (2, 1, 0.0));
+        assert!(tracker.update(2.0, &[]).unwrap().is_empty());
+        tracker.reset();
+        assert_eq!(tracker.update(0.0, &[box_at(0.0)]).unwrap()[0].id, 1);
+    }
+
+    #[test]
+    fn class_gate_and_unknown_class_have_explicit_behavior() {
+        let mut tracker = MultiObjectTracker::new(TrackerConfig::default()).unwrap();
+        let unknown = detection(0.0, 0.0, 10.0, 20.0, None);
+        tracker.update(0.0, &[unknown]).unwrap();
+        let known = detection(0.0, 0.0, 10.0, 20.0, Some(7));
+        let result = tracker.update(0.1, &[known]).unwrap();
+        assert_eq!(
+            (result.len(), result[0].id, result[0].class_id),
+            (1, 1, Some(7))
+        );
+        let result = tracker.update(0.2, &[unknown]).unwrap();
+        assert_eq!(
+            (result.len(), result[0].id, result[0].class_id),
+            (1, 1, Some(7))
+        );
+        let other = detection(0.0, 0.0, 10.0, 20.0, Some(8));
+        let result = tracker.update(0.3, &[other]).unwrap();
+        assert_eq!(result.len(), 2);
+        assert!(!result[0].observed);
+        assert_eq!(
+            (result[1].id, result[1].class_id, result[1].observed),
+            (2, Some(8), true)
+        );
+    }
+
+    #[test]
+    fn gating_includes_box_size_and_confidence_does_not_change_covariance() {
+        let mut tracker = MultiObjectTracker::new(TrackerConfig::default()).unwrap();
+        tracker.update(0.0, &[box_at(0.0)]).unwrap();
+        let enlarged = detection(0.0, 0.0, 100.0, 20.0, Some(1));
+        let result = tracker.update(0.1, &[enlarged]).unwrap();
+        assert_eq!(result.len(), 2);
+        assert!(!result[0].observed);
+        assert_eq!(result[1].id, 2);
+
+        let mut a = MultiObjectTracker::new(TrackerConfig::default()).unwrap();
+        let mut b = a.clone();
+        a.update(0.0, &[box_at(0.0)]).unwrap();
+        b.update(0.0, &[box_at(0.0)]).unwrap();
+        let high = box_at(1.0);
+        let low = Detection {
+            confidence: 0.01,
+            ..high
+        };
+        let high_result = a.update(0.1, &[high]).unwrap();
+        let low_result = b.update(0.1, &[low]).unwrap();
+        assert_eq!(high_result[0].bbox, low_result[0].bbox);
+        assert_eq!(a.tracks[0].filter.p(), b.tracks[0].filter.p());
+        assert_eq!(low_result[0].confidence, 0.01);
+    }
+
+    #[test]
+    fn cached_projection_matches_full_native_innovation() {
+        let config = TrackerConfig::default();
+        let mut filter =
+            birth_filter(&DVector::from_vec(vec![1.0, 2.0, 10.0, 20.0]), &config).unwrap();
+        let mut p = DMatrix::identity(6, 6) * 2.0;
+        p[(0, 2)] = 0.4;
+        p[(2, 0)] = 0.4;
+        p[(0, 4)] = 0.2;
+        p[(4, 0)] = 0.2;
+        filter.reset(filter.x().clone(), p).unwrap();
+        let projection = Projection::new(&filter).unwrap();
+        for z in [vec![3.0, 1.0, 11.0, 19.0], vec![0.0, 4.0, 9.0, 21.0]] {
+            let z = DVector::from_vec(z);
+            let expected = filter.innovation(&z).unwrap().mahalanobis_squared;
+            assert!((projection.distance(&z).unwrap() - expected).abs() < 1e-13);
+        }
+    }
+
+    #[test]
+    fn invalid_input_preserves_frame_state_and_expiry_decisions() {
+        let mut tracker = MultiObjectTracker::new(TrackerConfig {
+            max_age_s: 0.25,
+            ..TrackerConfig::default()
+        })
+        .unwrap();
+        tracker.update(1.0, &[box_at(0.0)]).unwrap();
+        let before = tracker.clone();
+        for timestamp in [-1.0, f64::NAN, f64::INFINITY, 1.0, 0.5] {
+            assert!(tracker.update(timestamp, &[]).is_err());
+            assert_unchanged(&tracker, &before);
+        }
+        let mut invalid = vec![
+            detection(0.0, 0.0, 0.0, 20.0, None),
+            detection(0.0, 0.0, -1.0, 20.0, None),
+            detection(f64::NAN, 0.0, 10.0, 20.0, None),
+            Detection {
+                bbox: BoundingBox {
+                    x_min: -f64::MAX,
+                    x_max: f64::MAX,
+                    y_min: 0.0,
+                    y_max: 1.0,
+                },
+                confidence: 0.5,
+                class_id: None,
+            },
+        ];
+        for confidence in [-0.1, 1.1, f64::NAN, f64::INFINITY] {
+            invalid.push(Detection {
+                confidence,
+                ..box_at(0.0)
+            });
+        }
+        for value in invalid {
+            // This timestamp would expire the track if the failed frame committed.
+            assert!(tracker.update(2.0, &[value]).is_err());
+            assert_unchanged(&tracker, &before);
+        }
+        assert_eq!(tracker.update(1.1, &[box_at(0.1)]).unwrap()[0].id, 1);
+    }
+
+    #[test]
+    fn capacity_failure_after_association_does_not_commit_updates_or_ids() {
+        let mut tracker = MultiObjectTracker::new(TrackerConfig {
+            max_tracks: 1,
+            max_detections: 2,
+            ..TrackerConfig::default()
+        })
+        .unwrap();
+        tracker.update(0.0, &[box_at(0.0)]).unwrap();
+        let before = tracker.clone();
+        assert!(matches!(
+            tracker.update(0.1, &[box_at(0.1), box_at(100.0)]),
+            Err(TrackingError::CapacityExceeded { kind: "tracks", .. })
+        ));
+        assert_unchanged(&tracker, &before);
+        assert!(matches!(
+            tracker.update(0.1, &[box_at(0.0); 3]),
+            Err(TrackingError::CapacityExceeded {
+                kind: "detections",
+                ..
+            })
+        ));
+        assert_unchanged(&tracker, &before);
+        let result = tracker.update(0.1, &[box_at(0.1)]).unwrap();
+        assert_eq!((result[0].id, result[0].hits), (1, 2));
+    }
+
+    #[test]
+    fn numerical_and_counter_overflows_are_whole_frame_atomic() {
+        let mut tracker = MultiObjectTracker::new(TrackerConfig {
+            max_age_s: f64::MAX,
+            ..TrackerConfig::default()
+        })
+        .unwrap();
+        tracker.update(0.0, &[box_at(0.0)]).unwrap();
+        let before = tracker.clone();
+        assert!(matches!(
+            tracker.update(1e110, &[box_at(0.0)]),
+            Err(TrackingError::Numerical(_))
+        ));
+        assert_unchanged(&tracker, &before);
+
+        tracker.next_id = u64::MAX;
+        let before = tracker.clone();
+        assert_eq!(
+            tracker.update(0.1, &[box_at(0.1), box_at(100.0)]),
+            Err(TrackingError::IdExhausted)
+        );
+        assert_unchanged(&tracker, &before);
+        tracker.tracks[0].hits = usize::MAX;
+        let before = tracker.clone();
+        assert!(matches!(
+            tracker.update(0.1, &[box_at(0.1)]),
+            Err(TrackingError::CounterOverflow(_))
+        ));
+        assert_unchanged(&tracker, &before);
+    }
+
+    #[test]
+    fn independent_size_filters_keep_boxes_positive() {
+        let mut tracker = MultiObjectTracker::new(TrackerConfig {
+            max_mahalanobis_squared: 1e12,
+            ..TrackerConfig::default()
+        })
+        .unwrap();
+        for step in 0..100 {
+            let width = 0.01 + ((step * 7) % 31) as f64;
+            let height = 0.02 + ((step * 11) % 43) as f64;
+            let result = tracker
+                .update(
+                    step as f64 * 0.05,
+                    &[detection(0.0, 0.0, width, height, None)],
+                )
+                .unwrap();
+            assert_eq!(result.len(), 1);
+            assert_eq!(result[0].id, 1);
+            assert!(result[0].bbox.x_max > result[0].bbox.x_min);
+            assert!(result[0].bbox.y_max > result[0].bbox.y_min);
+            assert_eq!(result[0].velocity_x, 0.0);
+            assert_eq!(result[0].velocity_y, 0.0);
+        }
+    }
+
+    #[test]
+    fn invalid_configuration_is_rejected_before_allocation() {
+        let mut configs = vec![
+            TrackerConfig {
+                max_tracks: 0,
+                ..TrackerConfig::default()
+            },
+            TrackerConfig {
+                max_tracks: MAX_TRACKER_CAPACITY + 1,
+                ..TrackerConfig::default()
+            },
+            TrackerConfig {
+                max_detections: 0,
+                ..TrackerConfig::default()
+            },
+            TrackerConfig {
+                max_detections: MAX_TRACKER_CAPACITY + 1,
+                ..TrackerConfig::default()
+            },
+            TrackerConfig {
+                min_hits: 0,
+                ..TrackerConfig::default()
+            },
+            TrackerConfig {
+                measurement_variance: 0.0,
+                ..TrackerConfig::default()
+            },
+        ];
+        for invalid in [-1.0, f64::NAN, f64::INFINITY] {
+            configs.extend([
+                TrackerConfig {
+                    max_age_s: invalid,
+                    ..TrackerConfig::default()
+                },
+                TrackerConfig {
+                    max_mahalanobis_squared: invalid,
+                    ..TrackerConfig::default()
+                },
+                TrackerConfig {
+                    acceleration_spectral_density: invalid,
+                    ..TrackerConfig::default()
+                },
+                TrackerConfig {
+                    size_spectral_density: invalid,
+                    ..TrackerConfig::default()
+                },
+                TrackerConfig {
+                    measurement_variance: invalid,
+                    ..TrackerConfig::default()
+                },
+                TrackerConfig {
+                    initial_velocity_variance: invalid,
+                    ..TrackerConfig::default()
+                },
+            ]);
+        }
+        for config in configs {
+            assert!(MultiObjectTracker::new(config).is_err());
+        }
+    }
+}

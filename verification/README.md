@@ -1,5 +1,26 @@
 # Verification
 
+## Streaming and tracking development milestone
+
+Local Linux x86-64 verification on 14 December 2026 passed against the rebuilt and installed CPython 3.12 release wheel. This section records the development snapshot; the CI section below preserves the earlier release-baseline run.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Python numerical/API/example suite | 69 passed | [Python log](streaming_python_tests.txt) |
+| Native core, default features disabled | 24 passed | [Core log](streaming_native_core.txt) |
+| Native core with tracking enabled | 36 passed, including 12 tracker tests | [Tracking log](streaming_native_tracking.txt) |
+| Formatting and Clippy, warnings denied | Passed with Python/tracking features | [Formatting](streaming_format.txt), [Clippy](streaming_clippy.txt) |
+| Three Python streaming examples | Completed | [Detections](streaming_detection_example.txt), [IIoT](streaming_iiot_example.txt), [Multi-object](streaming_multi_object_example.txt) |
+| Native estimation and multi-object examples | Completed | [Estimation](streaming_native_example.txt), [Multi-object](streaming_native_multi_object_example.txt) |
+| Streaming output parity and measurements | Six workloads, four engines; all parity checks passed | [Raw results](../benchmarks/streaming_results.json) |
+| Native tracking measurements | 16/64/128 tracks; identity and observation checks passed on the separated fixture | [Raw results](../benchmarks/tracking_results.json) |
+
+The [check manifest](streaming_checks.json) records commands, exit codes, compiler and wheel hashes. Benchmark source and installed-module hashes identify the measured implementation. The benchmark reports explicitly distinguish the recorded base commit from the development source hashes; the base alone is not the measured revision.
+
+New coverage includes continuous-noise composition and FilterPy comparison, variable-time models, full-covariance innovation scores, gate equality/rejection/missing semantics, state ownership, setter/reset atomicity, global assignment checked against brute-force solutions, class/size gating, expiry, ID/capacity rollback, Python capacity preflight and reference-label isolation. The complete upstream FilterPy suite and real-camera tracking accuracy are not established by these checks.
+
+The workflow now checks both native feature configurations, the installed-wheel suite and streaming examples on its three-platform matrix. Consult the [workflow history](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml) for exact-commit platform results; local verification alone is not a claim that this development snapshot has passed every platform.
+
 ## Continuous integration
 
 [Run 49215212099](https://github.com/Abinavmoto/FliterRs/actions/runs/49215212099) passed for commit [`fffbe51`](https://github.com/Abinavmoto/FliterRs/commit/fffbe51). Each platform built a release wheel, installed that exact artifact and passed the numerical test suite against **FilterPy 1.4.5**.

@@ -26,7 +26,7 @@ Issues = "https://github.com/Abinavmoto/FliterRs/issues"
 test = ["filterpy==1.4.5"]
 
 [tool.maturin]
-features = ["extension-module"]
+features = ["extension-module", "tracking"]
 python-source = "python"
 module-name = "filterpy_rust._core"
 include = ["LICENSE", "THIRD_PARTY_NOTICES.md", "upstream.lock.json"]

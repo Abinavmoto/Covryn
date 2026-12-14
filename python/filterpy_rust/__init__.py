@@ -1,13 +1,19 @@
-"""Linear Kalman filtering and RTS smoothing with a Rust numerical core.
+"""Kalman estimation, smoothing and object tracking with a Rust core.
 
-The Python API accepts NumPy arrays and supports mutable model attributes.
-``batch_filter`` processes fixed-model measurement sequences in Rust and
-returns state and covariance histories. See the API and compatibility guides
-for supported shapes and FilterPy 1.4.5 behavior.
+The compatible ``KalmanFilter`` facade supports mutable NumPy attributes.
+``StreamingKalmanFilter`` owns persistent native state with explicit model
+setters; ``MultiObjectTracker`` associates externally supplied detections.
+See the API and compatibility guides for supported contracts.
 """
 from .kalman import KalmanFilter, batch_filter, rts_smoother
-from .common import Q_discrete_white_noise
+from .common import Q_discrete_white_noise, Q_continuous_white_noise
+from .streaming import StreamingKalmanFilter, Innovation, UpdateResult
+from .tracking import MultiObjectTracker, TrackedObject
 
 __version__ = "0.1.0"
-__all__ = ["KalmanFilter", "batch_filter", "rts_smoother", "Q_discrete_white_noise"]
+__all__ = [
+    "KalmanFilter", "StreamingKalmanFilter", "Innovation", "UpdateResult",
+    "MultiObjectTracker", "TrackedObject",
+    "batch_filter", "rts_smoother", "Q_discrete_white_noise", "Q_continuous_white_noise",
+]
 

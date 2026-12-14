@@ -2,6 +2,11 @@
 
 FliterRs exposes a Python interface for NumPy-based applications and a native Rust interface using nalgebra. See [Installation](INSTALLATION.md) for setup and [Compatibility](COMPATIBILITY.md) for numerical requirements.
 
+For the additive APIs, see [persistent streaming estimation](STREAMING.md) and
+[multi-object tracking](MULTI_OBJECT_TRACKING.md). `StreamingKalmanFilter` uses
+owned native state and copied properties; `KalmanFilter` below preserves mutable
+NumPy attributes. `MultiObjectTracker` consumes detections from an existing model.
+
 ## Python: batch filtering
 
 Submit a complete sequence to `batch_filter` to run the filtering loop in Rust. The following example estimates position and velocity from a scalar position sensor:
@@ -131,7 +136,7 @@ RTS returns smoothed states, smoothed covariances, smoother gains and predicted 
 
 ## Native Rust
 
-The crate re-exports `KalmanFilter`, `BatchResult`, `SmootherResult`, `FilterError`, `rts_smoother` and `q_discrete_white_noise` at its root. Native filtering does not require Python.
+The crate re-exports `KalmanFilter`, `BatchResult`, `SmootherResult`, `FilterError`, `Innovation`, `UpdateStatus`, `UpdateOutcome`, `rts_smoother`, `q_discrete_white_noise` and `q_continuous_white_noise` at its root. Native filtering does not require Python. The optional `tracking` feature exposes tracker types in `filterpy_rust_core::tracking`.
 
 ```rust
 use filterpy_rust_core::{q_discrete_white_noise, KalmanFilter};
@@ -154,7 +159,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-The constructor order is `x, p, f, q, h, r`. Model matrices are private and validated at construction; getters expose shared references. `predict(control, control_model, alpha)` accepts optional `u` and `B` together. `update(None)` skips correction. Fallible operations return `Result<_, FilterError>`.
+The constructor order is `x, p, f, q, h, r`. Model matrices are private and validated at construction; getters expose shared references. `set_process_model(f, q)` and `set_measurement_model(h, r)` validate and replace matrix pairs without changing dimensions. `predict(control, control_model, alpha)` accepts optional `u` and `B` together. `update(None)` skips correction. `innovation(z)` scores a candidate without mutation and `update_gated(z, threshold)` returns an explicit outcome. `reset(x, p)` retains models and clears diagnostics. Fallible operations return `Result<_, FilterError>`.
 
 Native batch filtering takes:
 

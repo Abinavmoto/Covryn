@@ -1,8 +1,8 @@
 # Benchmarks
 
-This report compares FliterRs 0.1.0 with **FilterPy 1.4.5** on four synthetic, fixed-model linear Kalman filtering workloads. Results were recorded on 14 December 2026. The [raw results](benchmarks/results.json) contain every timing sample, numerical comparison and environment version; the [benchmark source](benchmarks/benchmark.py) defines the workloads and measurement procedure.
+The first sections preserve the FliterRs 0.1.0 baseline against **FilterPy 1.4.5**, recorded on 14 December 2026 before the streaming/tracking milestone. The [original raw results](benchmarks/results.json) and [benchmark source](benchmarks/benchmark.py) remain unchanged. Separate development measurements later in this report use different workloads and output contracts; their times must not be mixed with the historical batch table.
 
-## Results
+## Historical batch and mutable-interface results
 
 Each workload contains 5,000 sequential observations. Times are median wall times over five repetitions, following one warmup per method. The ratio is the FilterPy median divided by the FliterRs median.
 
@@ -81,3 +81,74 @@ The source installation builds the Rust extension in release mode and installs t
 ## Scope
 
 These results cover small dense linear filters on one x86-64 Linux host using synthetic observations. They do not measure performance on recorded sensor data, complete tracking or robotics pipelines, GPU inference, large matrices, ARM or microcontrollers. Memory use, energy use and real-time deadlines were not measured. No comparison was made with other Rust filters, Numba, C++ or a custom vectorized implementation.
+
+## Persistent streaming API: development measurements
+
+These measurements were recorded on 14 December 2026 from the development source identified by the file and installed-module SHA-256 manifests in [streaming_results.json](benchmarks/streaming_results.json). The recorded base commit precedes the uncommitted implementation; it is not presented as the measured source. The [benchmark](benchmarks/streaming.py) requires FilterPy 1.4.5 and checks the state and covariance from every engine before timing.
+
+Each case processes 5,000 observations in one stream. Values below are median elapsed times over seven randomized-order repetitions after warmup. Every method writes the same state and covariance histories.
+
+| Workload | State / observation dimensions | FilterPy | Mutable facade | Persistent API | OpenCV CV_64F | FilterPy / persistent |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1d fixed dt | 2 / 1 | 147.43 ms | 116.92 ms | 22.88 ms | 43.19 ms | 6.44× |
+| 1d variable dt | 2 / 1 | 156.08 ms | 114.48 ms | 39.74 ms | 46.30 ms | 3.93× |
+| 2d fixed dt | 4 / 2 | 132.44 ms | 100.14 ms | 23.23 ms | 37.81 ms | 5.70× |
+| 2d variable dt | 4 / 2 | 143.79 ms | 123.27 ms | 36.07 ms | 41.35 ms | 3.99× |
+| 3d fixed dt | 6 / 3 | 162.18 ms | 138.63 ms | 32.94 ms | 53.70 ms | 4.92× |
+| 3d variable dt | 6 / 3 | 157.57 ms | 155.30 ms | 51.39 ms | 49.35 ms | 3.07× |
+
+The persistent API was faster than FilterPy on these six workloads. OpenCV was faster than the persistent API in the 3D variable-timestep case. The implementations have different validation, diagnostic and covariance-update behavior; these results compare the stated shared output contract, not language speed in isolation.
+
+### Streaming protocol and variation
+
+- Timed: prediction, correction, required conversions, explicit model setters for variable time steps, and state/covariance history writes.
+- Excluded: construction, history-array allocation, model generation, imports, camera/detector work, association and file I/O. Construction has 100 separate recorded samples per engine/case.
+- All calculations use float64. Missing observations occur every nineteenth step, including the first; variable intervals change both F and Q.
+- OpenBLAS, OMP and MKL thread settings are fixed to one before imports, and OpenCV is set to one thread.
+- Numerical comparisons use `rtol=2e-9`, `atol=2e-10`; per-case maximum differences are retained.
+- A separate instrumented pass records every per-step latency and p50/p95/p99. Those samples include timer perturbation and are not the same pass used for median whole-loop timings.
+- Raw whole-loop, constructor and step samples are retained. The host is shared, without fixed affinity/frequency or exclusive CPU allocation.
+
+| Workload | Persistent elapsed range | Instrumented step p50 / p95 / p99 |
+| --- | ---: | ---: |
+| 1d fixed dt | 18.54–28.14 ms | 3.31 / 3.95 / 23.20 µs |
+| 1d variable dt | 33.22–45.06 ms | 4.89 / 5.84 / 30.05 µs |
+| 2d fixed dt | 20.03–32.75 ms | 3.68 / 4.40 / 40.49 µs |
+| 2d variable dt | 32.63–47.04 ms | 5.53 / 8.13 / 62.85 µs |
+| 3d fixed dt | 30.99–48.44 ms | 4.48 / 5.08 / 30.38 µs |
+| 3d variable dt | 47.26–65.95 ms | 6.88 / 9.06 / 94.10 µs |
+
+Recorded environment: INTEL(R) XEON(R) PLATINUM 8573C; Linux-6.18.64-x86_64-with-glibc2.41; Python 3.12.16; NumPy 2.5.5; SciPy 1.18.1; FilterPy 1.4.5; OpenCV 5.1.0. Release Rust build with thin LTO and one codegen unit.
+
+Reproduce in a fresh interpreter after installing a release wheel or source build:
+
+```bash
+python -m pip install filterpy==1.4.5 opencv-python-headless
+python benchmarks/streaming.py --steps 5000 --repeats 7 --opencv --output benchmarks/streaming_results.local.json
+```
+
+Pin the recorded dependency versions when reproducing the exact environment. `--opencv` requires OpenCV; omitting it leaves the three FilterPy/FliterRs engines.
+
+## Native multi-object tracking: development measurements
+
+The [native benchmark](examples/tracking_benchmark.rs) measures synchronous tracker updates on deterministic separated trajectories with reordered detections and brief misses. It validates IDs and observation counts outside timing. Each case has 100 warmup frames and 500 measured frames; source, compiler, raw latency samples and executable hashes are in [tracking_results.json](benchmarks/tracking_results.json).
+
+| Active tracks | Median | p95 | p99 | Maximum | Process RSS after case |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | 0.078 ms | 0.209 ms | 0.319 ms | 4.672 ms | 1,532 KiB |
+| 64 | 0.645 ms | 1.219 ms | 1.875 ms | 2.691 ms | 2,076 KiB |
+| 128 | 1.882 ms | 2.843 ms | 3.786 ms | 6.169 ms | 2,692 KiB |
+
+The benchmark executable was **645,904 bytes** (630.8 KiB) on this Linux x86-64 build. This is one linked benchmark program, not a general library-size measurement. The largest reported process high-water mark was 2,732 KiB. RSS/HWM include the runtime and benchmark buffers; HWM is cumulative across cases. They do not measure Python, detector, model, video or gateway memory.
+
+The timed interval includes gating, global assignment, filtering, internal copies and returned-track construction. It excludes input generation, validation, output destruction and reporting. Dense or crowded scenes can be more expensive than this fixture: the assignment workspace grows with `T * (D + T)` and worst-case solver time with `T² * (D + T)`. No competing complete tracker was timed, so these measurements establish no complete-tracker speedup claim.
+
+```bash
+cargo run --locked --release --no-default-features --features tracking --example tracking_benchmark -- --tracks 16,64,128 --frames 500 > benchmarks/tracking_results.local.json
+```
+
+The executable emits the raw workload and timing report. The published file additionally records the host, compiler, build command, source hashes and executable hash captured by the measurement runner.
+
+## Application-level interpretation
+
+A faster filter or tracker changes only its share of the pipeline. Video decoding, inference, queues, timestamp age and downstream work require their own measurement. These development benchmarks make no claim about camera FPS, hardware-independent speed, tracking identity accuracy, calibrated sensor accuracy, energy use or hard real-time deadlines.

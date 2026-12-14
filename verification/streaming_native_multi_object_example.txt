@@ -1,0 +1,12 @@
+   Compiling filterpy-rust-core v0.1.0 (/workspace/scratch/0a386cba23f4/FliterRs)
+    Finished `release` profile [optimized] target(s) in 13.42s
+     Running `target/release/examples/multi_object_tracking`
+time_s,id,x_min,x_max,observed,confirmed
+0.0,1,0.00,20.00,true,false
+0.0,2,100.00,120.00,true,false
+0.1,1,0.28,20.28,true,true
+0.1,2,100.28,120.28,true,true
+0.2,1,0.33,20.33,false,true
+0.2,2,100.33,120.33,false,true
+0.3,1,1.12,21.12,true,true
+0.3,2,101.12,121.12,true,true
