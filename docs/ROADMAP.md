@@ -10,6 +10,12 @@ The [SKAB IIoT evaluation](IIOT_SKAB.md) now provides a reproducible real-data b
 
 ## Evaluation gates
 
+The [scalar sensor adapter](SENSOR_STREAMS.md) adds atomic timestamped events,
+separate observation/acceptance/incorporation ages and opt-in reacquisition.
+Its [development replay](IIOT_RECOVERY.md) interrupts the previously observed
+temperature rejection episode while preserving the original gate evidence.
+An independent holdout and deployment measurements remain evaluation gates.
+
 | Gate | Required evidence |
 | --- | --- |
 | Numerical and API behavior | Independent analytic checks, supported-subset comparisons with FilterPy 1.4.5 and 2.0.0, invalid-input rollback and installed-wheel tests |
@@ -23,7 +29,7 @@ Synthetic demonstrations verify controlled behavior. They do not replace held-ou
 
 ## Next work
 
-1. Repeat the frozen sensor replay on intended hardware and independent industrial recordings. Use the observed gating failures to design explicit staleness/recovery policies in application adapters, then evaluate them on a new holdout. Seek independent sensor references before claiming improved physical accuracy.
+1. Evaluate the explicit scalar staleness/recovery policy on a new holdout and intended hardware. Keep the development regression separate from independent accuracy evidence. Seek independent sensor references before claiming improved physical accuracy, and measure the additional audit/atomicity cost before applying earlier speed ratios.
 2. Add an external evaluation harness for standard detection formats and TrackEval-compatible output. Keep annotations out of association and parameter tuning on held-out data.
 3. Publish ARM and x86-64 measurements using the same replay inputs and complete output contract. Include dense scenes and long runs when evaluating capacity and latency tails.
 4. Measure the persistent API's remaining conversion/allocation costs and the tracker's dense assignment workspace before introducing additional concurrency or dependencies.

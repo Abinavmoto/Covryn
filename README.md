@@ -16,6 +16,7 @@ Use it to estimate trajectories, process timestamped sensor readings, or associa
 - Linear prediction and measurement updates, control inputs and fading-memory covariance scaling.
 - Persistent native state with explicit model updates for irregular measurement intervals.
 - Nonmutating innovation scoring and optional gated updates with explicit outcomes.
+- Timestamped scalar sensor estimation with freshness diagnostics and opt-in, auditable reacquisition.
 - Optional class-compatible bounding-box association, local track IDs, confirmation and expiry.
 - Fixed-model batch filtering with missing observations and configurable update order.
 - Fixed-model RTS smoothing and discrete/continuous white-noise covariance helpers.
@@ -102,6 +103,32 @@ For incremental processing, call `kf.predict()` followed by `kf.update(measureme
 
 For ongoing streams, use [`StreamingKalmanFilter`](docs/STREAMING.md), which keeps state in Rust and returns snapshots on request. The [IIoT guide](docs/IIOT.md) demonstrates timestamped pressure measurements, missing readings, optional outlier gating and the tradeoff between noise and response delay.
 
+### Timestamped scalar sensors
+
+`ScalarSensorFilter` models one signal with `F=H=1` and `Q=q*dt`. It exposes
+the ages of the latest reading, accepted correction and incorporated observation.
+Gating and recovery are optional; missing prefixes have no estimate.
+
+```python
+from filterpy_rust import ScalarSensorFilter
+
+sensor = ScalarSensorFilter(
+    process_variance_rate=0.02,  # kPa²/s
+    measurement_variance=0.04,   # kPa²
+    stale_after_s=2.0,
+)
+sensor.observe(0.0, 50.0)
+result = sensor.observe(0.1, 50.2)
+print(result.estimate, result.health.freshness)
+print(sensor.health_at(3.0).freshness)  # read-only event-time query
+```
+
+An explicit `ReacquisitionPolicy` can reinitialize the scalar estimate after a
+confirmed sequence of consistent rejected readings. The original rejection and
+NIS remain visible beside the recovery action. See [Sensor streams](docs/SENSOR_STREAMS.md)
+for policy limits, audit fields and the runnable recovery example. A sustained
+sensor bias can satisfy the same rule as a process change.
+
 ### Real industrial sensor evaluation
 
 The [SKAB evaluation](docs/IIOT_SKAB.md) replays pressure, motor-temperature and
@@ -160,6 +187,7 @@ python examples/tracking_demo.py
 python examples/multi_object_tracking.py
 python examples/detection_stream.py
 python examples/iiot_sensor_stream.py
+python examples/iiot_recovery.py
 cargo run --locked --release --example tracking
 cargo run --locked --release --features tracking --example multi_object_tracking
 ```

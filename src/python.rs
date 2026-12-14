@@ -396,6 +396,7 @@ fn smooth<'py>(
 
 #[pymodule]
 fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    crate::python_sensor::register(m)?;
     #[cfg(feature = "tracking")]
     crate::python_tracking::register(m)?;
     m.add_class::<PyStreamingFilter>()?;

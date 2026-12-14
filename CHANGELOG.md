@@ -4,6 +4,13 @@
 
 ### Added
 
+- Native Rust and Python scalar sensor adapters with timestamp validation,
+  three distinct observation ages, freshness queries and atomic observation
+  processing, including rollback after numerical failures.
+- Opt-in reacquisition after a duration/count/gap/span-confirmed sequence of
+  rejected readings; recovery preserves the original gate decision and NIS.
+- Synthetic spike/step/missing-data recovery example and a separately labelled
+  development replay of the previously inspected SKAB temperature failure.
 - Reproducible SKAB industrial sensor evaluation with a pinned external Kaggle
   dataset, causal parameter selection, overlap/annotation-conflict controls,
   optional JSONL audit records and controlled-corruption comparisons.

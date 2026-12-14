@@ -59,6 +59,7 @@ jobs:
         run: |
           python examples/detection_stream.py
           python examples/iiot_sensor_stream.py
+          python examples/iiot_recovery.py
           python examples/multi_object_tracking.py
       - name: Upload verified wheel
         uses: actions/upload-artifact@v7
