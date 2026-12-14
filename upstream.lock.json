@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/rlabbe/filterpy",
+  "cloned_commit": "5df4e095fac07684a05c495bd72d3424f7c68c9c",
+  "cloned_on": "2026-12-14",
+  "compatibility_reference_package": "filterpy",
+  "compatibility_reference_version": "1.4.5",
+  "license": "MIT",
+  "scope": "Linear Kalman filtering, fixed-model batch filtering, fixed-model RTS smoothing, discrete white-noise covariance"
+}

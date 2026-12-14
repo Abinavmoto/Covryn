@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-14T04:36:37.854121+00:00",
+  "scope": "Fixed-matrix linear Kalman filter; all four batch output arrays materialized.",
+  "methodology": {
+    "steps_per_case": 5000,
+    "repeats": 5,
+    "warmups_per_method": 1,
+    "statistic": "median wall time in seconds",
+    "timed_region": "construction/state copies, all updates, Python/Rust conversion, output arrays",
+    "excluded": "input generation, imports, compilation, parity validation, file output",
+    "method_order": "rotated between repetitions within each case",
+    "blas_threads": 1,
+    "measurement_missingness": "none; dense measurements",
+    "state_dtype": "float64",
+    "limitations": [
+      "Synthetic small-matrix CPU workloads, not whole robotics systems or GPU inference.",
+      "This runner does not measure peak memory, power, or hard real-time deadlines.",
+      "Stateful Rust facade rebuilds native state on each call; this cost is included.",
+      "No comparison with existing Rust filters, Numba, C++, or a custom vectorized baseline."
+    ]
+  },
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "logical_cpu_count": 9,
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "filterpy": "1.4.5",
+    "filterpy_installed_distribution_version": "1.4.5",
+    "filterpy_source": "/home/agent/.local/lib/python3.12/site-packages/filterpy/__init__.py",
+    "filterpy_source_revision": null,
+    "filterpy_rust": "0.1.0",
+    "filterpy_rust_source": "/home/agent/.local/lib/python3.12/site-packages/filterpy_rust/__init__.py",
+    "rust_source_revision": null,
+    "rust_build": "Must be built with maturin build --release or maturin develop --release.",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    }
+  },
+  "results": [
+    {
+      "case": "scalar",
+      "steps": 5000,
+      "dim_x": 1,
+      "dim_z": 1,
+      "timings": {
+        "filterpy_batch": {
+          "median_seconds": 0.248825698,
+          "min_seconds": 0.170991257,
+          "max_seconds": 0.73120762,
+          "samples_seconds": [
+            0.170991257,
+            0.73120762,
+            0.248825698,
+            0.209175096,
+            0.390298678
+          ],
+          "updates_per_second": 20094.387517803727
+        },
+        "rust_batch": {
+          "median_seconds": 0.010241056,
+          "min_seconds": 0.008128982,
+          "max_seconds": 0.042272105,
+          "samples_seconds": [
+            0.008128982,
+            0.008485252,
+            0.036589247,
+            0.010241056,
+            0.042272105
+          ],
+          "updates_per_second": 488230.90118831495
+        },
+        "filterpy_step_loop": {
+          "median_seconds": 0.162435596,
+          "min_seconds": 0.16060285,
+          "max_seconds": 0.357401553,
+          "samples_seconds": [
+            0.161629851,
+            0.16060285,
+            0.357401553,
+            0.216344931,
+            0.162435596
+          ],
+          "updates_per_second": 30781.43044459295
+        },
+        "rust_step_loop": {
+          "median_seconds": 0.126436916,
+          "min_seconds": 0.122969733,
+          "max_seconds": 0.218675814,
+          "samples_seconds": [
+            0.126436916,
+            0.125152216,
+            0.218675814,
+            0.150091097,
+            0.122969733
+          ],
+          "updates_per_second": 39545.41251227608
+        }
+      },
+      "parity": {
+        "filterpy_batch": {
+          "passed": true,
+          "max_absolute_difference": 0.0
+        },
+        "rust_batch": {
+          "passed": true,
+          "max_absolute_difference": 1.4210854715202004e-14
+        },
+        "filterpy_step_loop": {
+          "passed": true,
+          "max_absolute_difference": 0.0
+        },
+        "rust_step_loop": {
+          "passed": true,
+          "max_absolute_difference": 1.4210854715202004e-14
+        }
+      },
+      "rust_batch_speedup_vs_filterpy_batch": 24.2968789546703,
+      "rust_step_speedup_vs_filterpy_step": 1.2847165300994843
+    },
+    {
+      "case": "position_1d",
+      "steps": 5000,
+      "dim_x": 2,
+      "dim_z": 1,
+      "timings": {
+        "filterpy_batch": {
+          "median_seconds": 0.246028131,
+          "min_seconds": 0.174308209,
+          "max_seconds": 0.27061271,
+          "samples_seconds": [
+            0.174308209,
+            0.27061271,
+            0.246028131,
+            0.24849819,
+            0.220500971
+          ],
+          "updates_per_second": 20322.879256437547
+        },
+        "rust_batch": {
+          "median_seconds": 0.016090681,
+          "min_seconds": 0.009796598,
+          "max_seconds": 0.040437682,
+          "samples_seconds": [
+            0.009796598,
+            0.040437682,
+            0.016090681,
+            0.011453417,
+            0.032770602
+          ],
+          "updates_per_second": 310738.8680441804
+        },
+        "filterpy_step_loop": {
+          "median_seconds": 0.215730856,
+          "min_seconds": 0.172817877,
+          "max_seconds": 0.409881588,
+          "samples_seconds": [
+            0.288518356,
+            0.199695841,
+            0.215730856,
+            0.409881588,
+            0.172817877
+          ],
+          "updates_per_second": 23177.0275829249
+        },
+        "rust_step_loop": {
+          "median_seconds": 0.162468715,
+          "min_seconds": 0.134803361,
+          "max_seconds": 0.178110334,
+          "samples_seconds": [
+            0.172415123,
+            0.155475137,
+            0.162468715,
+            0.178110334,
+            0.134803361
+          ],
+          "updates_per_second": 30775.15569689832
+        }
+      },
+      "parity": {
+        "filterpy_batch": {
+          "passed": true,
+          "max_absolute_difference": 0.0
+        },
+        "rust_batch": {
+          "passed": true,
+          "max_absolute_difference": 2.842170943040401e-14
+        },
+        "filterpy_step_loop": {
+          "passed": true,
+          "max_absolute_difference": 0.0
+        },
+        "rust_step_loop": {
+          "passed": true,
+          "max_absolute_difference": 2.842170943040401e-14
+        }
+      },
+      "rust_batch_speedup_vs_filterpy_batch": 15.290100586793065,
+      "rust_step_speedup_vs_filterpy_step": 1.3278301364050302
+    },
+    {
+      "case": "position_2d",
+      "steps": 5000,
+      "dim_x": 4,
+      "dim_z": 2,
+      "timings": {
+        "filterpy_batch": {
+          "median_seconds": 0.242280273,
+          "min_seconds": 0.222080241,
+          "max_seconds": 0.248864579,
+          "samples_seconds": [
+            0.248864579,
+            0.243645588,
+            0.242280273,
+            0.233953802,
+            0.222080241
+          ],
+          "updates_per_second": 20637.255927146824
+        },
+        "rust_batch": {
+          "median_seconds": 0.024702158,
+          "min_seconds": 0.015277308,
+          "max_seconds": 0.025715885,
+          "samples_seconds": [
+            0.025448446,
+            0.024702158,
+            0.025715885,
+            0.019110653,
+            0.015277308
+          ],
+          "updates_per_second": 202411.46542743352
+        },
+        "filterpy_step_loop": {
+          "median_seconds": 0.212010519,
+          "min_seconds": 0.205717649,
+          "max_seconds": 0.429724778,
+          "samples_seconds": [
+            0.212010519,
+            0.319063674,
+            0.429724778,
+            0.20959897,
+            0.205717649
+          ],
+          "updates_per_second": 23583.735484369998
+        },
+        "rust_step_loop": {
+          "median_seconds": 0.182423746,
+          "min_seconds": 0.166360018,
+          "max_seconds": 0.232767063,
+          "samples_seconds": [
+            0.182423746,
+            0.219633857,
+            0.232767063,
+            0.166360018,
+            0.171845593
+          ],
+          "updates_per_second": 27408.712460054405
+        }
+      },
+      "parity": {
+        "filterpy_batch": {
+          "passed": true,
+          "max_absolute_difference": 0.0
+        },
+        "rust_batch": {
+          "passed": true,
+          "max_absolute_difference": 5.684341886080802e-14
+        },
+        "filterpy_step_loop": {
+          "passed": true,
+          "max_absolute_difference": 0.0
+        },
+        "rust_step_loop": {
+          "passed": true,
+          "max_absolute_difference": 5.684341886080802e-14
+        }
+      },
+      "rust_batch_speedup_vs_filterpy_batch": 9.80806102041773,
+      "rust_step_speedup_vs_filterpy_step": 1.1621870707555804
+    },
+    {
+      "case": "position_3d",
+      "steps": 5000,
+      "dim_x": 6,
+      "dim_z": 3,
+      "timings": {
+        "filterpy_batch": {
+          "median_seconds": 0.251308168,
+          "min_seconds": 0.230322986,
+          "max_seconds": 0.38420528,
+          "samples_seconds": [
+            0.251308168,
+            0.234568016,
+            0.230322986,
+            0.38420528,
+            0.292282711
+          ],
+          "updates_per_second": 19895.891326540568
+        },
+        "rust_batch": {
+          "median_seconds": 0.050149306,
+          "min_seconds": 0.026512398,
+          "max_seconds": 0.07133496,
+          "samples_seconds": [
+            0.07133496,
+            0.051160585,
+            0.032920299,
+            0.050149306,
+            0.026512398
+          ],
+          "updates_per_second": 99702.27703649578
+        },
+        "filterpy_step_loop": {
+          "median_seconds": 0.22678018,
+          "min_seconds": 0.210448007,
+          "max_seconds": 0.449585682,
+          "samples_seconds": [
+            0.449585682,
+            0.227057955,
+            0.210448007,
+            0.22678018,
+            0.217850133
+          ],
+          "updates_per_second": 22047.78212981399
+        },
+        "rust_step_loop": {
+          "median_seconds": 0.206444301,
+          "min_seconds": 0.191430638,
+          "max_seconds": 0.247613219,
+          "samples_seconds": [
+            0.247613219,
+            0.206444301,
+            0.206973289,
+            0.191430638,
+            0.198440963
+          ],
+          "updates_per_second": 24219.60778660584
+        }
+      },
+      "parity": {
+        "filterpy_batch": {
+          "passed": true,
+          "max_absolute_difference": 0.0
+        },
+        "rust_batch": {
+          "passed": true,
+          "max_absolute_difference": 5.684341886080802e-14
+        },
+        "filterpy_step_loop": {
+          "passed": true,
+          "max_absolute_difference": 0.0
+        },
+        "rust_step_loop": {
+          "passed": true,
+          "max_absolute_difference": 5.684341886080802e-14
+        }
+      },
+      "rust_batch_speedup_vs_filterpy_batch": 5.011199317494045,
+      "rust_step_speedup_vs_filterpy_step": 1.0985054026751748
+    }
+  ]
+}

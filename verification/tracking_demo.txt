@@ -1,0 +1,11 @@
+Matplotlib is building the font cache; this may take a moment.
+{
+  "data": "Synthetic constant-velocity trajectory; seeded Gaussian measurement noise",
+  "seed": 20261214,
+  "steps": 300,
+  "dt_seconds": 0.05,
+  "observation_rmse": 0.43087526962640793,
+  "filter_rmse": 0.09755176766583341,
+  "smoother_rmse": 0.02642252103698115,
+  "limitation": "The linear constant-velocity model matches this synthetic system. Real sensors and nonlinear motion require separate evaluation."
+}

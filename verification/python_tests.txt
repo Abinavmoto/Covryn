@@ -1,0 +1,35 @@
+test_all_missing_batch_retains_previous_innovation_diagnostics (test_parity.FilterParityTests.test_all_missing_batch_retains_previous_innovation_diagnostics) ... ok
+test_control_input_and_single_step_overrides (test_parity.FilterParityTests.test_control_input_and_single_step_overrides) ... ok
+test_control_input_function_batch (test_parity.FilterParityTests.test_control_input_function_batch) ... ok
+test_covariance_remains_symmetric_positive_semidefinite (test_parity.FilterParityTests.test_covariance_remains_symmetric_positive_semidefinite) ... ok
+test_empty_sequences_preserve_state_and_shapes (test_parity.FilterParityTests.test_empty_sequences_preserve_state_and_shapes) ... ok
+test_flat_state_shape_and_values (test_parity.FilterParityTests.test_flat_state_shape_and_values) ... ok
+test_function_batch_all_outputs_both_orders (test_parity.FilterParityTests.test_function_batch_all_outputs_both_orders) ... ok
+test_likelihood_and_mahalanobis_match_reference (test_parity.FilterParityTests.test_likelihood_and_mahalanobis_match_reference) ... /home/agent/.local/lib/python3.12/site-packages/filterpy/kalman/kalman_filter.py:1134: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  self._mahalanobis = sqrt(float(dot(dot(self.y.T, self.SI), self.y)))
+ok
+test_missing_observations_step_and_batch (test_parity.FilterParityTests.test_missing_observations_step_and_batch) ... ok
+test_noncontiguous_input_and_input_immutability (test_parity.FilterParityTests.test_noncontiguous_input_and_input_immutability) ... ok
+test_rts_empty_and_single_sample_match_reference (test_parity.FilterParityTests.test_rts_empty_and_single_sample_match_reference) ... ok
+test_rts_fixed_model_matches_reference_for_both_state_ranks (test_parity.FilterParityTests.test_rts_fixed_model_matches_reference_for_both_state_ranks) ... ok
+test_scalar_matches_analytic_result (test_parity.FilterParityTests.test_scalar_matches_analytic_result)
+Independent scalar calculation prevents trusting either implementation blindly. ... ok
+test_stateful_batch_final_state_and_outputs (test_parity.FilterParityTests.test_stateful_batch_final_state_and_outputs) ... ok
+test_stepwise_random_multivariate_oracle (test_parity.FilterParityTests.test_stepwise_random_multivariate_oracle) ... ok
+test_valid_extreme_density_returns_infinite_likelihood (test_parity.FilterParityTests.test_valid_extreme_density_returns_infinite_likelihood) ... ok
+test_white_noise_helper_matches_reference (test_parity.FilterParityTests.test_white_noise_helper_matches_reference) ... ok
+test_batch_rejects_model_dimensions_inconsistent_with_instance (test_parity.ValidationTests.test_batch_rejects_model_dimensions_inconsistent_with_instance) ... ok
+test_invalid_alpha_is_rejected (test_parity.ValidationTests.test_invalid_alpha_is_rejected) ... ok
+test_invalid_dimensions (test_parity.ValidationTests.test_invalid_dimensions) ... ok
+test_invalid_measurement_is_rejected_without_state_mutation (test_parity.ValidationTests.test_invalid_measurement_is_rejected_without_state_mutation) ... ok
+test_invalid_predict_override_is_rejected_without_state_mutation (test_parity.ValidationTests.test_invalid_predict_override_is_rejected_without_state_mutation) ... ok
+test_late_batch_failure_does_not_commit_partial_state (test_parity.ValidationTests.test_late_batch_failure_does_not_commit_partial_state) ... ok
+test_nonfinite_batch_and_wrong_shape_are_rejected (test_parity.ValidationTests.test_nonfinite_batch_and_wrong_shape_are_rejected) ... ok
+test_rts_rejects_unsupported_models_and_options (test_parity.ValidationTests.test_rts_rejects_unsupported_models_and_options) ... ok
+test_singular_innovation_is_rejected_without_state_mutation (test_parity.ValidationTests.test_singular_innovation_is_rejected_without_state_mutation) ... ok
+test_unsupported_batch_options_fail_explicitly (test_parity.ValidationTests.test_unsupported_batch_options_fail_explicitly) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 4.799s
+
+OK
