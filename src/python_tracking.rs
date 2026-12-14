@@ -1,8 +1,11 @@
 //! Optional tracking bindings; detector and video dependencies stay external.
-use crate::tracking::{BoundingBox, Detection, MultiObjectTracker, TrackerConfig};
+use crate::tracking::{
+    BoundingBox, Detection, MultiObjectTracker, TrackedObject, TrackerConfig, TwoStageConfig,
+};
 use numpy::PyReadonlyArray2;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
+use pyo3::types::PyDict;
 
 type TrackRow = (
     u64,
@@ -18,6 +21,27 @@ type TrackRow = (
     f64,
 );
 
+fn track_row(track: TrackedObject) -> TrackRow {
+    (
+        track.id,
+        (
+            track.bbox.x_min,
+            track.bbox.y_min,
+            track.bbox.x_max,
+            track.bbox.y_max,
+        ),
+        track.class_id,
+        track.confidence,
+        track.last_seen_s,
+        track.age_s,
+        track.hits,
+        track.confirmed,
+        track.observed,
+        track.velocity_x,
+        track.velocity_y,
+    )
+}
+
 #[pyclass(name = "_MultiObjectTracker", module = "filterpy_rust._core")]
 struct PyMultiObjectTracker {
     inner: MultiObjectTracker,
@@ -30,7 +54,7 @@ impl PyMultiObjectTracker {
     #[pyo3(signature = (*, max_tracks=256, max_detections=256, max_age_s=1.0,
         min_hits=2, max_mahalanobis_squared=16.0,
         acceleration_spectral_density=25.0, size_spectral_density=4.0,
-        measurement_variance=4.0, initial_velocity_variance=100.0))]
+        measurement_variance=4.0, initial_velocity_variance=100.0, two_stage=None))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         max_tracks: usize,
@@ -42,6 +66,7 @@ impl PyMultiObjectTracker {
         size_spectral_density: f64,
         measurement_variance: f64,
         initial_velocity_variance: f64,
+        two_stage: Option<(f64, f64, f64, f64, f64)>,
     ) -> PyResult<Self> {
         let config = TrackerConfig {
             max_tracks,
@@ -54,9 +79,24 @@ impl PyMultiObjectTracker {
             measurement_variance,
             initial_velocity_variance,
         };
+        let inner = match two_stage {
+            None => MultiObjectTracker::new(config),
+            Some((low, high, new_track, max_lost_age_s, min_reactivation_iou)) => {
+                MultiObjectTracker::with_two_stage(
+                    config,
+                    TwoStageConfig {
+                        low_confidence_threshold: low,
+                        high_confidence_threshold: high,
+                        new_track_threshold: new_track,
+                        max_lost_age_s,
+                        min_reactivation_iou,
+                    },
+                )
+            }
+        }
+        .map_err(|error| PyValueError::new_err(error.to_string()))?;
         Ok(Self {
-            inner: MultiObjectTracker::new(config)
-                .map_err(|error| PyValueError::new_err(error.to_string()))?,
+            inner,
             max_detections,
         })
     }
@@ -117,29 +157,35 @@ impl PyMultiObjectTracker {
         let tracks = py
             .detach(|| self.inner.update(timestamp_s, &detections))
             .map_err(|error| PyValueError::new_err(error.to_string()))?;
-        Ok(tracks
-            .into_iter()
-            .map(|track| {
-                (
-                    track.id,
-                    (
-                        track.bbox.x_min,
-                        track.bbox.y_min,
-                        track.bbox.x_max,
-                        track.bbox.y_max,
-                    ),
-                    track.class_id,
-                    track.confidence,
-                    track.last_seen_s,
-                    track.age_s,
-                    track.hits,
-                    track.confirmed,
-                    track.observed,
-                    track.velocity_x,
-                    track.velocity_y,
-                )
-            })
-            .collect())
+        Ok(tracks.into_iter().map(track_row).collect())
+    }
+
+    fn lost_tracks(&self) -> PyResult<Vec<TrackRow>> {
+        self.inner
+            .lost_tracks()
+            .map(|tracks| tracks.into_iter().map(track_row).collect())
+            .map_err(|error| PyValueError::new_err(error.to_string()))
+    }
+
+    fn diagnostics<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        let diagnostics = self.inner.diagnostics();
+        let result = PyDict::new(py);
+        result.set_item("single_stage_matches", diagnostics.single_stage_matches)?;
+        result.set_item(
+            "high_confidence_matches",
+            diagnostics.high_confidence_matches,
+        )?;
+        result.set_item("low_confidence_matches", diagnostics.low_confidence_matches)?;
+        result.set_item("ignored_detections", diagnostics.ignored_detections)?;
+        result.set_item("suppressed_births", diagnostics.suppressed_births)?;
+        result.set_item("new_track_ids", diagnostics.new_track_ids.clone())?;
+        result.set_item(
+            "reactivated_track_ids",
+            diagnostics.reactivated_track_ids.clone(),
+        )?;
+        result.set_item("lost_track_ids", diagnostics.lost_track_ids.clone())?;
+        result.set_item("expired_track_ids", diagnostics.expired_track_ids.clone())?;
+        Ok(result)
     }
 
     fn reset(&mut self) {

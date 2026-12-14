@@ -1,10 +1,16 @@
 # Development roadmap
 
-FliterRs focuses on reusable estimation and detection-to-track components. The library accepts numerical observations; applications provide detector inference, timestamp synchronization, transport and event policies.
+Covryn focuses on reusable estimation and detection-to-track components. The library accepts numerical observations; applications provide detector inference, timestamp synchronization, transport and event policies.
 
 ## Current development milestone
 
 The library provides persistent native filter state, explicit model setters, continuous process-noise covariance, innovation queries, optional gated corrections and bounded multi-object tracking. Its examples demonstrate unordered detections, missing observations, expiry, sensor uncertainty and response delay. These capabilities remain alpha until their release and evaluation gates are met.
+
+Common small filters now have stack-backed numerical paths and reusable Python
+measurement storage. Caller-owned output buffers are optional. The tracker adds
+opt-in high/low-confidence association, bounded lost-track retention and guarded
+reactivation. Existing interfaces and default association behavior are preserved.
+The preferred Python namespace is `covryn`, with `filterpy_rust` retained.
 
 The [SKAB IIoT evaluation](IIOT_SKAB.md) now provides a reproducible real-data baseline with a frozen calibration/evaluation split, overlap and annotation-conflict handling, causal prediction metrics, separately labeled corruption tests and measured replay costs. It shows comparable behavior to a tuned EMA and substantial failures from fixed gating during some process changes. It is an initial testbed study, not a general industrial accuracy qualification.
 
@@ -32,7 +38,9 @@ Synthetic demonstrations verify controlled behavior. They do not replace held-ou
 1. Evaluate the explicit scalar staleness/recovery policy on a new holdout and intended hardware. Keep the development regression separate from independent accuracy evidence. Seek independent sensor references before claiming improved physical accuracy, and measure the additional audit/atomicity cost before applying earlier speed ratios.
 2. Add an external evaluation harness for standard detection formats and TrackEval-compatible output. Keep annotations out of association and parameter tuning on held-out data.
 3. Publish ARM and x86-64 measurements using the same replay inputs and complete output contract. Include dense scenes and long runs when evaluating capacity and latency tails.
-4. Measure the persistent API's remaining conversion/allocation costs and the tracker's dense assignment workspace before introducing additional concurrency or dependencies.
+4. Extend the measured small-matrix and boundary optimizations only where profiling
+   shows remaining costs. Evaluate dense assignment workspace and retained-track
+   capacity before introducing concurrency or new dependencies.
 5. Produce a versioned community release after the documented behavior, installation and reproducibility checks pass.
 
 Additional filter families, appearance models, automatic covariance adaptation and embedded static-matrix support require separate designs and evidence. No schedule or performance guarantee is attached to these proposals.

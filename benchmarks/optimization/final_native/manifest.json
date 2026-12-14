@@ -1,0 +1,99 @@
+{
+  "started_at_utc": "2026-12-14T15:01:01.189101+00:00",
+  "baseline_revision": "37949a24a33bc919b6e777549808367a3ccd3d33",
+  "candidate_base_revision": "37949a24a33bc919b6e777549808367a3ccd3d33",
+  "build_command": "cargo build --locked --release --example core_benchmark --example core_allocations",
+  "profile": {
+    "name": "release",
+    "lto": "thin",
+    "codegen_units": 1,
+    "features": [],
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null
+  },
+  "compiler": "rustc 1.87.0 (17067e9ac 2025-05-09)\nbinary: rustc\ncommit-hash: 17067e9ac6d7ecb70e50f92c1944e545188d2359\ncommit-date: 2025-05-09\nhost: x86_64-unknown-linux-gnu\nrelease: 1.87.0\nLLVM version: 20.1.1\n",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "cpu_affinity": [
+    0
+  ],
+  "protocol": {
+    "steps": 20000,
+    "repetitions": 9,
+    "untimed_full_replays_per_case": 2,
+    "case_order": "rotated by repetition",
+    "program_order": [
+      "before",
+      "after"
+    ],
+    "input": "deterministic trigonometric observations; None every 37 steps and +20 spike every 211 steps; no random generator",
+    "timed": "predict plus ordinary update or full owned update_gated; all required diagnostics and result destruction",
+    "excluded": "construction, input generation, per-repetition filter cloning, correctness comparisons",
+    "allocation_instrumentation": "separate executable; no timing derived from allocation-count runs",
+    "gate": 16.0,
+    "notes": "same allowed CPU and no concurrent local build/benchmark jobs; shared host, not isolated hardware"
+  },
+  "files": {
+    "before": {
+      "src/kalman.rs": {
+        "sha256": "008d55456a28e4f0f646feefa7175768a0a07beecc7b72d4e622a902cec1c328",
+        "bytes": 43608
+      },
+      "examples/core_benchmark.rs": {
+        "sha256": "1a14596136c98d32b560c458e26e7d47a8e4e2e0282378e9c547e8393729cecc",
+        "bytes": 5594
+      },
+      "examples/core_allocations.rs": {
+        "sha256": "50a34051c37f3260b8d5a7b47c0049589a36ec7cf2a7377a19e398613a0ba2b8",
+        "bytes": 4351
+      },
+      "Cargo.toml": {
+        "sha256": "1e73b8622215400830ee18b05bd064440fc5edf84b83f7acccd70913829f56cd",
+        "bytes": 821
+      },
+      "Cargo.lock": {
+        "sha256": "21358fb69ae4e008a1b455f8bb692e2e18437e9da2b921d35bc4f30885d83db6",
+        "bytes": 12001
+      },
+      "core_benchmark": {
+        "sha256": "f3489d77ad8e02e8198ec9e35b9c9600924f04039e4e9e8e5147078dca4d2268",
+        "bytes": 611584
+      },
+      "core_allocations": {
+        "sha256": "37d64ac1c9c464a4127a357462bb0bddaf682f21dccd45a5951d1235379318b5",
+        "bytes": 559168
+      }
+    },
+    "after": {
+      "src/kalman.rs": {
+        "sha256": "e3668d0615d4d996b25d41c07e1570c7ba32e318c97da75a356e7a040db8b1c9",
+        "bytes": 66113
+      },
+      "examples/core_benchmark.rs": {
+        "sha256": "1a14596136c98d32b560c458e26e7d47a8e4e2e0282378e9c547e8393729cecc",
+        "bytes": 5594
+      },
+      "examples/core_allocations.rs": {
+        "sha256": "50a34051c37f3260b8d5a7b47c0049589a36ec7cf2a7377a19e398613a0ba2b8",
+        "bytes": 4351
+      },
+      "Cargo.toml": {
+        "sha256": "aaedf525f8f6ce5e0fb11e97721835562da8e7c8de65934c04ea6f2484d64bae",
+        "bytes": 814
+      },
+      "Cargo.lock": {
+        "sha256": "21358fb69ae4e008a1b455f8bb692e2e18437e9da2b921d35bc4f30885d83db6",
+        "bytes": 12001
+      },
+      "core_benchmark": {
+        "sha256": "001a33c510de4d32e88264a82ab14c739a4953123026521603ea733b4481e30b",
+        "bytes": 665696
+      },
+      "core_allocations": {
+        "sha256": "842f289af4d6588a5dfc6a4039d8a434e77bd39542c2c61f4d30f64d67817ace",
+        "bytes": 613224
+      }
+    }
+  },
+  "finished_at_utc": "2026-12-14T15:01:42.858667+00:00"
+}

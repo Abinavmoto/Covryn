@@ -1,6 +1,6 @@
 # Motion estimation from detections
 
-FliterRs can estimate position, velocity and uncertainty from a chronological stream of detection coordinates. The [streaming example](../examples/detection_stream.py) consumes observations of **one object whose identity has already been assigned upstream**. It demonstrates variable sample intervals, prediction through missing observations, and innovation gating.
+Covryn can estimate position, velocity and uncertainty from a chronological stream of detection coordinates. The [streaming example](../examples/detection_stream.py) consumes observations of **one object whose identity has already been assigned upstream**. It demonstrates variable sample intervals, prediction through missing observations, and innovation gating.
 
 The example accepts numeric measurements. Neural inference, video decoding, association, track IDs and track lifetime management belong to the application.
 
@@ -125,4 +125,4 @@ The [MOT17 archive](https://motchallenge.net/data/MOT17/) offers externally supp
 
 ## Related projects
 
-[Ultralytics Inference](https://docs.ultralytics.com/inference/) provides Rust detector inference and complete tracking options. [Similari](https://github.com/insight-platform/Similari) provides Rust/Python tracking components including point and bounding-box filters, SORT and batch trackers. They address broader tracking workflows. FliterRs supplies a general linear-estimation API for applications that already produce measurements and need explicit model and uncertainty handling.
+[Ultralytics Inference](https://docs.ultralytics.com/inference/) provides Rust detector inference and complete tracking options. [Similari](https://github.com/insight-platform/Similari) provides Rust/Python tracking components including point and bounding-box filters, SORT and batch trackers. They address broader tracking workflows. Covryn supplies a general linear-estimation API for applications that already produce measurements and need explicit model and uncertainty handling.

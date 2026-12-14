@@ -1,0 +1,158 @@
+[
+  {
+    "name": "scalar",
+    "state_dimension": 1,
+    "measurement_dimension": 1,
+    "gated": false,
+    "baseline_median_ns": 17810860,
+    "candidate_median_ns": 4862140,
+    "median_speedup": 3.663173006124875,
+    "max_absolute_difference": {
+      "final_x": 0.0,
+      "final_p_column_major": 0.0
+    }
+  },
+  {
+    "name": "scalar",
+    "state_dimension": 1,
+    "measurement_dimension": 1,
+    "gated": true,
+    "baseline_median_ns": 20116802,
+    "candidate_median_ns": 3012113,
+    "median_speedup": 6.678634566498667,
+    "max_absolute_difference": {
+      "final_x": 0.0,
+      "final_p_column_major": 0.0
+    }
+  },
+  {
+    "name": "position_velocity_1d",
+    "state_dimension": 2,
+    "measurement_dimension": 1,
+    "gated": false,
+    "baseline_median_ns": 21246684,
+    "candidate_median_ns": 5224743,
+    "median_speedup": 4.0665510246149905,
+    "max_absolute_difference": {
+      "final_x": 0.0,
+      "final_p_column_major": 0.0
+    }
+  },
+  {
+    "name": "position_velocity_1d",
+    "state_dimension": 2,
+    "measurement_dimension": 1,
+    "gated": true,
+    "baseline_median_ns": 23363410,
+    "candidate_median_ns": 6074100,
+    "median_speedup": 3.8463986434204243,
+    "max_absolute_difference": {
+      "final_x": 0.0,
+      "final_p_column_major": 0.0
+    }
+  },
+  {
+    "name": "position_velocity_2d",
+    "state_dimension": 4,
+    "measurement_dimension": 2,
+    "gated": false,
+    "baseline_median_ns": 34264767,
+    "candidate_median_ns": 12001224,
+    "median_speedup": 2.855106029185023,
+    "max_absolute_difference": {
+      "final_x": 0.0,
+      "final_p_column_major": 0.0
+    }
+  },
+  {
+    "name": "position_velocity_2d",
+    "state_dimension": 4,
+    "measurement_dimension": 2,
+    "gated": true,
+    "baseline_median_ns": 34709341,
+    "candidate_median_ns": 16368300,
+    "median_speedup": 2.120522045661431,
+    "max_absolute_difference": {
+      "final_x": 0.0,
+      "final_p_column_major": 0.0
+    }
+  },
+  {
+    "name": "position_velocity_3d",
+    "state_dimension": 6,
+    "measurement_dimension": 3,
+    "gated": false,
+    "baseline_median_ns": 63629236,
+    "candidate_median_ns": 31121846,
+    "median_speedup": 2.0445199812376167,
+    "max_absolute_difference": {
+      "final_x": 5.551115123125783e-17,
+      "final_p_column_major": 2.7755575615628914e-17
+    }
+  },
+  {
+    "name": "position_velocity_3d",
+    "state_dimension": 6,
+    "measurement_dimension": 3,
+    "gated": true,
+    "baseline_median_ns": 75492607,
+    "candidate_median_ns": 33090176,
+    "median_speedup": 2.281420533997764,
+    "max_absolute_difference": {
+      "final_x": 2.7755575615628914e-17,
+      "final_p_column_major": 4.163336342344337e-17
+    }
+  },
+  {
+    "name": "box_state",
+    "state_dimension": 6,
+    "measurement_dimension": 4,
+    "gated": false,
+    "baseline_median_ns": 71650949,
+    "candidate_median_ns": 44975561,
+    "median_speedup": 1.593108510642035,
+    "max_absolute_difference": {
+      "final_x": 1.3877787807814457e-16,
+      "final_p_column_major": 2.7755575615628914e-17
+    }
+  },
+  {
+    "name": "box_state",
+    "state_dimension": 6,
+    "measurement_dimension": 4,
+    "gated": true,
+    "baseline_median_ns": 73010479,
+    "candidate_median_ns": 43273046,
+    "median_speedup": 1.6872045244977671,
+    "max_absolute_difference": {
+      "final_x": 5.551115123125783e-17,
+      "final_p_column_major": 1.3877787807814457e-17
+    }
+  },
+  {
+    "name": "dynamic_fallback",
+    "state_dimension": 9,
+    "measurement_dimension": 3,
+    "gated": false,
+    "baseline_median_ns": 680098929,
+    "candidate_median_ns": 807751907,
+    "median_speedup": 0.841965117143326,
+    "max_absolute_difference": {
+      "final_x": 0.0,
+      "final_p_column_major": 0.0
+    }
+  },
+  {
+    "name": "dynamic_fallback",
+    "state_dimension": 9,
+    "measurement_dimension": 3,
+    "gated": true,
+    "baseline_median_ns": 689731358,
+    "candidate_median_ns": 732140023,
+    "median_speedup": 0.9420757455298957,
+    "max_absolute_difference": {
+      "final_x": 0.0,
+      "final_p_column_major": 0.0
+    }
+  }
+]

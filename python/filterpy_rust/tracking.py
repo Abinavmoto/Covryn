@@ -19,6 +19,45 @@ def _sized_length(value):
 
 
 @dataclass(frozen=True)
+class TwoStageConfig:
+    """Opt-in confidence association and bounded lost-track retention.
+
+    Thresholds must satisfy ``0 <= low <= high <= new_track <= 1``.
+    ``max_lost_age_s`` measures time since the last matched observation and
+    must be finite and at least the tracker's ``max_age_s``. Lost tracks need
+    a high-confidence detection satisfying class, motion and predicted-box
+    IoU gates to reactivate. Values are validated when creating a tracker.
+    """
+
+    low_confidence_threshold: float = 0.1
+    high_confidence_threshold: float = 0.6
+    new_track_threshold: float = 0.7
+    max_lost_age_s: float = 3.0
+    min_reactivation_iou: float = 0.1
+
+
+@dataclass(frozen=True)
+class AssociationDiagnostics:
+    """Decisions from the last successful frame, as an immutable snapshot.
+
+    High matches include reactivations. Lost IDs describe the retained pool
+    after the frame; expired IDs identify tracks removed during that frame.
+    Suppressed births count unmatched detections below the birth threshold,
+    including ignored detections. A failed update preserves these values.
+    """
+
+    single_stage_matches: int = 0
+    high_confidence_matches: int = 0
+    low_confidence_matches: int = 0
+    ignored_detections: int = 0
+    suppressed_births: int = 0
+    new_track_ids: tuple[int, ...] = ()
+    reactivated_track_ids: tuple[int, ...] = ()
+    lost_track_ids: tuple[int, ...] = ()
+    expired_track_ids: tuple[int, ...] = ()
+
+
+@dataclass(frozen=True)
 class TrackedObject:
     """Snapshot of one active track, including predicted and tentative tracks.
 
@@ -46,7 +85,8 @@ class MultiObjectTracker:
     Input boxes are ``[x_min, y_min, x_max, y_max]`` in one consistent coordinate
     system. Supply source timestamps in seconds, strictly increasing per stream.
     An empty frame predicts active tracks; tracks expire when time since their
-    last observation exceeds ``max_age_s``. Output includes tentative and
+    last observation exceeds ``max_age_s`` in the default single-stage mode.
+    Output includes tentative and
     predicted tracks so the application can choose its display/event policy.
 
     Class-compatible, innovation-gated global assignment uses no appearance
@@ -58,15 +98,31 @@ class MultiObjectTracker:
     them for measured detector error, motion and scale. Detector scores never
     become measurement covariance automatically. One instance represents one
     independent stream; namespace IDs when combining streams or after reset.
+
+    Pass ``two_stage=TwoStageConfig(...)`` to prioritize high-confidence
+    matches, use weaker detections to maintain confirmed active tracks, and
+    retain confirmed lost tracks for bounded high-confidence reactivation.
+    Active tracks get first choice of high-confidence detections. Retained
+    lost tracks share the same capacity and are visible via ``lost_tracks()``.
     """
 
     def __init__(self, *, max_tracks=256, max_detections=256, max_age_s=1.0,
                  min_hits=2, max_mahalanobis_squared=16.0,
                  acceleration_spectral_density=25.0, size_spectral_density=4.0,
-                 measurement_variance=4.0, initial_velocity_variance=100.0):
+                 measurement_variance=4.0, initial_velocity_variance=100.0,
+                 two_stage=None):
         if not hasattr(_core, "_MultiObjectTracker"):
             raise RuntimeError("This build lacks the Rust 'tracking' feature; standard Python wheels include it")
         validated_max_detections = _dim(max_detections, "max_detections")
+        if two_stage is not None and not isinstance(two_stage, TwoStageConfig):
+            raise TypeError("two_stage must be a TwoStageConfig or None")
+        association = None if two_stage is None else (
+            float(two_stage.low_confidence_threshold),
+            float(two_stage.high_confidence_threshold),
+            float(two_stage.new_track_threshold),
+            float(two_stage.max_lost_age_s),
+            float(two_stage.min_reactivation_iou),
+        )
         self._native = _core._MultiObjectTracker(
             max_tracks=_dim(max_tracks, "max_tracks"),
             max_detections=validated_max_detections,
@@ -76,6 +132,7 @@ class MultiObjectTracker:
             size_spectral_density=float(size_spectral_density),
             measurement_variance=float(measurement_variance),
             initial_velocity_variance=float(initial_velocity_variance),
+            two_stage=association,
         )
         self._max_detections = validated_max_detections
 
@@ -140,3 +197,19 @@ class MultiObjectTracker:
     def reset(self):
         """Clear all tracks and time; local IDs restart at 1 for the new stream."""
         self._native.reset()
+
+    def lost_tracks(self):
+        """Return retained lost tracks at the last successful frame timestamp.
+
+        This is a snapshot query: it does not read a clock, advance prediction,
+        or expire tracks. The default single-stage tracker always returns [].
+        """
+        return [TrackedObject(*row) for row in self._native.lost_tracks()]
+
+    def diagnostics(self):
+        """Return immutable association decisions for the last successful frame."""
+        values = self._native.diagnostics()
+        for name in ("new_track_ids", "reactivated_track_ids", "lost_track_ids",
+                     "expired_track_ids"):
+            values[name] = tuple(values[name])
+        return AssociationDiagnostics(**values)

@@ -1,0 +1,132 @@
+{
+  "filterpy_rust_version": "0.1.0",
+  "trace": {
+    "kind": "fully synthetic deterministic pressure trace",
+    "duration_s": 30.0,
+    "sample_interval_s": 0.5,
+    "reference_before_step_kpa": 50.0,
+    "reference_after_step_kpa": 53.0,
+    "step_timestamp_s": 12.0,
+    "spike_timestamp_s": 5.0,
+    "spike_size_kpa": 7.0,
+    "missing_interval_s": [
+      18.0,
+      23.0
+    ],
+    "additive_pattern_kpa": [
+      0.0,
+      0.02,
+      -0.01,
+      0.01,
+      -0.02
+    ],
+    "noise_note": "A fixed repeating perturbation, not sampled Gaussian noise."
+  },
+  "sample_count": 61,
+  "model": {
+    "process_variance_rate": 0.002,
+    "measurement_variance": 0.04,
+    "stale_after_s": 2.0,
+    "max_mahalanobis_squared": 9.0
+  },
+  "reacquisition_policy": {
+    "min_rejections": 5,
+    "min_duration_s": 2.0,
+    "max_gap_s": 0.75,
+    "max_measurement_span": 0.5
+  },
+  "methods": {
+    "gated": {
+      "update_status_counts": {
+        "initialized": 1,
+        "accepted": 22,
+        "rejected": 28,
+        "missing": 10
+      },
+      "freshness_counts": {
+        "fresh": 27,
+        "stale": 34
+      },
+      "max_estimate_age_s": 18.5,
+      "max_estimate_age_before_update_s": 18.5,
+      "max_accepted_update_age_s": 18.5,
+      "max_rejections_since_acceptance": 27,
+      "isolated_spike": {
+        "update_status": "rejected",
+        "mahalanobis_squared": 1033.9416451166016,
+        "recovery_action": "none"
+      },
+      "first_90_percent_step_crossing_delay_s": null,
+      "recovery_events": [],
+      "final_health": {
+        "freshness": "stale",
+        "observation_age_s": 0.0,
+        "accepted_update_age_s": 18.5,
+        "estimate_age_s": 18.5,
+        "rejections_since_acceptance": 27,
+        "recovery_count": 0
+      }
+    },
+    "reacquisition": {
+      "update_status_counts": {
+        "initialized": 1,
+        "accepted": 44,
+        "rejected": 6,
+        "missing": 10
+      },
+      "freshness_counts": {
+        "fresh": 53,
+        "stale": 8
+      },
+      "max_estimate_age_s": 5.0,
+      "max_estimate_age_before_update_s": 5.5,
+      "max_accepted_update_age_s": 5.0,
+      "max_rejections_since_acceptance": 5,
+      "isolated_spike": {
+        "update_status": "rejected",
+        "mahalanobis_squared": 1033.9416451166016,
+        "recovery_action": "none"
+      },
+      "first_90_percent_step_crossing_delay_s": 2.0,
+      "recovery_events": [
+        {
+          "timestamp_s": 14.0,
+          "measurement_kpa": 53.01,
+          "estimate_kpa": 53.01,
+          "original_update_status": "rejected",
+          "original_mahalanobis_squared": 177.93160017238407,
+          "recovery_action": "reinitialized",
+          "recovery_reason": "consistent_rejections",
+          "recovery_rejections": 5,
+          "estimate_age_before_update_s": 2.5,
+          "health_after_update": {
+            "freshness": "fresh",
+            "observation_age_s": 0.0,
+            "accepted_update_age_s": 2.5,
+            "estimate_age_s": 0.0,
+            "rejections_since_acceptance": 5,
+            "recovery_count": 1
+          }
+        }
+      ],
+      "final_health": {
+        "freshness": "fresh",
+        "observation_age_s": 0.0,
+        "accepted_update_age_s": 0.0,
+        "estimate_age_s": 0.0,
+        "rejections_since_acceptance": 0,
+        "recovery_count": 1
+      }
+    }
+  },
+  "interpretation": [
+    "Reference values and labels are used only for reporting, never as estimator inputs.",
+    "The perturbation and process step are constructed; these are not field accuracy results.",
+    "An isolated rejected reading does not satisfy this reacquisition policy.",
+    "A coherent sustained sensor bias could also satisfy the same policy.",
+    "Recovery preserves the rejected status and NIS, then explicitly reinitializes from that reading.",
+    "Estimate age includes initialization/recovery; accepted-update age records ordinary corrections only.",
+    "Ages use event timestamps, not computation or network delay.",
+    "A first 90-percent crossing is a descriptive response measure, not settling time."
+  ]
+}

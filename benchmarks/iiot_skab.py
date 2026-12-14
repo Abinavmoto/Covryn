@@ -1,6 +1,6 @@
 """Reproducible, causal IIoT evaluation on the external SKAB Kaggle dataset.
 
-Run with an installed FliterRs wheel, NumPy and FilterPy 1.4.5. Optional plots
+Run with an installed Covryn wheel, NumPy and FilterPy 1.4.5. Optional plots
 need matplotlib. Dataset labels are evaluation-only. No detector, model
 training, pandas or neural runtime is required.
 """
@@ -463,7 +463,7 @@ def plot_results(directory, normal, replay_cache, stress_cache, results):
     (directory / "FIGURES_NOTICE.txt").write_text(
         "Figures visualize SKAB v0.9, Kaggle dataset version 1, by Iurii D. Katser and Vyacheslav O. Kozitsin. "
         "DOI:10.34740/KAGGLE/DSV/1693952. Kaggle labels the dataset AGPL-3.0; upstream repository labels GPL-3.0. "
-        "These data-derived figures are not a relicense of the dataset under FliterRs's MIT software license.\n")
+        "These data-derived figures are not a relicense of the dataset under Covryn's MIT software license.\n")
 
 
 def export_replay(path, recording, channel_outputs):

@@ -119,7 +119,7 @@ def download_dataset(path: str | Path) -> Path:
             dir=path.parent, delete=False,
         ) as destination:
             temporary = Path(destination.name)
-            request = Request(DATASET_URL, headers={"User-Agent": "FliterRs-IIoT-benchmark/0.1"})
+            request = Request(DATASET_URL, headers={"User-Agent": "Covryn-IIoT-benchmark/0.1"})
             digest, size = hashlib.sha256(), 0
             with urlopen(request, timeout=30) as response:
                 declared = response.headers.get("Content-Length")

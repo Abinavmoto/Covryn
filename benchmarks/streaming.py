@@ -56,7 +56,7 @@ def workload(axes, steps, varying, seed):
 def construct(engine, data, cv2=None):
     f, q = data["models"][0]
     n, m = len(data["x"]), len(data["R"])
-    if engine == "persistent":
+    if engine in ("persistent", "persistent_into"):
         return StreamingKalmanFilter(x=data["x"], P=data["P"], F=f, Q=q,
                                      H=data["H"], R=data["R"])
     if engine == "opencv_f64":
@@ -86,7 +86,7 @@ def replay(engine, data, cv2=None, instrument=False):
             tick = time.perf_counter_ns()
         if data["varying"]:
             f, q = data["models"][i]
-            if engine == "persistent":
+            if engine in ("persistent", "persistent_into"):
                 kf.set_process_model(f, q)
             elif engine == "opencv_f64":
                 kf.transitionMatrix, kf.processNoiseCov = f, q
@@ -97,6 +97,8 @@ def replay(engine, data, cv2=None, instrument=False):
             if z is not None:
                 kf.correct(z.reshape(-1, 1))
             xs[i], ps[i] = kf.statePost[:, 0], kf.errorCovPost
+        elif engine == "persistent_into":
+            kf.update_into(z, xs[i], ps[i])
         else:
             kf.update(z)
             xs[i], ps[i] = kf.x, kf.P
@@ -113,12 +115,13 @@ def version(name):
         return None
 
 
-def source_revision():
-    root = Path(__file__).resolve().parents[1]
+def source_revision(root=None):
+    root = Path(__file__).resolve().parents[1] if root is None else root.resolve()
     paths = [root / p for p in ("Cargo.toml", "Cargo.lock", "pyproject.toml",
                                "benchmarks/streaming.py", "examples/tracking_benchmark.rs")]
     paths += sorted((root / "src").glob("*.rs"))
     paths += sorted((root / "python/filterpy_rust").glob("*.py"))
+    paths += sorted((root / "python/covryn").glob("*.py"))
     sources = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
                for p in paths}
     extension = Path(native_core.__file__).resolve()
@@ -150,6 +153,9 @@ def main():
     parser.add_argument("--repeats", type=int, default=7)
     parser.add_argument("--seed", type=int, default=20261214)
     parser.add_argument("--opencv", action="store_true", help="Require and include OpenCV CV_64F")
+    parser.add_argument("--buffers", action="store_true", help="Also measure caller-owned streaming outputs")
+    parser.add_argument("--source-root", type=Path,
+                        help="Checkout corresponding to the installed implementation for provenance")
     parser.add_argument("--output", type=Path, default=Path("benchmarks/streaming_results.json"))
     args = parser.parse_args()
     if args.steps < 2 or args.repeats < 3:
@@ -158,6 +164,8 @@ def main():
         parser.error("This protocol requires the pinned independent reference filterpy==1.4.5")
     cv2 = None
     engines = ["filterpy", "mutable_facade", "persistent"]
+    if args.buffers:
+        engines.append("persistent_into")
     if args.opencv:
         import cv2
         cv2.setNumThreads(1)
@@ -170,12 +178,14 @@ def main():
                 break
     report = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
-        "source": source_revision(),
+        "source": source_revision(args.source_root),
+        "benchmark_script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "environment": {
             "python": platform.python_version(), "platform": platform.platform(), "cpu": cpu,
             "numpy": version("numpy"), "scipy": version("scipy"),
             "filterpy": version("filterpy"), "filterpy_rust": version("filterpy-rust"),
             "opencv": None if cv2 is None else cv2.__version__,
+            "cpu_affinity": sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
             "thread_environment": {k: os.environ.get(k) for k in
                                    ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")},
         },
@@ -185,6 +195,7 @@ def main():
             "timed": "predict, update, required conversions, model setter if varying, and x/P history writes",
             "excluded": "initialization, history allocation, model generation, camera/detection/association/I/O",
             "gating": "disabled", "missing": "every nineteenth observation, including first",
+            "caller_owned_outputs": args.buffers,
             "construction": "100 independent constructors, samples reported separately",
             "tail_pass": "one separately instrumented pass; raw ns include timer perturbation",
             "gc": "disabled only during timed repetitions",
@@ -192,6 +203,7 @@ def main():
                 "Mutable facade supports in-place NumPy edits; persistent interface uses owned state and explicit setters.",
                 "OpenCV has different validation and covariance-update semantics; CV_64F state/covariance parity is checked on these workloads only.",
                 "These are measurements of one stream, not a batch of independent tracked objects or end-to-end detection.",
+                "persistent_into writes the same state/covariance histories through update_into; outputs remain independent of filter storage.",
             ],
         },
         "cases": [],

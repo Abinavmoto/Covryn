@@ -1,6 +1,45 @@
 # Benchmarks
 
-The first sections preserve the FliterRs 0.1.0 baseline against **FilterPy 1.4.5**, recorded on 14 December 2026 before the streaming/tracking milestone. The [original raw results](benchmarks/results.json) and [benchmark source](benchmarks/benchmark.py) remain unchanged. Separate development measurements later in this report use different workloads and output contracts; their times must not be mixed with the historical batch table.
+This report retains historical results and links the current Covryn
+engineering measurements separately. Workloads and output contracts differ;
+their timing ratios must not be combined.
+
+## Current optimization and tracking measurements
+
+The [core and boundary report](docs/PERFORMANCE_OPTIMIZATION.md) compares the
+current implementation with commit `37949a24a33bc919b6e777549808367a3ccd3d33`.
+Common native ordinary predict/update cases improved by 1.68–4.88× in the
+recorded run. The generic `(9,3)` fallback measured approximately 10–18% slower,
+so the optimization does not establish a general-dimension speedup.
+
+The Python comparison includes identical state/covariance histories for
+persistent state, caller-owned buffers, FilterPy 1.4.5 and OpenCV CV_64F:
+
+| Workload | Previous API before | Same API after | Output buffers after | OpenCV CV_64F after | FilterPy after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1D fixed interval | 27.63 ms | 21.24 ms | 17.70 ms | 44.97 ms | 175.45 ms |
+| 1D variable interval | 48.44 ms | 27.89 ms | 24.64 ms | 42.52 ms | 128.37 ms |
+| 2D fixed interval | 31.98 ms | 22.20 ms | 19.42 ms | 46.60 ms | 160.89 ms |
+| 2D variable interval | 49.56 ms | 34.79 ms | 32.69 ms | 62.99 ms | 173.64 ms |
+| 3D fixed interval | 32.84 ms | 23.30 ms | 20.45 ms | 48.01 ms | 149.92 ms |
+| 3D variable interval | 53.56 ms | 46.30 ms | 42.65 ms | 53.28 ms | 162.18 ms |
+
+Each row represents 5,000 observations, one warmup and seven repetitions. These
+are shared-host medians with CPU affinity `[0]`; unchanged reference timings also
+varied across the sequential baseline/candidate runs. See the
+[protocol and limitations](docs/PERFORMANCE_OPTIMIZATION.md),
+[native raw records](benchmarks/optimization/README.md), and
+[Python raw comparison](benchmarks/optimization/streaming_comparison.json).
+
+The [confidence-tracking replay](docs/MULTI_OBJECT_TRACKING.md#reproducible-confidence-policy-comparison)
+compares single-stage and two-stage policies on the same numerical detections.
+Its [raw results](benchmarks/two_stage_tracking_results.json) describe ID retention,
+weak observations and clutter. This is a synthetic behavioral regression,
+with ambiguous crossings unscored; it is not a camera accuracy or runtime result.
+
+The following sections preserve the original FliterRs 0.1.0 results and their
+stated environments. The [historical raw results](benchmarks/results.json) remain
+unchanged.
 
 ## Historical batch and mutable-interface results
 

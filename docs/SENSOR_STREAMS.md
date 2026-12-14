@@ -22,7 +22,7 @@ All times below are event timestamps in seconds, and all readings are pressure
 in kPa. Parameter values are illustrative application settings.
 
 ```python
-from filterpy_rust import ReacquisitionPolicy, ScalarSensorFilter
+from covryn import ReacquisitionPolicy, ScalarSensorFilter
 
 sensor = ScalarSensorFilter(
     process_variance_rate=0.002,  # kPa squared per second

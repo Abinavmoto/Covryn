@@ -2,8 +2,24 @@
 
 ## Unreleased
 
+### Fixed
+
+- Reject overlapping streaming buffers even when independent NumPy memoryview owners expose the same storage, and validate native measurement layout before constructing Rust views.
+
 ### Added
 
+- Covryn project/repository naming and an additive `covryn` Python namespace;
+  existing `filterpy_rust` imports, Python distribution and Cargo dependency
+  names remain compatible.
+- Stack-backed numerical paths for common small state/measurement dimensions,
+  reusable native measurement storage and lightweight correction/innovation
+  summaries that preserve Cholesky solves and Joseph covariance updates.
+- `StreamingKalmanFilter.update_into` and `copy_state_into` for validated,
+  caller-owned output buffers with transactional failures and copied ownership.
+- Opt-in confidence-based two-stage tracking: strong detections match first,
+  weaker detections recover confirmed active tracks, and weak births are suppressed.
+- Bounded lost-track retention, guarded high-confidence reactivation, and
+  association diagnostics without appearance models or neural dependencies.
 - Native Rust and Python scalar sensor adapters with timestamp validation,
   three distinct observation ages, freshness queries and atomic observation
   processing, including rollback after numerical failures.

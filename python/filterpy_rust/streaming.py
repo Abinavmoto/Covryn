@@ -141,6 +141,47 @@ class StreamingKalmanFilter:
         result = self._native.innovation(_vector(z, self.dim_z, "z"))
         return Innovation(**result)
 
+    def update_into(self, z, x_out, P_out, *, max_mahalanobis_squared=None):
+        """Correct and copy current state/covariance into caller-owned buffers.
+
+        ``x_out`` and ``P_out`` must be writable, C-contiguous NumPy float64
+        arrays with shapes ``(dim_x,)`` and ``(dim_x, dim_x)``. Disjoint rows
+        of preallocated history arrays are supported. Outputs must not overlap
+        each other or the supplied measurement, including strided views.
+
+        This has the same correction, gating and missing-observation semantics
+        as :meth:`update`; call :meth:`predict` separately. Every successful
+        outcome writes the current state, including rejected and missing
+        observations. Validation or numerical failure leaves both outputs and
+        the entire filter unchanged. Outputs never expose native storage.
+        """
+        if z is None:
+            observation = None
+        else:
+            supplied = np.asarray(z)
+            # Contiguous float64 inputs retain their storage through _vector;
+            # the native simultaneous borrow guards reject overlap. Check the
+            # original storage here only when normalization can make a copy.
+            may_copy = supplied.dtype != np.float64 or not supplied.flags.c_contiguous
+            if may_copy and (np.shares_memory(supplied, x_out)
+                             or np.shares_memory(supplied, P_out)):
+                raise ValueError("measurement and output arrays must not overlap")
+            observation = _vector(supplied, self.dim_z, "z")
+        threshold = (None if max_mahalanobis_squared is None
+                     else float(max_mahalanobis_squared))
+        return UpdateResult(*self._native.update_into(
+            observation, x_out, P_out, threshold,
+        ))
+
+    def copy_state_into(self, x_out, P_out):
+        """Copy x/P into disjoint output buffers without changing the filter.
+
+        The buffer requirements match :meth:`update_into`. Validation failure
+        leaves both buffers untouched. Subsequent buffer edits cannot change
+        this filter, and later filter operations cannot change the buffers.
+        """
+        self._native.copy_state_into(x_out, P_out)
+
     def set_process_model(self, F, Q):
         """Validate and replace F/Q together, retaining state and diagnostics."""
         n = self.dim_x

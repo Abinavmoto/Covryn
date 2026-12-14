@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from filterpy_rust import StreamingKalmanFilter, __version__
+from covryn import StreamingKalmanFilter, __version__
 
 
 @dataclass(frozen=True)

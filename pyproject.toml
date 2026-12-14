@@ -5,7 +5,7 @@ build-backend = "maturin"
 [project]
 name = "filterpy-rust"
 version = "0.1.0"
-description = "Experimental Rust acceleration for a documented subset of FilterPy linear filtering"
+description = "Covryn: streaming state estimation and object tracking in Rust and Python"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]
 readme = "README.md"
@@ -18,9 +18,9 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/Abinavmoto/FliterRs"
-Documentation = "https://github.com/Abinavmoto/FliterRs/blob/main/README.md"
-Issues = "https://github.com/Abinavmoto/FliterRs/issues"
+Repository = "https://github.com/Abinavmoto/Covryn"
+Documentation = "https://github.com/Abinavmoto/Covryn/blob/main/README.md"
+Issues = "https://github.com/Abinavmoto/Covryn/issues"
 
 [project.optional-dependencies]
 test = ["filterpy==1.4.5"]
@@ -28,6 +28,7 @@ test = ["filterpy==1.4.5"]
 [tool.maturin]
 features = ["extension-module", "tracking"]
 python-source = "python"
+python-packages = ["filterpy_rust", "covryn"]
 module-name = "filterpy_rust._core"
 include = ["LICENSE", "THIRD_PARTY_NOTICES.md", "upstream.lock.json"]
 

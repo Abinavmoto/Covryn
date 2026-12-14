@@ -23,7 +23,7 @@ always use flat `(N,)` vectors, including when the constructor receives `(N, 1)`
 
 ```python
 import numpy as np
-from filterpy_rust import StreamingKalmanFilter, Q_continuous_white_noise
+from covryn import StreamingKalmanFilter, Q_continuous_white_noise
 
 kf = StreamingKalmanFilter(
     x=[0.0, 1.0], P=np.eye(2) * 4.0,
@@ -55,6 +55,8 @@ an estimate under the model; it does not create an observed measurement.
 StreamingKalmanFilter(*, x, P, F, Q, H, R)
 filter.predict(*, u=None, B=None, alpha=1.0)
 filter.update(z, *, max_mahalanobis_squared=None)  # UpdateResult
+filter.update_into(z, x_out, P_out, *, max_mahalanobis_squared=None)
+filter.copy_state_into(x_out, P_out)
 filter.innovation(z)                            # Innovation
 filter.set_process_model(F, Q)
 filter.set_measurement_model(H, R)
@@ -76,6 +78,32 @@ that already succeeded.
 `reset(x, P)` retains the model, replaces current/prior/posterior state and
 covariance, zeroes residual/gain/innovation covariance, and clears likelihood
 diagnostics. Reset is an explicit application decision.
+
+### Reuse output storage
+
+`update_into` performs the same correction as `update` and writes current `x/P`
+into caller-owned arrays. This avoids allocating two NumPy snapshots and making
+two property calls for each event. Prediction remains a separate operation.
+
+```python
+states = np.empty((len(observations), kf.dim_x), dtype=np.float64)
+covariances = np.empty((len(observations), kf.dim_x, kf.dim_x), dtype=np.float64)
+for i, observation in enumerate(observations):
+    kf.predict()
+    outcome = kf.update_into(observation, states[i], covariances[i])
+```
+
+Outputs must be writable, C-contiguous NumPy `float64` arrays of shape `(N,)`
+and `(N, N)`. They must not overlap each other or the supplied measurement.
+Disjoint rows of a preallocated history are supported. Invalid buffers,
+measurements, thresholds or numerical failures leave both the filter and output
+buffers unchanged. A successful rejected or missing update still writes current
+state; the returned `UpdateResult` preserves the usual outcome and NIS semantics.
+
+Use `copy_state_into(x_out, P_out)` to copy state without correcting or predicting.
+Neither method exposes native storage. Editing outputs cannot change the filter,
+and later filter operations cannot alter saved outputs. The existing `x/P`
+properties continue to return independent copies.
 
 ### Candidate innovation
 
@@ -149,7 +177,11 @@ filter.reset(initial_state, initial_covariance)?;
 The public types `Innovation`, `UpdateStatus` and `UpdateOutcome` are exported
 from the crate root. Existing `update()` remains an unconditional correction.
 
-The core uses dense heap-allocated `f64` matrices and `std`. The persistent API
-does not imply allocation-free operation, hard real-time guarantees, embedded
+The core uses owned dense `f64` matrices and `std`. Prediction for state sizes
+1, 2, 4 and 6 and correction for `(state, measurement)` sizes `(1,1)`, `(2,1)`,
+`(4,2)`, `(6,3)` and `(6,4)` use stack-backed temporary matrices. Other sizes use
+the dynamic implementation. Public dimensions, matrix ownership and numerical
+checks are unchanged. The persistent API does not imply allocation-free
+operation, hard real-time guarantees, embedded
 MCU support or neural inference. See [benchmarks](../BENCHMARKS.md) for measured
 workloads and [tracking](MULTI_OBJECT_TRACKING.md) for the optional tracker.

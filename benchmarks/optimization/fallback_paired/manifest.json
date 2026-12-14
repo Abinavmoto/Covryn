@@ -1,0 +1,127 @@
+{
+  "started_at_utc": "2026-12-14T14:57:07.274569+00:00",
+  "steps": 10000,
+  "repetitions_per_process": 3,
+  "untimed_full_replays_per_case_per_process": 2,
+  "selected_case": "dynamic_fallback",
+  "program_order": [
+    "before",
+    "after",
+    "after",
+    "before",
+    "before",
+    "after",
+    "after",
+    "before"
+  ],
+  "cpu_affinity": [
+    0
+  ],
+  "runs": [
+    {
+      "order": 1,
+      "variant": "before",
+      "raw_file": "01-before.json",
+      "command": [
+        "/workspace/scratch/0a386cba23f4/core-fallback-paired/core-benchmark-before",
+        "10000",
+        "3",
+        "dynamic_fallback"
+      ]
+    },
+    {
+      "order": 2,
+      "variant": "after",
+      "raw_file": "02-after.json",
+      "command": [
+        "/workspace/scratch/0a386cba23f4/core-fallback-paired/core-benchmark-after",
+        "10000",
+        "3",
+        "dynamic_fallback"
+      ]
+    },
+    {
+      "order": 3,
+      "variant": "after",
+      "raw_file": "03-after.json",
+      "command": [
+        "/workspace/scratch/0a386cba23f4/core-fallback-paired/core-benchmark-after",
+        "10000",
+        "3",
+        "dynamic_fallback"
+      ]
+    },
+    {
+      "order": 4,
+      "variant": "before",
+      "raw_file": "04-before.json",
+      "command": [
+        "/workspace/scratch/0a386cba23f4/core-fallback-paired/core-benchmark-before",
+        "10000",
+        "3",
+        "dynamic_fallback"
+      ]
+    },
+    {
+      "order": 5,
+      "variant": "before",
+      "raw_file": "05-before.json",
+      "command": [
+        "/workspace/scratch/0a386cba23f4/core-fallback-paired/core-benchmark-before",
+        "10000",
+        "3",
+        "dynamic_fallback"
+      ]
+    },
+    {
+      "order": 6,
+      "variant": "after",
+      "raw_file": "06-after.json",
+      "command": [
+        "/workspace/scratch/0a386cba23f4/core-fallback-paired/core-benchmark-after",
+        "10000",
+        "3",
+        "dynamic_fallback"
+      ]
+    },
+    {
+      "order": 7,
+      "variant": "after",
+      "raw_file": "07-after.json",
+      "command": [
+        "/workspace/scratch/0a386cba23f4/core-fallback-paired/core-benchmark-after",
+        "10000",
+        "3",
+        "dynamic_fallback"
+      ]
+    },
+    {
+      "order": 8,
+      "variant": "before",
+      "raw_file": "08-before.json",
+      "command": [
+        "/workspace/scratch/0a386cba23f4/core-fallback-paired/core-benchmark-before",
+        "10000",
+        "3",
+        "dynamic_fallback"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "before": {
+      "src/kalman.rs": "008d55456a28e4f0f646feefa7175768a0a07beecc7b72d4e622a902cec1c328",
+      "examples/core_benchmark.rs": "1a14596136c98d32b560c458e26e7d47a8e4e2e0282378e9c547e8393729cecc",
+      "Cargo.lock": "21358fb69ae4e008a1b455f8bb692e2e18437e9da2b921d35bc4f30885d83db6",
+      "executable": "f3489d77ad8e02e8198ec9e35b9c9600924f04039e4e9e8e5147078dca4d2268",
+      "compiler_flags": "--locked --release; lto=thin; codegen-units=1; no extra RUSTFLAGS"
+    },
+    "after": {
+      "src/kalman.rs": "db8fcda00b808bced171db3fccf778a98b3e64a4408e4e53cec3fab4cad1baad",
+      "examples/core_benchmark.rs": "1a14596136c98d32b560c458e26e7d47a8e4e2e0282378e9c547e8393729cecc",
+      "Cargo.lock": "21358fb69ae4e008a1b455f8bb692e2e18437e9da2b921d35bc4f30885d83db6",
+      "executable": "755add1401f51aa31d0e47b489cc58d66905816f66896ec4dc8404e7b6361e9c",
+      "compiler_flags": "--locked --release; lto=thin; codegen-units=1; no extra RUSTFLAGS"
+    }
+  },
+  "finished_at_utc": "2026-12-14T14:57:26.423343+00:00"
+}

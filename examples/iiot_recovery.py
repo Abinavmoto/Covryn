@@ -18,7 +18,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from filterpy_rust import ReacquisitionPolicy, ScalarSensorFilter, __version__
+from covryn import ReacquisitionPolicy, ScalarSensorFilter, __version__
 
 
 MODEL = {
