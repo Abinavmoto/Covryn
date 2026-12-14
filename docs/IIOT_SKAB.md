@@ -193,7 +193,12 @@ Repeat on intended hardware before making an edge-device claim.
 The results identify the measured runner/loader by source hashes, the evaluated
 configuration by canonical JSON hash, and the installed extension/wrapper by
 file hashes. The recorded base commit precedes these evaluation additions;
-source hashes identify the measured working files.
+source hashes identify the measured working files, which were published in
+[commit 0499480](https://github.com/Abinavmoto/FliterRs/commit/04994804e5831ef10d6eab7afd7247029da84d49).
+A subsequent loader change rejects malformed ZIP paths that Python normalizes on
+Windows. Replaying the verified archive after that change produced identical
+quality results; the original timing samples are retained. See the
+[portability check](../verification/iiot_skab_portability_checks.json).
 
 ## Reproduce
 
@@ -224,10 +229,10 @@ them. The versioned JSON includes archive/member hashes and recording metadata.
 
 ## Verification and limits
 
-The suite includes 18 new offline parser/replay checks: archive validation,
+The suite includes 19 new offline parser/replay checks: archive validation,
 timestamp order, missingness, causal forecasts, single-use initialization,
 per-record reset, numerical parity, duplicate/ambiguous-label handling and cached
-model equivalence. The complete **87-test Python suite passes locally against
+model equivalence. The complete **88-test Python suite passes locally against
 both FilterPy 1.4.5 and 2.0.0** with the same installed FliterRs wheel. CI repeats
 the two reference checks without rebuilding a second wheel or replacing the
 1.4.5 benchmark environment. See the [verification record](../verification/iiot_skab_checks.json).

@@ -17,6 +17,7 @@ test_malformed_datetime_and_nonfinite_sensor_tokens_are_rejected (test_iiot_skab
 test_manifest_is_json_safe_and_preserves_source_hash_gaps_and_missingness (test_iiot_skab_data.SkabDataTests.test_manifest_is_json_safe_and_preserves_source_hash_gaps_and_missingness) ... ok
 test_only_normal_recording_can_omit_both_binary_labels (test_iiot_skab_data.SkabDataTests.test_only_normal_recording_can_omit_both_binary_labels) ... ok
 test_pinned_hash_is_required_by_default_and_cache_is_never_overwritten (test_iiot_skab_data.SkabDataTests.test_pinned_hash_is_required_by_default_and_cache_is_never_overwritten) ... ok
+test_raw_paths_are_rejected_after_windows_read_normalization (test_iiot_skab_data.SkabDataTests.test_raw_paths_are_rejected_after_windows_read_normalization) ... ok
 test_real_clock_gaps_missing_cells_labels_and_deterministic_order (test_iiot_skab_data.SkabDataTests.test_real_clock_gaps_missing_cells_labels_and_deterministic_order) ... ok
 test_unsafe_duplicate_and_oversized_archive_members_are_rejected (test_iiot_skab_data.SkabDataTests.test_unsafe_duplicate_and_oversized_archive_members_are_rejected) ... ok
 test_cached_models_preserve_all_replay_outputs (test_iiot_skab_replay.SkabReplayTests.test_cached_models_preserve_all_replay_outputs) ... ok
@@ -88,6 +89,6 @@ test_private_binding_checks_capacity_before_metadata_extraction (test_tracking_c
 test_sized_oversized_boxes_are_rejected_without_conversion (test_tracking_capacity.TrackingCapacityTests.test_sized_oversized_boxes_are_rejected_without_conversion) ... ok
 
 ----------------------------------------------------------------------
-Ran 87 tests in 1.377s
+Ran 88 tests in 1.254s
 
 OK

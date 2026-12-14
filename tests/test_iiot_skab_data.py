@@ -47,7 +47,11 @@ class SkabDataTests(unittest.TestCase):
             warnings.simplefilter("ignore", UserWarning)
             with zipfile.ZipFile(self.archive, "w", compression=zipfile.ZIP_DEFLATED) as archive:
                 for name, text in entries:
-                    archive.writestr(name, text)
+                    # Construct raw member names: ZipInfo(name) would repair
+                    # backslash fixtures to forward slashes on Windows.
+                    info = zipfile.ZipInfo()
+                    info.filename = info.orig_filename = name
+                    archive.writestr(info, text, compress_type=zipfile.ZIP_DEFLATED)
         return self.archive
 
     def one_recording(self, rows, *, name="SKAB/valve1/0.csv", labels=True, header=None):
@@ -132,6 +136,8 @@ class SkabDataTests(unittest.TestCase):
         for name in ("../escape.csv", "SKAB/../escape.csv", "/SKAB/valve1/0.csv", "SKAB\\valve1\\0.csv"):
             with self.subTest(name=name):
                 self.write_zip([(name, text)])
+                with zipfile.ZipFile(self.archive) as archive:
+                    self.assertEqual(archive.infolist()[0].orig_filename, name)
                 with self.assertRaisesRegex(ValueError, "ZIP path"):
                     self.load()
         self.write_zip([("SKAB/valve1/0.csv", text), ("SKAB/valve1/0.csv", text)])
@@ -140,6 +146,19 @@ class SkabDataTests(unittest.TestCase):
         self.one_recording([self.row()])
         with patch.object(data, "MAX_UNCOMPRESSED_BYTES", 10):
             with self.assertRaisesRegex(ValueError, "uncompressed size"):
+                self.load()
+
+    def test_raw_paths_are_rejected_after_windows_read_normalization(self):
+        raw_name = "SKAB\\valve1\\0.csv"
+        self.one_recording([self.row()], name=raw_name)
+        # Exercise ZipInfo's Windows read normalization on every CI platform.
+        # The patch is scoped to reading; the archive contains the raw name.
+        with patch.object(zipfile.os, "sep", "\\"):
+            with zipfile.ZipFile(self.archive) as archive:
+                entry = archive.infolist()[0]
+                self.assertEqual(entry.orig_filename, raw_name)
+                self.assertEqual(entry.filename, "SKAB/valve1/0.csv")
+            with self.assertRaisesRegex(ValueError, "ZIP path"):
                 self.load()
 
     def test_pinned_hash_is_required_by_default_and_cache_is_never_overwritten(self):

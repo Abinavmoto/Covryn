@@ -152,6 +152,8 @@ def _csv_members(archive: zipfile.ZipFile) -> list[tuple[str, zipfile.ZipInfo]]:
     names: set[str] = set()
     members = []
     for entry in entries:
+        if entry.orig_filename != entry.filename:
+            raise ValueError(f"Dataset ZIP path was normalized: {entry.orig_filename!r}")
         parts = PurePosixPath(entry.filename).parts
         if ("\\" in entry.filename or not parts or parts[0] != "SKAB"
                 or ".." in parts or PurePosixPath(entry.filename).is_absolute()):

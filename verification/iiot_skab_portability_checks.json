@@ -1,0 +1,26 @@
+{
+  "recorded_date": "2026-12-14",
+  "measured_commit": "04994804e5831ef10d6eab7afd7247029da84d49",
+  "reason": "Reject raw ZIP names normalized during reading on Windows. The pinned Kaggle archive uses canonical slash paths.",
+  "archive_sha256": "f25251d08c21ecdb6654e2df6c54053baaea2c8263de45bfd05c4852eca89592",
+  "comparison": "All non-environment, non-performance result sections compared exactly after the loader validation change. Timing was intentionally not repeated.",
+  "identical_sections": {
+    "protocol": true,
+    "dataset": true,
+    "data_quality_audit": true,
+    "overlap_control": true,
+    "calibration": true,
+    "aggregate": true,
+    "per_file": true,
+    "controlled_corruption": true,
+    "limitations": true
+  },
+  "measured_loader_sha256": "f47fa3201e9ddc2e10899d5b9b64859bc5150767daaf04acd9b3c7aa3026940e",
+  "validated_loader_sha256": "e871ec66e66050dfc4cac6fa92eb4b40ebde4c81bbf91f86588c3df3b59c8d34",
+  "validated_runner_sha256": "22aafba04348802c0805e94e4742de8a4cb077a150ac10b10c82f46d990b83fd",
+  "python_tests": {
+    "1.4.5": 88,
+    "2.0.0": 88
+  },
+  "status": "passed"
+}
