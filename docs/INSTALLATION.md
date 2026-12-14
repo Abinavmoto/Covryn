@@ -1,73 +1,92 @@
-# Install FliterRs 0.1.0
+# Installation
 
-The repository is named **FliterRs**. The Python import is **`filterpy_rust`**, and the built Python distribution is **`filterpy-rust`**. No package has been published to PyPI or crates.io by this project. Install the wheel from this repository or build from this source.
+FliterRs provides the Python package `filterpy-rust` (import `filterpy_rust`) and the Rust crate `filterpy-rust-core` (import `filterpy_rust_core`). Version 0.1.0 is available from this repository as source and GitHub Actions wheel artifacts.
 
-## Prebuilt wheels: no Rust compiler required
+## Python wheels
+
+Prebuilt wheels require **64-bit CPython 3.12**. A Rust compiler is not needed to install a wheel.
+
+| GitHub Actions artifact | Platform |
+| --- | --- |
+| `wheel-cp312-Linux-X64` | Linux x86-64 with glibc 2.28 or newer |
+| `wheel-cp312-Windows-X64` | Windows x86-64 |
+| `wheel-cp312-macOS-ARM64` | macOS on Apple Silicon |
+
+Linux wheels target glibc rather than musl/Alpine. The macOS wheel is for ARM64; Intel Macs require a source build. The wheel filename records the exact interpreter, ABI and platform tags.
 
 1. Sign in to GitHub and open the [verify workflow](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml).
-2. Choose a successful **main branch** run and check its commit. At the bottom of its summary, download the artifact that matches your machine and Python interpreter.
-3. Extract the downloaded ZIP. It contains one `.whl` file.
-4. Use a **64-bit CPython 3.12** virtual environment and install that exact file. Pip installs NumPy automatically.
+2. Select a successful `main` branch run for the commit you want to install.
+3. Download the matching artifact from the run summary and extract its ZIP archive.
+4. Install the extracted `.whl` file using the interpreter for your virtual environment. NumPy is installed as a dependency.
 
-| Artifact | Required interpreter and platform |
-| --- | --- |
-| `wheel-cp312-Linux-X64` | CPython 3.12, Linux x86-64, glibc 2.28 or newer; excludes Alpine/musl |
-| `wheel-cp312-Windows-X64` | CPython 3.12, 64-bit Windows on x86-64 |
-| `wheel-cp312-macOS-ARM64` | CPython 3.12, macOS on Apple Silicon; excludes Intel Macs |
-
-Use the `.whl` file itself as the pip argument, not the enclosing artifact ZIP. The wheel's filename records its interpreter, ABI and platform requirements. Pip rejects a wheel that does not match your environment.
-
-### Linux or macOS
+### Linux and macOS
 
 ```bash
 python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install /absolute/path/to/downloaded-wheel.whl
-python -c "import filterpy_rust; print(filterpy_rust.__version__)"
+.venv/bin/python -m pip install /path/to/extracted-wheel.whl
+.venv/bin/python -c "import filterpy_rust; print(filterpy_rust.__version__)"
 ```
-
-Replace `/absolute/path/to/downloaded-wheel.whl` with the actual extracted filename.
 
 ### Windows PowerShell
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install 'C:\path\to\downloaded-wheel.whl'
+.\.venv\Scripts\python.exe -m pip install 'C:\path\to\extracted-wheel.whl'
 .\.venv\Scripts\python.exe -c "import filterpy_rust; print(filterpy_rust.__version__)"
 ```
 
-Replace the quoted wheel path with its actual location. Explicitly invoking the virtual environment's Python avoids any PowerShell activation-policy change.
+Replace the example wheel path with the actual extracted filename. Pass the wheel itself to pip, not the artifact ZIP.
 
-Artifacts are retained for 90 days. A maintainer can select **Run workflow** on the verify page to build fresh artifacts, or use the source-install route below. These are CI builds rather than a package-registry release. GitHub's [artifact download documentation](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts) explains sign-in and download requirements.
+Artifacts are retained for **90 days**. Maintainers can use **Run workflow** to generate new artifacts. GitHub documents the download requirements in [Downloading workflow artifacts](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts).
 
-## Build from source
+## Python source installation
 
-A source build requires Rust and the platform's native linker/build tools. The native crate declares Rust 1.87 or newer; the observed CI uses current stable Rust. CPython 3.12 is the verified Python version. Project metadata allows Python 3.10+, but other versions have not yet been exercised by this workflow.
+Source builds require Rust 1.87 or newer and a native linker/toolchain for the target platform. Package metadata accepts Python 3.10 and newer; the CI matrix currently verifies CPython 3.12.
 
 ```bash
 git clone https://github.com/Abinavmoto/FliterRs.git
 cd FliterRs
+```
+
+Create a virtual environment and install the package:
+
+| Platform | Commands |
+| --- | --- |
+| Linux/macOS | `python3.12 -m venv .venv`, then `.venv/bin/python -m pip install .` |
+| Windows | `py -3.12 -m venv .venv`, then `.\.venv\Scripts\python.exe -m pip install .` |
+
+FilterPy is a test dependency, not a runtime dependency. To run the Python suite, use the environment's Python executable in place of `python` below:
+
+```bash
 python -m pip install ".[test]"
 python -m unittest discover -s tests -v
 python examples/tracking_demo.py
 ```
 
-Run these commands inside a virtual environment. The `test` extra installs FilterPy 1.4.5 and its scientific-Python dependencies to act as the independent numerical reference. An ordinary runtime install, `python -m pip install .`, needs NumPy and the native extension; FilterPy is not a runtime dependency.
-
-To build a wheel locally without installing it:
+### Build a wheel locally
 
 ```bash
 python -m pip install "maturin>=1.8,<2"
 maturin build --release --locked --out dist
 ```
 
-A local Linux build is compatible with the system it was built for; it does not automatically gain the portable manylinux 2.28 guarantee of the CI container build.
+Run these commands with the virtual environment activated. The wheel is written to `dist/`. A local Linux build inherits its build environment's compatibility requirements; the CI workflow uses a manylinux 2.28 container for portable Linux wheels.
 
-## Run the native Rust example
+## Native Rust
+
+The native library builds without Python:
 
 ```bash
 cargo test --locked --no-default-features
 cargo run --locked --release --example tracking
 ```
 
-This route uses the native library without Python. The [compatibility contract](COMPATIBILITY.md) defines the supported algorithm subset and numerical assumptions.
+For a local checkout dependency, add the following to your application's `Cargo.toml` and adjust the path:
+
+```toml
+[dependencies]
+filterpy-rust-core = { path = "../FliterRs" }
+nalgebra = "=0.34.1"
+```
+
+See the [API guide](API.md) for Python and Rust usage, and [Compatibility](COMPATIBILITY.md) for supported behavior.

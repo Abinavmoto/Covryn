@@ -130,9 +130,10 @@ def batch_filter(zs, *, x, P, F, Q, H, R, alpha=1.0, update_first=False, B=None,
 class KalmanFilter:
     """Mutable NumPy facade for the implemented linear FilterPy subset.
 
-    Construction and individual calls validate matrices in Rust. The main
-    acceleration is ``batch_filter``: model validation and crossing into Rust
-    happen once for the whole sequence. No claim of full drop-in compatibility.
+    Prediction and update calls validate the current model in Rust.
+    ``batch_filter`` validates the fixed model once and processes the complete
+    sequence in the native core. Model matrices and array shapes are described
+    in the API reference.
     """
     def __init__(self, dim_x, dim_z, dim_u=0):
         self.dim_x = _dim(dim_x, "dim_x")

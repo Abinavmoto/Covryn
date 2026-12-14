@@ -1,61 +1,83 @@
-# Measured performance — FliterRs 0.1.0
+# Benchmarks
 
-Measured 14 December 2026. These are actual local timings, not projected speedups.
+This report compares FliterRs 0.1.0 with **FilterPy 1.4.5** on four synthetic, fixed-model linear Kalman filtering workloads. Results were recorded on 14 December 2026. The [raw results](benchmarks/results.json) contain every timing sample, numerical comparison and environment version; the [benchmark source](benchmarks/benchmark.py) defines the workloads and measurement procedure.
 
 ## Results
 
-Each case processes **5,000 sequential measurements** and materializes all four output arrays. Values below are the median of five timed repetitions after one warmup. Dimensions are state / observation count.
+Each workload contains 5,000 sequential observations. Times are median wall times over five repetitions, following one warmup per method. The ratio is the FilterPy median divided by the FliterRs median.
 
-| Case | Dimensions | FilterPy batch | Rust batch | Batch speedup | Python per-step median ratio |
-| --- | --- | --- | --- | --- | --- |
-| scalar | 1 / 1 | 248.83 ms | 10.24 ms | 24.30x | 1.28x |
-| position_1d | 2 / 1 | 246.03 ms | 16.09 ms | 15.29x | 1.33x |
-| position_2d | 4 / 2 | 242.28 ms | 24.70 ms | 9.81x | 1.16x |
-| position_3d | 6 / 3 | 251.31 ms | 50.15 ms | 5.01x | 1.10x |
+### Batch filtering
 
-The batch medians show a **5.0x–24.3x improvement** for these workloads. Individual calls through the mutable Python facade show only about 1.1x–1.3x median ratios; their timing ranges overlap, so do not treat that as an established per-call advantage.
+Both implementations return posterior means, posterior covariances, predicted means and predicted covariances. FliterRs executes the sequence in one native batch call.
 
-## Timing variability and numerical agreement
+| Workload | State dimensions | Observation dimensions | FilterPy batch | FliterRs batch | Ratio |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Scalar | 1 | 1 | 248.83 ms | 10.24 ms | 24.30× |
+| 1D position | 2 | 1 | 246.03 ms | 16.09 ms | 15.29× |
+| 2D position | 4 | 2 | 242.28 ms | 24.70 ms | 9.81× |
+| 3D position | 6 | 3 | 251.31 ms | 50.15 ms | 5.01× |
 
-This was a shared hosted machine, without exclusive CPU allocation or frequency pinning. Variation is substantial. Preserve the raw samples, reproduce on the intended machine, and avoid presenting these median ratios as universal constants.
+### Individual Python calls
 
-| Case | FilterPy batch observed range | Rust batch observed range | Maximum absolute difference in Rust batch outputs |
-| --- | --- | --- | --- |
-| scalar | 170.99–731.21 ms | 8.13–42.27 ms | 1.42e-14 |
-| position_1d | 174.31–270.61 ms | 9.80–40.44 ms | 2.84e-14 |
-| position_2d | 222.08–248.86 ms | 15.28–25.72 ms | 5.68e-14 |
-| position_3d | 230.32–384.21 ms | 26.51–71.33 ms | 5.68e-14 |
+These workloads call `predict()` and `update()` from a Python loop and store the same four output arrays. The mutable FliterRs Python class reconstructs native state for each call; that overhead is included.
 
-All four arrays were compared before timing with relative/absolute tolerance 2e-9. Maximum absolute differences in these particular cases were below 6e-14. That is an observation about these inputs, not an error bound for all models.
+| Workload | FilterPy loop | FliterRs loop | Ratio |
+| --- | ---: | ---: | ---: |
+| Scalar | 162.44 ms | 126.44 ms | 1.28× |
+| 1D position | 215.73 ms | 162.47 ms | 1.33× |
+| 2D position | 212.01 ms | 182.42 ms | 1.16× |
+| 3D position | 226.78 ms | 206.44 ms | 1.10× |
 
-## Method
+The per-step sample ranges overlap. These measurements do not establish a consistent per-call advantage.
 
-- Reference: installed FilterPy 1.4.5, not its development checkout.
-- Rust: release profile, thin LTO, one codegen unit, Rust 1.100.1.
-- Same float64 model/state/data, same filtering equations and returned arrays.
-- Includes model construction, input copies, Python/Rust boundary and output materialization.
-- Excludes compilation, imports, data generation, correctness checks and file output.
-- One BLAS thread for the reference; each implementation processes one sequence serially.
-- Method order rotates between repetitions; all samples are retained.
-- Reference column measurements are reshaped inside its timed call; Rust accepts dense (T,M) input.
-- Rust uses a Cholesky solve and native bookkeeping; FilterPy uses its existing explicit inverse implementation. The result measures this implementation as a whole, not the Rust language in isolation.
+### Variation and numerical agreement
+
+The benchmark ran on a shared host without exclusive CPU allocation or fixed CPU frequency. Observed batch ranges show substantial variation; the reported ratios describe this run.
+
+| Workload | FilterPy batch range | FliterRs batch range | Maximum absolute output difference |
+| --- | ---: | ---: | ---: |
+| Scalar | 170.99–731.21 ms | 8.13–42.27 ms | 1.42e-14 |
+| 1D position | 174.31–270.61 ms | 9.80–40.44 ms | 2.84e-14 |
+| 2D position | 222.08–248.86 ms | 15.28–25.72 ms | 5.68e-14 |
+| 3D position | 230.32–384.21 ms | 26.51–71.33 ms | 5.68e-14 |
+
+Before timing, all four output arrays from every method were compared with FilterPy batch output using `rtol=2e-9` and `atol=2e-9`. All comparisons passed. The observed differences are specific to these inputs, not general numerical error bounds.
+
+## Methodology
+
+The scalar workload uses a one-state model. The position workloads use independent constant-velocity axes with a 0.05-second time step. All inputs are deterministic `float64` arrays with seeded Gaussian observation noise, fixed matrices and no missing observations. Each invocation starts from an independent copy of the same initial state and processes one sequence serially.
+
+The timed region includes filter construction, state and model copies, all predict/update operations, Python/native conversion and allocation of all four result arrays. Compilation, imports, input generation, numerical validation and file output are excluded. The FilterPy batch measurement shape conversion is performed inside its timed call; the FliterRs batch API accepts a dense `(T, M)` array.
+
+BLAS thread settings are set to one before importing NumPy and SciPy. Method order rotates between repetitions. Timing uses `time.perf_counter_ns()`, and returned arrays remain materialized through the end of each measurement.
+
+FliterRs uses a Cholesky solve for the Kalman gain; FilterPy uses its existing matrix-inverse implementation. The comparison measures the complete implementations, including their algorithms and Python overhead.
 
 ## Environment
 
-- CPU: INTEL(R) XEON(R) PLATINUM 8573C
-- OS: Linux-6.18.64-x86_64-with-glibc2.41
-- Python: 3.12.16
-- NumPy: 2.3.5; SciPy: 1.17.0
+| Component | Recorded value |
+| --- | --- |
+| CPU | Intel Xeon Platinum 8573C |
+| Platform | Linux 6.18.64, x86-64, glibc 2.41 |
+| Python | 3.12.16 |
+| NumPy / SciPy | 2.3.5 / 1.17.0 |
+| Reference | Installed `filterpy==1.4.5` |
+| FliterRs | `filterpy-rust==0.1.0` |
+| Rust | 1.100.1; release profile, thin LTO, one codegen unit |
 
-## Reproduce
+Python environment and source paths are recorded in [results.json](benchmarks/results.json). Build details are recorded in the [local verification environment](verification/environment.json).
+
+## Reproduction
+
+From the repository root, with `FILTERPY_UPSTREAM_PATH` unset:
 
 ```bash
 python -m pip install ".[test]"
-python benchmarks/benchmark.py --steps 5000 --repeat 5 --output benchmarks/results.json
+python benchmarks/benchmark.py --steps 5000 --repeat 5 --warmup 1 --blas-threads 1 --output benchmarks/results.local.json
 ```
 
-Raw samples and source paths: [benchmarks/results.json](benchmarks/results.json). Benchmark code: [benchmarks/benchmark.py](benchmarks/benchmark.py).
+The source installation builds the Rust extension in release mode and installs the pinned FilterPy reference. `FILTERPY_UPSTREAM_PATH` optionally selects a reference checkout; any such run uses a different reference configuration from the published results.
 
-## Scope limits
+## Scope
 
-These measurements cover synthetic small dense linear models on one x86_64 Linux environment. They do not measure full robot performance, detector inference, memory reduction, energy use, ARM/MCU execution or real-time deadlines. There is no benchmark against Numba, a custom vectorized baseline, C++, smelly, minikalman or other Rust filters. No extrapolation to large matrices is justified.
+These results cover small dense linear filters on one x86-64 Linux host using synthetic observations. They do not measure performance on recorded sensor data, complete tracking or robotics pipelines, GPU inference, large matrices, ARM or microcontrollers. Memory use, energy use and real-time deadlines were not measured. No comparison was made with other Rust filters, Numba, C++ or a custom vectorized implementation.

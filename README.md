@@ -1,110 +1,122 @@
 # FliterRs
 
-**An experimental Rust port of FilterPy's linear Kalman-filter workflow, with a NumPy-friendly Python interface.**
+**Kalman filtering in Rust, with NumPy bindings.**
 
-[Repository](https://github.com/Abinavmoto/FliterRs) · [Measured benchmarks](BENCHMARKS.md) · [Compatibility](docs/COMPATIBILITY.md)
+[![CI](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml/badge.svg)](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[![Verify and build wheels](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml/badge.svg)](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml)
+[Documentation](docs/README.md) · [API reference](docs/API.md) · [Benchmarks](BENCHMARKS.md) · [Examples](examples)
 
-The project targets repeated, small dense estimation problems: object tracking, sensor-data replay and related workloads. The batch path validates a model once and runs the sequence in Rust. Python users keep NumPy inputs and receive the same four output arrays as the supported FilterPy batch workflow.
+FliterRs implements linear Kalman filtering and Rauch–Tung–Striebel smoothing for dense `f64` systems. It provides a native Rust API and a NumPy-based Python interface with a documented subset of [FilterPy 1.4.5](https://pypi.org/project/filterpy/1.4.5/) semantics.
 
-Version 0.1.0 is a bounded implementation: **not a complete FilterPy clone, a general drop-in replacement, or a validated hardware-control component**. See [the exact compatibility contract](docs/COMPATIBILITY.md).
+The batch API processes complete measurement sequences in Rust. Typical workloads include trajectory estimation, recorded sensor data and repeated small-matrix filtering. Version **0.1.0** is an alpha release.
 
-## Why this upstream
+## Features
 
-[FilterPy](https://github.com/rlabbe/filterpy) had approximately 3,900 GitHub stars and 686 forks when checked on 14 December 2026. SORT requires it and Norfair imports its Kalman filter. The upstream author explicitly describes the performance cost of Python/NumPy operations on small matrices. These are useful selection signals; stars alone do not establish active installations or customer demand.
+- Linear prediction and measurement updates, control inputs and fading-memory covariance scaling.
+- Fixed-model batch filtering with missing observations and configurable update order.
+- Fixed-model RTS smoothing and discrete white-noise covariance helpers.
+- State and covariance histories, residuals, Kalman gain, likelihood and Mahalanobis diagnostics.
+- Cholesky solves, Joseph-form covariance updates and explicit numerical errors.
+- Native Rust use without Python; optional Python bindings built with PyO3 and maturin.
 
-The opportunity is compatibility, measurable performance and convenient Python packaging. Existing Rust implementations include `filter-rs`, `kalmanfilt`, `smelly` and `minikalman`. This project does not claim to be the first Rust Kalman filter or to outperform those libraries. The [selection report](docs/SELECTION.md) records alternatives and evidence.
+## Installation
 
-## Implemented
+### Python
 
-- Linear `predict` and `update`, optional control input, and Python per-call matrix overrides.
-- Fixed-model native batch filtering, both update orders, and missing observations.
-- Fixed-model, uncontrolled RTS smoothing for trajectories filtered with alpha=1.
-- Discrete white-noise covariance, dimensions 2/3/4 and both state orderings.
-- Residual, gain, innovation covariance, prior/posterior snapshots, likelihood and Mahalanobis diagnostics.
-- Model/input validation, explicit numerical errors and transactional state changes.
-- Rust/Python examples, independent parity tests and reproducible benchmarks.
+Prebuilt **CPython 3.12** wheels are available from successful [CI runs](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml) for Linux x86-64, Windows x86-64 and macOS Apple Silicon. See [Installation](docs/INSTALLATION.md) for platform requirements and download instructions.
 
-The Rust core uses `f64`, nalgebra, a Cholesky solve and the Joseph covariance update. The batch function owns its inputs before releasing the Python interpreter. It does not claim zero-copy operation or allocation-free execution.
-
-## Install a prebuilt Python wheel
-
-The [verify workflow](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml) builds CPython 3.12 wheels for Linux x86-64, Windows x86-64 and macOS Apple Silicon. Every uploaded wheel passes an isolated import/smoke check, 27 Python numerical tests and the native Rust checks on its runner. Linux wheels use manylinux 2.28 for glibc-based systems with glibc 2.28 or newer.
-
-Open a successful run for the commit you want, download its matching `wheel-cp312-...` artifact, and extract the ZIP. In a Python 3.12 virtual environment, install the extracted `.whl` file with `python -m pip install <wheel-file>`. This route does not require a Rust compiler. See [the installation guide](docs/INSTALLATION.md) for exact platform selection and commands. GitHub requires sign-in to download workflow artifacts; artifacts expire after 90 days.
-
-## Build and use from Python source
-
-Install a Rust toolchain and Python 3.10 or newer. From the extracted project directory, preferably in a virtual environment:
+To build from source, install Rust and the platform's native build tools, then run in a Python virtual environment:
 
 ```bash
-python -m pip install ".[test]"
-python -m unittest discover -s tests -v
-python examples/tracking_demo.py
+git clone https://github.com/Abinavmoto/FliterRs.git
+cd FliterRs
+python -m pip install .
 ```
 
-The test extra installs the pinned oracle `filterpy==1.4.5`. Runtime users require NumPy, without FilterPy/SciPy/matplotlib. The example uses matplotlib for its plot when available.
+The Python runtime requires NumPy. FilterPy is a test dependency. Distribution currently uses source builds and CI wheels; this project has no PyPI or crates.io release.
 
-This source package has not been published to PyPI or crates.io. Do not assume a registry package of the same name is this source.
+### Rust
+
+Add the Git dependency to `Cargo.toml`:
+
+```toml
+[dependencies]
+filterpy-rust-core = { git = "https://github.com/Abinavmoto/FliterRs.git" }
+nalgebra = "=0.34.1"
+```
+
+The crate declares Rust **1.87** as its minimum version and has no default features. See the [Rust API guide](docs/API.md#native-rust) and [tracking example](examples/tracking.rs).
+
+## Quick start
+
+Estimate position and velocity from a sequence of scalar position measurements:
 
 ```python
 import numpy as np
 from filterpy_rust import KalmanFilter, Q_discrete_white_noise
 
 kf = KalmanFilter(dim_x=2, dim_z=1)
-kf.x = np.array([[0.0], [1.0]])
+kf.x = np.array([[0.0], [1.0]])       # position, velocity
 kf.P = np.eye(2) * 10.0
 kf.F = np.array([[1.0, 1.0], [0.0, 1.0]])
 kf.H = np.array([[1.0, 0.0]])
-kf.Q = Q_discrete_white_noise(2, dt=1.0, var=0.01)
+kf.Q = Q_discrete_white_noise(dim=2, dt=1.0, var=0.01)
 kf.R = np.array([[0.25]])
-means, covs, predicted_means, predicted_covs = kf.batch_filter(
-    [0.9, 2.2, None, 4.1, 4.8]
+
+# None skips the measurement update while retaining the prediction.
+measurements = [0.9, 2.2, None, 4.1, 4.8]
+states, covariances, predicted_states, predicted_covariances = (
+    kf.batch_filter(measurements)
 )
-print(means[:, :, 0])  # estimated position and velocity
+
+print(states[:, 0, 0])  # estimated positions
+print(states[:, 1, 0])  # estimated velocities
 ```
 
-For a stateless native batch, use `batch_filter(zs, x=x, P=P, F=F, Q=Q, H=H, R=R)`. This keyword-only fixed-model signature differs from FilterPy's module-level function. See `examples/tracking_demo.py` for two-dimensional tracking and smoothing.
+For incremental processing, call `kf.predict()` followed by `kf.update(measurement)`. The module-level `batch_filter` function accepts explicit model matrices. See the [API reference](docs/API.md) for signatures, shapes, controls and smoothing.
 
-## Use directly from Rust
+## Performance
+
+The following results compare complete batch calls against FilterPy 1.4.5. Each call processes **5,000 observations** and returns all four state/covariance arrays. Values are median wall times from five repetitions after warmup.
+
+| Workload | State / measurement dimensions | FilterPy | FliterRs | Speedup |
+| --- | --- | ---: | ---: | ---: |
+| Scalar | 1 / 1 | 248.83 ms | 10.24 ms | 24.30× |
+| 1D position and velocity | 2 / 1 | 246.03 ms | 16.09 ms | 15.29× |
+| 2D position and velocity | 4 / 2 | 242.28 ms | 24.70 ms | 9.81× |
+| 3D position and velocity | 6 / 3 | 251.31 ms | 50.15 ms | 5.01× |
+
+Measured on a shared Linux x86-64 host with an Intel Xeon Platinum 8573C, Python 3.12, one BLAS thread and a release-mode Rust build. Timing includes construction, input conversion and output allocation. These measurements cover synthetic small-state batch workloads; per-step Python calls showed overlapping timing ranges. Full methodology, variation, environment versions and raw data are in [Benchmarks](BENCHMARKS.md).
+
+## Compatibility
+
+The Python package is imported as `filterpy_rust`. Supported operations are checked against FilterPy **1.4.5** using numerical tolerances. Batch models are fixed; Python incremental calls accept per-call matrix overrides. RTS smoothing requires a fixed, uncontrolled model with `alpha=1`.
+
+Version 0.1.0 implements linear filters. EKF, UKF, particle filters, time-varying batch models and embedded `no_std` support are outside its current API. See [Compatibility](docs/COMPATIBILITY.md) for numerical requirements, supported shapes and behavioral differences.
+
+## Development
 
 ```bash
+python -m pip install ".[test]"
+python -m unittest discover -s tests -v
 cargo test --locked --no-default-features
+cargo fmt --all --check
+cargo clippy --locked --all-targets --features python -- -D warnings
+```
+
+CI runs the numerical suite and native checks on Linux, Windows and macOS, then installs and verifies each built wheel before upload. Test coverage and recorded runs are documented in [Verification](verification/README.md).
+
+Runnable examples:
+
+```bash
+python examples/tracking_demo.py
 cargo run --locked --release --example tracking
 ```
 
-The library exports `KalmanFilter`, `BatchResult`, `SmootherResult`, `FilterError`, `rts_smoother` and `q_discrete_white_noise`. Rust model matrices remain fixed after construction. See `examples/tracking.rs` for a runnable example.
+The [dataset guide](docs/DATASETS.md) describes measurement formats and real-data evaluation. Issues and bug reports can be filed in [GitHub Issues](https://github.com/Abinavmoto/FliterRs/issues).
 
-## Correctness and performance
+## License
 
-The independent oracle is **FilterPy 1.4.5**, not a Python restatement of the Rust code. Tests compare state/covariance trajectories, priors/posteriors, gain/residuals, likelihood, noise helpers and RTS results. They exercise missing data, invalid models, singular innovation and failure atomicity. Seeded random cases use numerical tolerances because factorization differs from FilterPy's explicit inverse.
-
-```bash
-python benchmarks/benchmark.py --steps 5000 --repeat 5 \
-  --output benchmarks/results.json
-```
-
-The benchmark checks all four output arrays before timing. It includes construction, copying, Python/native calls and output materialization; fixes BLAS threads; rotates method order; and records every timing sample and environment details. Batch and Python-per-step paths are reported separately. Results are in [BENCHMARKS.md](BENCHMARKS.md) and `benchmarks/results.json`.
-
-No result here establishes a speedup for a whole robot, camera pipeline, neural model, large matrices, ARM board or microcontroller. No performance advantage over optimized Rust or Numba alternatives has been established.
-
-## Reproducibility and provenance
-
-The upstream repository was cloned at commit `5df4e095fac07684a05c495bd72d3424f7c68c9c`. The behavioral oracle is released package 1.4.5; development code is not silently substituted. `upstream.lock.json` records both, and Cargo.lock records native dependencies. An explicit `FILTERPY_UPSTREAM_PATH` can select another oracle; benchmark metadata records its path/revision.
-
-Linux, macOS and Windows source-install checks passed for commit `1ca4813` in [run 49214293022](https://github.com/Abinavmoto/FliterRs/actions/runs/49214293022). The current workflow also builds, installs and tests the actual platform wheel before uploading it. The [Actions page](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml) records the outcome for each commit; the [verification report](verification/README.md) separates that evidence from local benchmark results.
-
-## Next evidence to collect
-
-1. Measure this API in a real tracking or sensor-replay application, including the whole pipeline.
-2. Compare with vectorized/Numba baselines and existing Rust filters before extending the implementation.
-3. Extend wheel coverage to other Python versions, Intel Macs and Linux ARM64 when requested.
-4. Add compatibility requested by users: time-varying batch models, EKF/UKF or fixed-size buffers, based on actual needs.
-
-A measured speed advantage is useful engineering evidence, not a standalone business model.
-
-## License and credit
-
-MIT. FilterPy is authored by Roger R. Labbe Jr.; its notice is retained in [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This independent implementation is not endorsed by the upstream project.
+[MIT](LICENSE). FilterPy is authored by Roger R. Labbe Jr.; upstream attribution and dependency notices are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The reference revision and package version are recorded in [upstream.lock.json](upstream.lock.json).
 

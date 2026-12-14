@@ -26,4 +26,4 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-Rust dependencies retain their own licenses: nalgebra (Apache-2.0), PyO3 (MIT OR Apache-2.0), rust-numpy (BSD-2-Clause), with transitive dependency metadata recorded in Cargo.lock. Only FilterPy source was cloned as reference; other competing implementations were researched, not copied.
+Rust dependencies retain their own licenses: nalgebra (Apache-2.0), PyO3 (MIT OR Apache-2.0), and rust-numpy (BSD-2-Clause). Dependency versions are recorded in Cargo.lock; each dependency's distribution contains its applicable license notices.
