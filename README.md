@@ -102,6 +102,19 @@ For incremental processing, call `kf.predict()` followed by `kf.update(measureme
 
 For ongoing streams, use [`StreamingKalmanFilter`](docs/STREAMING.md), which keeps state in Rust and returns snapshots on request. The [IIoT guide](docs/IIOT.md) demonstrates timestamped pressure measurements, missing readings, optional outlier gating and the tradeoff between noise and response delay.
 
+### Real industrial sensor evaluation
+
+The [SKAB evaluation](docs/IIOT_SKAB.md) replays pressure, motor-temperature and
+flow measurements from a real water-circulation testbed. It compares persistence,
+a time-aware EMA, ordinary Kalman filtering and optional gating on a declared
+calibration/evaluation split. Downloaded data remains external to the library.
+
+The report includes overlapping-record exclusions, ambiguous annotation handling,
+causal forecast errors, controlled-corruption recovery and same-equation runtime
+comparisons. It shows both useful behavior and failures: ordinary filtering is
+competitive with EMA, while a fixed gate can substantially delay process changes.
+These are recorded-observation results, not clean-state accuracy or fault diagnosis.
+
 ## Performance
 
 The following recorded 0.1.0 baseline compares complete batch calls against FilterPy 1.4.5, before the streaming/tracking milestone. Each call processes **5,000 observations** and returns all four state/covariance arrays. Values are median wall times from five repetitions after warmup.
@@ -123,7 +136,7 @@ Native tracking median update times were **0.078 ms for 16 tracks, 0.645 ms for 
 
 ## Compatibility
 
-The Python package is imported as `filterpy_rust`. Supported operations are checked against FilterPy **1.4.5** using numerical tolerances. Batch models are fixed; Python incremental calls accept per-call matrix overrides. RTS smoothing requires a fixed, uncontrolled model with `alpha=1`.
+The Python package is imported as `filterpy_rust`. The documented subset is based on FilterPy **1.4.5**; CI also checks it against **2.0.0**, using numerical tolerances. This does not imply support for every feature in either release. Published performance comparisons retain their stated reference version. Batch models are fixed; Python incremental calls accept per-call matrix overrides. RTS smoothing requires a fixed, uncontrolled model with `alpha=1`.
 
 Version 0.1.0 implements linear filters. EKF, UKF, particle filters, time-varying batch models and embedded `no_std` support are outside its current API. See [Compatibility](docs/COMPATIBILITY.md) for numerical requirements, supported shapes and behavioral differences.
 

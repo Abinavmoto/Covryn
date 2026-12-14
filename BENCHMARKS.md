@@ -152,3 +152,38 @@ The executable emits the raw workload and timing report. The published file addi
 ## Application-level interpretation
 
 A faster filter or tracker changes only its share of the pipeline. Video decoding, inference, queues, timestamp age and downstream work require their own measurement. These development benchmarks make no claim about camera FPS, hardware-independent speed, tracking identity accuracy, calibrated sensor accuracy, energy use or hard real-time deadlines.
+
+## Real SKAB sensor replay
+
+The [SKAB evaluation](docs/IIOT_SKAB.md) adds real industrial-testbed recordings
+with a frozen calibration/validation/evaluation protocol. Prediction quality and
+runtime are reported separately; a favorable speed ratio does not establish
+physical-state accuracy or effective fault detection.
+
+The scalar timing workload has 2,938 observations per channel across three fixed
+recordings. Seven repetitions use randomized implementation order. Each Rust
+variant matches FilterPy 1.4.5 forecasts, states and covariances before timing.
+
+| Channel | FilterPy 1.4.5 | FliterRs, model reuse | FliterRs, setter each step | FilterPy / reused |
+| --- | ---: | ---: | ---: | ---: |
+| Pressure | 115.56 ms | 25.65 ms | 40.76 ms | 4.51x |
+| Temperature | 97.58 ms | 26.51 ms | 28.14 ms | 3.68x |
+| Volume Flow RateRMS | 94.85 ms | 21.51 ms | 26.35 ms | 4.41x |
+
+Model reuse avoids resetting identical F/Q matrices when dt is unchanged:
+321 setters instead of 2,935, with equivalent outputs. Times include the complete
+Python replay loop, initialization, arrays and forecast/state/covariance/status
+access. They exclude parsing, calibration, serialization and plotting. Rust's
+public update additionally returns NIS; the FilterPy path does not manually add
+that diagnostic. The comparison is not a native-only microbenchmark.
+
+Recorded on the shared Intel Xeon Platinum 8573C Linux host with Python 3.12.16,
+NumPy 2.5.5, SciPy 1.18.1, FilterPy 1.4.5 and an installed release FliterRs wheel.
+BLAS/OpenMP thread environment variables were one. Raw samples show substantial
+variation; repeat on target hardware before deployment claims. These whole-loop
+medians are not per-update p99, memory measurements or sensor-to-decision latency.
+
+[Raw results](benchmarks/iiot_skab_results.json) retain every repetition, numerical
+agreement, source and installed-module hashes, protocol and dataset manifests.
+The [methodology](docs/IIOT_SKAB.md) also retains less favorable results: fixed
+gating substantially worsens temperature and flow prediction in some recordings.

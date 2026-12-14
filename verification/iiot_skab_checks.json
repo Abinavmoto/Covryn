@@ -1,0 +1,41 @@
+{
+  "recorded_date": "2026-12-14",
+  "base_commit": "fea1eb8a0580dec2f4e707fa13b77670124d2587",
+  "python_tests": {
+    "1.4.5": {
+      "count": 87,
+      "status": "passed",
+      "log": "iiot_skab_python_filterpy_1.4.5.txt",
+      "sha256": "89ecca5920a0e8506c26be10b7d3a5a614ebfda58e42ce60dce72f2f60e627da"
+    },
+    "2.0.0": {
+      "count": 87,
+      "status": "passed",
+      "log": "iiot_skab_python_filterpy_2.0.0.txt",
+      "sha256": "9b55a1be2fc60662b36c58837653d9343e7e2fc6704cce168c930cb2951cd9a5"
+    }
+  },
+  "real_dataset_replay": {
+    "status": "passed",
+    "archive_sha256": "f25251d08c21ecdb6654e2df6c54053baaea2c8263de45bfd05c4852eca89592",
+    "rows": 46860,
+    "recordings": 35,
+    "local_audit_jsonl_files": 35
+  },
+  "numerical_parity": {
+    "compared_outputs": [
+      "forecast",
+      "estimate",
+      "covariance"
+    ],
+    "relative_tolerance": 1e-09,
+    "absolute_tolerance": 1e-10,
+    "maximum_absolute_error": 1.4210854715202004e-14
+  },
+  "measured_sources": {
+    "iiot_skab.py": "22aafba04348802c0805e94e4742de8a4cb077a150ac10b10c82f46d990b83fd",
+    "iiot_skab_data.py": "f47fa3201e9ddc2e10899d5b9b64859bc5150767daaf04acd9b3c7aa3026940e"
+  },
+  "protocol_canonical_json_sha256": "0dcbdc5b7a547027aa93556d5f24e6517477333edece35613d538675ffb61126",
+  "scope": "Installed unchanged release wheel; new Python evaluation and tests. Remote three-platform workflow results are linked from the pull request."
+}
