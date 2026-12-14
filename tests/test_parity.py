@@ -301,7 +301,12 @@ class FilterParityTests(unittest.TestCase):
 
     def test_likelihood_and_mahalanobis_match_reference(self):
         params, zs = make_case(4, 2, steps=17)
-        reference = configured(ReferenceKalmanFilter, params)
+        # FilterPy 1.4.5 calls float() on y.T @ SI @ y. New NumPy rejects
+        # conversion of a (1, 1) array, while a supported flat state produces
+        # a scalar. Keep the real upstream oracle, using its valid flat input;
+        # the candidate still uses columns, so its column diagnostics are tested.
+        reference_params = dict(params, x=params["x"].ravel())
+        reference = configured(ReferenceKalmanFilter, reference_params)
         candidate = configured(KalmanFilter, params)
         for z in zs:
             reference.predict()

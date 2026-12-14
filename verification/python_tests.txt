@@ -5,9 +5,7 @@ test_covariance_remains_symmetric_positive_semidefinite (test_parity.FilterParit
 test_empty_sequences_preserve_state_and_shapes (test_parity.FilterParityTests.test_empty_sequences_preserve_state_and_shapes) ... ok
 test_flat_state_shape_and_values (test_parity.FilterParityTests.test_flat_state_shape_and_values) ... ok
 test_function_batch_all_outputs_both_orders (test_parity.FilterParityTests.test_function_batch_all_outputs_both_orders) ... ok
-test_likelihood_and_mahalanobis_match_reference (test_parity.FilterParityTests.test_likelihood_and_mahalanobis_match_reference) ... /home/agent/.local/lib/python3.12/site-packages/filterpy/kalman/kalman_filter.py:1134: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
-  self._mahalanobis = sqrt(float(dot(dot(self.y.T, self.SI), self.y)))
-ok
+test_likelihood_and_mahalanobis_match_reference (test_parity.FilterParityTests.test_likelihood_and_mahalanobis_match_reference) ... ok
 test_missing_observations_step_and_batch (test_parity.FilterParityTests.test_missing_observations_step_and_batch) ... ok
 test_noncontiguous_input_and_input_immutability (test_parity.FilterParityTests.test_noncontiguous_input_and_input_immutability) ... ok
 test_rts_empty_and_single_sample_match_reference (test_parity.FilterParityTests.test_rts_empty_and_single_sample_match_reference) ... ok
@@ -30,6 +28,6 @@ test_singular_innovation_is_rejected_without_state_mutation (test_parity.Validat
 test_unsupported_batch_options_fail_explicitly (test_parity.ValidationTests.test_unsupported_batch_options_fail_explicitly) ... ok
 
 ----------------------------------------------------------------------
-Ran 27 tests in 4.799s
+Ran 27 tests in 1.758s
 
 OK
