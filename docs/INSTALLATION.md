@@ -15,7 +15,7 @@ Prebuilt wheels require **64-bit CPython 3.12**. A Rust compiler is not needed t
 Linux wheels target glibc rather than musl/Alpine. The macOS wheel is for ARM64; Intel Macs require a source build. The wheel filename records the exact interpreter, ABI and platform tags.
 
 1. Sign in to GitHub and open the [verify workflow](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml).
-2. Select a successful `main` branch run for the commit you want to install.
+2. Select a successful run for the branch and commit you want to install. Development features are available only from that branch's artifacts until merged.
 3. Download the matching artifact from the run summary and extract its ZIP archive.
 4. Install the extracted `.whl` file using the interpreter for your virtual environment. NumPy is installed as a dependency.
 
@@ -81,6 +81,15 @@ cargo test --locked --no-default-features
 cargo run --locked --release --example tracking
 ```
 
+The default feature set is empty. Optional multi-object tracking reuses the existing numerical dependency and adds no detector, neural runtime, video or protocol dependency:
+
+```bash
+cargo test --locked --no-default-features --features tracking
+cargo run --locked --release --features tracking --example multi_object_tracking
+```
+
+Python source builds and standard wheels enable `tracking` automatically. The native crate uses dynamic matrices and heap allocations; a small dependency set does not establish `no_std`, microcontroller, allocation-free or hard real-time support.
+
 For a local checkout dependency, add the following to your application's `Cargo.toml` and adjust the path:
 
 ```toml
@@ -88,5 +97,7 @@ For a local checkout dependency, add the following to your application's `Cargo.
 filterpy-rust-core = { path = "../FliterRs" }
 nalgebra = "=0.34.1"
 ```
+
+Add `features = ["tracking"]` to the `filterpy-rust-core` dependency when using its `tracking` module.
 
 See the [API guide](API.md) for Python and Rust usage, and [Compatibility](COMPATIBILITY.md) for supported behavior.

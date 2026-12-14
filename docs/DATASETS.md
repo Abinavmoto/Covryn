@@ -2,7 +2,17 @@
 
 FliterRs evaluates sequences of numeric measurements. A linear Kalman filter does not require a training dataset; it requires a state model, initial uncertainty, and process/measurement noise covariances. Real data is useful for calibrating those parameters, checking estimation quality, and measuring application performance.
 
-The library accepts NumPy arrays and measurement sequences. Dataset loading, timestamp alignment, and object association are application responsibilities. See the [compatibility contract](COMPATIBILITY.md) for supported shapes and models.
+The library accepts NumPy arrays and measurement sequences. Its optional tracker accepts unassociated boxes and performs motion-based association. Dataset loading and timestamp alignment remain application responsibilities. See the [compatibility contract](COMPATIBILITY.md) for supported shapes and models.
+
+## Choose an input path
+
+| Input | Entry point | Reference example |
+| --- | --- | --- |
+| Unordered detector boxes per frame | `MultiObjectTracker` | [JSONL detections and persistent IDs](MULTI_OBJECT_TRACKING.md) |
+| One already-associated position stream | `StreamingKalmanFilter` | [Timestamped CSV motion estimation](TRACKING.md) |
+| One timestamped sensor channel | `StreamingKalmanFilter` | [Pressure estimation and response delay](IIOT.md) |
+
+The examples use deterministic synthetic observations and need no downloaded dataset or model. Real recordings are required before claiming application accuracy or real-scene identity performance. Keep evaluation references separate from tracker and filter inputs.
 
 ## Input schema
 
@@ -24,7 +34,7 @@ Record coordinate units and frame conventions alongside the file: for example, p
 
 Convert a valid 2D row to `[measurement_x, measurement_y]` and an invalid row to Python `None`. `None` skips the whole observation; NaN/Inf and selectively missing coordinates are unsupported. Preserve missing time steps rather than removing their rows.
 
-For a constant-velocity batch model, timestamps must follow a uniform grid and `F/Q/H/R` remain fixed within the call. For irregular sampling, compute the elapsed time and use individual `predict(F=..., Q=...)` calls. Such trajectories are outside the current fixed-model RTS smoother contract.
+For a constant-velocity batch model, timestamps must follow a uniform grid and `F/Q/H/R` remain fixed within the call. For irregular sampling, compute the elapsed time and use `StreamingKalmanFilter.set_process_model(F, Q)` before prediction, or individual `predict(F=..., Q=...)` calls on the mutable facade. Such trajectories are outside the current fixed-model RTS smoother contract.
 
 ## Public example: MOT17 detections
 

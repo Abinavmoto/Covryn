@@ -1,0 +1,123 @@
+{
+  "example": "unordered_detection_tracking",
+  "configuration": {
+    "max_tracks": 256,
+    "max_detections": 256,
+    "max_age_s": 1.0,
+    "min_hits": 2,
+    "max_mahalanobis_squared": 16.0,
+    "acceleration_spectral_density": 25.0,
+    "size_spectral_density": 4.0,
+    "measurement_variance": 4.0,
+    "initial_velocity_variance": 100.0
+  },
+  "frames": 40,
+  "input_detections": 65,
+  "frames_without_detections": 1,
+  "tracks_created": 4,
+  "tracks_expired": 2,
+  "peak_active_tracks": 3,
+  "observed_track_rows": 65,
+  "predicted_track_rows": 24,
+  "tentative_track_rows": 14,
+  "duration_s": 3.9,
+  "last_active_tracks": [
+    {
+      "id": 1,
+      "bbox": [
+        186.5536309051703,
+        163.13983011734703,
+        210.5536309051703,
+        181.13983011734703
+      ],
+      "class_id": 0,
+      "confidence": 0.88,
+      "last_seen_s": 3.9,
+      "age_s": 3.9,
+      "hits": 39,
+      "confirmed": true,
+      "observed": true,
+      "velocity_x": -8.084360493978977,
+      "velocity_y": -2.099432186881234
+    },
+    {
+      "id": 4,
+      "bbox": [
+        165.50887192130867,
+        78.96791726635085,
+        189.50887192130867,
+        96.96791726635085
+      ],
+      "class_id": 0,
+      "confidence": 0.91,
+      "last_seen_s": 3.9,
+      "age_s": 0.6999999999999997,
+      "hits": 8,
+      "confirmed": true,
+      "observed": true,
+      "velocity_x": 18.936678667227334,
+      "velocity_y": 2.165465386942908
+    }
+  ],
+  "reference_identity_summary": {
+    "matching_rule": "unique class-compatible observed output with IoU >= 0.5",
+    "reference_detection_rows": 65,
+    "unambiguously_scored_rows": 65,
+    "ambiguous_or_unmatched_rows": 0,
+    "by_reference": {
+      "part-b": {
+        "scored_observations": 39,
+        "emitted_ids": [
+          1
+        ],
+        "observed_id_changes": 0,
+        "last_emitted_id": 1
+      },
+      "part-a": {
+        "scored_observations": 25,
+        "emitted_ids": [
+          2,
+          4
+        ],
+        "observed_id_changes": 1,
+        "last_emitted_id": 4
+      },
+      "class-probe": {
+        "scored_observations": 1,
+        "emitted_ids": [
+          3
+        ],
+        "observed_id_changes": 0,
+        "last_emitted_id": 3
+      }
+    }
+  },
+  "source": {
+    "kind": "synthetic",
+    "seed": 20261214,
+    "description": "separated moving boxes with Gaussian center noise and shuffled order",
+    "short_occlusion_frames": [
+      8,
+      9,
+      10
+    ],
+    "long_occlusion_frames": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "empty_detection_frames": [
+      23
+    ],
+    "different_class_frame": 15
+  }
+}

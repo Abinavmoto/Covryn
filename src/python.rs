@@ -198,6 +198,164 @@ fn white_noise(
 }
 
 #[pyfunction]
+#[pyo3(signature = (dim, dt=1.0, spectral_density=1.0, block_size=1, order_by_dim=true))]
+fn continuous_white_noise(
+    py: Python<'_>,
+    dim: usize,
+    dt: f64,
+    spectral_density: f64,
+    block_size: usize,
+    order_by_dim: bool,
+) -> PyResult<Bound<'_, numpy::PyArray2<f64>>> {
+    let q = noise::q_continuous_white_noise(dim, dt, spectral_density, block_size, order_by_dim)
+        .map_err(err)?;
+    Ok(array2(py, &q))
+}
+
+/// Owned streaming state. NumPy inputs and outputs never alias the filter.
+#[pyclass(name = "_StreamingFilter", module = "filterpy_rust._core")]
+struct PyStreamingFilter {
+    inner: KalmanFilter,
+}
+
+#[pymethods]
+impl PyStreamingFilter {
+    #[new]
+    fn new(
+        x: PyReadonlyArray1<'_, f64>,
+        p: PyReadonlyArray2<'_, f64>,
+        f: PyReadonlyArray2<'_, f64>,
+        q: PyReadonlyArray2<'_, f64>,
+        h: PyReadonlyArray2<'_, f64>,
+        r: PyReadonlyArray2<'_, f64>,
+    ) -> PyResult<Self> {
+        Ok(Self {
+            inner: KalmanFilter::new(
+                vector(x),
+                matrix(p),
+                matrix(f),
+                matrix(q),
+                matrix(h),
+                matrix(r),
+            )
+            .map_err(err)?,
+        })
+    }
+
+    #[pyo3(signature = (u=None, b=None, alpha=1.0))]
+    fn predict(
+        &mut self,
+        u: Option<PyReadonlyArray1<'_, f64>>,
+        b: Option<PyReadonlyArray2<'_, f64>>,
+        alpha: f64,
+    ) -> PyResult<()> {
+        let u = u.map(vector);
+        let b = b.map(matrix);
+        self.inner
+            .predict(u.as_ref(), b.as_ref(), alpha)
+            .map_err(err)
+    }
+
+    #[pyo3(signature = (z, max_mahalanobis_squared=None))]
+    fn update(
+        &mut self,
+        z: Option<PyReadonlyArray1<'_, f64>>,
+        max_mahalanobis_squared: Option<f64>,
+    ) -> PyResult<(&'static str, Option<f64>)> {
+        let z = z.map(vector);
+        let result = self
+            .inner
+            .update_gated(z.as_ref(), max_mahalanobis_squared)
+            .map_err(err)?;
+        let status = match result.status {
+            kalman::UpdateStatus::Accepted => "accepted",
+            kalman::UpdateStatus::Rejected => "rejected",
+            kalman::UpdateStatus::Missing => "missing",
+        };
+        Ok((
+            status,
+            result.innovation.map(|value| value.mahalanobis_squared),
+        ))
+    }
+
+    fn innovation<'py>(
+        &self,
+        py: Python<'py>,
+        z: PyReadonlyArray1<'py, f64>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let value = self.inner.innovation(&vector(z)).map_err(err)?;
+        let result = PyDict::new(py);
+        result.set_item("residual", value.residual.as_slice().to_pyarray(py))?;
+        result.set_item("covariance", array2(py, &value.covariance))?;
+        result.set_item("mahalanobis_squared", value.mahalanobis_squared)?;
+        result.set_item("log_likelihood", value.log_likelihood)?;
+        Ok(result)
+    }
+
+    fn set_process_model(
+        &mut self,
+        f: PyReadonlyArray2<'_, f64>,
+        q: PyReadonlyArray2<'_, f64>,
+    ) -> PyResult<()> {
+        self.inner
+            .set_process_model(matrix(f), matrix(q))
+            .map_err(err)
+    }
+
+    fn set_measurement_model(
+        &mut self,
+        h: PyReadonlyArray2<'_, f64>,
+        r: PyReadonlyArray2<'_, f64>,
+    ) -> PyResult<()> {
+        self.inner
+            .set_measurement_model(matrix(h), matrix(r))
+            .map_err(err)
+    }
+
+    fn reset(
+        &mut self,
+        x: PyReadonlyArray1<'_, f64>,
+        p: PyReadonlyArray2<'_, f64>,
+    ) -> PyResult<()> {
+        self.inner.reset(vector(x), matrix(p)).map_err(err)
+    }
+
+    #[getter]
+    fn x<'py>(&self, py: Python<'py>) -> Bound<'py, numpy::PyArray1<f64>> {
+        self.inner.x().as_slice().to_pyarray(py)
+    }
+
+    #[getter]
+    fn p<'py>(&self, py: Python<'py>) -> Bound<'py, numpy::PyArray2<f64>> {
+        array2(py, self.inner.p())
+    }
+
+    #[getter]
+    fn f<'py>(&self, py: Python<'py>) -> Bound<'py, numpy::PyArray2<f64>> {
+        array2(py, self.inner.f())
+    }
+
+    #[getter]
+    fn q<'py>(&self, py: Python<'py>) -> Bound<'py, numpy::PyArray2<f64>> {
+        array2(py, self.inner.q())
+    }
+
+    #[getter]
+    fn h<'py>(&self, py: Python<'py>) -> Bound<'py, numpy::PyArray2<f64>> {
+        array2(py, self.inner.h())
+    }
+
+    #[getter]
+    fn r<'py>(&self, py: Python<'py>) -> Bound<'py, numpy::PyArray2<f64>> {
+        array2(py, self.inner.r())
+    }
+
+    fn snapshot<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        state_dict(py, &self.inner)
+    }
+}
+
+#[pyfunction]
 fn smooth<'py>(
     py: Python<'py>,
     xs: PyReadonlyArray2<'py, f64>,
@@ -238,10 +396,14 @@ fn smooth<'py>(
 
 #[pymodule]
 fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    #[cfg(feature = "tracking")]
+    crate::python_tracking::register(m)?;
+    m.add_class::<PyStreamingFilter>()?;
     m.add_function(wrap_pyfunction!(run_batch, m)?)?;
     m.add_function(wrap_pyfunction!(predict_once, m)?)?;
     m.add_function(wrap_pyfunction!(update_once, m)?)?;
     m.add_function(wrap_pyfunction!(white_noise, m)?)?;
+    m.add_function(wrap_pyfunction!(continuous_white_noise, m)?)?;
     m.add_function(wrap_pyfunction!(smooth, m)?)?;
     Ok(())
 }

@@ -1,0 +1,146 @@
+{
+  "filterpy_rust_version": "0.1.0",
+  "data": {
+    "kind": "fully synthetic pressure trace",
+    "seed": 20261214,
+    "duration_s": 89.98674428116098,
+    "nominal_sample_interval_s": 0.1,
+    "sample_interval_range_s": [
+      0.08,
+      0.12
+    ],
+    "measurement_noise": "independent zero-mean Gaussian, plus one labeled +5 kPa spike",
+    "measurement_std_kpa": 0.2,
+    "scheduled_missing_interval_s": [
+      30.0,
+      34.0
+    ],
+    "additional_missing_probability": 0.02,
+    "true_step_time_s": 45.0,
+    "true_step_size_kpa": 1.5,
+    "pre_step_level_kpa": 50.8
+  },
+  "sample_count": 900,
+  "units": {
+    "pressure": "kPa",
+    "time": "s",
+    "covariance": "kPa^2"
+  },
+  "model": {
+    "state": [
+      "pressure_kpa"
+    ],
+    "F": [
+      [
+        1.0
+      ]
+    ],
+    "H": [
+      [
+        1.0
+      ]
+    ],
+    "Q_rule": "process_variance_rate_kpa2_per_s * elapsed_acquisition_seconds",
+    "R_rule": "measurement_std_kpa ** 2",
+    "initial_x_kpa": 0.0,
+    "initial_P_kpa2": 10000.0,
+    "settings": {
+      "process_variance_rate_kpa2_per_s": 0.02,
+      "measurement_std_kpa": 0.2,
+      "ema_time_constant_s": 0.5,
+      "max_mahalanobis_squared": 9.0
+    }
+  },
+  "accuracy": {
+    "raw": {
+      "observed_sample_count": 851,
+      "observed_rmse_kpa": 0.26214266468519154,
+      "clean_steady_sample_count": 318,
+      "clean_steady_rmse_kpa": 0.20106911948927902,
+      "clean_steady_bias_kpa": 0.004396755741461485,
+      "clean_steady_error_std_kpa": 0.20102104206063576
+    },
+    "ema": {
+      "observed_sample_count": 851,
+      "observed_rmse_kpa": 0.10150483564041143,
+      "clean_steady_sample_count": 318,
+      "clean_steady_rmse_kpa": 0.05913867449009808,
+      "clean_steady_bias_kpa": 0.006100233282044343,
+      "clean_steady_error_std_kpa": 0.0588232094869909,
+      "all_steps_rmse_kpa": 0.09926122540099466
+    },
+    "plain_kalman": {
+      "observed_sample_count": 851,
+      "observed_rmse_kpa": 0.1046019441716558,
+      "clean_steady_sample_count": 318,
+      "clean_steady_rmse_kpa": 0.062312578244048726,
+      "clean_steady_bias_kpa": 0.006202088160838904,
+      "clean_steady_error_std_kpa": 0.06200315725723874,
+      "all_steps_rmse_kpa": 0.10216545278261968
+    },
+    "gated_kalman": {
+      "observed_sample_count": 851,
+      "observed_rmse_kpa": 0.4154790305132862,
+      "clean_steady_sample_count": 318,
+      "clean_steady_rmse_kpa": 0.062312578554995786,
+      "clean_steady_bias_kpa": 0.006202087657616496,
+      "clean_steady_error_std_kpa": 0.062003157620074176,
+      "all_steps_rmse_kpa": 0.4074078361628296
+    }
+  },
+  "true_step_response": {
+    "raw": {
+      "first_90_percent_crossing_delay_s": 0.044020341558599796,
+      "first_two_seconds_mae_kpa": 0.14380742638367075
+    },
+    "ema": {
+      "first_90_percent_crossing_delay_s": 1.2390662038775275,
+      "first_two_seconds_mae_kpa": 0.3125888943628198
+    },
+    "plain_kalman": {
+      "first_90_percent_crossing_delay_s": 1.02486071636838,
+      "first_two_seconds_mae_kpa": 0.28255461608906207
+    },
+    "gated_kalman": {
+      "first_90_percent_crossing_delay_s": 6.871442436888103,
+      "first_two_seconds_mae_kpa": 1.5526050364085222
+    }
+  },
+  "diagnostics": {
+    "plain": {
+      "status_counts": {
+        "accepted": 851,
+        "missing": 49,
+        "rejected": 0
+      },
+      "max_consecutive_rejections": 0,
+      "max_accepted_observation_age_s": 4.051623481845134,
+      "empirical_fraction_within_1_96_std": 0.9733333333333334,
+      "spike_update_status": "accepted",
+      "rejected_observations_in_first_two_seconds_of_true_step": 0
+    },
+    "gated": {
+      "status_counts": {
+        "accepted": 790,
+        "missing": 49,
+        "rejected": 61
+      },
+      "max_consecutive_rejections": 59,
+      "max_accepted_observation_age_s": 6.0185340023505844,
+      "empirical_fraction_within_1_96_std": 0.9144444444444444,
+      "spike_update_status": "rejected",
+      "rejected_observations_in_first_two_seconds_of_true_step": 20
+    }
+  },
+  "interpretation": [
+    "The reference is used only for scoring; all estimators see the same raw observations.",
+    "Observed RMSE compares the same available samples, including the injected spike.",
+    "All-steps RMSE includes missing intervals; raw readings have no estimate there.",
+    "The clean-steady windows are [5,10), [36,43), and [70,end] seconds.",
+    "Step delay is the first 90% crossing, not settling time; noise can cause early crossings.",
+    "A rejected update is a model/gate decision, not a diagnosis of a sensor fault.",
+    "The ramp and true step deliberately violate the random-walk mean model; covariance coverage is empirical, not a calibration guarantee.",
+    "Observation ages use acquisition timestamps; they do not measure transport or processing latency.",
+    "This example is an estimation experiment, not a throughput benchmark or hardware validation."
+  ]
+}

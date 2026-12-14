@@ -1,6 +1,6 @@
 # Compatibility
 
-Version 0.1.0 implements the linear Kalman filtering subset below. Numerical comparisons use **FilterPy 1.4.5**. The Python import is `filterpy_rust`; it can be installed alongside `filterpy`.
+The mutable compatibility facade implements the linear Kalman filtering subset below. Numerical comparisons use **FilterPy 1.4.5**. The Python import is `filterpy_rust`; it can be installed alongside `filterpy`. The additive streaming and tracker APIs have separate contracts described below.
 
 ## Supported operations
 
@@ -14,7 +14,7 @@ Version 0.1.0 implements the linear Kalman filtering subset below. Numerical com
 | Batch filtering | Fixed `F/Q/H/R/B`, optional per-step controls, predict-first or update-first order |
 | Missing observations | `None` skips one complete measurement vector |
 | RTS smoothing | Fixed `F/Q`, no controls, `alpha=1` |
-| Process noise | `Q_discrete_white_noise` for dimensions 2, 3 and 4, repeated blocks and either state ordering |
+| Process noise | Discrete and continuous white-noise helpers for dimensions 2, 3 and 4, repeated blocks and either state ordering |
 
 All computations use dense `float64` matrices. The native Rust core uses `std` and heap-allocated `nalgebra::DMatrix`/`DVector` storage.
 
@@ -28,7 +28,25 @@ Measurements may be arrays of shape `(T, M)` or `(T, M, 1)`, a scalar sequence w
 
 The Python control term is applied when both `B` and `u`/`us` are supplied. The Rust API requires both control arguments or neither. A failed native calculation or batch does not commit partial state changes to the class instance.
 
-Python model attributes can be edited in place. Individual `predict` and `update` calls therefore construct and validate a native model for each call. Batch filtering validates the fixed model once and runs the sequence in Rust. The native Rust object retains its validated model.
+The compatibility facade's model attributes can be edited in place. Individual `predict` and `update` calls therefore construct and validate a native model for each call. Batch filtering validates the fixed model once and runs the sequence in Rust. The native Rust object retains its validated model and supports explicit transactional setters.
+
+## Additive streaming and tracking APIs
+
+`StreamingKalmanFilter` owns its state in Rust. Properties return writable
+independent snapshots; editing them does not modify the filter. Explicit model
+setters preserve dimensions and validate pairs before replacing them. It returns
+flat state vectors and requires both control arguments together. These semantics
+are deliberately separate from the mutable facade.
+
+`innovation(z)` is nonmutating. Gating is optional and compares squared
+Mahalanobis distance with an explicit threshold. Rejection preserves all fields;
+any earlier successful prediction remains committed. See [Streaming](STREAMING.md).
+
+`MultiObjectTracker` is a detector-independent tracker, not a FilterPy-compatible
+API. It associates timestamped boxes, manages local IDs, returns explicit
+tentative/predicted flags, and enforces configured capacities. It has no neural
+inference or appearance-based re-identification. Rust users enable the optional
+`tracking` feature; standard Python wheels include it. See [Tracking](MULTI_OBJECT_TRACKING.md).
 
 ## Numerical requirements
 
