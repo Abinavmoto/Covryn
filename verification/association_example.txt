@@ -1,0 +1,341 @@
+{
+  "fixture": "deterministic_association_cost_comparison",
+  "interpretation": {
+    "association": "Exact input-row assignments come from tracker.associations(); no output-IoU matching is used.",
+    "crossing": "The crossing scene marks both rows ambiguous when center separation is at most five coordinate units. Their assignment records are preserved but do not update scored ID histories.",
+    "identity": "Synthetic reference labels are evaluated only after tracking. An assignment reports an algorithmic decision, not verified physical identity.",
+    "limits": "These fixtures are not HOTA, IDF1, detector accuracy, real-camera validation or runtime measurements. They do not establish a universally better association policy.",
+    "tradeoff": "Likelihood penalizes diffuse predictions and can protect a fresh track from stale competition. It can also select that fresh track incorrectly when the older target really returns."
+  },
+  "scenes": {
+    "legitimate_stale_return_counterexample": {
+      "input_sha256": "c4c2de3ddda89cd425617f0cfacb7d35a13b6802b06447ece5e284231f711f03",
+      "policies": {
+        "gaussian_likelihood": {
+          "counts": {
+            "ambiguous_reference_rows": 0,
+            "assigned_detections": 11,
+            "frames": 10,
+            "input_detections": 11,
+            "peak_active_tracks": 2,
+            "peak_retained_tracks": 2,
+            "reactivations": 0,
+            "scored_reference_rows": 11,
+            "tracks_created": 2,
+            "tracks_expired": 0,
+            "unassigned_detections": 0
+          },
+          "scored_id_changes": 1,
+          "terminal": {
+            "active_track_ids": [
+              1,
+              2
+            ],
+            "last_assigned_id_by_reference": {
+              "fresh_target": 2,
+              "stale_target": 2
+            },
+            "lost_track_ids": [],
+            "observed_track_ids": [
+              2
+            ]
+          }
+        },
+        "mahalanobis": {
+          "counts": {
+            "ambiguous_reference_rows": 0,
+            "assigned_detections": 11,
+            "frames": 10,
+            "input_detections": 11,
+            "peak_active_tracks": 2,
+            "peak_retained_tracks": 2,
+            "reactivations": 0,
+            "scored_reference_rows": 11,
+            "tracks_created": 2,
+            "tracks_expired": 0,
+            "unassigned_detections": 0
+          },
+          "scored_id_changes": 0,
+          "terminal": {
+            "active_track_ids": [
+              1,
+              2
+            ],
+            "last_assigned_id_by_reference": {
+              "fresh_target": 2,
+              "stale_target": 1
+            },
+            "lost_track_ids": [],
+            "observed_track_ids": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "same_class_crossing": {
+      "input_sha256": "72f65f8a5e9008106cae6f1024c42e28d2db8f06f546c293337d2e2834b17962",
+      "policies": {
+        "gaussian_likelihood": {
+          "counts": {
+            "ambiguous_reference_rows": 10,
+            "assigned_detections": 42,
+            "frames": 21,
+            "input_detections": 42,
+            "peak_active_tracks": 2,
+            "peak_retained_tracks": 2,
+            "reactivations": 0,
+            "scored_reference_rows": 32,
+            "tracks_created": 2,
+            "tracks_expired": 0,
+            "unassigned_detections": 0
+          },
+          "scored_id_changes": 0,
+          "terminal": {
+            "active_track_ids": [
+              1,
+              2
+            ],
+            "last_assigned_id_by_reference": {
+              "leftward": 2,
+              "rightward": 1
+            },
+            "lost_track_ids": [],
+            "observed_track_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        "mahalanobis": {
+          "counts": {
+            "ambiguous_reference_rows": 10,
+            "assigned_detections": 42,
+            "frames": 21,
+            "input_detections": 42,
+            "peak_active_tracks": 2,
+            "peak_retained_tracks": 2,
+            "reactivations": 0,
+            "scored_reference_rows": 32,
+            "tracks_created": 2,
+            "tracks_expired": 0,
+            "unassigned_detections": 0
+          },
+          "scored_id_changes": 0,
+          "terminal": {
+            "active_track_ids": [
+              1,
+              2
+            ],
+            "last_assigned_id_by_reference": {
+              "leftward": 2,
+              "rightward": 1
+            },
+            "lost_track_ids": [],
+            "observed_track_ids": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "separated_variable_dt_and_gap": {
+      "input_sha256": "592c331549aaa3de7dfebf21880167659846720f7f8dcdd8feab680120359cd5",
+      "policies": {
+        "gaussian_likelihood": {
+          "counts": {
+            "ambiguous_reference_rows": 0,
+            "assigned_detections": 17,
+            "frames": 10,
+            "input_detections": 17,
+            "peak_active_tracks": 2,
+            "peak_retained_tracks": 2,
+            "reactivations": 0,
+            "scored_reference_rows": 17,
+            "tracks_created": 2,
+            "tracks_expired": 0,
+            "unassigned_detections": 0
+          },
+          "scored_id_changes": 0,
+          "terminal": {
+            "active_track_ids": [
+              1,
+              2
+            ],
+            "last_assigned_id_by_reference": {
+              "left_lane": 1,
+              "right_lane": 2
+            },
+            "lost_track_ids": [],
+            "observed_track_ids": [
+              1,
+              2
+            ]
+          }
+        },
+        "mahalanobis": {
+          "counts": {
+            "ambiguous_reference_rows": 0,
+            "assigned_detections": 17,
+            "frames": 10,
+            "input_detections": 17,
+            "peak_active_tracks": 2,
+            "peak_retained_tracks": 2,
+            "reactivations": 0,
+            "scored_reference_rows": 17,
+            "tracks_created": 2,
+            "tracks_expired": 0,
+            "unassigned_detections": 0
+          },
+          "scored_id_changes": 0,
+          "terminal": {
+            "active_track_ids": [
+              1,
+              2
+            ],
+            "last_assigned_id_by_reference": {
+              "left_lane": 1,
+              "right_lane": 2
+            },
+            "lost_track_ids": [],
+            "observed_track_ids": [
+              1,
+              2
+            ]
+          }
+        }
+      }
+    },
+    "stale_prediction_competition": {
+      "input_sha256": "ef7b41df095b53ec630a4eb67861628a73f78fd82eabce9440e77655240ba48d",
+      "policies": {
+        "gaussian_likelihood": {
+          "counts": {
+            "ambiguous_reference_rows": 0,
+            "assigned_detections": 11,
+            "frames": 10,
+            "input_detections": 11,
+            "peak_active_tracks": 2,
+            "peak_retained_tracks": 2,
+            "reactivations": 0,
+            "scored_reference_rows": 11,
+            "tracks_created": 2,
+            "tracks_expired": 0,
+            "unassigned_detections": 0
+          },
+          "scored_id_changes": 0,
+          "terminal": {
+            "active_track_ids": [
+              1,
+              2
+            ],
+            "last_assigned_id_by_reference": {
+              "fresh_target": 2,
+              "stale_target": 1
+            },
+            "lost_track_ids": [],
+            "observed_track_ids": [
+              2
+            ]
+          }
+        },
+        "mahalanobis": {
+          "counts": {
+            "ambiguous_reference_rows": 0,
+            "assigned_detections": 11,
+            "frames": 10,
+            "input_detections": 11,
+            "peak_active_tracks": 2,
+            "peak_retained_tracks": 2,
+            "reactivations": 0,
+            "scored_reference_rows": 11,
+            "tracks_created": 2,
+            "tracks_expired": 0,
+            "unassigned_detections": 0
+          },
+          "scored_id_changes": 1,
+          "terminal": {
+            "active_track_ids": [
+              1,
+              2
+            ],
+            "last_assigned_id_by_reference": {
+              "fresh_target": 1,
+              "stale_target": 1
+            },
+            "lost_track_ids": [],
+            "observed_track_ids": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "stale_prediction_competition_two_stage": {
+      "input_sha256": "ef7b41df095b53ec630a4eb67861628a73f78fd82eabce9440e77655240ba48d",
+      "policies": {
+        "gaussian_likelihood": {
+          "counts": {
+            "ambiguous_reference_rows": 0,
+            "assigned_detections": 11,
+            "frames": 10,
+            "input_detections": 11,
+            "peak_active_tracks": 2,
+            "peak_retained_tracks": 2,
+            "reactivations": 0,
+            "scored_reference_rows": 11,
+            "tracks_created": 2,
+            "tracks_expired": 0,
+            "unassigned_detections": 0
+          },
+          "scored_id_changes": 0,
+          "terminal": {
+            "active_track_ids": [
+              1,
+              2
+            ],
+            "last_assigned_id_by_reference": {
+              "fresh_target": 2,
+              "stale_target": 1
+            },
+            "lost_track_ids": [],
+            "observed_track_ids": [
+              2
+            ]
+          }
+        },
+        "mahalanobis": {
+          "counts": {
+            "ambiguous_reference_rows": 0,
+            "assigned_detections": 11,
+            "frames": 10,
+            "input_detections": 11,
+            "peak_active_tracks": 2,
+            "peak_retained_tracks": 2,
+            "reactivations": 0,
+            "scored_reference_rows": 11,
+            "tracks_created": 2,
+            "tracks_expired": 0,
+            "unassigned_detections": 0
+          },
+          "scored_id_changes": 1,
+          "terminal": {
+            "active_track_ids": [
+              1,
+              2
+            ],
+            "last_assigned_id_by_reference": {
+              "fresh_target": 1,
+              "stale_target": 1
+            },
+            "lost_track_ids": [],
+            "observed_track_ids": [
+              1
+            ]
+          }
+        }
+      }
+    }
+  }
+}

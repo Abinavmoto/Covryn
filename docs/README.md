@@ -20,6 +20,7 @@ Covryn provides native Rust and Python APIs for linear Kalman filtering, persist
 | [Datasets](DATASETS.md) | Time-series inputs, reference measurements and real-data evaluation |
 | [Verification](../verification/README.md) | Numerical tests, native checks and recorded CI runs |
 | [Roadmap](ROADMAP.md) | Evaluation gates, planned work and application boundaries |
+| [Tracking contributor tasks](CONTRIBUTOR_TRACKING_TASKS.md) | Connector contract, volunteer assignments, evaluation gates and first applications |
 
 ## Examples
 
@@ -27,6 +28,7 @@ Covryn provides native Rust and Python APIs for linear Kalman filtering, persist
 - [Native Rust tracking](../examples/tracking.rs)
 - [Multi-object detection replay](../examples/multi_object_tracking.py)
 - [Confidence matching and occlusion replay](../examples/two_stage_tracking.py)
+- [Uncertainty-aware association comparison](../examples/association_policy.py)
 - [Native multi-object tracking](../examples/multi_object_tracking.rs)
 - [Streaming detection measurements](../examples/detection_stream.py)
 - [Streaming industrial sensor measurements](../examples/iiot_sensor_stream.py)

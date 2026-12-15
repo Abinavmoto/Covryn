@@ -58,6 +58,21 @@ class AssociationDiagnostics:
 
 
 @dataclass(frozen=True)
+class DetectionAssociation:
+    """Exact input-row assignment from the last successful frame.
+
+    ``detection_index`` addresses the original, unfiltered input to ``update``.
+    ``stage`` is one of ``birth``, ``single_stage``, ``high_confidence``,
+    ``low_confidence`` or ``reactivation``. Suppressed detections and unobserved
+    predictions have no record. Track IDs are local to a stream/reset session.
+    """
+
+    detection_index: int
+    track_id: int
+    stage: str
+
+
+@dataclass(frozen=True)
 class TrackedObject:
     """Snapshot of one active track, including predicted and tentative tracks.
 
@@ -104,18 +119,26 @@ class MultiObjectTracker:
     retain confirmed lost tracks for bounded high-confidence reactivation.
     Active tracks get first choice of high-confidence detections. Retained
     lost tracks share the same capacity and are visible via ``lost_tracks()``.
+
+    ``association_metric="gaussian_likelihood"`` optionally ranks gated pairs
+    using NIS plus log(det(innovation covariance)), penalizing diffuse
+    predictions. The default ``"mahalanobis"`` keeps NIS-only ranking. Both
+    maximize valid match count first and use the same NIS gate and lifecycle.
+    Neither metric establishes physical identity in an ambiguous scene.
     """
 
     def __init__(self, *, max_tracks=256, max_detections=256, max_age_s=1.0,
                  min_hits=2, max_mahalanobis_squared=16.0,
                  acceleration_spectral_density=25.0, size_spectral_density=4.0,
                  measurement_variance=4.0, initial_velocity_variance=100.0,
-                 two_stage=None):
+                 two_stage=None, association_metric="mahalanobis"):
         if not hasattr(_core, "_MultiObjectTracker"):
             raise RuntimeError("This build lacks the Rust 'tracking' feature; standard Python wheels include it")
         validated_max_detections = _dim(max_detections, "max_detections")
         if two_stage is not None and not isinstance(two_stage, TwoStageConfig):
             raise TypeError("two_stage must be a TwoStageConfig or None")
+        if not isinstance(association_metric, str):
+            raise TypeError("association_metric must be a string")
         association = None if two_stage is None else (
             float(two_stage.low_confidence_threshold),
             float(two_stage.high_confidence_threshold),
@@ -133,6 +156,7 @@ class MultiObjectTracker:
             measurement_variance=float(measurement_variance),
             initial_velocity_variance=float(initial_velocity_variance),
             two_stage=association,
+            association_metric=association_metric,
         )
         self._max_detections = validated_max_detections
 
@@ -213,3 +237,13 @@ class MultiObjectTracker:
                      "expired_track_ids"):
             values[name] = tuple(values[name])
         return AssociationDiagnostics(**values)
+
+    def associations(self):
+        """Return immutable detection-to-track records, ordered by input row.
+
+        Use these records to attach detector attributes to track IDs; filtered
+        output boxes need not equal the original detection boxes. Queries do
+        not advance time. A failed update preserves the preceding snapshot;
+        a successful empty frame clears it. ``reset()`` clears it as well.
+        """
+        return tuple(DetectionAssociation(*row) for row in self._native.associations())

@@ -1,6 +1,7 @@
 //! Optional tracking bindings; detector and video dependencies stay external.
 use crate::tracking::{
-    BoundingBox, Detection, MultiObjectTracker, TrackedObject, TrackerConfig, TwoStageConfig,
+    AssociationMetric, AssociationStage, BoundingBox, Detection, MultiObjectTracker, TrackedObject,
+    TrackerConfig, TwoStageConfig,
 };
 use numpy::PyReadonlyArray2;
 use pyo3::exceptions::PyValueError;
@@ -54,7 +55,8 @@ impl PyMultiObjectTracker {
     #[pyo3(signature = (*, max_tracks=256, max_detections=256, max_age_s=1.0,
         min_hits=2, max_mahalanobis_squared=16.0,
         acceleration_spectral_density=25.0, size_spectral_density=4.0,
-        measurement_variance=4.0, initial_velocity_variance=100.0, two_stage=None))]
+        measurement_variance=4.0, initial_velocity_variance=100.0, two_stage=None,
+        association_metric="mahalanobis"))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         max_tracks: usize,
@@ -67,7 +69,17 @@ impl PyMultiObjectTracker {
         measurement_variance: f64,
         initial_velocity_variance: f64,
         two_stage: Option<(f64, f64, f64, f64, f64)>,
+        association_metric: &str,
     ) -> PyResult<Self> {
+        let metric = match association_metric {
+            "mahalanobis" => AssociationMetric::Mahalanobis,
+            "gaussian_likelihood" => AssociationMetric::GaussianLikelihood,
+            _ => {
+                return Err(PyValueError::new_err(
+                    "association_metric must be 'mahalanobis' or 'gaussian_likelihood'",
+                ))
+            }
+        };
         let config = TrackerConfig {
             max_tracks,
             max_detections,
@@ -80,9 +92,9 @@ impl PyMultiObjectTracker {
             initial_velocity_variance,
         };
         let inner = match two_stage {
-            None => MultiObjectTracker::new(config),
+            None => MultiObjectTracker::with_association_metric(config, metric),
             Some((low, high, new_track, max_lost_age_s, min_reactivation_iou)) => {
-                MultiObjectTracker::with_two_stage(
+                MultiObjectTracker::with_two_stage_and_association_metric(
                     config,
                     TwoStageConfig {
                         low_confidence_threshold: low,
@@ -91,6 +103,7 @@ impl PyMultiObjectTracker {
                         max_lost_age_s,
                         min_reactivation_iou,
                     },
+                    metric,
                 )
             }
         }
@@ -165,6 +178,23 @@ impl PyMultiObjectTracker {
             .lost_tracks()
             .map(|tracks| tracks.into_iter().map(track_row).collect())
             .map_err(|error| PyValueError::new_err(error.to_string()))
+    }
+
+    fn associations(&self) -> Vec<(usize, u64, &'static str)> {
+        self.inner
+            .associations()
+            .iter()
+            .map(|association| {
+                let stage = match association.stage {
+                    AssociationStage::SingleStage => "single_stage",
+                    AssociationStage::HighConfidence => "high_confidence",
+                    AssociationStage::LowConfidence => "low_confidence",
+                    AssociationStage::Reactivation => "reactivation",
+                    AssociationStage::Birth => "birth",
+                };
+                (association.detection_index, association.track_id, stage)
+            })
+            .collect()
     }
 
     fn diagnostics<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {

@@ -1,5 +1,36 @@
 # Verification
 
+## Association costs and exact input assignments
+
+The local Linux x86-64 CPython 3.12 release wheel passed on 15 December 2026.
+This build adds the optional Gaussian-likelihood metric and exact detection-row
+assignments. Existing constructors retain the Mahalanobis default.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Native core, default features disabled | 45 passed | [Core log](association_native_core.txt) |
+| Native core with tracking | 76 passed | [Tracking log](association_native_tracking.txt) |
+| Installed wheel against FilterPy 1.4.5 | 142 passed | [Python log](association_python_1_4_5.txt) |
+| Same installed wheel against FilterPy 2.0.0 | 142 passed | [Python log](association_python_2_0_0.txt) |
+| Formatting, Clippy and patch whitespace | Passed | [Manifest](association_checks.json), [Clippy](association_clippy.txt) |
+| Isolated installed-wheel imports and namespace identity | Passed | [Smoke log](association_wheel_smoke.txt) |
+| Default behavior against main `0f8248d` | 480 frame updates, byte-identical existing outputs | [Comparison](association_default_comparison.json), [fixture](association_default_fixture.py) |
+| Five synthetic association scenarios | Completed, including gain and loss cases | [Full results](../benchmarks/association_policy_results.json), [summary](association_example.txt) |
+
+The [manifest](association_checks.json) records the source, wheel and installed
+module hashes. New tests compare signed-cost assignment with exhaustive small
+cases, verify likelihood against the native Gaussian innovation calculation,
+exercise extreme covariance scales, preserve rollback and cover every mapping
+stage. Original input indices survive filtering and reordering; predictions and
+suppressed detections have no association record.
+
+The stale-competition fixture changes one scored ID transition to zero; the
+returning-stale-target counterexample changes zero to one. Crossing ambiguity
+is retained and marked unscored. These results are synthetic policy diagnostics,
+not HOTA/IDF1, real-video accuracy, or runtime measurements. Audit records add
+bounded storage and sorting; previous tracking timings do not characterize
+this implementation. Platform CI results belong to the exact PR commit.
+
 ## Covryn integration and boundary validation
 
 The final local Linux CPython 3.12 release wheel passed on 14 December 2026.
