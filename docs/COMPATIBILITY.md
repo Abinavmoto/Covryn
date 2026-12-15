@@ -1,6 +1,6 @@
 # Compatibility
 
-The mutable compatibility facade implements the linear Kalman filtering subset below. Numerical comparisons use **FilterPy 1.4.5**. The Python import is `filterpy_rust`; it can be installed alongside `filterpy`. The additive streaming and tracker APIs have separate contracts described below.
+The mutable compatibility facade implements the linear Kalman filtering subset below. The contract is based on **FilterPy 1.4.5**; CI runs the same supported-subset tests against **1.4.5 and 2.0.0** using an installed FliterRs wheel. This is not full compatibility with either package. Existing benchmark results retain their explicitly stated reference version. The Python import is `filterpy_rust`; it can be installed alongside `filterpy`. The additive streaming and tracker APIs have separate contracts described below.
 
 ## Supported operations
 

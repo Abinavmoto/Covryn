@@ -1,0 +1,22 @@
+{
+  "protocol_version": 1,
+  "dataset_version": 1,
+  "archive_sha256": "f25251d08c21ecdb6654e2df6c54053baaea2c8263de45bfd05c4852eca89592",
+  "channels": ["Pressure", "Temperature", "Volume Flow RateRMS"],
+  "normal_recording": "anomaly-free/anomaly-free.csv",
+  "normal_fit_stop": 5298,
+  "normal_validation_stop": 7064,
+  "normal_test_stop": 8830,
+  "normal_excluded_tail_reason": "Rows 8830:9401 repeat timestamp and all eight sensor measurements from other/14.csv rows 0:571.",
+  "q_over_r_per_second_candidates": [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0],
+  "warmup_seconds": 60.0,
+  "gate_nis_threshold": 9.0,
+  "stress_seed": 1729,
+  "stress_added_noise_std_r_multiple": 1.0,
+  "stress_spike_std_multiple": 8.0,
+  "stress_missing_probability": 0.02,
+  "stress_block_gap_seconds": 20.0,
+  "benchmark_recordings": ["other/11.csv", "valve1/0.csv", "valve2/0.csv"],
+  "benchmark_repetitions": 7,
+  "interpretation": "One-step prediction targets recorded observations, not clean physical state. Stress errors target the original recording under declared artificial corruptions. No fault-diagnosis or hard-real-time claim."
+}

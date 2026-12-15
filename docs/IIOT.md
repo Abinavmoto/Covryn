@@ -10,6 +10,11 @@ This is a useful pattern for slowly changing scalar measurements whose units,
 sampling times, and uncertainty are known. It does not infer a sensor's health
 or provide a process control policy.
 
+For an evaluated real dataset, see [SKAB industrial sensor replay](IIOT_SKAB.md).
+That study uses the same streaming API with observed database timestamps,
+separate calibration/evaluation recordings, and explicit limits on what can be
+claimed without a clean physical reference.
+
 ## Run the example
 
 From a checkout with `filterpy-rust` installed:

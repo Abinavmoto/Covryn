@@ -10,7 +10,8 @@ FliterRs provides native Rust and Python APIs for linear Kalman filtering, persi
 | [Multi-object tracking](MULTI_OBJECT_TRACKING.md) | Unordered detection boxes, association, track IDs, expiry and bounded capacity |
 | [Detection measurements](TRACKING.md) | Estimating one already-associated trajectory from timestamped coordinates |
 | [Industrial sensors](IIOT.md) | Raw readings, units, uncertainty, missing data and response delay |
-| [Compatibility](COMPATIBILITY.md) | FilterPy 1.4.5 behavior, numerical requirements and unsupported APIs |
+| [SKAB industrial evaluation](IIOT_SKAB.md) | Real recordings, causal calibration, leakage controls, forecast errors and measured runtime |
+| [Compatibility](COMPATIBILITY.md) | Supported FilterPy subset, 1.4.5/2.0.0 reference checks and numerical requirements |
 | [Benchmarks](../BENCHMARKS.md) | Measured timings, methodology, environment and reproduction commands |
 | [Datasets](DATASETS.md) | Time-series inputs, reference measurements and real-data evaluation |
 | [Verification](../verification/README.md) | Numerical tests, native checks and recorded CI runs |

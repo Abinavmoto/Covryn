@@ -4,6 +4,13 @@
 
 ### Added
 
+- Reproducible SKAB industrial sensor evaluation with a pinned external Kaggle
+  dataset, causal parameter selection, overlap/annotation-conflict controls,
+  optional JSONL audit records and controlled-corruption comparisons.
+- Equivalent-equation scalar replay timings with recorded process-model reuse,
+  plus offline parser and causal replay tests.
+- Installed-wheel supported-subset checks against FilterPy 2.0.0 alongside the
+  unchanged FilterPy 1.4.5 reference environment.
 - Persistent Python `StreamingKalmanFilter` with owned native state and copied
   outputs, leaving the mutable compatibility facade intact.
 - Atomic process/measurement model setters, explicit state reset and

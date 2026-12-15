@@ -12,7 +12,7 @@ The library accepts NumPy arrays and measurement sequences. Its optional tracker
 | One already-associated position stream | `StreamingKalmanFilter` | [Timestamped CSV motion estimation](TRACKING.md) |
 | One timestamped sensor channel | `StreamingKalmanFilter` | [Pressure estimation and response delay](IIOT.md) |
 
-The examples use deterministic synthetic observations and need no downloaded dataset or model. Real recordings are required before claiming application accuracy or real-scene identity performance. Keep evaluation references separate from tracker and filter inputs.
+The introductory examples use deterministic synthetic observations and need no downloaded dataset or model. The separate [SKAB evaluation](IIOT_SKAB.md) downloads a pinned real sensor archive and retains its external license. Real-scene tracking quality remains a separate evaluation requirement. Keep evaluation references separate from tracker and filter inputs.
 
 ## Input schema
 
@@ -78,6 +78,13 @@ For 2D centers, a useful initial model has state `[x, vx, y, vy]`, measurement `
 A small trajectory is sufficient to check integration. An aggregate **10,000–100,000 observations across multiple tracks** is a practical initial performance workload, not a universal statistical minimum. Retain representative missing observations, motion changes, and short trajectories instead of manufacturing one long uninterrupted track. Record the archive hash, selected recordings, preprocessing settings, retained counts, and model parameters with the results.
 
 ## Industrial sensor recordings
+
+The implemented [SKAB replay](IIOT_SKAB.md) provides a small Kaggle-based starting
+point: an archive-hash-verified loader, separate normal calibration/validation and
+evaluation segments, recorded timestamp gaps, per-observation audit output and
+raw timing samples. It explicitly handles overlapping recordings and conflicting
+annotations. Its prediction targets are recorded values; its separate stress
+experiment adds declared artificial corruption to a real recording.
 
 Temperature, pressure, flow, or encoder logs can use the same schema with a scalar value or a small measurement vector. Record timestamps, units, device/run identifiers, validity flags, and operating transitions. A synchronized independent reference is needed to quantify physical estimation error; without one, report numerical agreement and runtime without claiming improved physical accuracy. Compare a level or level-and-drift model only where that approximation suits the process.
 

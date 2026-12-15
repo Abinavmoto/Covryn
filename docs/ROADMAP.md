@@ -4,13 +4,15 @@ FliterRs focuses on reusable estimation and detection-to-track components. The l
 
 ## Current development milestone
 
-The streaming and tracking branch adds persistent native filter state, explicit model setters, continuous process-noise covariance, innovation queries, optional gated corrections and bounded multi-object tracking. Its examples demonstrate unordered detections, missing observations, expiry, sensor uncertainty and response delay. These capabilities remain alpha until their release and evaluation gates are met.
+The library provides persistent native filter state, explicit model setters, continuous process-noise covariance, innovation queries, optional gated corrections and bounded multi-object tracking. Its examples demonstrate unordered detections, missing observations, expiry, sensor uncertainty and response delay. These capabilities remain alpha until their release and evaluation gates are met.
+
+The [SKAB IIoT evaluation](IIOT_SKAB.md) now provides a reproducible real-data baseline with a frozen calibration/evaluation split, overlap and annotation-conflict handling, causal prediction metrics, separately labeled corruption tests and measured replay costs. It shows comparable behavior to a tuned EMA and substantial failures from fixed gating during some process changes. It is an initial testbed study, not a general industrial accuracy qualification.
 
 ## Evaluation gates
 
 | Gate | Required evidence |
 | --- | --- |
-| Numerical and API behavior | Independent analytic checks, FilterPy 1.4.5 comparisons, invalid-input rollback and installed-wheel tests |
+| Numerical and API behavior | Independent analytic checks, supported-subset comparisons with FilterPy 1.4.5 and 2.0.0, invalid-input rollback and installed-wheel tests |
 | Tracking quality | Held-out detection recordings, declared calibration split, identity and coverage metrics, difficult crossings and occlusions |
 | Sensor usefulness | Raw/EMA/Kalman comparisons against an independent reference, noise and response-delay metrics, explicit units and missing-data behavior |
 | Performance | Complete component timing, output parity, raw samples, source/build versions and comparison with an optimized native baseline |
@@ -21,10 +23,10 @@ Synthetic demonstrations verify controlled behavior. They do not replace held-ou
 
 ## Next work
 
-1. Add an external evaluation harness for standard detection formats and TrackEval-compatible output. Keep annotations out of association and parameter tuning on held-out data.
-2. Publish ARM and x86-64 measurements using the same replay inputs and complete output contract. Include dense scenes and long runs when evaluating capacity and latency tails.
-3. Measure the persistent API's remaining conversion/allocation costs and the tracker's dense assignment workspace before introducing additional concurrency or dependencies.
-4. Add examples for real sensor logs with acquisition timestamps, raw values, validity and an independent reference. Evaluate rejection recovery and real process transitions explicitly.
+1. Repeat the frozen sensor replay on intended hardware and independent industrial recordings. Use the observed gating failures to design explicit staleness/recovery policies in application adapters, then evaluate them on a new holdout. Seek independent sensor references before claiming improved physical accuracy.
+2. Add an external evaluation harness for standard detection formats and TrackEval-compatible output. Keep annotations out of association and parameter tuning on held-out data.
+3. Publish ARM and x86-64 measurements using the same replay inputs and complete output contract. Include dense scenes and long runs when evaluating capacity and latency tails.
+4. Measure the persistent API's remaining conversion/allocation costs and the tracker's dense assignment workspace before introducing additional concurrency or dependencies.
 5. Produce a versioned community release after the documented behavior, installation and reproducibility checks pass.
 
 Additional filter families, appearance models, automatic covariance adaptation and embedded static-matrix support require separate designs and evidence. No schedule or performance guarantee is attached to these proposals.
