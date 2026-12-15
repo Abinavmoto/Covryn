@@ -7,7 +7,7 @@ from pathlib import Path
 import json
 import numpy as np
 
-from filterpy_rust import Q_discrete_white_noise, batch_filter, rts_smoother
+from covryn import Q_discrete_white_noise, batch_filter, rts_smoother
 
 
 def main():

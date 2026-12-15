@@ -5,7 +5,10 @@
 //! in this distribution. This is a deliberately bounded implementation, not a
 //! port of every FilterPy filter or every optional argument.
 
-use nalgebra::{linalg::Cholesky, DMatrix, DVector, Dyn, SymmetricEigen};
+use nalgebra::{
+    linalg::Cholesky, Const, DMatrix, DVector, Dim, Dyn, Matrix, SMatrix, SVector, Storage,
+    StorageMut, SymmetricEigen, U1,
+};
 use std::error::Error;
 use std::fmt;
 
@@ -114,6 +117,35 @@ struct PreparedInnovation {
     innovation: Innovation,
     cross_covariance: DMatrix<f64>,
     factor: Cholesky<f64, Dyn>,
+}
+
+// These stack-backed temporaries cover the dimensions used by the streaming
+// and tracking APIs. Public state remains owned dynamic matrices, so model
+// setters, references and copied snapshots keep their existing contracts.
+struct SmallInnovation<const N: usize, const M: usize> {
+    residual: SVector<f64, M>,
+    covariance: SMatrix<f64, M, M>,
+    cross_covariance: SMatrix<f64, N, M>,
+    factor: Cholesky<f64, Const<M>>,
+    mahalanobis_squared: f64,
+    log_likelihood: f64,
+}
+
+impl<const N: usize, const M: usize> SmallInnovation<N, M> {
+    fn into_innovation(self) -> Innovation {
+        Innovation {
+            residual: DVector::from_column_slice(self.residual.as_slice()),
+            covariance: DMatrix::from_column_slice(M, M, self.covariance.as_slice()),
+            mahalanobis_squared: self.mahalanobis_squared,
+            log_likelihood: self.log_likelihood,
+        }
+    }
+}
+
+struct CorrectionResult {
+    status: UpdateStatus,
+    mahalanobis_squared: Option<f64>,
+    innovation: Option<Innovation>,
 }
 
 /// A linear filter with fixed, nonzero state and measurement dimensions.
@@ -234,10 +266,10 @@ impl KalmanFilter {
         ensure_finite_vector("x", &x)?;
         let p = canonical_covariance("P", p, self.dim_x())?;
 
-        self.x_prior = x.clone();
-        self.p_prior = p.clone();
-        self.x_post = x.clone();
-        self.p_post = p.clone();
+        self.x_prior.copy_from(&x);
+        self.p_prior.copy_from(&p);
+        self.x_post.copy_from(&x);
+        self.p_post.copy_from(&p);
         self.x = x;
         self.p = p;
         self.y.fill(0.0);
@@ -261,6 +293,24 @@ impl KalmanFilter {
         let alpha_squared = validate_alpha(alpha)?;
         validate_control(self.dim_x(), control, control_model)?;
 
+        match self.dim_x() {
+            1 => self.predict_small::<1>(control, control_model, alpha_squared),
+            2 => self.predict_small::<2>(control, control_model, alpha_squared),
+            4 => self.predict_small::<4>(control, control_model, alpha_squared),
+            6 => self.predict_small::<6>(control, control_model, alpha_squared),
+            _ => self.predict_dynamic(control, control_model, alpha_squared),
+        }
+    }
+
+    // Keep the general-dimension implementation separate from the unrolled
+    // small-matrix dispatch, so it does not share their large inlined body.
+    #[inline(never)]
+    fn predict_dynamic(
+        &mut self,
+        control: Option<&DVector<f64>>,
+        control_model: Option<&DMatrix<f64>>,
+        alpha_squared: f64,
+    ) -> Result<(), FilterError> {
         let mut x = &self.f * &self.x;
         if let (Some(u), Some(b)) = (control, control_model) {
             x += b * u;
@@ -270,10 +320,39 @@ impl KalmanFilter {
         ensure_finite_vector("predicted state", &x)?;
         runtime_covariance("predicted covariance", &p)?;
 
-        self.x_prior = x.clone();
-        self.p_prior = p.clone();
+        self.x_prior.copy_from(&x);
+        self.p_prior.copy_from(&p);
         self.x = x;
         self.p = p;
+        Ok(())
+    }
+
+    fn predict_small<const N: usize>(
+        &mut self,
+        control: Option<&DVector<f64>>,
+        control_model: Option<&DMatrix<f64>>,
+        alpha_squared: f64,
+    ) -> Result<(), FilterError> {
+        let f = SMatrix::<f64, N, N>::from_column_slice(self.f.as_slice());
+        let p = SMatrix::<f64, N, N>::from_column_slice(self.p.as_slice());
+        let q = SMatrix::<f64, N, N>::from_column_slice(self.q.as_slice());
+        let mut x = f * SVector::<f64, N>::from_column_slice(self.x.as_slice());
+        if let (Some(u), Some(b)) = (control, control_model) {
+            // Arbitrarily sized controls retain the existing dynamic product.
+            let delta = b * u;
+            x += SVector::<f64, N>::from_column_slice(delta.as_slice());
+        }
+        let mut predicted_p = (f * p * f.transpose()) * alpha_squared + q;
+        symmetrize(&mut predicted_p);
+        ensure_finite_vector("predicted state", &x)?;
+        runtime_covariance("predicted covariance", &predicted_p)?;
+
+        // Only commit after all fallible work. Existing buffers never alias
+        // the stack temporaries or a caller's input.
+        self.x_prior.copy_from(&x);
+        self.p_prior.copy_from(&predicted_p);
+        self.x.copy_from(&x);
+        self.p.copy_from(&predicted_p);
         Ok(())
     }
 
@@ -283,16 +362,7 @@ impl KalmanFilter {
     /// A missing observation resets y and makes likelihood/Mahalanobis `None`.
     /// As in FilterPy, S and K retain their last measured values in that case.
     pub fn update(&mut self, z: Option<&DVector<f64>>) -> Result<(), FilterError> {
-        match z {
-            Some(z) => {
-                let prepared = self.prepare_innovation(z)?;
-                self.apply_prepared_update(prepared)
-            }
-            None => {
-                self.record_missing_observation();
-                Ok(())
-            }
-        }
+        self.correct(z, None, false).map(|_| ())
     }
 
     /// Assess an observation without changing state or stored diagnostics.
@@ -300,7 +370,34 @@ impl KalmanFilter {
     /// This uses the current x/P and H/R. Call after prediction when assessing
     /// an observation for the next time step. S must be positive definite.
     pub fn innovation(&self, z: &DVector<f64>) -> Result<Innovation, FilterError> {
-        Ok(self.prepare_innovation(z)?.innovation)
+        match (self.dim_x(), self.dim_z()) {
+            (1, 1) => Ok(self.prepare_small_innovation::<1, 1>(z)?.into_innovation()),
+            (2, 1) => Ok(self.prepare_small_innovation::<2, 1>(z)?.into_innovation()),
+            (4, 2) => Ok(self.prepare_small_innovation::<4, 2>(z)?.into_innovation()),
+            (6, 3) => Ok(self.prepare_small_innovation::<6, 3>(z)?.into_innovation()),
+            (6, 4) => Ok(self.prepare_small_innovation::<6, 4>(z)?.into_innovation()),
+            _ => Ok(self.prepare_innovation(z)?.innovation),
+        }
+    }
+
+    /// Return candidate (NIS, log-likelihood) without allocating owned residual
+    /// and covariance outputs on the specialized small-dimensional paths.
+    /// This has the same validation and nonmutation contract as `innovation`.
+    pub fn innovation_summary(&self, z: &DVector<f64>) -> Result<(f64, f64), FilterError> {
+        fn summary<const N: usize, const M: usize>(value: SmallInnovation<N, M>) -> (f64, f64) {
+            (value.mahalanobis_squared, value.log_likelihood)
+        }
+        Ok(match (self.dim_x(), self.dim_z()) {
+            (1, 1) => summary(self.prepare_small_innovation::<1, 1>(z)?),
+            (2, 1) => summary(self.prepare_small_innovation::<2, 1>(z)?),
+            (4, 2) => summary(self.prepare_small_innovation::<4, 2>(z)?),
+            (6, 3) => summary(self.prepare_small_innovation::<6, 3>(z)?),
+            (6, 4) => summary(self.prepare_small_innovation::<6, 4>(z)?),
+            _ => {
+                let value = self.prepare_innovation(z)?.innovation;
+                (value.mahalanobis_squared, value.log_likelihood)
+            }
+        })
     }
 
     /// Correct only when the normalized innovation squared passes an optional
@@ -315,6 +412,31 @@ impl KalmanFilter {
         z: Option<&DVector<f64>>,
         max_mahalanobis_squared: Option<f64>,
     ) -> Result<UpdateOutcome, FilterError> {
+        let result = self.correct(z, max_mahalanobis_squared, true)?;
+        Ok(UpdateOutcome {
+            status: result.status,
+            innovation: result.innovation,
+        })
+    }
+
+    /// Correct with the same gate, diagnostics and atomicity as `update_gated`,
+    /// returning only (status, NIS). Missing observations have no NIS. The full
+    /// accepted-update diagnostics remain available through the usual getters.
+    pub fn update_gated_summary(
+        &mut self,
+        z: Option<&DVector<f64>>,
+        max_mahalanobis_squared: Option<f64>,
+    ) -> Result<(UpdateStatus, Option<f64>), FilterError> {
+        let result = self.correct(z, max_mahalanobis_squared, false)?;
+        Ok((result.status, result.mahalanobis_squared))
+    }
+
+    fn correct(
+        &mut self,
+        z: Option<&DVector<f64>>,
+        max_mahalanobis_squared: Option<f64>,
+        return_innovation: bool,
+    ) -> Result<CorrectionResult, FilterError> {
         if let Some(limit) = max_mahalanobis_squared {
             if !limit.is_finite() || limit < 0.0 {
                 return Err(FilterError::InvalidParameter(
@@ -324,31 +446,49 @@ impl KalmanFilter {
         }
         let Some(z) = z else {
             self.record_missing_observation();
-            return Ok(UpdateOutcome {
+            return Ok(CorrectionResult {
                 status: UpdateStatus::Missing,
+                mahalanobis_squared: None,
                 innovation: None,
             });
         };
-        let prepared = self.prepare_innovation(z)?;
-        if max_mahalanobis_squared
-            .is_some_and(|limit| prepared.innovation.mahalanobis_squared > limit)
-        {
-            return Ok(UpdateOutcome {
-                status: UpdateStatus::Rejected,
-                innovation: Some(prepared.innovation),
-            });
+        match (self.dim_x(), self.dim_z()) {
+            (1, 1) => self.correct_small::<1, 1>(z, max_mahalanobis_squared, return_innovation),
+            (2, 1) => self.correct_small::<2, 1>(z, max_mahalanobis_squared, return_innovation),
+            (4, 2) => self.correct_small::<4, 2>(z, max_mahalanobis_squared, return_innovation),
+            (6, 3) => self.correct_small::<6, 3>(z, max_mahalanobis_squared, return_innovation),
+            (6, 4) => self.correct_small::<6, 4>(z, max_mahalanobis_squared, return_innovation),
+            _ => self.correct_dynamic(z, max_mahalanobis_squared, return_innovation),
         }
-        let innovation = prepared.innovation.clone();
-        self.apply_prepared_update(prepared)?;
-        Ok(UpdateOutcome {
-            status: UpdateStatus::Accepted,
-            innovation: Some(innovation),
+    }
+
+    #[inline(never)]
+    fn correct_dynamic(
+        &mut self,
+        z: &DVector<f64>,
+        max_mahalanobis_squared: Option<f64>,
+        return_innovation: bool,
+    ) -> Result<CorrectionResult, FilterError> {
+        let prepared = self.prepare_innovation(z)?;
+        let nis = prepared.innovation.mahalanobis_squared;
+        let rejected = max_mahalanobis_squared.is_some_and(|limit| nis > limit);
+        if !rejected {
+            self.apply_prepared_update(&prepared)?;
+        }
+        Ok(CorrectionResult {
+            status: if rejected {
+                UpdateStatus::Rejected
+            } else {
+                UpdateStatus::Accepted
+            },
+            mahalanobis_squared: Some(nis),
+            innovation: return_innovation.then_some(prepared.innovation),
         })
     }
 
     fn record_missing_observation(&mut self) {
-        self.x_post = self.x.clone();
-        self.p_post = self.p.clone();
+        self.x_post.copy_from(&self.x);
+        self.p_post.copy_from(&self.p);
         self.y.fill(0.0);
         self.log_likelihood = None;
         self.mahalanobis = None;
@@ -371,7 +511,9 @@ impl KalmanFilter {
 
         // Whitening produces a nonnegative quadratic form without forming S^-1
         // or relying on a cancellation-prone y^T S^-1 y dot product.
-        let l = factor.l();
+        // Triangular solving and diagonal access never read the dirty upper
+        // triangle. Borrow the factor instead of allocating a zeroed copy.
+        let l = factor.l_dirty();
         let whitened = l
             .solve_lower_triangular(&y)
             .ok_or(FilterError::SingularInnovation)?;
@@ -396,13 +538,15 @@ impl KalmanFilter {
         })
     }
 
-    fn apply_prepared_update(&mut self, prepared: PreparedInnovation) -> Result<(), FilterError> {
+    fn apply_prepared_update(&mut self, prepared: &PreparedInnovation) -> Result<(), FilterError> {
         let PreparedInnovation {
             innovation,
             cross_covariance,
             factor,
         } = prepared;
-        let k = factor.solve(&cross_covariance.transpose()).transpose();
+        let mut gain_transpose = cross_covariance.transpose();
+        factor.solve_mut(&mut gain_transpose);
+        let k = gain_transpose.transpose();
         let x = &self.x + &k * &innovation.residual;
         let i_kh = DMatrix::identity(self.dim_x(), self.dim_x()) - &k * &self.h;
         let mut p = (&i_kh * &self.p) * i_kh.transpose() + (&k * &self.r) * k.transpose();
@@ -411,16 +555,100 @@ impl KalmanFilter {
         ensure_finite_vector("posterior state", &x)?;
         runtime_covariance("posterior covariance", &p)?;
 
-        self.x_post = x.clone();
-        self.p_post = p.clone();
+        self.x_post.copy_from(&x);
+        self.p_post.copy_from(&p);
         self.x = x;
         self.p = p;
-        self.y = innovation.residual;
-        self.s = innovation.covariance;
-        self.k = k;
+        self.y.copy_from(&innovation.residual);
+        self.s.copy_from(&innovation.covariance);
+        self.k.copy_from(&k);
         self.log_likelihood = Some(innovation.log_likelihood);
         self.mahalanobis = Some(innovation.mahalanobis_squared.sqrt());
         Ok(())
+    }
+
+    fn prepare_small_innovation<const N: usize, const M: usize>(
+        &self,
+        z: &DVector<f64>,
+    ) -> Result<SmallInnovation<N, M>, FilterError> {
+        vector_shape("z", z, self.dim_z())?;
+        ensure_finite_vector("z", z)?;
+        let h = SMatrix::<f64, M, N>::from_column_slice(self.h.as_slice());
+        let p = SMatrix::<f64, N, N>::from_column_slice(self.p.as_slice());
+        let r = SMatrix::<f64, M, M>::from_column_slice(self.r.as_slice());
+        let y = SVector::<f64, M>::from_column_slice(z.as_slice())
+            - h * SVector::<f64, N>::from_column_slice(self.x.as_slice());
+        let pht = p * h.transpose();
+        let mut s = h * pht + r;
+        symmetrize(&mut s);
+        ensure_finite_vector("innovation", &y)?;
+        ensure_finite_matrix("innovation covariance", &s)?;
+        let factor = s.cholesky().ok_or(FilterError::SingularInnovation)?;
+        let l = factor.l_dirty();
+        let whitened = l
+            .solve_lower_triangular(&y)
+            .ok_or(FilterError::SingularInnovation)?;
+        let squared_distance = whitened.norm_squared();
+        let log_determinant = 2.0 * l.diagonal().iter().map(|value| value.ln()).sum::<f64>();
+        let log_likelihood = -0.5
+            * (M as f64 * (2.0 * std::f64::consts::PI).ln() + log_determinant + squared_distance);
+        if !squared_distance.is_finite() || !log_likelihood.is_finite() {
+            return Err(FilterError::Numerical("innovation diagnostics overflowed"));
+        }
+        Ok(SmallInnovation {
+            residual: y,
+            covariance: s,
+            cross_covariance: pht,
+            factor,
+            mahalanobis_squared: squared_distance,
+            log_likelihood,
+        })
+    }
+
+    fn correct_small<const N: usize, const M: usize>(
+        &mut self,
+        z: &DVector<f64>,
+        max_mahalanobis_squared: Option<f64>,
+        return_innovation: bool,
+    ) -> Result<CorrectionResult, FilterError> {
+        let prepared = self.prepare_small_innovation::<N, M>(z)?;
+        let nis = prepared.mahalanobis_squared;
+        let rejected = max_mahalanobis_squared.is_some_and(|limit| nis > limit);
+        if !rejected {
+            let h = SMatrix::<f64, M, N>::from_column_slice(self.h.as_slice());
+            let r = SMatrix::<f64, M, M>::from_column_slice(self.r.as_slice());
+            let p = SMatrix::<f64, N, N>::from_column_slice(self.p.as_slice());
+            let k = prepared
+                .factor
+                .solve(&prepared.cross_covariance.transpose())
+                .transpose();
+            let x = SVector::<f64, N>::from_column_slice(self.x.as_slice()) + k * prepared.residual;
+            let i_kh = SMatrix::<f64, N, N>::identity() - k * h;
+            let mut posterior_p = i_kh * p * i_kh.transpose() + k * r * k.transpose();
+            symmetrize(&mut posterior_p);
+            ensure_finite_matrix("Kalman gain", &k)?;
+            ensure_finite_vector("posterior state", &x)?;
+            runtime_covariance("posterior covariance", &posterior_p)?;
+
+            self.x_post.copy_from(&x);
+            self.p_post.copy_from(&posterior_p);
+            self.x.copy_from(&x);
+            self.p.copy_from(&posterior_p);
+            self.y.copy_from(&prepared.residual);
+            self.s.copy_from(&prepared.covariance);
+            self.k.copy_from(&k);
+            self.log_likelihood = Some(prepared.log_likelihood);
+            self.mahalanobis = Some(nis.sqrt());
+        }
+        Ok(CorrectionResult {
+            status: if rejected {
+                UpdateStatus::Rejected
+            } else {
+                UpdateStatus::Accepted
+            },
+            mahalanobis_squared: Some(nis),
+            innovation: return_innovation.then(|| prepared.into_innovation()),
+        })
     }
 
     /// Run a complete sequence within Rust. Errors include the zero-based step
@@ -687,16 +915,19 @@ fn matrix_shape(
     Ok(())
 }
 
-fn ensure_finite_vector(name: &'static str, x: &DVector<f64>) -> Result<(), FilterError> {
+fn ensure_finite_vector<R: Dim, S: Storage<f64, R, U1>>(
+    name: &'static str,
+    x: &Matrix<f64, R, U1, S>,
+) -> Result<(), FilterError> {
     if x.iter().any(|value| !value.is_finite()) {
         return Err(FilterError::NonFinite(name));
     }
     Ok(())
 }
 
-pub(crate) fn ensure_finite_matrix(
+pub(crate) fn ensure_finite_matrix<R: Dim, C: Dim, S: Storage<f64, R, C>>(
     name: &'static str,
-    a: &DMatrix<f64>,
+    a: &Matrix<f64, R, C, S>,
 ) -> Result<(), FilterError> {
     if a.iter().any(|value| !value.is_finite()) {
         return Err(FilterError::NonFinite(name));
@@ -704,12 +935,12 @@ pub(crate) fn ensure_finite_matrix(
     Ok(())
 }
 
-fn max_abs(a: &DMatrix<f64>) -> f64 {
+fn max_abs<R: Dim, C: Dim, S: Storage<f64, R, C>>(a: &Matrix<f64, R, C, S>) -> f64 {
     a.iter()
         .fold(0.0_f64, |current, value| current.max(value.abs()))
 }
 
-fn symmetrize(a: &mut DMatrix<f64>) {
+fn symmetrize<D: Dim, S: StorageMut<f64, D, D>>(a: &mut Matrix<f64, D, D, S>) {
     for row in 0..a.nrows() {
         for col in 0..row {
             if a[(row, col)] != a[(col, row)] {
@@ -721,7 +952,10 @@ fn symmetrize(a: &mut DMatrix<f64>) {
     }
 }
 
-fn runtime_covariance(name: &'static str, a: &DMatrix<f64>) -> Result<(), FilterError> {
+fn runtime_covariance<D: Dim, S: Storage<f64, D, D>>(
+    name: &'static str,
+    a: &Matrix<f64, D, D, S>,
+) -> Result<(), FilterError> {
     ensure_finite_matrix(name, a)?;
     let tolerance = (128.0 * f64::EPSILON * a.nrows() as f64) * max_abs(a);
     if (0..a.nrows()).any(|index| a[(index, index)] < -tolerance) {
@@ -823,6 +1057,277 @@ mod tests {
         assert_eq!(actual.k, expected.k);
         assert_eq!(actual.log_likelihood, expected.log_likelihood);
         assert_eq!(actual.mahalanobis, expected.mahalanobis);
+    }
+
+    const SMALL_DIMENSIONS: [(usize, usize); 5] = [(1, 1), (2, 1), (4, 2), (6, 3), (6, 4)];
+
+    fn dense_filter(n: usize, m: usize) -> KalmanFilter {
+        let mut f = DMatrix::identity(n, n);
+        for index in 1..n {
+            f[(index - 1, index)] = 0.04;
+        }
+        let h = DMatrix::from_fn(m, n, |row, col| {
+            if row == col {
+                1.0
+            } else {
+                0.03 * (row + col + 1) as f64
+            }
+        });
+        KalmanFilter::new(
+            DVector::from_fn(n, |index, _| index as f64 * 0.1),
+            DMatrix::identity(n, n) * 2.0 + DMatrix::from_element(n, n, 0.15),
+            f,
+            DMatrix::identity(n, n) * 0.02,
+            h,
+            DMatrix::identity(m, m) * 0.3 + DMatrix::from_element(m, m, 0.04),
+        )
+        .unwrap()
+    }
+
+    fn assert_close(actual: &[f64], expected: &[f64]) {
+        assert_eq!(actual.len(), expected.len());
+        for (index, (&a, &b)) in actual.iter().zip(expected).enumerate() {
+            let tolerance = 2e-11 * (1.0 + a.abs().max(b.abs()));
+            assert!(
+                (a - b).abs() <= tolerance,
+                "entry {index}: actual {a:e}, expected {b:e}, tolerance {tolerance:e}"
+            );
+        }
+    }
+
+    fn assert_filter_close(actual: &KalmanFilter, expected: &KalmanFilter) {
+        for (a, b) in [
+            (actual.x.as_slice(), expected.x.as_slice()),
+            (actual.p.as_slice(), expected.p.as_slice()),
+            (actual.x_prior.as_slice(), expected.x_prior.as_slice()),
+            (actual.p_prior.as_slice(), expected.p_prior.as_slice()),
+            (actual.x_post.as_slice(), expected.x_post.as_slice()),
+            (actual.p_post.as_slice(), expected.p_post.as_slice()),
+            (actual.y.as_slice(), expected.y.as_slice()),
+            (actual.s.as_slice(), expected.s.as_slice()),
+            (actual.k.as_slice(), expected.k.as_slice()),
+        ] {
+            assert_close(a, b);
+        }
+        for (a, b) in [
+            (actual.log_likelihood, expected.log_likelihood),
+            (actual.mahalanobis, expected.mahalanobis),
+        ] {
+            match (a, b) {
+                (Some(a), Some(b)) => assert_close(&[a], &[b]),
+                (None, None) => (),
+                _ => panic!("diagnostic presence differs"),
+            }
+        }
+        assert_eq!(actual.f, expected.f);
+        assert_eq!(actual.q, expected.q);
+        assert_eq!(actual.h, expected.h);
+        assert_eq!(actual.r, expected.r);
+    }
+
+    #[test]
+    fn small_paths_match_dynamic_with_controls_model_changes_missing_and_rejected_inputs() {
+        for (n, m) in SMALL_DIMENSIONS {
+            let mut actual = dense_filter(n, m);
+            let mut expected = actual.clone();
+            let b = DMatrix::from_fn(n, 2, |row, col| 0.01 * (row + col + 1) as f64);
+            for step in 0..96 {
+                if step == 31 {
+                    let f = &actual.f * 0.99;
+                    let q = &actual.q * 1.3;
+                    let h = &actual.h * 0.91;
+                    let r = &actual.r * 1.2;
+                    actual.set_process_model(f.clone(), q.clone()).unwrap();
+                    expected.set_process_model(f, q).unwrap();
+                    actual.set_measurement_model(h.clone(), r.clone()).unwrap();
+                    expected.set_measurement_model(h, r).unwrap();
+                }
+                let u = DVector::from_vec(vec![(step as f64 * 0.03).sin(), -0.2]);
+                let alpha = 1.0 + (step % 3) as f64 * 0.001;
+                actual.predict(Some(&u), Some(&b), alpha).unwrap();
+                // Explicit dynamic methods bypass production dispatch, giving
+                // an independently evaluated reference for every fast pair.
+                expected
+                    .predict_dynamic(Some(&u), Some(&b), alpha * alpha)
+                    .unwrap();
+                assert_filter_close(&actual, &expected);
+                if step % 11 == 3 {
+                    assert_eq!(
+                        actual.update_gated(None, Some(20.0)).unwrap().status,
+                        UpdateStatus::Missing
+                    );
+                    expected.record_missing_observation();
+                } else {
+                    let z = DVector::from_fn(m, |index, _| {
+                        (step as f64 * 0.02 + index as f64 * 0.1).cos()
+                            + if step % 13 == 7 { 25.0 } else { 0.0 }
+                    });
+                    let candidate = actual.innovation(&z).unwrap();
+                    let reference = expected.prepare_innovation(&z).unwrap().innovation;
+                    assert_close(candidate.residual.as_slice(), reference.residual.as_slice());
+                    assert_close(
+                        candidate.covariance.as_slice(),
+                        reference.covariance.as_slice(),
+                    );
+                    assert_close(
+                        &[candidate.mahalanobis_squared, candidate.log_likelihood],
+                        &[reference.mahalanobis_squared, reference.log_likelihood],
+                    );
+                    let outcome = actual.update_gated(Some(&z), Some(20.0)).unwrap();
+                    let reference = expected.correct_dynamic(&z, Some(20.0), true).unwrap();
+                    assert_eq!(outcome.status, reference.status);
+                }
+                assert_filter_close(&actual, &expected);
+            }
+        }
+    }
+
+    #[test]
+    fn small_paths_preserve_semidefinite_and_ill_conditioned_covariances() {
+        for (n, m) in SMALL_DIMENSIONS {
+            for zero_measurement_noise in [false, true] {
+                let mut p = DMatrix::zeros(n, n);
+                let mut h = DMatrix::zeros(m, n);
+                for index in 0..m {
+                    // A 1e12 diagonal condition ratio when m > 1; remaining
+                    // state components are exactly zero-variance directions.
+                    p[(index, index)] = 10.0_f64
+                        .powf(-6.0 + 12.0 * index as f64 / m.saturating_sub(1).max(1) as f64);
+                    h[(index, index)] = 1.0;
+                }
+                let r = if zero_measurement_noise {
+                    DMatrix::zeros(m, m)
+                } else {
+                    DMatrix::identity(m, m) * 1e-9
+                };
+                let mut actual = KalmanFilter::new(
+                    DVector::zeros(n),
+                    p,
+                    DMatrix::identity(n, n),
+                    DMatrix::zeros(n, n),
+                    h,
+                    r,
+                )
+                .unwrap();
+                let mut expected = actual.clone();
+                let z = DVector::from_fn(m, |index, _| (index as f64 + 1.0) * 1e-4);
+                actual.predict(None, None, 1.0).unwrap();
+                expected.predict_dynamic(None, None, 1.0).unwrap();
+                actual.update(Some(&z)).unwrap();
+                expected.correct_dynamic(&z, None, false).unwrap();
+                assert_filter_close(&actual, &expected);
+                assert!(actual.p.diagonal().iter().all(|value| *value >= 0.0));
+                if zero_measurement_noise {
+                    assert!(actual.p.amax() < 1e-20);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn summary_apis_match_owned_outputs_and_do_not_change_observation_semantics() {
+        for (n, m) in SMALL_DIMENSIONS.into_iter().chain([(3, 2), (9, 3)]) {
+            let template = dense_filter(n, m);
+            let z = DVector::from_element(m, 0.3);
+            let candidate = template.innovation(&z).unwrap();
+            let before = template.clone();
+            assert_eq!(
+                template.innovation_summary(&z).unwrap(),
+                (candidate.mahalanobis_squared, candidate.log_likelihood),
+            );
+            assert_filter_identical(&template, &before);
+            for (observation, limit) in [
+                (Some(&z), None),
+                (Some(&z), Some(0.0)),
+                (Some(&z), Some(candidate.mahalanobis_squared)),
+                (None, Some(0.0)),
+            ] {
+                let mut full = template.clone();
+                let mut summary = template.clone();
+                let output = full.update_gated(observation, limit).unwrap();
+                let short = summary.update_gated_summary(observation, limit).unwrap();
+                assert_eq!(
+                    short,
+                    (
+                        output.status,
+                        output.innovation.map(|value| value.mahalanobis_squared)
+                    )
+                );
+                assert_filter_identical(&summary, &full);
+            }
+            let mut filter = template.clone();
+            for limit in [f64::NAN, f64::INFINITY, -1.0] {
+                assert!(filter.update_gated_summary(Some(&z), Some(limit)).is_err());
+                assert!(filter.update_gated_summary(None, Some(limit)).is_err());
+                assert_filter_identical(&filter, &template);
+            }
+            for invalid in [DVector::zeros(m + 1), DVector::from_element(m, f64::NAN)] {
+                assert!(filter.innovation_summary(&invalid).is_err());
+                assert!(filter.update_gated_summary(Some(&invalid), None).is_err());
+                assert_filter_identical(&filter, &template);
+            }
+        }
+    }
+
+    #[test]
+    fn small_paths_leave_every_field_unchanged_on_numerical_failure() {
+        for (n, m) in SMALL_DIMENSIONS {
+            let mut singular = dense_filter(n, m);
+            singular
+                .reset(DVector::zeros(n), DMatrix::zeros(n, n))
+                .unwrap();
+            singular
+                .set_measurement_model(singular.h.clone(), DMatrix::zeros(m, m))
+                .unwrap();
+            let before = singular.clone();
+            assert_eq!(
+                singular.update(Some(&DVector::zeros(m))),
+                Err(FilterError::SingularInnovation)
+            );
+            assert_eq!(
+                singular.innovation_summary(&DVector::zeros(m)),
+                Err(FilterError::SingularInnovation)
+            );
+            assert_filter_identical(&singular, &before);
+
+            let mut overflow = dense_filter(n, m);
+            let mut f = overflow.f.clone();
+            f[(0, 0)] = f64::MAX;
+            overflow.set_process_model(f, overflow.q.clone()).unwrap();
+            let before = overflow.clone();
+            assert!(overflow.predict(None, None, 1.0).is_err());
+            assert_filter_identical(&overflow, &before);
+
+            // S and NIS are finite here, but K*y added to x overflows. This
+            // exercises failure after factorization and gain computation.
+            let mut x = DVector::zeros(n);
+            x[0] = 1e308;
+            let mut p = DMatrix::identity(n, n);
+            p[(0, 0)] = 1e308;
+            let mut h = DMatrix::zeros(m, n);
+            for index in 0..m {
+                h[(index, index)] = 1.0;
+            }
+            h[(0, 0)] = 1e-154;
+            let mut overflow = KalmanFilter::new(
+                x,
+                p,
+                DMatrix::identity(n, n),
+                DMatrix::zeros(n, n),
+                h,
+                DMatrix::zeros(m, m),
+            )
+            .unwrap();
+            let before = overflow.clone();
+            let mut z = DVector::zeros(m);
+            z[0] = 1.9e154;
+            assert!(overflow.innovation_summary(&z).is_ok());
+            assert!(matches!(
+                overflow.update(Some(&z)),
+                Err(FilterError::NonFinite("posterior state"))
+            ));
+            assert_filter_identical(&overflow, &before);
+        }
     }
 
     #[test]

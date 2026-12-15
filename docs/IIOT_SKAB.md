@@ -1,13 +1,16 @@
 # SKAB industrial sensor evaluation
 
 This evaluation replays real pressure, motor-temperature and flow recordings through
-causal estimators. FliterRs matches the equivalent FilterPy equations and reduces
-measured replay time on the recorded host. Estimation quality remains dependent on
+causal estimators. The recorded FliterRs baseline matches the equivalent FilterPy
+equations and reduces measured replay time on the recorded host. Estimation
+quality remains dependent on
 the model: a tuned EMA is competitive, and a fixed innovation gate can reject
 genuine changes in the recorded signal for minutes.
 
 Recorded on 14 December 2026. Full configuration, per-file metrics, source hashes
 and timing samples are in [the machine-readable results](../benchmarks/iiot_skab_results.json).
+This report retains the name used for that measured build; the project is now
+Covryn. The rename does not change the recorded results.
 The [protocol](../benchmarks/iiot_skab_protocol.json),
 [loader](../benchmarks/iiot_skab_data.py) and
 [runner](../benchmarks/iiot_skab.py) are versioned alongside this report.
@@ -194,7 +197,7 @@ The results identify the measured runner/loader by source hashes, the evaluated
 configuration by canonical JSON hash, and the installed extension/wrapper by
 file hashes. The recorded base commit precedes these evaluation additions;
 source hashes identify the measured working files, which were published in
-[commit 0499480](https://github.com/Abinavmoto/FliterRs/commit/04994804e5831ef10d6eab7afd7247029da84d49).
+[commit 0499480](https://github.com/Abinavmoto/Covryn/commit/04994804e5831ef10d6eab7afd7247029da84d49).
 A subsequent loader change rejects malformed ZIP paths that Python normalizes on
 Windows. Replaying the verified archive after that change produced identical
 quality results; the original timing samples are retained. See the
@@ -202,7 +205,7 @@ quality results; the original timing samples are retained. See the
 
 ## Reproduce
 
-From a checkout with FliterRs installed:
+From a checkout with Covryn installed:
 
 ```sh
 python -m pip install '.[test]' matplotlib

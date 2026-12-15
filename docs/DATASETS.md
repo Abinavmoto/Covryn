@@ -1,6 +1,6 @@
 # Datasets and evaluation
 
-FliterRs evaluates sequences of numeric measurements. A linear Kalman filter does not require a training dataset; it requires a state model, initial uncertainty, and process/measurement noise covariances. Real data is useful for calibrating those parameters, checking estimation quality, and measuring application performance.
+Covryn evaluates sequences of numeric measurements. A linear Kalman filter does not require a training dataset; it requires a state model, initial uncertainty, and process/measurement noise covariances. Real data is useful for calibrating those parameters, checking estimation quality, and measuring application performance.
 
 The library accepts NumPy arrays and measurement sequences. Its optional tracker accepts unassociated boxes and performs motion-based association. Dataset loading and timestamp alignment remain application responsibilities. See the [compatibility contract](COMPATIBILITY.md) for supported shapes and models.
 
@@ -71,7 +71,7 @@ Do not use annotated centers as both observations and scoring references. Adding
 For 2D centers, a useful initial model has state `[x, vx, y, vy]`, measurement `[x, y]`, a constant-velocity transition with `dt = 1 / frameRate`, and an observation matrix selecting the two position coordinates. Pixel motion need not be exactly constant velocity; the model's adequacy is part of the evaluation.
 
 1. **Define the split and parameters.** Select separate calibration and evaluation recordings. Estimate `R` from calibration measurement/reference residuals; tune `Q` on calibration/validation data. Record `F`, `H`, `Q`, `R`, initial `x/P`, initialization time, and update order. Do not tune on evaluation references or initialize from future ground truth.
-2. **Check numerical agreement.** Run released FilterPy 1.4.5 and FliterRs on identical observations, missing masks, initial states, and matrices. Compare all four batch outputs with declared absolute/relative tolerances. Report maximum differences and numerical failures. Matching the reference implementation and matching the physical reference are separate checks.
+2. **Check numerical agreement.** Run released FilterPy 1.4.5 and Covryn on identical observations, missing masks, initial states, and matrices. Compare all four batch outputs with declared absolute/relative tolerances. Report maximum differences and numerical failures. Matching the reference implementation and matching the physical reference are separate checks.
 3. **Measure estimation quality.** Report position RMSE/MAE against valid annotated references, sample coverage, and error during missed detections. Include the raw detector error on the same matched observations. Report causal filtering and offline RTS smoothing separately: smoothing uses future observations and currently requires fixed `F/Q`, `alpha=1`, and no controls.
 4. **Measure runtime.** Preserve real track lengths and independent filter initialization. Report warmed repeated timings, median latency/throughput, hardware, versions, and batch sizes. Include Python/native conversion and output construction in library timing. Report loading/association time separately, and add complete replay timing when evaluating the application. A filter-only gain is not a camera-pipeline gain.
 

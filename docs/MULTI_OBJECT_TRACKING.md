@@ -1,12 +1,12 @@
 # Multi-object tracking
 
-`MultiObjectTracker` accepts unordered axis-aligned detections and maintains local track IDs across timestamped frames. It combines a linear motion model, innovation gating, global assignment and an explicit track lifecycle. Inputs can come from any detector that provides boxes in a consistent coordinate system.
+`MultiObjectTracker` accepts unordered axis-aligned detections and maintains local track IDs across timestamped frames. It combines a linear motion model, innovation gating, global assignment and an explicit track lifecycle. Inputs can come from any detector that provides boxes in a consistent coordinate system. The default mode preserves single-stage association; optional confidence thresholds add weak-detection recovery, birth suppression and bounded lost-track reactivation.
 
 The tracking component requires no neural runtime, model weights, video decoder, OpenCV or assignment-library dependency. Python uses the package's existing NumPy dependency. Native Rust users enable the optional `tracking` Cargo feature; it is disabled by default for the core crate. Standard Python wheels include it.
 
 ## Native Rust usage
 
-Enable `features = ["tracking"]` on the `filterpy-rust-core` dependency. The public types are in `filterpy_rust_core::tracking`: `MultiObjectTracker`, `TrackerConfig`, `Detection`, `BoundingBox` and `TrackedObject`.
+Enable `features = ["tracking"]` on the `filterpy-rust-core` dependency. The public types are in `filterpy_rust_core::tracking`: `MultiObjectTracker`, `TrackerConfig`, `TwoStageConfig`, `AssociationDiagnostics`, `Detection`, `BoundingBox` and `TrackedObject`.
 
 The [native example](../examples/multi_object_tracking.rs) shows unordered detections, confirmation and a short occlusion:
 
@@ -14,12 +14,21 @@ The [native example](../examples/multi_object_tracking.rs) shows unordered detec
 cargo run --locked --release --features tracking --example multi_object_tracking
 ```
 
-`MultiObjectTracker::update(timestamp_s, &detections)` returns a `Result<Vec<TrackedObject>, TrackingError>`. Handle capacity and numerical errors explicitly; a failed frame leaves the preceding tracker state intact.
+`MultiObjectTracker::update(timestamp_s, &detections)` returns a `Result<Vec<TrackedObject>, TrackingError>`. Handle capacity and numerical errors explicitly; a failed frame leaves the preceding tracker state, lost pool and diagnostics intact. `MultiObjectTracker::new(config)` retains the original single-stage behavior. Use the separate constructor to enable confidence-based association without changing existing `TrackerConfig` struct literals:
+
+```rust
+use filterpy_rust_core::tracking::{MultiObjectTracker, TrackerConfig, TwoStageConfig};
+
+let mut tracker = MultiObjectTracker::with_two_stage(
+    TrackerConfig { max_age_s: 0.4, ..TrackerConfig::default() },
+    TwoStageConfig { max_lost_age_s: 2.0, ..TwoStageConfig::default() },
+)?;
+```
 
 ## Python usage
 
 ```python
-from filterpy_rust import MultiObjectTracker
+from covryn import MultiObjectTracker
 
 tracker = MultiObjectTracker(max_age_s=1.0, min_hits=2)
 
@@ -48,7 +57,7 @@ Boxes use `[left, top, right, bottom]`, with finite coordinates and positive wid
 
 Timestamps are finite, nonnegative seconds and must strictly increase per instance. Use the source timestamp for the frame rather than the wall-clock time at which a queued frame is processed. A new frame containing no detections is `update(timestamp, [])`; it is not a missing call.
 
-Invalid input, invalid timestamps and capacity overflow fail without committing any part of that frame. A subsequent valid update can reuse the failed frame's timestamp. `reset()` clears the tracks and time and restarts local IDs. Namespace IDs by stream and reset epoch when combining outputs from independent streams.
+Invalid input, invalid timestamps and capacity overflow fail without committing any part of that frame. A subsequent valid update can reuse the failed frame's timestamp. `reset()` clears the tracks, diagnostics and time and restarts local IDs while keeping the configured policy. Namespace IDs by stream and reset epoch when combining outputs from independent streams. The existing `filterpy_rust` import remains supported.
 
 ## Returned tracks
 
@@ -75,7 +84,9 @@ Tentative and unobserved tracks are included so applications can choose their ow
 
 The state is `[center_x, velocity_x, center_y, velocity_y, width, height]`. Center motion uses constant velocity with continuous white-acceleration noise. Width and height use random-walk noise. Both transition and process covariance depend on elapsed time.
 
-For each frame:
+### Default single-stage policy
+
+With `two_stage=None`, each frame follows the existing policy:
 
 1. Expire tracks whose time since the last observation is **greater than** `max_age_s`, before matching new detections.
 2. Predict each remaining track to the new timestamp.
@@ -88,7 +99,79 @@ The gate excludes an association; it does not discard an unmatched detection. Fa
 
 A return after expiry creates a new local ID. Confirmation is based on total observations, not consecutive hits. These semantics differ from some SORT-family implementations; this component does not claim to reproduce a particular tracker.
 
-### Configuration
+### Optional confidence policy
+
+```python
+from covryn import MultiObjectTracker, TwoStageConfig
+
+tracker = MultiObjectTracker(
+    max_age_s=0.4,
+    min_hits=2,
+    two_stage=TwoStageConfig(
+        low_confidence_threshold=0.1,
+        high_confidence_threshold=0.6,
+        new_track_threshold=0.7,
+        max_lost_age_s=2.0,
+        min_reactivation_iou=0.2,
+    ),
+)
+```
+
+The confidence policy uses two score buckets, with an active-before-lost cascade in the high-confidence bucket. All passes use the same class compatibility and motion gate as the default tracker. Global assignment maximizes valid match count and then minimizes innovation distance within each pass.
+
+1. Expire tentative tracks whose observation age exceeds `max_age_s` and confirmed tracks whose observation age exceeds `max_lost_age_s`. Predict the retained tracks to the current source timestamp. Retained confirmed tracks whose observation age exceeds `max_age_s` are lost.
+2. Match detections with `score >= high_confidence_threshold` against active tracks, including tentative tracks.
+3. Match remaining high-confidence detections against retained lost tracks. These pairs must also meet the predicted-box intersection-over-union (IoU) threshold. An accepted match restores the original ID to active output.
+4. Match detections with `low_confidence_threshold <= score < high_confidence_threshold` against still-unmatched **confirmed active tracks**. These observations can maintain an established track through a confidence dip. They cannot confirm tentative tracks or reactivate lost tracks.
+5. Create tracks only for unmatched detections with `score >= new_track_threshold`. Ignore smaller scores for birth. Scores below the low threshold participate in no association pass.
+
+Every detection is validated before these decisions, including ignored detections. All input rows count against `max_detections`. Confidence thresholds never replace measurement covariance or weaken the numerical validation.
+
+| Score range | Association use | New track allowed? |
+| --- | --- | --- |
+| Below `low` | None | No |
+| `low <= score < high` | Unmatched confirmed active tracks | No |
+| `high <= score < new_track` | Active tracks, then eligible lost tracks | No |
+| `score >= new_track` | Active tracks, then eligible lost tracks | Yes, if unmatched |
+
+Threshold equality is inclusive at the lower boundary. The required order is `0 <= low <= high <= new_track <= 1`; equal low and high thresholds leave the low-confidence bucket empty. Thresholds and IoU must be finite, and IoU must lie in `[0, 1]`. Native validation runs when the tracker is created; the Python `TwoStageConfig` is an immutable value object.
+
+Active tracks have priority even when a lost track would have a smaller innovation distance. This deliberate policy limits observations being taken by old predictions with growing uncertainty. It can still choose the wrong physical identity when detections are ambiguous. The defined cascade and lifecycle are specific to this library and do not claim exact ByteTrack compatibility.
+
+### Lost tracks and recovery window
+
+`max_lost_age_s` is the maximum time **since the last matched observation**, not an additional duration after active expiry. It must be finite and at least `max_age_s`. With `max_age_s=0.4` and `max_lost_age_s=2.0`, a confirmed track is active through an observation age of 0.4 seconds, retained but hidden above 0.4 through 2.0 seconds, and expired above 2.0 seconds. Boundary comparisons are strict: a detection at exactly the maximum retained age can still reactivate an eligible track.
+
+`update()` returns active tracks only. `lost_tracks()` exposes retained confirmed snapshots at the timestamp of the last successful frame; querying it neither advances time nor performs prediction. A lost snapshot has `observed=False`. Once a track expires, later observations cannot revive its ID. A new qualifying detection creates a new ID.
+
+Active and lost tracks share `max_tracks`. Retention therefore trades storage and association work for an opportunity to recover an ID. If a new birth would exceed that shared capacity, the whole frame fails; the tracker does not silently evict retained tracks. Set the retention horizon and capacity for the expected stream, and handle a capacity error explicitly.
+
+Motion, class and IoU checks constrain recovery; they do not establish identity. Longer gaps, abrupt motion, camera movement and similar objects can invalidate prediction. `min_reactivation_iou=0` removes the overlap requirement but retains class and innovation gating. Tune recovery on separate evaluation data rather than increasing the window to mask ID errors.
+
+## Association diagnostics
+
+```python
+decisions = tracker.diagnostics()
+print(decisions.high_confidence_matches, decisions.low_confidence_matches)
+print(decisions.reactivated_track_ids, decisions.expired_track_ids)
+lost = tracker.lost_tracks()
+```
+
+The Python method returns an immutable `AssociationDiagnostics` snapshot with ID tuples. Rust returns a reference to its owned diagnostics. Both describe the last successful frame, or zero counts and empty IDs before the first frame and after reset. Reading diagnostics changes no tracker state. Failed frames preserve the preceding diagnostics as well as state, IDs and timestamp.
+
+| Field | Meaning |
+| --- | --- |
+| `single_stage_matches` | Matches under the default policy; zero in two-stage mode |
+| `high_confidence_matches` | High-confidence matches, including lost-track reactivations |
+| `low_confidence_matches` | Low-confidence updates of confirmed active tracks |
+| `ignored_detections` | Detections below the low threshold |
+| `suppressed_births` | Unmatched detections below the birth threshold, including ignored detections |
+| `new_track_ids` | IDs first created in this frame |
+| `reactivated_track_ids` | Retained lost IDs matched back into active output |
+| `lost_track_ids` | Entire retained lost pool after this frame, not just new losses |
+| `expired_track_ids` | IDs removed during this frame because their retention limit was exceeded |
+
+## Configuration
 
 ```python
 tracker = MultiObjectTracker(
@@ -107,7 +190,7 @@ tracker = MultiObjectTracker(
 | Parameter | Interpretation |
 | --- | --- |
 | `max_tracks`, `max_detections` | Positive capacity limits, each at most 1,024 |
-| `max_age_s` | Maximum permitted time since an observation; zero prevents persistence across positive time gaps |
+| `max_age_s` | Maximum observation age for active output; default mode expires the track afterward, while two-stage mode may retain a confirmed track as lost |
 | `min_hits` | Positive total-observation count required for confirmation |
 | `max_mahalanobis_squared` | Finite nonnegative gate on the four-dimensional innovation score |
 | `acceleration_spectral_density` | Center process-noise intensity, coordinate units squared per second cubed |
@@ -117,7 +200,9 @@ tracker = MultiObjectTracker(
 
 The remaining noise intensities, gate and age values must be finite and nonnegative. Defaults illustrate pixel coordinates; calibrate them for detector errors, motion and sampling. The four-dimensional gate is not the same threshold as the two-dimensional center example in [Motion estimation](TRACKING.md).
 
-Configured capacities bound state and assignment work. Storage is heap allocated and grows with active tracks. With `T` active tracks and `D` detections, the dense assignment cost matrix contains `T * (D + T)` numbers. The rectangular solver has worst-case time proportional to `T² * (D + T)`; separated scenes can be substantially easier than crowded scenes. Set limits for the expected scene and measure on the intended hardware; this component makes no allocation-free or hard real-time claim. Each camera or independent coordinate stream uses its own instance, leaving sharding and scheduling to the application.
+`TwoStageConfig` defaults are `low_confidence_threshold=0.1`, `high_confidence_threshold=0.6`, `new_track_threshold=0.7`, `max_lost_age_s=3.0` and `min_reactivation_iou=0.1`. If the tracker's `max_age_s` exceeds 3.0, increase `max_lost_age_s` when enabling the optional policy.
+
+Configured capacities bound state and assignment work. Storage is heap allocated and grows with retained tracks, including the lost pool. For one assignment pass with `T` candidate tracks and `D` candidate detections, the dense cost matrix contains `T * (D + T)` numbers. The rectangular solver has worst-case time proportional to `T² * (D + T)`; separated scenes can be substantially easier than crowded scenes. The confidence policy runs up to three passes and reuses the per-track innovation factors across them. Set limits for the expected scene and measure on the intended hardware; this component makes no allocation-free or hard real-time claim. Each camera or independent coordinate stream uses its own instance, leaving sharding and scheduling to the application.
 
 ## Replay JSONL detections
 
@@ -161,6 +246,34 @@ With default settings, the short gap should preserve an object's ID, while retur
 Reference comparison happens after tracker output. It scores only a unique observed output with compatible class and box IoU of at least `0.5`; ambiguous or unmatched comparisons are counted separately. Duplicate reference IDs within a frame are also left unscored. This diagnostic matching does not influence tracking. An ID change after intentional expiry is included in the count and is expected behavior, not automatically an association error.
 
 ## Limits and evaluation
+
+### Reproducible confidence-policy comparison
+
+The [confidence-policy example](../examples/two_stage_tracking.py) compares both modes on identical timestamped numeric detections. It includes a weak-confidence interval, three low-score clutter detections per frame, a gap longer than active retention but shorter than lost retention, and a separate scene with two crossing pairs. Input fingerprints cover the exact values passed to each tracker. Reference labels are used only after output, and overlapping comparisons without a unique assignment remain unscored.
+
+```bash
+python examples/two_stage_tracking.py
+python examples/two_stage_tracking.py --output benchmarks/two_stage_tracking_results.json
+```
+
+The report records per-reference emitted IDs and observed ID changes, births, expirations, reactivations, confidence-pass counts, capacity use and synthetic clutter observations. It separates ambiguous or unmatched reference rows from scored rows. ID changes include intentional expiry. These are regression diagnostics, not HOTA or IDF1. The fixture contains no detector inference, camera data, video processing or runtime measurement.
+
+The [recorded result](../benchmarks/two_stage_tracking_results.json) for the 50-frame weak-detection/clutter/occlusion scene contains 190 identical input detections for each mode:
+
+| Regression diagnostic | Single stage | Two stage with lost retention |
+| --- | ---: | ---: |
+| Unambiguously scored target observations | 40 / 40 | 40 / 40 |
+| Distinct IDs emitted for the target | 2 | 1 |
+| Observed target ID changes, including return after expiry | 1 | 0 |
+| Total new tracks, including clutter | 5 | 1 |
+| Observed output rows associated with known synthetic clutter | 150 | 0 |
+| Retained-track reactivations | 0 | 1 |
+
+The two-stage tracker used all ten weak target observations to maintain the established track, suppressed weak clutter births, and reactivated its retained ID after the gap. The baseline's ID change follows its configured expiry policy. This fixture demonstrates those selected behaviors; it does not isolate confidence thresholds from the added retention window or predict the improvement on a real detector stream.
+
+In the 41-frame crossing fixture, each mode creates four tracks and records zero ID changes on the 152 uniquely scored observations. Twelve overlapping reference rows remain unscored in both modes. Reporting those exclusions avoids treating indistinguishable boxes as evidence of correct physical identity.
+
+### Deployment evaluation
 
 This motion-based component has no appearance embedding, re-identification model or camera-motion compensation. Nearby objects with similar motion or size, crossings, changing class predictions and prolonged occlusion can change IDs. Output stability in a separated synthetic scene does not establish identity preservation in a difficult real scene.
 

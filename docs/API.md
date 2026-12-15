@@ -1,6 +1,6 @@
 # API guide
 
-FliterRs exposes a Python interface for NumPy-based applications and a native Rust interface using nalgebra. See [Installation](INSTALLATION.md) for setup and [Compatibility](COMPATIBILITY.md) for numerical requirements.
+Covryn exposes a Python interface for NumPy-based applications and a native Rust interface using nalgebra. See [Installation](INSTALLATION.md) for setup and [Compatibility](COMPATIBILITY.md) for numerical requirements.
 
 For the additive APIs, see [persistent streaming estimation](STREAMING.md) and
 [multi-object tracking](MULTI_OBJECT_TRACKING.md). `StreamingKalmanFilter` uses
@@ -13,7 +13,7 @@ Submit a complete sequence to `batch_filter` to run the filtering loop in Rust. 
 
 ```python
 import numpy as np
-from filterpy_rust import Q_discrete_white_noise, batch_filter, rts_smoother
+from covryn import Q_discrete_white_noise, batch_filter, rts_smoother
 
 F = np.array([[1.0, 1.0], [0.0, 1.0]])
 Q = Q_discrete_white_noise(dim=2, dt=1.0, var=0.01)
@@ -78,7 +78,7 @@ Use the class interface when measurements arrive one at a time:
 
 ```python
 import numpy as np
-from filterpy_rust import KalmanFilter, Q_discrete_white_noise
+from covryn import KalmanFilter, Q_discrete_white_noise
 
 kf = KalmanFilter(dim_x=2, dim_z=1)
 kf.x = np.array([0.0, 1.0])
@@ -159,7 +159,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-The constructor order is `x, p, f, q, h, r`. Model matrices are private and validated at construction; getters expose shared references. `set_process_model(f, q)` and `set_measurement_model(h, r)` validate and replace matrix pairs without changing dimensions. `predict(control, control_model, alpha)` accepts optional `u` and `B` together. `update(None)` skips correction. `innovation(z)` scores a candidate without mutation and `update_gated(z, threshold)` returns an explicit outcome. `reset(x, p)` retains models and clears diagnostics. Fallible operations return `Result<_, FilterError>`.
+The constructor order is `x, p, f, q, h, r`. Model matrices are private and validated at construction; getters expose shared references. `set_process_model(f, q)` and `set_measurement_model(h, r)` validate and replace matrix pairs without changing dimensions. `predict(control, control_model, alpha)` accepts optional `u` and `B` together. `update(None)` skips correction. `innovation(z)` scores a candidate without mutation and `update_gated(z, threshold)` returns an explicit outcome. `innovation_summary(z)` returns `(NIS, log_likelihood)` without full output arrays; `update_gated_summary(z, threshold)` returns `(UpdateStatus, optional NIS)` while retaining the same update semantics and stored diagnostics. `reset(x, p)` retains models and clears diagnostics. Fallible operations return `Result<_, FilterError>`.
 
 Native batch filtering takes:
 

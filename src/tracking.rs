@@ -3,8 +3,10 @@
 //! Each track has state `[cx, vx, cy, vy, width, height]`. Association uses a
 //! four-dimensional innovation gate and global minimum-cost assignment. The
 //! assignment first maximizes the number of valid matches, then minimizes
-//! their total normalized innovation squared (NIS). Detector confidence is
-//! reported as metadata; it is never converted into measurement covariance.
+//! their total normalized innovation squared (NIS). The default mode treats
+//! detector confidence as metadata. An opt-in two-stage mode uses confidence
+//! to prioritize association and suppress weak births, with bounded lost-track
+//! reactivation. Confidence is never converted into measurement covariance.
 //!
 //! This module provides motion-based identities, without appearance features
 //! or re-identification. Ambiguous crossings and long occlusions can change
@@ -32,7 +34,7 @@ pub struct BoundingBox {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Detection {
     pub bbox: BoundingBox,
-    /// Finite confidence in [0, 1]. No confidence threshold is applied here.
+    /// Finite confidence in [0, 1]. Thresholds apply only in two-stage mode.
     pub confidence: f64,
     pub class_id: Option<u32>,
 }
@@ -41,8 +43,10 @@ pub struct Detection {
 pub struct TrackerConfig {
     pub max_tracks: usize,
     pub max_detections: usize,
-    /// Expire when time since the last matched detection is strictly greater
-    /// than this duration. Zero prevents persistence across positive gaps.
+    /// Hide from active output when time since the last matched detection is
+    /// strictly greater than this duration. The default single-stage tracker
+    /// expires the track; two-stage mode may retain confirmed tracks as lost.
+    /// Zero prevents active persistence across positive gaps.
     pub max_age_s: f64,
     /// Total observations, including birth, required for confirmation.
     pub min_hits: usize,
@@ -109,6 +113,86 @@ impl TrackerConfig {
         }
         Ok(())
     }
+}
+
+/// Optional confidence association and lost-track retention rules.
+///
+/// This is separate from `TrackerConfig` so existing struct literals and the
+/// default single-stage tracker keep their original behavior. Scores in
+/// `[low, high)` can update only unmatched, confirmed active tracks. Scores
+/// `>= high` participate in the first stage; only unmatched scores `>= new`
+/// create tracks. Confirmed tracks may be hidden after `max_age_s` and retained
+/// until `max_lost_age_s`, measured from their last observation.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct TwoStageConfig {
+    pub low_confidence_threshold: f64,
+    pub high_confidence_threshold: f64,
+    pub new_track_threshold: f64,
+    pub max_lost_age_s: f64,
+    /// Additional IoU gate between a lost track's predicted box and a high-
+    /// confidence detection. Class compatibility and NIS gating still apply.
+    pub min_reactivation_iou: f64,
+}
+
+impl Default for TwoStageConfig {
+    fn default() -> Self {
+        Self {
+            low_confidence_threshold: 0.1,
+            high_confidence_threshold: 0.6,
+            new_track_threshold: 0.7,
+            max_lost_age_s: 3.0,
+            min_reactivation_iou: 0.1,
+        }
+    }
+}
+
+impl TwoStageConfig {
+    fn validate(&self, config: &TrackerConfig) -> Result<(), TrackingError> {
+        if [
+            self.low_confidence_threshold,
+            self.high_confidence_threshold,
+            self.new_track_threshold,
+            self.min_reactivation_iou,
+        ]
+        .iter()
+        .any(|value| !value.is_finite() || !(0.0..=1.0).contains(value))
+        {
+            return Err(TrackingError::InvalidConfig(
+                "confidence thresholds and min_reactivation_iou must be finite in [0, 1]",
+            ));
+        }
+        if self.low_confidence_threshold > self.high_confidence_threshold
+            || self.high_confidence_threshold > self.new_track_threshold
+        {
+            return Err(TrackingError::InvalidConfig(
+                "thresholds must satisfy low <= high <= new_track",
+            ));
+        }
+        if !self.max_lost_age_s.is_finite() || self.max_lost_age_s < config.max_age_s {
+            return Err(TrackingError::InvalidConfig(
+                "max_lost_age_s must be finite and at least max_age_s",
+            ));
+        }
+        Ok(())
+    }
+}
+
+/// An owned account of the last successful frame's association decisions.
+///
+/// Queries do not change the tracker. A failed frame preserves the previous
+/// diagnostics. Low-score detections never create tracks in two-stage mode;
+/// `suppressed_births` includes unmatched detections below the birth threshold.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct AssociationDiagnostics {
+    pub single_stage_matches: usize,
+    pub high_confidence_matches: usize,
+    pub low_confidence_matches: usize,
+    pub ignored_detections: usize,
+    pub suppressed_births: usize,
+    pub new_track_ids: Vec<u64>,
+    pub reactivated_track_ids: Vec<u64>,
+    pub lost_track_ids: Vec<u64>,
+    pub expired_track_ids: Vec<u64>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -199,9 +283,11 @@ struct Track {
 #[derive(Clone, Debug)]
 pub struct MultiObjectTracker {
     config: TrackerConfig,
+    two_stage: Option<TwoStageConfig>,
     tracks: Vec<Track>,
     last_timestamp_s: Option<f64>,
     next_id: u64,
+    diagnostics: AssociationDiagnostics,
 }
 
 impl MultiObjectTracker {
@@ -209,10 +295,49 @@ impl MultiObjectTracker {
         config.validate()?;
         Ok(Self {
             config,
+            two_stage: None,
             tracks: Vec::new(),
             last_timestamp_s: None,
             next_id: 1,
+            diagnostics: AssociationDiagnostics::default(),
         })
+    }
+
+    /// Enable explicit confidence matching and bounded lost-track retention.
+    /// Active tracks get first choice of high-confidence detections; remaining
+    /// high detections may reactivate retained confirmed tracks. The second
+    /// confidence stage uses low detections only for unmatched confirmed active
+    /// tracks. This motion-only rule is not appearance re-identification.
+    pub fn with_two_stage(
+        config: TrackerConfig,
+        two_stage: TwoStageConfig,
+    ) -> Result<Self, TrackingError> {
+        let mut tracker = Self::new(config)?;
+        two_stage.validate(&tracker.config)?;
+        tracker.two_stage = Some(two_stage);
+        Ok(tracker)
+    }
+
+    pub fn two_stage_config(&self) -> Option<&TwoStageConfig> {
+        self.two_stage.as_ref()
+    }
+
+    pub fn diagnostics(&self) -> &AssociationDiagnostics {
+        &self.diagnostics
+    }
+
+    /// Snapshots of retained confirmed tracks hidden from normal output.
+    /// These use the most recent successful event timestamp and never read a
+    /// clock or predict again. Active and lost tracks share `max_tracks`.
+    pub fn lost_tracks(&self) -> Result<Vec<TrackedObject>, TrackingError> {
+        let Some(timestamp_s) = self.last_timestamp_s else {
+            return Ok(Vec::new());
+        };
+        self.tracks
+            .iter()
+            .filter(|track| timestamp_s - track.last_seen_s > self.config.max_age_s)
+            .map(|track| tracked_object(track, timestamp_s, &self.config))
+            .collect()
     }
 
     /// Clear all tracks and the timestamp, restarting IDs at 1. IDs from before
@@ -221,6 +346,7 @@ impl MultiObjectTracker {
         self.tracks.clear();
         self.last_timestamp_s = None;
         self.next_id = 1;
+        self.diagnostics = AssociationDiagnostics::default();
     }
 
     pub fn update(
@@ -252,7 +378,16 @@ impl MultiObjectTracker {
             .iter()
             .map(measurement)
             .collect::<Result<_, _>>()?;
-        let mut working = self.clone();
+        // Previous diagnostic ID lists are not needed by the tentative frame;
+        // avoid cloning them just to replace them after a successful update.
+        let mut working = Self {
+            config: self.config.clone(),
+            two_stage: self.two_stage,
+            tracks: self.tracks.clone(),
+            last_timestamp_s: self.last_timestamp_s,
+            next_id: self.next_id,
+            diagnostics: AssociationDiagnostics::default(),
+        };
         let result = working.update_validated(timestamp_s, detections, &measurements)?;
         *self = working;
         Ok(result)
@@ -264,10 +399,20 @@ impl MultiObjectTracker {
         detections: &[Detection],
         measurements: &[DVector<f64>],
     ) -> Result<Vec<TrackedObject>, TrackingError> {
-        // Expired tracks cannot be associated; avoid constructing a transition
-        // across an arbitrarily long gap for tracks that will be removed.
-        self.tracks
-            .retain(|track| timestamp_s - track.last_seen_s <= self.config.max_age_s);
+        let mut diagnostics = AssociationDiagnostics::default();
+        // Retain only confirmed tracks beyond ordinary active expiry. A lost
+        // track still counts against the same bounded storage capacity.
+        self.tracks.retain(|track| {
+            let limit = match self.two_stage {
+                Some(stage) if track.hits >= self.config.min_hits => stage.max_lost_age_s,
+                _ => self.config.max_age_s,
+            };
+            let retained = timestamp_s - track.last_seen_s <= limit;
+            if !retained {
+                diagnostics.expired_track_ids.push(track.id);
+            }
+            retained
+        });
         if let Some(previous) = self.last_timestamp_s {
             if !self.tracks.is_empty() {
                 let (f, q) = process_model(timestamp_s - previous, &self.config)?;
@@ -278,11 +423,29 @@ impl MultiObjectTracker {
             }
         }
 
-        let assignments = associate(&self.tracks, detections, measurements, &self.config)?;
+        let assignments = match self.two_stage {
+            Some(stage) => associate_two_stage(
+                &self.tracks,
+                detections,
+                measurements,
+                timestamp_s,
+                &self.config,
+                &stage,
+                &mut diagnostics,
+            )?,
+            None => {
+                let assignments = associate(&self.tracks, detections, measurements, &self.config)?;
+                diagnostics.single_stage_matches = assignments.iter().flatten().count();
+                assignments
+            }
+        };
         let mut matched = vec![false; detections.len()];
         for (track, assignment) in self.tracks.iter_mut().zip(assignments) {
             track.observed = assignment.is_some();
             if let Some(index) = assignment {
+                if timestamp_s - track.last_seen_s > self.config.max_age_s {
+                    diagnostics.reactivated_track_ids.push(track.id);
+                }
                 track.filter.update(Some(&measurements[index]))?;
                 track.hits = track
                     .hits
@@ -297,7 +460,25 @@ impl MultiObjectTracker {
             }
         }
 
-        let requested = self.tracks.len() + matched.iter().filter(|&&value| !value).count();
+        let births = detections
+            .iter()
+            .enumerate()
+            .map(|(index, detection)| {
+                if matched[index] {
+                    false
+                } else if self
+                    .two_stage
+                    .is_some_and(|stage| detection.confidence < stage.new_track_threshold)
+                {
+                    diagnostics.suppressed_births += 1;
+                    false
+                } else {
+                    true
+                }
+            })
+            .filter(|&birth| birth)
+            .count();
+        let requested = self.tracks.len() + births;
         if requested > self.config.max_tracks {
             return Err(TrackingError::CapacityExceeded {
                 kind: "tracks",
@@ -306,30 +487,48 @@ impl MultiObjectTracker {
             });
         }
         for (index, detection) in detections.iter().enumerate() {
-            if !matched[index] {
-                let following_id = self
-                    .next_id
-                    .checked_add(1)
-                    .ok_or(TrackingError::IdExhausted)?;
-                self.tracks.push(Track {
-                    id: self.next_id,
-                    filter: birth_filter(&measurements[index], &self.config)?,
-                    class_id: detection.class_id,
-                    confidence: detection.confidence,
-                    created_s: timestamp_s,
-                    last_seen_s: timestamp_s,
-                    hits: 1,
-                    observed: true,
-                });
-                self.next_id = following_id;
+            if matched[index]
+                || self
+                    .two_stage
+                    .is_some_and(|stage| detection.confidence < stage.new_track_threshold)
+            {
+                continue;
             }
+            let following_id = self
+                .next_id
+                .checked_add(1)
+                .ok_or(TrackingError::IdExhausted)?;
+            self.tracks.push(Track {
+                id: self.next_id,
+                filter: birth_filter(&measurements[index], &self.config)?,
+                class_id: detection.class_id,
+                confidence: detection.confidence,
+                created_s: timestamp_s,
+                last_seen_s: timestamp_s,
+                hits: 1,
+                observed: true,
+            });
+            diagnostics.new_track_ids.push(self.next_id);
+            self.next_id = following_id;
         }
-        let results = self
+        diagnostics.lost_track_ids = self
             .tracks
             .iter()
-            .map(|track| tracked_object(track, timestamp_s, &self.config))
-            .collect::<Result<Vec<_>, _>>()?;
+            .filter(|track| timestamp_s - track.last_seen_s > self.config.max_age_s)
+            .map(|track| track.id)
+            .collect();
+        let active_count = self.tracks.len() - diagnostics.lost_track_ids.len();
+        let mut results = Vec::with_capacity(active_count);
+        for track in &self.tracks {
+            // Validate retained predictions too, so a successful frame cannot
+            // leave an unrepresentable box hidden in the lost-track pool.
+            let snapshot = tracked_object(track, timestamp_s, &self.config)?;
+            if timestamp_s - track.last_seen_s <= self.config.max_age_s {
+                results.push(snapshot);
+            }
+        }
         self.last_timestamp_s = Some(timestamp_s);
+        self.diagnostics = diagnostics;
         Ok(results)
     }
 }
@@ -490,6 +689,160 @@ impl Projection {
             return Err(FilterError::Numerical("tracker innovation distance overflowed").into());
         }
         Ok(distance)
+    }
+}
+
+/// Reuse each predicted measurement factor across the confidence passes.
+struct AssociationFrame<'a> {
+    tracks: &'a [Track],
+    detections: &'a [Detection],
+    measurements: &'a [DVector<f64>],
+    config: &'a TrackerConfig,
+    timestamp_s: f64,
+    projections: Vec<Projection>,
+}
+
+impl AssociationFrame<'_> {
+    fn subset(
+        &self,
+        track_indices: &[usize],
+        detection_indices: &[usize],
+        min_reactivation_iou: Option<f64>,
+    ) -> Result<Vec<Option<usize>>, TrackingError> {
+        let rows = track_indices.len();
+        let count = detection_indices.len();
+        if rows == 0 || count == 0 {
+            return Ok(vec![None; rows]);
+        }
+        let columns = count + rows;
+        let mut costs = vec![f64::NAN; rows * columns];
+        for (row, &track_index) in track_indices.iter().enumerate() {
+            let track = &self.tracks[track_index];
+            let predicted_box = if min_reactivation_iou.is_some() {
+                Some(tracked_object(track, self.timestamp_s, self.config)?.bbox)
+            } else {
+                None
+            };
+            for (col, &detection_index) in detection_indices.iter().enumerate() {
+                let detection = &self.detections[detection_index];
+                if matches!((track.class_id, detection.class_id), (Some(a), Some(b)) if a != b) {
+                    continue;
+                }
+                if let (Some(limit), Some(predicted)) = (min_reactivation_iou, predicted_box) {
+                    if box_iou(predicted, detection.bbox) < limit {
+                        continue;
+                    }
+                }
+                let distance =
+                    self.projections[track_index].distance(&self.measurements[detection_index])?;
+                if distance <= self.config.max_mahalanobis_squared {
+                    costs[row * columns + col] = distance;
+                }
+            }
+        }
+        Ok(assign_with_unmatched(&mut costs, rows, count)?
+            .into_iter()
+            .map(|assignment| assignment.map(|column| detection_indices[column]))
+            .collect())
+    }
+}
+
+fn associate_two_stage(
+    tracks: &[Track],
+    detections: &[Detection],
+    measurements: &[DVector<f64>],
+    timestamp_s: f64,
+    config: &TrackerConfig,
+    stage: &TwoStageConfig,
+    diagnostics: &mut AssociationDiagnostics,
+) -> Result<Vec<Option<usize>>, TrackingError> {
+    let mut assignments = vec![None; tracks.len()];
+    let mut high = Vec::new();
+    let mut low = Vec::new();
+    for (index, detection) in detections.iter().enumerate() {
+        if detection.confidence >= stage.high_confidence_threshold {
+            high.push(index);
+        } else if detection.confidence >= stage.low_confidence_threshold {
+            low.push(index);
+        } else {
+            diagnostics.ignored_detections += 1;
+        }
+    }
+    if tracks.is_empty() || (high.is_empty() && low.is_empty()) {
+        return Ok(assignments);
+    }
+    let (active, lost): (Vec<_>, Vec<_>) = (0..tracks.len())
+        .partition(|&index| timestamp_s - tracks[index].last_seen_s <= config.max_age_s);
+    let frame = AssociationFrame {
+        tracks,
+        detections,
+        measurements,
+        config,
+        timestamp_s,
+        projections: tracks
+            .iter()
+            .map(|track| Projection::new(&track.filter))
+            .collect::<Result<_, _>>()?,
+    };
+
+    // First confidence stage: protect active identities before offering
+    // remaining high-confidence detections to the retained lost pool.
+    let mut used = vec![false; detections.len()];
+    for (&index, assignment) in active.iter().zip(frame.subset(&active, &high, None)?) {
+        if let Some(detection) = assignment {
+            assignments[index] = Some(detection);
+            used[detection] = true;
+            diagnostics.high_confidence_matches += 1;
+        }
+    }
+    let remaining_high: Vec<_> = high.into_iter().filter(|&index| !used[index]).collect();
+    for (&index, assignment) in
+        lost.iter()
+            .zip(frame.subset(&lost, &remaining_high, Some(stage.min_reactivation_iou))?)
+    {
+        if let Some(detection) = assignment {
+            assignments[index] = Some(detection);
+            diagnostics.high_confidence_matches += 1;
+        }
+    }
+
+    // Second confidence stage: weak evidence may maintain an established
+    // active track, but cannot confirm a tentative one or reactivate a lost ID.
+    let remaining_active: Vec<_> = active
+        .into_iter()
+        .filter(|&index| assignments[index].is_none() && tracks[index].hits >= config.min_hits)
+        .collect();
+    for (&index, assignment) in
+        remaining_active
+            .iter()
+            .zip(frame.subset(&remaining_active, &low, None)?)
+    {
+        if let Some(detection) = assignment {
+            assignments[index] = Some(detection);
+            diagnostics.low_confidence_matches += 1;
+        }
+    }
+    Ok(assignments)
+}
+
+/// Axis-wise scaling avoids overflowing box areas for finite large boxes.
+fn box_iou(a: BoundingBox, b: BoundingBox) -> f64 {
+    let width_a = a.x_max - a.x_min;
+    let width_b = b.x_max - b.x_min;
+    let height_a = a.y_max - a.y_min;
+    let height_b = b.y_max - b.y_min;
+    let width_scale = width_a.max(width_b);
+    let height_scale = height_a.max(height_b);
+    let overlap_width = (a.x_max.min(b.x_max) - a.x_min.max(b.x_min)).max(0.0);
+    let overlap_height = (a.y_max.min(b.y_max) - a.y_min.max(b.y_min)).max(0.0);
+    let intersection = (overlap_width / width_scale) * (overlap_height / height_scale);
+    let area_a = (width_a / width_scale) * (height_a / height_scale);
+    let area_b = (width_b / width_scale) * (height_b / height_scale);
+    let union = area_a + area_b - intersection;
+    if union > 0.0 {
+        (intersection / union).clamp(0.0, 1.0)
+    } else {
+        0.0
     }
 }
 
@@ -668,6 +1021,8 @@ mod tests {
 
     fn assert_unchanged(actual: &MultiObjectTracker, before: &MultiObjectTracker) {
         assert_eq!(actual.config, before.config);
+        assert_eq!(actual.two_stage, before.two_stage);
+        assert_eq!(actual.diagnostics, before.diagnostics);
         assert_eq!(actual.last_timestamp_s, before.last_timestamp_s);
         assert_eq!(actual.next_id, before.next_id);
         assert_eq!(actual.tracks.len(), before.tracks.len());
@@ -1050,6 +1405,373 @@ mod tests {
             assert_eq!(result[0].velocity_x, 0.0);
             assert_eq!(result[0].velocity_y, 0.0);
         }
+    }
+
+    fn scored(cx: f64, confidence: f64) -> Detection {
+        Detection {
+            confidence,
+            ..box_at(cx)
+        }
+    }
+
+    fn two_stage(config: TrackerConfig) -> MultiObjectTracker {
+        MultiObjectTracker::with_two_stage(
+            config,
+            TwoStageConfig {
+                max_lost_age_s: 1.0,
+                ..TwoStageConfig::default()
+            },
+        )
+        .unwrap()
+    }
+
+    #[test]
+    fn two_stage_threshold_boundaries_and_birth_suppression() {
+        let mut tracker = two_stage(TrackerConfig {
+            min_hits: 1,
+            ..TrackerConfig::default()
+        });
+        let first = tracker
+            .update(
+                0.0,
+                &[
+                    scored(0.0, 0.099),
+                    scored(100.0, 0.1),
+                    scored(200.0, 0.599),
+                    scored(300.0, 0.6),
+                    scored(400.0, 0.699),
+                    scored(500.0, 0.7),
+                ],
+            )
+            .unwrap();
+        assert_eq!(first.len(), 1);
+        assert_eq!(first[0].bbox.x_min, 495.0);
+        assert_eq!(tracker.diagnostics().ignored_detections, 1);
+        assert_eq!(tracker.diagnostics().suppressed_births, 5);
+        assert_eq!(tracker.diagnostics().new_track_ids, [1]);
+
+        tracker.update(0.125, &[scored(500.0, 0.6)]).unwrap();
+        assert_eq!(tracker.diagnostics().high_confidence_matches, 1);
+        tracker.update(0.25, &[scored(500.0, 0.1)]).unwrap();
+        assert_eq!(tracker.diagnostics().low_confidence_matches, 1);
+        let prediction = tracker.update(0.375, &[scored(500.0, 0.099)]).unwrap();
+        assert!(!prediction[0].observed);
+        assert_eq!(prediction[0].hits, 3);
+        assert_eq!(tracker.diagnostics().ignored_detections, 1);
+    }
+
+    #[test]
+    fn high_confidence_matches_take_precedence_over_closer_low_boxes() {
+        let mut tracker = two_stage(TrackerConfig {
+            min_hits: 1,
+            ..TrackerConfig::default()
+        });
+        tracker.update(0.0, &[scored(0.0, 0.9)]).unwrap();
+        let result = tracker
+            .update(0.125, &[scored(0.0, 0.3), scored(3.0, 0.9)])
+            .unwrap();
+        assert_eq!(result.len(), 1);
+        assert_eq!(result[0].confidence, 0.9);
+        assert!(result[0].bbox.x_min > -5.0);
+        assert_eq!(tracker.diagnostics().high_confidence_matches, 1);
+        assert_eq!(tracker.diagnostics().low_confidence_matches, 0);
+        assert_eq!(tracker.diagnostics().suppressed_births, 1);
+    }
+
+    #[test]
+    fn low_confidence_keeps_confirmed_tracks_but_cannot_confirm_tentative_tracks() {
+        let mut tracker = two_stage(TrackerConfig {
+            max_age_s: 0.25,
+            ..TrackerConfig::default()
+        });
+        tracker.update(0.0, &[scored(0.0, 0.9)]).unwrap();
+        let tentative = tracker.update(0.125, &[scored(0.0, 0.3)]).unwrap();
+        assert_eq!(tentative[0].hits, 1);
+        assert!(!tentative[0].observed);
+        assert!(!tentative[0].confirmed);
+        let confirmed = tracker.update(0.25, &[scored(0.0, 0.6)]).unwrap();
+        assert_eq!(confirmed[0].hits, 2);
+        assert!(confirmed[0].confirmed);
+        let recovered = tracker.update(0.375, &[scored(0.0, 0.3)]).unwrap();
+        assert_eq!(recovered[0].id, 1);
+        assert_eq!(recovered[0].hits, 3);
+        assert_eq!(tracker.diagnostics().low_confidence_matches, 1);
+    }
+
+    #[test]
+    fn confirmed_lost_tracks_hide_and_reactivate_only_with_high_confidence() {
+        let mut tracker = two_stage(TrackerConfig {
+            min_hits: 1,
+            max_age_s: 0.25,
+            ..TrackerConfig::default()
+        });
+        tracker.update(0.0, &[scored(0.0, 0.9)]).unwrap();
+        assert_eq!(tracker.update(0.25, &[]).unwrap().len(), 1);
+        assert!(tracker.update(0.5, &[]).unwrap().is_empty());
+        let lost = tracker.lost_tracks().unwrap();
+        assert_eq!(lost.len(), 1);
+        assert_eq!(lost[0].id, 1);
+        assert!(!lost[0].observed);
+        assert_eq!(tracker.lost_tracks().unwrap(), lost);
+        assert_eq!(tracker.diagnostics().lost_track_ids, [1]);
+        assert!(tracker
+            .update(0.625, &[scored(0.0, 0.3)])
+            .unwrap()
+            .is_empty());
+        assert_eq!(tracker.diagnostics().low_confidence_matches, 0);
+        let recovered = tracker.update(1.0, &[scored(0.0, 0.6)]).unwrap();
+        assert_eq!(recovered.len(), 1);
+        assert_eq!(recovered[0].id, 1);
+        assert!(recovered[0].observed);
+        assert_eq!(tracker.diagnostics().reactivated_track_ids, [1]);
+        assert_eq!(tracker.diagnostics().high_confidence_matches, 1);
+        assert!(tracker.lost_tracks().unwrap().is_empty());
+    }
+
+    #[test]
+    fn expired_and_unconfirmed_tracks_do_not_reactivate() {
+        for min_hits in [1, 2] {
+            let mut tracker = two_stage(TrackerConfig {
+                min_hits,
+                max_age_s: 0.25,
+                ..TrackerConfig::default()
+            });
+            tracker.update(0.0, &[box_at(0.0)]).unwrap();
+            let expiry = if min_hits == 1 { 1.125 } else { 0.375 };
+            let result = tracker.update(expiry, &[box_at(0.0)]).unwrap();
+            assert_eq!(result[0].id, 2);
+            assert_eq!(tracker.diagnostics().expired_track_ids, [1]);
+            assert!(tracker.diagnostics().reactivated_track_ids.is_empty());
+            assert!(tracker.lost_tracks().unwrap().is_empty());
+        }
+    }
+
+    #[test]
+    fn active_tracks_have_priority_over_lost_tracks_for_shared_high_evidence() {
+        let mut tracker = two_stage(TrackerConfig {
+            min_hits: 1,
+            max_age_s: 0.125,
+            ..TrackerConfig::default()
+        });
+        tracker.update(0.0, &[box_at(0.0), box_at(2.0)]).unwrap();
+        let frame = tracker.update(0.125, &[box_at(2.0)]).unwrap();
+        assert!(frame[1].observed);
+        let result = tracker.update(0.25, &[box_at(0.0)]).unwrap();
+        assert_eq!(result.len(), 1);
+        assert_eq!(result[0].id, 2);
+        assert!(result[0].observed);
+        assert_eq!(tracker.lost_tracks().unwrap()[0].id, 1);
+        assert!(tracker.diagnostics().reactivated_track_ids.is_empty());
+    }
+
+    #[test]
+    fn reactivation_requires_class_iou_and_motion_gates() {
+        for gate in ["class", "iou", "motion"] {
+            let config = TrackerConfig {
+                min_hits: 1,
+                max_age_s: 0.125,
+                max_mahalanobis_squared: if gate == "motion" { 0.001 } else { 16.0 },
+                ..TrackerConfig::default()
+            };
+            let mut tracker = MultiObjectTracker::with_two_stage(
+                config,
+                TwoStageConfig {
+                    min_reactivation_iou: if gate == "iou" { 0.8 } else { 0.1 },
+                    ..TwoStageConfig::default()
+                },
+            )
+            .unwrap();
+            tracker.update(0.0, &[box_at(0.0)]).unwrap();
+            let mut candidate = box_at(if gate == "class" { 0.0 } else { 3.0 });
+            if gate == "class" {
+                candidate.class_id = Some(2);
+            }
+            let result = tracker.update(0.25, &[candidate]).unwrap();
+            assert_eq!(result[0].id, 2, "{gate} gate");
+            assert_eq!(tracker.lost_tracks().unwrap()[0].id, 1, "{gate} gate");
+            assert!(tracker.diagnostics().reactivated_track_ids.is_empty());
+        }
+    }
+
+    #[test]
+    fn retained_lost_tracks_share_capacity_and_failed_frames_preserve_diagnostics() {
+        let mut tracker = two_stage(TrackerConfig {
+            min_hits: 1,
+            max_tracks: 1,
+            max_age_s: 0.125,
+            ..TrackerConfig::default()
+        });
+        tracker.update(0.0, &[box_at(0.0)]).unwrap();
+        tracker.update(0.25, &[]).unwrap();
+        let before = tracker.clone();
+        let error = tracker.update(0.375, &[box_at(1000.0)]).unwrap_err();
+        assert!(matches!(
+            error,
+            TrackingError::CapacityExceeded { kind: "tracks", .. }
+        ));
+        assert_unchanged(&tracker, &before);
+        let mut invalid = scored(0.0, 0.0);
+        invalid.bbox.x_min = f64::NAN;
+        assert!(tracker.update(0.375, &[invalid]).is_err());
+        assert_unchanged(&tracker, &before);
+        assert_eq!(tracker.update(0.375, &[box_at(0.0)]).unwrap()[0].id, 1);
+        tracker.reset();
+        assert_eq!(tracker.diagnostics(), &AssociationDiagnostics::default());
+        assert!(tracker.lost_tracks().unwrap().is_empty());
+        assert!(tracker.two_stage_config().is_some());
+        assert_eq!(tracker.update(0.0, &[box_at(0.0)]).unwrap()[0].id, 1);
+    }
+
+    #[test]
+    fn numerical_failure_preserves_retained_lost_pool_and_allows_reactivation() {
+        let mut tracker = MultiObjectTracker::with_two_stage(
+            TrackerConfig {
+                min_hits: 1,
+                max_age_s: 0.125,
+                ..TrackerConfig::default()
+            },
+            TwoStageConfig {
+                max_lost_age_s: f64::MAX,
+                ..TwoStageConfig::default()
+            },
+        )
+        .unwrap();
+        tracker.update(0.0, &[box_at(0.0)]).unwrap();
+        assert!(tracker.update(0.25, &[]).unwrap().is_empty());
+        let lost_before = tracker.lost_tracks().unwrap();
+        assert_eq!(lost_before.len(), 1);
+        assert_eq!(lost_before[0].id, 1);
+        let before = tracker.clone();
+
+        assert!(matches!(
+            tracker.update(1e110, &[]),
+            Err(TrackingError::Numerical(_))
+        ));
+        assert_unchanged(&tracker, &before);
+        assert_eq!(tracker.lost_tracks().unwrap(), lost_before);
+
+        let recovered = tracker.update(0.375, &[box_at(0.0)]).unwrap();
+        assert_eq!(recovered.len(), 1);
+        assert_eq!(recovered[0].id, 1);
+        assert!(recovered[0].observed);
+        assert_eq!(tracker.diagnostics().reactivated_track_ids, [1]);
+        assert!(tracker.lost_tracks().unwrap().is_empty());
+    }
+
+    #[test]
+    fn ignored_frames_still_obey_capacity_and_validate_every_detection() {
+        let mut tracker = two_stage(TrackerConfig {
+            max_detections: MAX_TRACKER_CAPACITY,
+            ..TrackerConfig::default()
+        });
+        let mut detections = vec![scored(0.0, 0.0); MAX_TRACKER_CAPACITY];
+        assert!(tracker.update(0.0, &detections).unwrap().is_empty());
+        assert_eq!(
+            tracker.diagnostics().ignored_detections,
+            MAX_TRACKER_CAPACITY
+        );
+        assert_eq!(
+            tracker.diagnostics().suppressed_births,
+            MAX_TRACKER_CAPACITY
+        );
+        let before = tracker.clone();
+        detections[MAX_TRACKER_CAPACITY - 1].bbox.x_min = f64::NAN;
+        assert!(tracker.update(1.0, &detections).is_err());
+        assert_unchanged(&tracker, &before);
+        detections.push(scored(0.0, 0.0));
+        assert!(matches!(
+            tracker.update(1.0, &detections),
+            Err(TrackingError::CapacityExceeded {
+                kind: "detections",
+                ..
+            })
+        ));
+        assert_unchanged(&tracker, &before);
+    }
+
+    #[test]
+    fn iou_handles_large_and_tiny_valid_boxes_without_area_overflow() {
+        for size in [1e-200, 10.0, 1e200] {
+            let a = BoundingBox {
+                x_min: 0.0,
+                y_min: 0.0,
+                x_max: size,
+                y_max: size,
+            };
+            let b = BoundingBox {
+                x_min: size * 0.5,
+                x_max: size * 1.5,
+                ..a
+            };
+            assert_eq!(box_iou(a, a), 1.0);
+            assert!((box_iou(a, b) - 1.0 / 3.0).abs() < 1e-12);
+        }
+    }
+
+    #[test]
+    fn two_stage_configuration_validation_and_equal_thresholds() {
+        let config = TrackerConfig::default();
+        for value in [-0.1, 1.1, f64::NAN, f64::INFINITY] {
+            for stage in [
+                TwoStageConfig {
+                    low_confidence_threshold: value,
+                    ..TwoStageConfig::default()
+                },
+                TwoStageConfig {
+                    high_confidence_threshold: value,
+                    ..TwoStageConfig::default()
+                },
+                TwoStageConfig {
+                    new_track_threshold: value,
+                    ..TwoStageConfig::default()
+                },
+                TwoStageConfig {
+                    min_reactivation_iou: value,
+                    ..TwoStageConfig::default()
+                },
+            ] {
+                assert!(MultiObjectTracker::with_two_stage(config.clone(), stage).is_err());
+            }
+        }
+        for stage in [
+            TwoStageConfig {
+                low_confidence_threshold: 0.8,
+                ..TwoStageConfig::default()
+            },
+            TwoStageConfig {
+                high_confidence_threshold: 0.8,
+                ..TwoStageConfig::default()
+            },
+            TwoStageConfig {
+                max_lost_age_s: 0.5,
+                ..TwoStageConfig::default()
+            },
+            TwoStageConfig {
+                max_lost_age_s: f64::INFINITY,
+                ..TwoStageConfig::default()
+            },
+            TwoStageConfig {
+                max_lost_age_s: f64::NAN,
+                ..TwoStageConfig::default()
+            },
+        ] {
+            assert!(MultiObjectTracker::with_two_stage(config.clone(), stage).is_err());
+        }
+        let mut tracker = MultiObjectTracker::with_two_stage(
+            config,
+            TwoStageConfig {
+                low_confidence_threshold: 0.5,
+                high_confidence_threshold: 0.5,
+                new_track_threshold: 0.5,
+                max_lost_age_s: 1.0,
+                ..TwoStageConfig::default()
+            },
+        )
+        .unwrap();
+        assert_eq!(tracker.update(0.0, &[scored(0.0, 0.5)]).unwrap()[0].id, 1);
+        assert_eq!(tracker.update(0.125, &[scored(0.0, 0.5)]).unwrap()[0].id, 1);
+        assert_eq!(tracker.diagnostics().high_confidence_matches, 1);
+        assert_eq!(tracker.diagnostics().low_confidence_matches, 0);
     }
 
     #[test]

@@ -1,6 +1,11 @@
 # Installation
 
-FliterRs provides the Python package `filterpy-rust` (import `filterpy_rust`) and the Rust crate `filterpy-rust-core` (import `filterpy_rust_core`). Version 0.1.0 is available from this repository as source and GitHub Actions wheel artifacts.
+Covryn provides the Python imports `covryn` and `filterpy_rust` from the
+same `filterpy-rust` distribution. Both expose the same classes and functions.
+The Rust package remains `filterpy-rust-core` (library `filterpy_rust_core`), and
+applications may use `covryn` as their Cargo dependency alias. These retained
+package names preserve existing integrations; see [Naming](NAMING.md).
+Version 0.1.0 is available as source and GitHub Actions wheel artifacts.
 
 ## Python wheels
 
@@ -14,7 +19,7 @@ Prebuilt wheels require **64-bit CPython 3.12**. A Rust compiler is not needed t
 
 Linux wheels target glibc rather than musl/Alpine. The macOS wheel is for ARM64; Intel Macs require a source build. The wheel filename records the exact interpreter, ABI and platform tags.
 
-1. Sign in to GitHub and open the [verify workflow](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml).
+1. Sign in to GitHub and open the [verify workflow](https://github.com/Abinavmoto/Covryn/actions/workflows/ci.yml).
 2. Select a successful run for the branch and commit you want to install. Development features are available only from that branch's artifacts until merged.
 3. Download the matching artifact from the run summary and extract its ZIP archive.
 4. Install the extracted `.whl` file using the interpreter for your virtual environment. NumPy is installed as a dependency.
@@ -24,7 +29,7 @@ Linux wheels target glibc rather than musl/Alpine. The macOS wheel is for ARM64;
 ```bash
 python3.12 -m venv .venv
 .venv/bin/python -m pip install /path/to/extracted-wheel.whl
-.venv/bin/python -c "import filterpy_rust; print(filterpy_rust.__version__)"
+.venv/bin/python -c "import covryn; print(covryn.__version__)"
 ```
 
 ### Windows PowerShell
@@ -32,7 +37,7 @@ python3.12 -m venv .venv
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install 'C:\path\to\extracted-wheel.whl'
-.\.venv\Scripts\python.exe -c "import filterpy_rust; print(filterpy_rust.__version__)"
+.\.venv\Scripts\python.exe -c "import covryn; print(covryn.__version__)"
 ```
 
 Replace the example wheel path with the actual extracted filename. Pass the wheel itself to pip, not the artifact ZIP.
@@ -44,8 +49,8 @@ Artifacts are retained for **90 days**. Maintainers can use **Run workflow** to 
 Source builds require Rust 1.87 or newer and a native linker/toolchain for the target platform. Package metadata accepts Python 3.10 and newer; the CI matrix currently verifies CPython 3.12.
 
 ```bash
-git clone https://github.com/Abinavmoto/FliterRs.git
-cd FliterRs
+git clone https://github.com/Abinavmoto/Covryn.git
+cd Covryn
 ```
 
 Create a virtual environment and install the package:
@@ -94,7 +99,7 @@ For a local checkout dependency, add the following to your application's `Cargo.
 
 ```toml
 [dependencies]
-filterpy-rust-core = { path = "../FliterRs" }
+filterpy-rust-core = { path = "../Covryn" }
 nalgebra = "=0.34.1"
 ```
 

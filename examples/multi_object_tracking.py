@@ -16,7 +16,7 @@ from pathlib import Path
 import random
 from typing import Callable, Iterable, Iterator, Sequence
 
-from filterpy_rust import MultiObjectTracker, TrackedObject
+from covryn import MultiObjectTracker, TrackedObject
 
 
 DEFAULT_SEED = 20261214

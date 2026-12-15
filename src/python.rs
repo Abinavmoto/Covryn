@@ -2,7 +2,10 @@
 use crate::{kalman, noise, KalmanFilter};
 use nalgebra::{DMatrix, DVector};
 use numpy::ndarray::{Array2, Array3};
-use numpy::{IntoPyArray, PyReadonlyArray1, PyReadonlyArray2, PyReadonlyArray3, ToPyArray};
+use numpy::{
+    IntoPyArray, PyArrayMethods, PyReadonlyArray1, PyReadonlyArray2, PyReadonlyArray3,
+    PyReadwriteArray1, PyReadwriteArray2, PyUntypedArrayMethods, ToPyArray,
+};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
@@ -216,6 +219,142 @@ fn continuous_white_noise(
 #[pyclass(name = "_StreamingFilter", module = "filterpy_rust._core")]
 struct PyStreamingFilter {
     inner: KalmanFilter,
+    measurement: DVector<f64>,
+}
+
+fn validate_measurement(z: &PyReadonlyArray1<'_, f64>, dim_z: usize) -> PyResult<()> {
+    if z.shape() != [dim_z] {
+        return Err(PyValueError::new_err(format!(
+            "z must have shape ({dim_z},)"
+        )));
+    }
+    // ndarray views require an aligned pointer and element-aligned strides.
+    // NumPy also permits packed/unaligned arrays that cannot become Rust f64
+    // references. Reject them before overlap scans or reading any elements.
+    if !z.is_aligned() {
+        return Err(PyValueError::new_err(
+            "z must be aligned for float64 elements; copy it to aligned storage",
+        ));
+    }
+    Ok(())
+}
+
+fn buffer_range(data: *const f64, length: usize) -> PyResult<(usize, usize)> {
+    let start = data as usize;
+    let end = length
+        .checked_mul(std::mem::size_of::<f64>())
+        .and_then(|bytes| start.checked_add(bytes))
+        .ok_or_else(|| PyValueError::new_err("array byte range overflowed"))?;
+    Ok((start, end))
+}
+
+fn ranges_overlap(a: (usize, usize), b: (usize, usize)) -> bool {
+    a.0 < a.1 && b.0 < b.1 && a.0 < b.1 && b.0 < a.1
+}
+
+fn output_slices<'a>(
+    n: usize,
+    dim_z: usize,
+    x_out: &'a mut PyReadwriteArray1<'_, f64>,
+    p_out: &'a mut PyReadwriteArray2<'_, f64>,
+    measurement: Option<&PyReadonlyArray1<'_, f64>>,
+) -> PyResult<(&'a mut [f64], &'a mut [f64])> {
+    if let Some(z) = measurement {
+        validate_measurement(z, dim_z)?;
+    }
+    if x_out.shape() != [n] || p_out.shape() != [n, n] {
+        return Err(PyValueError::new_err(format!(
+            "output shapes must be ({n},) and ({n}, {n})"
+        )));
+    }
+    if !x_out.is_c_contiguous() || !p_out.is_c_contiguous() {
+        return Err(PyValueError::new_err("output arrays must be C-contiguous"));
+    }
+    // NumPy's borrow guards use base-object identity. Independent memoryview
+    // wrappers can expose the same buffer through different base objects, so
+    // also check addresses before creating any references into the outputs.
+    let x_range = buffer_range(x_out.data(), x_out.len())?;
+    let p_range = buffer_range(p_out.data(), p_out.len())?;
+    if ranges_overlap(x_range, p_range) {
+        return Err(PyValueError::new_err("output arrays must not overlap"));
+    }
+    if let Some(z) = measurement {
+        let overlaps_output =
+            |range| ranges_overlap(range, x_range) || ranges_overlap(range, p_range);
+        let overlaps = if z.is_c_contiguous() {
+            overlaps_output(buffer_range(z.data(), z.len())?)
+        } else {
+            // A strided measurement can be interleaved with disjoint outputs.
+            // Check its actual elements rather than rejecting their envelope.
+            let start = z.data().cast::<u8>();
+            let stride = z.strides()[0];
+            let mut overlaps = false;
+            for index in 0..z.len() {
+                let element = start
+                    .wrapping_offset(stride.wrapping_mul(index as isize))
+                    .cast::<f64>();
+                if overlaps_output(buffer_range(element, 1)?) {
+                    overlaps = true;
+                    break;
+                }
+            }
+            overlaps
+        };
+        if overlaps {
+            return Err(PyValueError::new_err(
+                "measurement and output arrays must not overlap",
+            ));
+        }
+    }
+    // Acquire both slices before changing the filter so every error remains
+    // transactional, including unaligned output storage.
+    let x = x_out
+        .as_slice_mut()
+        .map_err(|e| PyValueError::new_err(e.to_string()))?;
+    let p = p_out
+        .as_slice_mut()
+        .map_err(|e| PyValueError::new_err(e.to_string()))?;
+    Ok((x, p))
+}
+
+fn copy_filter_state(filter: &KalmanFilter, x: &mut [f64], p: &mut [f64]) {
+    x.copy_from_slice(filter.x().as_slice());
+    let n = filter.dim_x();
+    for (i, row) in p.chunks_exact_mut(n).enumerate() {
+        for (j, value) in row.iter_mut().enumerate() {
+            *value = filter.p()[(i, j)];
+        }
+    }
+}
+
+impl PyStreamingFilter {
+    fn correct(
+        &mut self,
+        z: Option<PyReadonlyArray1<'_, f64>>,
+        max_mahalanobis_squared: Option<f64>,
+    ) -> PyResult<(&'static str, Option<f64>)> {
+        let measurement = match z {
+            Some(z) => {
+                validate_measurement(&z, self.inner.dim_z())?;
+                // Own a reusable copy; NumPy storage never becomes filter state.
+                for (destination, source) in self.measurement.iter_mut().zip(z.as_array()) {
+                    *destination = *source;
+                }
+                Some(&self.measurement)
+            }
+            None => None,
+        };
+        let (status, nis) = self
+            .inner
+            .update_gated_summary(measurement, max_mahalanobis_squared)
+            .map_err(err)?;
+        let status = match status {
+            kalman::UpdateStatus::Accepted => "accepted",
+            kalman::UpdateStatus::Rejected => "rejected",
+            kalman::UpdateStatus::Missing => "missing",
+        };
+        Ok((status, nis))
+    }
 }
 
 #[pymethods]
@@ -229,17 +368,17 @@ impl PyStreamingFilter {
         h: PyReadonlyArray2<'_, f64>,
         r: PyReadonlyArray2<'_, f64>,
     ) -> PyResult<Self> {
-        Ok(Self {
-            inner: KalmanFilter::new(
-                vector(x),
-                matrix(p),
-                matrix(f),
-                matrix(q),
-                matrix(h),
-                matrix(r),
-            )
-            .map_err(err)?,
-        })
+        let inner = KalmanFilter::new(
+            vector(x),
+            matrix(p),
+            matrix(f),
+            matrix(q),
+            matrix(h),
+            matrix(r),
+        )
+        .map_err(err)?;
+        let measurement = DVector::zeros(inner.dim_z());
+        Ok(Self { inner, measurement })
     }
 
     #[pyo3(signature = (u=None, b=None, alpha=1.0))]
@@ -262,20 +401,43 @@ impl PyStreamingFilter {
         z: Option<PyReadonlyArray1<'_, f64>>,
         max_mahalanobis_squared: Option<f64>,
     ) -> PyResult<(&'static str, Option<f64>)> {
-        let z = z.map(vector);
-        let result = self
-            .inner
-            .update_gated(z.as_ref(), max_mahalanobis_squared)
-            .map_err(err)?;
-        let status = match result.status {
-            kalman::UpdateStatus::Accepted => "accepted",
-            kalman::UpdateStatus::Rejected => "rejected",
-            kalman::UpdateStatus::Missing => "missing",
-        };
-        Ok((
-            status,
-            result.innovation.map(|value| value.mahalanobis_squared),
-        ))
+        self.correct(z, max_mahalanobis_squared)
+    }
+
+    #[pyo3(signature = (z, x_out, p_out, max_mahalanobis_squared=None))]
+    fn update_into(
+        &mut self,
+        z: Option<PyReadonlyArray1<'_, f64>>,
+        mut x_out: PyReadwriteArray1<'_, f64>,
+        mut p_out: PyReadwriteArray2<'_, f64>,
+        max_mahalanobis_squared: Option<f64>,
+    ) -> PyResult<(&'static str, Option<f64>)> {
+        let (x, p) = output_slices(
+            self.inner.dim_x(),
+            self.inner.dim_z(),
+            &mut x_out,
+            &mut p_out,
+            z.as_ref(),
+        )?;
+        let result = self.correct(z, max_mahalanobis_squared)?;
+        copy_filter_state(&self.inner, x, p);
+        Ok(result)
+    }
+
+    fn copy_state_into(
+        &self,
+        mut x_out: PyReadwriteArray1<'_, f64>,
+        mut p_out: PyReadwriteArray2<'_, f64>,
+    ) -> PyResult<()> {
+        let (x, p) = output_slices(
+            self.inner.dim_x(),
+            self.inner.dim_z(),
+            &mut x_out,
+            &mut p_out,
+            None,
+        )?;
+        copy_filter_state(&self.inner, x, p);
+        Ok(())
     }
 
     fn innovation<'py>(
@@ -283,6 +445,7 @@ impl PyStreamingFilter {
         py: Python<'py>,
         z: PyReadonlyArray1<'py, f64>,
     ) -> PyResult<Bound<'py, PyDict>> {
+        validate_measurement(&z, self.inner.dim_z())?;
         let value = self.inner.innovation(&vector(z)).map_err(err)?;
         let result = PyDict::new(py);
         result.set_item("residual", value.residual.as_slice().to_pyarray(py))?;
@@ -396,6 +559,7 @@ fn smooth<'py>(
 
 #[pymodule]
 fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    crate::python_sensor::register(m)?;
     #[cfg(feature = "tracking")]
     crate::python_tracking::register(m)?;
     m.add_class::<PyStreamingFilter>()?;

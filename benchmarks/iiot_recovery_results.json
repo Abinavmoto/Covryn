@@ -1,0 +1,120 @@
+{
+  "protocol": {
+    "schema_version": 1,
+    "purpose": "Development regression on a previously inspected SKAB failure; not a new holdout or fault-classification evaluation",
+    "archive_sha256": "f25251d08c21ecdb6654e2df6c54053baaea2c8263de45bfd05c4852eca89592",
+    "recording": "valve1/0.csv",
+    "channel": "Temperature",
+    "calibration_source": "iiot_skab_results.json",
+    "calibration_measurement_commit": "04994804e5831ef10d6eab7afd7247029da84d49",
+    "stale_after_s": 5.0,
+    "recovery": {
+      "min_rejections": 5,
+      "min_duration_s": 3.0,
+      "max_gap_s": 2.5,
+      "max_measurement_span_r_std_multiple": 6.0
+    },
+    "warmup_seconds": 60.0,
+    "policy_selection": "Illustrative fixed engineering limits declared before this replay. No search or retuning against this recording. The R proxy is inherited from the original normal-data calibration."
+  },
+  "archive_sha256": "f25251d08c21ecdb6654e2df6c54053baaea2c8263de45bfd05c4852eca89592",
+  "calibration_results_sha256": "b9a644d4d497db8a9949e38766a0f59e47a0c610ed35a447e02c3e284b705fa5",
+  "evaluated_settings": {
+    "process_variance_rate": 0.0013934650377141267,
+    "measurement_variance": 0.013934650377141266,
+    "stale_after_s": 5.0,
+    "gate_nis_threshold": 9.0,
+    "recovery": {
+      "min_rejections": 5,
+      "min_duration_s": 3.0,
+      "max_gap_s": 2.5,
+      "max_measurement_span": 0.7082707205420012
+    }
+  },
+  "unit": "\u00b0C",
+  "methods": {
+    "ordinary": {
+      "sample_count": 1148,
+      "update_counts": {
+        "initialized": 1,
+        "accepted": 1147,
+        "rejected": 0,
+        "missing": 0
+      },
+      "maximum_estimate_age_before_update_s": 2.0,
+      "maximum_estimate_age_after_update_s": 0.0,
+      "maximum_accepted_update_age_s": 0.0,
+      "stale_post_update_count": 0,
+      "reinitializations": 0,
+      "forecast_count": 1090,
+      "forecast_rmse_against_recorded_observation": 0.11142282247512832,
+      "recovery_events": []
+    },
+    "gated": {
+      "sample_count": 1148,
+      "update_counts": {
+        "initialized": 1,
+        "accepted": 910,
+        "rejected": 237,
+        "missing": 0
+      },
+      "maximum_estimate_age_before_update_s": 246.0,
+      "maximum_estimate_age_after_update_s": 245.0,
+      "maximum_accepted_update_age_s": 245.0,
+      "stale_post_update_count": 231,
+      "reinitializations": 0,
+      "forecast_count": 1090,
+      "forecast_rmse_against_recorded_observation": 1.0996640278296665,
+      "recovery_events": []
+    },
+    "reacquisition": {
+      "sample_count": 1148,
+      "update_counts": {
+        "initialized": 1,
+        "accepted": 1139,
+        "rejected": 8,
+        "missing": 0
+      },
+      "maximum_estimate_age_before_update_s": 6.0,
+      "maximum_estimate_age_after_update_s": 5.0,
+      "maximum_accepted_update_age_s": 6.0,
+      "stale_post_update_count": 1,
+      "reinitializations": 1,
+      "forecast_count": 1090,
+      "forecast_rmse_against_recorded_observation": 0.11769110306276186,
+      "recovery_events": [
+        {
+          "timestamp_s": 670.0,
+          "update_status": "rejected",
+          "candidate_nis": 16.8627542908714,
+          "recovery_reason": "consistent_rejections",
+          "confirming_rejections": 5,
+          "estimate_age_before_update_s": 6.0,
+          "accepted_update_age_after_s": 6.0
+        }
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "package_version": "0.1.0",
+    "base_commit": "b60b8d509f7a29ee7ef6c22b4b8b566683e31b68",
+    "installed_extension_sha256": "f3e340abde4c72016887b58e79216daba35859f772d85eb7c12dfc8bcc5429ea"
+  },
+  "source_sha256": {
+    "benchmarks/iiot_recovery.py": "ab88d14bb8a4afafa1c16a90587dec78d842ce3935302f2a158108b1ab02d79d",
+    "benchmarks/iiot_recovery_protocol.json": "a36c78ab1710ee1163e5cdb6554ea737261037e2cb37b2994bcaf8a5d275bcaf",
+    "src/sensor.rs": "5ac08c0d5aea33707f3230c7ad1a6d0d1779a35a7494f354d2971733ef9130be",
+    "src/python_sensor.rs": "a294d80972130fe63e45ef6183907e8c24baf4e769384123743281c6e4d7f607",
+    "python/filterpy_rust/sensor.py": "71cc7fc909fc45ec697e8afa472b3599a25b290db5286bc10edfe5f6860bb143"
+  },
+  "limitations": [
+    "Previously inspected recording: development regression, not independent generalization evidence.",
+    "Recorded sensor values are not clean physical-state truth.",
+    "Supplied labels never enter the estimator; no fault classification is scored.",
+    "A sustained biased sensor can satisfy the same reacquisition policy as a process change.",
+    "Model variance is a normal-data proxy, not calibrated instrument uncertainty.",
+    "No processing-time, memory or end-to-end latency benchmark is performed here."
+  ]
+}

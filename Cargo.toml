@@ -3,9 +3,9 @@ name = "filterpy-rust-core"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.87"
-description = "Experimental Rust linear Kalman filtering with a documented FilterPy-compatible subset"
+description = "Covryn: streaming state estimation and detector-independent object tracking"
 license = "MIT"
-repository = "https://github.com/Abinavmoto/FliterRs"
+repository = "https://github.com/Abinavmoto/Covryn"
 readme = "README.md"
 
 [lib]

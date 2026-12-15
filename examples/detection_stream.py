@@ -17,7 +17,7 @@ from typing import Sequence
 
 import numpy as np
 
-from filterpy_rust import Q_continuous_white_noise, StreamingKalmanFilter
+from covryn import Q_continuous_white_noise, StreamingKalmanFilter
 
 
 DEFAULT_SEED = 20261214

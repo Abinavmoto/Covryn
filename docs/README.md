@@ -1,6 +1,6 @@
 # Documentation
 
-FliterRs provides native Rust and Python APIs for linear Kalman filtering, persistent streaming estimation, optional object tracking, fixed-model batch estimation and RTS smoothing.
+Covryn provides native Rust and Python APIs for linear Kalman filtering, persistent streaming estimation, optional object tracking, fixed-model batch estimation and RTS smoothing.
 
 | Guide | Contents |
 | --- | --- |
@@ -10,9 +10,13 @@ FliterRs provides native Rust and Python APIs for linear Kalman filtering, persi
 | [Multi-object tracking](MULTI_OBJECT_TRACKING.md) | Unordered detection boxes, association, track IDs, expiry and bounded capacity |
 | [Detection measurements](TRACKING.md) | Estimating one already-associated trajectory from timestamped coordinates |
 | [Industrial sensors](IIOT.md) | Raw readings, units, uncertainty, missing data and response delay |
+| [Timestamped scalar sensors](SENSOR_STREAMS.md) | Freshness, atomic events, explicit reacquisition and audit records |
 | [SKAB industrial evaluation](IIOT_SKAB.md) | Real recordings, causal calibration, leakage controls, forecast errors and measured runtime |
+| [Recovery development replay](IIOT_RECOVERY.md) | Known SKAB failure, explicit reinitialization, retained evidence and evaluation limits |
 | [Compatibility](COMPATIBILITY.md) | Supported FilterPy subset, 1.4.5/2.0.0 reference checks and numerical requirements |
+| [Naming and migration](NAMING.md) | Covryn imports, retained compatibility names and Rust dependency alias |
 | [Benchmarks](../BENCHMARKS.md) | Measured timings, methodology, environment and reproduction commands |
+| [Core and boundary optimization](PERFORMANCE_OPTIMIZATION.md) | Before/after measurements, allocation counts, output buffers and scope |
 | [Datasets](DATASETS.md) | Time-series inputs, reference measurements and real-data evaluation |
 | [Verification](../verification/README.md) | Numerical tests, native checks and recorded CI runs |
 | [Roadmap](ROADMAP.md) | Evaluation gates, planned work and application boundaries |
@@ -22,9 +26,11 @@ FliterRs provides native Rust and Python APIs for linear Kalman filtering, persi
 - [Python tracking and smoothing](../examples/tracking_demo.py)
 - [Native Rust tracking](../examples/tracking.rs)
 - [Multi-object detection replay](../examples/multi_object_tracking.py)
+- [Confidence matching and occlusion replay](../examples/two_stage_tracking.py)
 - [Native multi-object tracking](../examples/multi_object_tracking.rs)
 - [Streaming detection measurements](../examples/detection_stream.py)
 - [Streaming industrial sensor measurements](../examples/iiot_sensor_stream.py)
+- [Scalar sensor recovery](../examples/iiot_recovery.py)
 - [Native tracking benchmark](../examples/tracking_benchmark.rs)
 - [Synthetic tracking output](../examples/output/tracking_demo.png)
 
@@ -34,6 +40,6 @@ FliterRs provides native Rust and Python APIs for linear Kalman filtering, persi
 - [License](../LICENSE)
 - [Third-party notices](../THIRD_PARTY_NOTICES.md)
 - [Upstream reference](../upstream.lock.json)
-- [Issue tracker](https://github.com/Abinavmoto/FliterRs/issues)
+- [Issue tracker](https://github.com/Abinavmoto/Covryn/issues)
 - [Contributing](../CONTRIBUTING.md)
 - [Changelog](../CHANGELOG.md)

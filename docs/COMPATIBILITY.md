@@ -1,6 +1,6 @@
 # Compatibility
 
-The mutable compatibility facade implements the linear Kalman filtering subset below. The contract is based on **FilterPy 1.4.5**; CI runs the same supported-subset tests against **1.4.5 and 2.0.0** using an installed FliterRs wheel. This is not full compatibility with either package. Existing benchmark results retain their explicitly stated reference version. The Python import is `filterpy_rust`; it can be installed alongside `filterpy`. The additive streaming and tracker APIs have separate contracts described below.
+The mutable compatibility facade implements the linear Kalman filtering subset below. The contract is based on **FilterPy 1.4.5**; CI runs the same supported-subset tests against **1.4.5 and 2.0.0** using an installed Covryn wheel. This is not full compatibility with either package. Existing benchmark results retain their explicitly stated reference version. The Python imports `covryn` and `filterpy_rust` expose identical objects and can be installed alongside `filterpy`. Distribution and Cargo package names are retained; see [Naming](NAMING.md). The additive streaming and tracker APIs have separate contracts described below.
 
 ## Supported operations
 
@@ -17,6 +17,11 @@ The mutable compatibility facade implements the linear Kalman filtering subset b
 | Process noise | Discrete and continuous white-noise helpers for dimensions 2, 3 and 4, repeated blocks and either state ordering |
 
 All computations use dense `float64` matrices. The native Rust core uses `std` and heap-allocated `nalgebra::DMatrix`/`DVector` storage.
+
+Common small dimensions use stack-backed temporary matrices internally. This
+does not restrict public dimensions or remove validation. Cholesky solves,
+Joseph covariance updates and failure atomicity apply to both optimized and
+dynamic paths. Numerical equivalence remains tolerance-based.
 
 ## Shapes and state updates
 
@@ -42,11 +47,22 @@ are deliberately separate from the mutable facade.
 Mahalanobis distance with an explicit threshold. Rejection preserves all fields;
 any earlier successful prediction remains committed. See [Streaming](STREAMING.md).
 
+`update_into` and `copy_state_into` accept preallocated writable C-contiguous
+`float64` output buffers. They copy values and do not expose internal memory.
+Failures leave outputs and filter state unchanged; existing copied properties
+and `update` return semantics are preserved.
+
 `MultiObjectTracker` is a detector-independent tracker, not a FilterPy-compatible
 API. It associates timestamped boxes, manages local IDs, returns explicit
 tentative/predicted flags, and enforces configured capacities. It has no neural
 inference or appearance-based re-identification. Rust users enable the optional
 `tracking` feature; standard Python wheels include it. See [Tracking](MULTI_OBJECT_TRACKING.md).
+
+Confidence-based association is opt-in through `TwoStageConfig`. Omitting it
+preserves the original single-stage policy. Weak detections can maintain an
+unmatched confirmed active track but cannot create or reactivate a track.
+Confirmed lost tracks are retained for a bounded interval and require strong
+detections satisfying class, motion and overlap gates to reactivate.
 
 ## Numerical requirements
 
@@ -70,4 +86,4 @@ The module-level `batch_filter` takes fixed matrices as keyword-only arguments. 
 
 Other FilterPy filter families, nonlinear callbacks, steady-state/correlated/sequential update variants, plotting and serialization helpers are outside this version's API. The supported interfaces are listed in the [API guide](API.md).
 
-The [verification record](../verification/README.md) and [CI workflow](https://github.com/Abinavmoto/FliterRs/actions/workflows/ci.yml) document the tested environments and numerical checks.
+The [verification record](../verification/README.md) and [CI workflow](https://github.com/Abinavmoto/Covryn/actions/workflows/ci.yml) document the tested environments and numerical checks.
