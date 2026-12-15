@@ -5,6 +5,10 @@ evidence for the resulting behavior. The project accepts numerical fixes,
 documentation improvements, detector/sensor integration examples and measured
 performance work.
 
+For a concrete starting task, see [tracking contributor assignments](docs/CONTRIBUTOR_TRACKING_TASKS.md).
+The guide defines shared detection metadata, connector acceptance criteria,
+evaluation responsibilities and the first counting/dwell applications.
+
 ## Development setup
 
 ```bash

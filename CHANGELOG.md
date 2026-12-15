@@ -8,6 +8,12 @@
 
 ### Added
 
+- Opt-in Gaussian-likelihood tracking association, preserving the default NIS
+  ranking, class/motion gates, confidence cascade and cardinality-first objective.
+- Exact detection-index/track-ID association records in Rust and Python, with
+  explicit birth/update/recovery stages and transactional snapshot semantics.
+- Synthetic association-policy comparisons and a contributor guide for detector
+  adapters, replay evaluation and industrial counting/dwell applications.
 - Covryn project/repository naming and an additive `covryn` Python namespace;
   existing `filterpy_rust` imports, Python distribution and Cargo dependency
   names remain compatible.

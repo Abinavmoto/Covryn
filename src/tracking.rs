@@ -3,7 +3,9 @@
 //! Each track has state `[cx, vx, cy, vy, width, height]`. Association uses a
 //! four-dimensional innovation gate and global minimum-cost assignment. The
 //! assignment first maximizes the number of valid matches, then minimizes
-//! their total normalized innovation squared (NIS). The default mode treats
+//! their total ranking cost. The default cost is normalized innovation squared
+//! (NIS); optional Gaussian likelihood also accounts for innovation uncertainty.
+//! The NIS gate is the same under either cost. The default mode treats
 //! detector confidence as metadata. An opt-in two-stage mode uses confidence
 //! to prioritize association and suppress weak births, with bounded lost-track
 //! reactivation. Confidence is never converted into measurement covariance.
@@ -22,6 +24,21 @@ use std::fmt;
 /// Hard limits bound the association matrix and track storage. Configure lower
 /// limits for a smaller working set; storage grows with active tracks.
 pub const MAX_TRACKER_CAPACITY: usize = 1024;
+
+/// Cost used to rank associations that already pass the class and NIS gates.
+///
+/// Both policies first maximize the number of valid matches. The default
+/// preserves the original squared Mahalanobis cost. Gaussian likelihood adds
+/// the innovation covariance's log determinant to account for the volume of
+/// uncertainty as well as the normalized residual.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum AssociationMetric {
+    #[default]
+    Mahalanobis,
+    /// Minimize `NIS + ln(det(S))`, where `S` is innovation covariance.
+    /// The common Gaussian constant and positive factor 1/2 are omitted.
+    GaussianLikelihood,
+}
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct BoundingBox {
@@ -195,6 +212,28 @@ pub struct AssociationDiagnostics {
     pub expired_track_ids: Vec<u64>,
 }
 
+/// How an original detection row was consumed in the last successful frame.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum AssociationStage {
+    Birth,
+    SingleStage,
+    HighConfidence,
+    LowConfidence,
+    Reactivation,
+}
+
+/// Exact input-row provenance for one observed track, including new births.
+///
+/// The index addresses the original input before confidence filtering. There
+/// is no record for an ignored/suppressed detection or an unobserved prediction.
+/// This is an association decision, not verified physical identity.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct DetectionAssociation {
+    pub detection_index: usize,
+    pub track_id: u64,
+    pub stage: AssociationStage,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct TrackedObject {
     pub id: u64,
@@ -284,22 +323,34 @@ struct Track {
 pub struct MultiObjectTracker {
     config: TrackerConfig,
     two_stage: Option<TwoStageConfig>,
+    association_metric: AssociationMetric,
     tracks: Vec<Track>,
     last_timestamp_s: Option<f64>,
     next_id: u64,
     diagnostics: AssociationDiagnostics,
+    associations: Vec<DetectionAssociation>,
 }
 
 impl MultiObjectTracker {
     pub fn new(config: TrackerConfig) -> Result<Self, TrackingError> {
+        Self::with_association_metric(config, AssociationMetric::Mahalanobis)
+    }
+
+    /// Choose a ranking cost without changing the NIS gate or lifecycle.
+    pub fn with_association_metric(
+        config: TrackerConfig,
+        association_metric: AssociationMetric,
+    ) -> Result<Self, TrackingError> {
         config.validate()?;
         Ok(Self {
             config,
             two_stage: None,
+            association_metric,
             tracks: Vec::new(),
             last_timestamp_s: None,
             next_id: 1,
             diagnostics: AssociationDiagnostics::default(),
+            associations: Vec::new(),
         })
     }
 
@@ -312,10 +363,27 @@ impl MultiObjectTracker {
         config: TrackerConfig,
         two_stage: TwoStageConfig,
     ) -> Result<Self, TrackingError> {
-        let mut tracker = Self::new(config)?;
+        Self::with_two_stage_and_association_metric(
+            config,
+            two_stage,
+            AssociationMetric::Mahalanobis,
+        )
+    }
+
+    /// Combine confidence/lifecycle rules with an explicit ranking cost.
+    pub fn with_two_stage_and_association_metric(
+        config: TrackerConfig,
+        two_stage: TwoStageConfig,
+        association_metric: AssociationMetric,
+    ) -> Result<Self, TrackingError> {
+        let mut tracker = Self::with_association_metric(config, association_metric)?;
         two_stage.validate(&tracker.config)?;
         tracker.two_stage = Some(two_stage);
         Ok(tracker)
+    }
+
+    pub fn association_metric(&self) -> AssociationMetric {
+        self.association_metric
     }
 
     pub fn two_stage_config(&self) -> Option<&TwoStageConfig> {
@@ -324,6 +392,13 @@ impl MultiObjectTracker {
 
     pub fn diagnostics(&self) -> &AssociationDiagnostics {
         &self.diagnostics
+    }
+
+    /// Last successful frame's consumed detections, ordered by original index.
+    /// Failed frames preserve this snapshot. Successful empty frames and reset
+    /// clear it. Querying never advances time or changes tracker state.
+    pub fn associations(&self) -> &[DetectionAssociation] {
+        &self.associations
     }
 
     /// Snapshots of retained confirmed tracks hidden from normal output.
@@ -347,6 +422,7 @@ impl MultiObjectTracker {
         self.last_timestamp_s = None;
         self.next_id = 1;
         self.diagnostics = AssociationDiagnostics::default();
+        self.associations.clear();
     }
 
     pub fn update(
@@ -383,10 +459,12 @@ impl MultiObjectTracker {
         let mut working = Self {
             config: self.config.clone(),
             two_stage: self.two_stage,
+            association_metric: self.association_metric,
             tracks: self.tracks.clone(),
             last_timestamp_s: self.last_timestamp_s,
             next_id: self.next_id,
             diagnostics: AssociationDiagnostics::default(),
+            associations: Vec::new(),
         };
         let result = working.update_validated(timestamp_s, detections, &measurements)?;
         *self = working;
@@ -400,6 +478,7 @@ impl MultiObjectTracker {
         measurements: &[DVector<f64>],
     ) -> Result<Vec<TrackedObject>, TrackingError> {
         let mut diagnostics = AssociationDiagnostics::default();
+        let mut associations = Vec::new();
         // Retain only confirmed tracks beyond ordinary active expiry. A lost
         // track still counts against the same bounded storage capacity.
         self.tracks.retain(|track| {
@@ -431,10 +510,17 @@ impl MultiObjectTracker {
                 timestamp_s,
                 &self.config,
                 &stage,
+                self.association_metric,
                 &mut diagnostics,
             )?,
             None => {
-                let assignments = associate(&self.tracks, detections, measurements, &self.config)?;
+                let assignments = associate(
+                    &self.tracks,
+                    detections,
+                    measurements,
+                    &self.config,
+                    self.association_metric,
+                )?;
                 diagnostics.single_stage_matches = assignments.iter().flatten().count();
                 assignments
             }
@@ -443,7 +529,8 @@ impl MultiObjectTracker {
         for (track, assignment) in self.tracks.iter_mut().zip(assignments) {
             track.observed = assignment.is_some();
             if let Some(index) = assignment {
-                if timestamp_s - track.last_seen_s > self.config.max_age_s {
+                let reactivated = timestamp_s - track.last_seen_s > self.config.max_age_s;
+                if reactivated {
                     diagnostics.reactivated_track_ids.push(track.id);
                 }
                 track.filter.update(Some(&measurements[index]))?;
@@ -455,6 +542,21 @@ impl MultiObjectTracker {
                 track.confidence = detections[index].confidence;
                 track.class_id = track.class_id.or(detections[index].class_id);
                 matched[index] = true;
+                let stage = match self.two_stage {
+                    None => AssociationStage::SingleStage,
+                    Some(_) if reactivated => AssociationStage::Reactivation,
+                    Some(stage)
+                        if detections[index].confidence < stage.high_confidence_threshold =>
+                    {
+                        AssociationStage::LowConfidence
+                    }
+                    Some(_) => AssociationStage::HighConfidence,
+                };
+                associations.push(DetectionAssociation {
+                    detection_index: index,
+                    track_id: track.id,
+                    stage,
+                });
             } else {
                 track.filter.update(None)?;
             }
@@ -509,6 +611,11 @@ impl MultiObjectTracker {
                 observed: true,
             });
             diagnostics.new_track_ids.push(self.next_id);
+            associations.push(DetectionAssociation {
+                detection_index: index,
+                track_id: self.next_id,
+                stage: AssociationStage::Birth,
+            });
             self.next_id = following_id;
         }
         diagnostics.lost_track_ids = self
@@ -529,6 +636,8 @@ impl MultiObjectTracker {
         }
         self.last_timestamp_s = Some(timestamp_s);
         self.diagnostics = diagnostics;
+        associations.sort_unstable_by_key(|association| association.detection_index);
+        self.associations = associations;
         Ok(results)
     }
 }
@@ -651,10 +760,14 @@ fn tracked_object(
 struct Projection {
     mean: DVector<f64>,
     lower: DMatrix<f64>,
+    log_determinant: Option<f64>,
 }
 
 impl Projection {
-    fn new(filter: &KalmanFilter) -> Result<Self, TrackingError> {
+    fn new(
+        filter: &KalmanFilter,
+        association_metric: AssociationMetric,
+    ) -> Result<Self, TrackingError> {
         let mean = filter.h() * filter.x();
         if mean.iter().any(|value| !value.is_finite()) {
             return Err(FilterError::NonFinite("tracker projected measurement").into());
@@ -672,9 +785,28 @@ impl Projection {
         let factor = covariance
             .cholesky()
             .ok_or(FilterError::SingularInnovation)?;
+        let lower = factor.l();
+        let log_determinant = match association_metric {
+            AssociationMetric::Mahalanobis => None,
+            AssociationMetric::GaussianLikelihood => {
+                // Work from the existing Cholesky factor instead of forming a
+                // determinant, which could overflow or underflow even when its
+                // logarithm is representable. Do not add this work to default
+                // Mahalanobis association.
+                let value = 2.0 * (0..4).map(|index| lower[(index, index)].ln()).sum::<f64>();
+                if !value.is_finite() {
+                    return Err(FilterError::Numerical(
+                        "tracker innovation log determinant is not finite",
+                    )
+                    .into());
+                }
+                Some(value)
+            }
+        };
         Ok(Self {
             mean,
-            lower: factor.l(),
+            lower,
+            log_determinant,
         })
     }
 
@@ -690,6 +822,22 @@ impl Projection {
         }
         Ok(distance)
     }
+
+    fn association_cost(&self, distance: f64) -> Result<f64, TrackingError> {
+        match self.log_determinant {
+            None => Ok(distance),
+            Some(log_determinant) => {
+                let cost = distance + log_determinant;
+                if !cost.is_finite() {
+                    return Err(FilterError::Numerical(
+                        "tracker Gaussian association cost is not finite",
+                    )
+                    .into());
+                }
+                Ok(cost)
+            }
+        }
+    }
 }
 
 /// Reuse each predicted measurement factor across the confidence passes.
@@ -699,6 +847,7 @@ struct AssociationFrame<'a> {
     measurements: &'a [DVector<f64>],
     config: &'a TrackerConfig,
     timestamp_s: f64,
+    association_metric: AssociationMetric,
     projections: Vec<Projection>,
 }
 
@@ -736,17 +885,21 @@ impl AssociationFrame<'_> {
                 let distance =
                     self.projections[track_index].distance(&self.measurements[detection_index])?;
                 if distance <= self.config.max_mahalanobis_squared {
-                    costs[row * columns + col] = distance;
+                    costs[row * columns + col] =
+                        self.projections[track_index].association_cost(distance)?;
                 }
             }
         }
-        Ok(assign_with_unmatched(&mut costs, rows, count)?
-            .into_iter()
-            .map(|assignment| assignment.map(|column| detection_indices[column]))
-            .collect())
+        Ok(
+            assign_with_metric(&mut costs, rows, count, self.association_metric)?
+                .into_iter()
+                .map(|assignment| assignment.map(|column| detection_indices[column]))
+                .collect(),
+        )
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn associate_two_stage(
     tracks: &[Track],
     detections: &[Detection],
@@ -754,6 +907,7 @@ fn associate_two_stage(
     timestamp_s: f64,
     config: &TrackerConfig,
     stage: &TwoStageConfig,
+    association_metric: AssociationMetric,
     diagnostics: &mut AssociationDiagnostics,
 ) -> Result<Vec<Option<usize>>, TrackingError> {
     let mut assignments = vec![None; tracks.len()];
@@ -779,9 +933,10 @@ fn associate_two_stage(
         measurements,
         config,
         timestamp_s,
+        association_metric,
         projections: tracks
             .iter()
-            .map(|track| Projection::new(&track.filter))
+            .map(|track| Projection::new(&track.filter, association_metric))
             .collect::<Result<_, _>>()?,
     };
 
@@ -851,6 +1006,7 @@ fn associate(
     detections: &[Detection],
     measurements: &[DVector<f64>],
     config: &TrackerConfig,
+    association_metric: AssociationMetric,
 ) -> Result<Vec<Option<usize>>, TrackingError> {
     let rows = tracks.len();
     let detections_count = detections.len();
@@ -862,18 +1018,63 @@ fn associate(
     // matrix. The assignment solver receives finite costs exclusively.
     let mut costs = vec![f64::NAN; rows * columns];
     for (row, track) in tracks.iter().enumerate() {
-        let projection = Projection::new(&track.filter)?;
+        let projection = Projection::new(&track.filter, association_metric)?;
         for (col, detection) in detections.iter().enumerate() {
             if matches!((track.class_id, detection.class_id), (Some(a), Some(b)) if a != b) {
                 continue;
             }
             let distance = projection.distance(&measurements[col])?;
             if distance <= config.max_mahalanobis_squared {
-                costs[row * columns + col] = distance;
+                costs[row * columns + col] = projection.association_cost(distance)?;
             }
         }
     }
-    assign_with_unmatched(&mut costs, rows, detections_count)
+    assign_with_metric(&mut costs, rows, detections_count, association_metric)
+}
+
+fn assign_with_metric(
+    costs: &mut [f64],
+    rows: usize,
+    detections: usize,
+    association_metric: AssociationMetric,
+) -> Result<Vec<Option<usize>>, TrackingError> {
+    if association_metric == AssociationMetric::GaussianLikelihood {
+        let columns = detections + rows;
+        let mut minimum = 0.0_f64;
+        let mut scale = 1.0_f64;
+        for row in 0..rows {
+            for col in 0..detections {
+                let cost = costs[row * columns + col];
+                if !cost.is_nan() {
+                    if !cost.is_finite() {
+                        return Err(FilterError::Numerical(
+                            "invalid tracker Gaussian association cost",
+                        )
+                        .into());
+                    }
+                    minimum = minimum.min(cost);
+                    scale = scale.max(cost.abs());
+                }
+            }
+        }
+        if minimum < 0.0 {
+            // One global affine transformation preserves total-cost order
+            // among matchings of the same cardinality. A per-row shift would
+            // change which tracks are left unmatched. Divide before shifting
+            // so extreme finite signed costs cannot overflow on subtraction.
+            let offset = minimum / scale;
+            for row in 0..rows {
+                for col in 0..detections {
+                    let cost = &mut costs[row * columns + col];
+                    if !cost.is_nan() {
+                        *cost = *cost / scale - offset;
+                    }
+                }
+            }
+        }
+    }
+    // The legacy path reaches this function without changing any cost.
+    assign_with_unmatched(costs, rows, detections)
 }
 
 fn assign_with_unmatched(
@@ -1022,7 +1223,9 @@ mod tests {
     fn assert_unchanged(actual: &MultiObjectTracker, before: &MultiObjectTracker) {
         assert_eq!(actual.config, before.config);
         assert_eq!(actual.two_stage, before.two_stage);
+        assert_eq!(actual.association_metric, before.association_metric);
         assert_eq!(actual.diagnostics, before.diagnostics);
+        assert_eq!(actual.associations, before.associations);
         assert_eq!(actual.last_timestamp_s, before.last_timestamp_s);
         assert_eq!(actual.next_id, before.next_id);
         assert_eq!(actual.tracks.len(), before.tracks.len());
@@ -1066,6 +1269,13 @@ mod tests {
     }
 
     fn assign(raw: &[Vec<Option<f64>>]) -> Vec<Option<usize>> {
+        assign_metric(raw, AssociationMetric::Mahalanobis)
+    }
+
+    fn assign_metric(
+        raw: &[Vec<Option<f64>>],
+        association_metric: AssociationMetric,
+    ) -> Vec<Option<usize>> {
         let rows = raw.len();
         let detections = raw.first().map_or(0, Vec::len);
         let columns = detections + rows;
@@ -1077,7 +1287,7 @@ mod tests {
                 }
             }
         }
-        assign_with_unmatched(&mut costs, rows, detections).unwrap()
+        assign_with_metric(&mut costs, rows, detections, association_metric).unwrap()
     }
 
     fn brute_force(raw: &[Vec<Option<f64>>]) -> (usize, f64) {
@@ -1163,6 +1373,219 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn gaussian_signed_costs_use_one_global_shift_and_preserve_cardinality() {
+        let metric = AssociationMetric::GaussianLikelihood;
+        // A per-row shift would turn both costs into zero and prefer row 0.
+        assert_eq!(
+            assign_metric(&[vec![Some(-2.0)], vec![Some(-10.0)]], metric),
+            vec![None, Some(0)]
+        );
+        // Two valid matches still outrank a cheaper single match.
+        assert_eq!(
+            assign_metric(
+                &[vec![Some(-100.0), Some(20.0)], vec![Some(30.0), None]],
+                metric,
+            ),
+            vec![Some(1), Some(0)]
+        );
+        assert_eq!(
+            assign_metric(&[vec![None], vec![None]], metric),
+            vec![None, None]
+        );
+        // Subtracting the minimum before scaling would overflow here.
+        assert_eq!(
+            assign_metric(
+                &[
+                    vec![Some(f64::MAX), Some(-f64::MAX)],
+                    vec![Some(-f64::MAX), Some(f64::MAX)],
+                ],
+                metric,
+            ),
+            vec![Some(1), Some(0)]
+        );
+        for invalid in [f64::INFINITY, f64::NEG_INFINITY] {
+            let mut costs = [invalid, f64::NAN];
+            assert!(assign_with_metric(&mut costs, 1, 1, metric).is_err());
+        }
+    }
+
+    #[test]
+    fn gaussian_signed_assignment_matches_brute_force_on_small_cases() {
+        for rows in 1..=4 {
+            for columns in 0..=4 {
+                for seed in 0..20 {
+                    let raw: Vec<Vec<_>> = (0..rows)
+                        .map(|row| {
+                            (0..columns)
+                                .map(|col| {
+                                    let value = row * 17 + col * 13 + seed * 7 + row * col * 3;
+                                    if value % 4 == 0 {
+                                        None
+                                    } else {
+                                        Some((value % 29) as f64 / 3.0 - 5.0)
+                                    }
+                                })
+                                .collect()
+                        })
+                        .collect();
+                    let result = assign_metric(&raw, AssociationMetric::GaussianLikelihood);
+                    let count = result.iter().flatten().count();
+                    let cost: f64 = result
+                        .iter()
+                        .enumerate()
+                        .filter_map(|(row, &col)| col.map(|col| raw[row][col].unwrap()))
+                        .sum();
+                    let best = brute_force(&raw);
+                    assert_eq!(count, best.0, "rows={rows}, columns={columns}, seed={seed}");
+                    assert!(
+                        (cost - best.1).abs() < 1e-12,
+                        "cost={cost}, best={best:?}, rows={rows}, columns={columns}, seed={seed}"
+                    );
+                    for (index, col) in result.iter().enumerate() {
+                        if col.is_some() {
+                            assert!(!result[..index].contains(col));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn explicit_mahalanobis_matches_existing_constructors_exactly() {
+        for two_stage in [false, true] {
+            let config = TrackerConfig {
+                max_age_s: 0.25,
+                min_hits: 1,
+                ..TrackerConfig::default()
+            };
+            let (mut implicit, mut explicit) = if two_stage {
+                (
+                    MultiObjectTracker::with_two_stage(config.clone(), TwoStageConfig::default())
+                        .unwrap(),
+                    MultiObjectTracker::with_two_stage_and_association_metric(
+                        config,
+                        TwoStageConfig::default(),
+                        AssociationMetric::Mahalanobis,
+                    )
+                    .unwrap(),
+                )
+            } else {
+                (
+                    MultiObjectTracker::new(config.clone()).unwrap(),
+                    MultiObjectTracker::with_association_metric(
+                        config,
+                        AssociationMetric::Mahalanobis,
+                    )
+                    .unwrap(),
+                )
+            };
+            for (timestamp, detections) in [
+                (0.0, vec![box_at(0.0), box_at(100.0)]),
+                (0.1, vec![box_at(100.1), scored(0.1, 0.3)]),
+                (0.2, vec![]),
+                (0.5, vec![]),
+                (0.6, vec![box_at(0.6), box_at(100.6)]),
+            ] {
+                assert_eq!(
+                    implicit.update(timestamp, &detections).unwrap(),
+                    explicit.update(timestamp, &detections).unwrap(),
+                );
+                assert_unchanged(&implicit, &explicit);
+            }
+            assert_eq!(
+                implicit.association_metric(),
+                AssociationMetric::Mahalanobis
+            );
+        }
+    }
+
+    #[test]
+    fn gaussian_likelihood_prevents_a_diffuse_prediction_from_taking_fresh_evidence() {
+        for two_stage in [false, true] {
+            let mut observed_ids = Vec::new();
+            for metric in [
+                AssociationMetric::Mahalanobis,
+                AssociationMetric::GaussianLikelihood,
+            ] {
+                let mut tracker = if two_stage {
+                    MultiObjectTracker::with_two_stage_and_association_metric(
+                        TrackerConfig::default(),
+                        TwoStageConfig::default(),
+                        metric,
+                    )
+                    .unwrap()
+                } else {
+                    MultiObjectTracker::with_association_metric(TrackerConfig::default(), metric)
+                        .unwrap()
+                };
+                tracker.update(0.0, &[box_at(3.0), box_at(0.0)]).unwrap();
+                for step in 1..9 {
+                    let output = tracker.update(step as f64 * 0.1, &[box_at(0.0)]).unwrap();
+                    assert_eq!(output.iter().find(|track| track.observed).unwrap().id, 2);
+                }
+                // ID 1 has had no observations since birth. Its expanding
+                // uncertainty gives a smaller NIS even though ID 2's predicted
+                // center is closer to this small movement of the visible object.
+                let output = tracker.update(0.9, &[box_at(1.0)]).unwrap();
+                observed_ids.push(output.iter().find(|track| track.observed).unwrap().id);
+            }
+            assert_eq!(observed_ids, vec![1, 2]);
+        }
+    }
+
+    #[test]
+    fn gaussian_likelihood_can_prefer_a_fresh_track_when_an_old_object_really_returns() {
+        let mut observed_ids = Vec::new();
+        for metric in [
+            AssociationMetric::Mahalanobis,
+            AssociationMetric::GaussianLikelihood,
+        ] {
+            let mut tracker =
+                MultiObjectTracker::with_association_metric(TrackerConfig::default(), metric)
+                    .unwrap();
+            tracker.update(0.0, &[box_at(3.0), box_at(0.0)]).unwrap();
+            for step in 1..9 {
+                tracker.update(step as f64 * 0.1, &[box_at(0.0)]).unwrap();
+            }
+            // These observations are genuinely ambiguous. If the hidden object
+            // reappears at its old location, NIS gets the intended ID here while
+            // the likelihood penalty still favors the fresh ID. Retain this
+            // counterexample: the opt-in metric is not physical re-identification.
+            let output = tracker.update(0.9, &[box_at(3.0)]).unwrap();
+            observed_ids.push(output.iter().find(|track| track.observed).unwrap().id);
+        }
+        assert_eq!(observed_ids, vec![1, 2]);
+    }
+
+    #[test]
+    fn gaussian_negative_cost_frames_remain_atomic_and_reset_keeps_metric() {
+        let mut tracker = MultiObjectTracker::with_association_metric(
+            TrackerConfig {
+                measurement_variance: 0.01,
+                ..TrackerConfig::default()
+            },
+            AssociationMetric::GaussianLikelihood,
+        )
+        .unwrap();
+        tracker.update(0.0, &[box_at(0.0)]).unwrap();
+        assert_eq!(tracker.update(0.01, &[box_at(0.0)]).unwrap()[0].id, 1);
+        let before = tracker.clone();
+        assert!(matches!(
+            tracker.update(0.02, &[detection(1e200, 0.0, 1e190, 20.0, Some(1))]),
+            Err(TrackingError::Numerical(_))
+        ));
+        assert_unchanged(&tracker, &before);
+        assert_eq!(tracker.update(0.02, &[box_at(0.0)]).unwrap()[0].hits, 3);
+        tracker.reset();
+        assert_eq!(
+            tracker.association_metric(),
+            AssociationMetric::GaussianLikelihood
+        );
+        assert_eq!(tracker.update(0.0, &[box_at(0.0)]).unwrap()[0].id, 1);
     }
 
     #[test]
@@ -1274,12 +1697,40 @@ mod tests {
         p[(0, 4)] = 0.2;
         p[(4, 0)] = 0.2;
         filter.reset(filter.x().clone(), p).unwrap();
-        let projection = Projection::new(&filter).unwrap();
+        let projection = Projection::new(&filter, AssociationMetric::Mahalanobis).unwrap();
+        let gaussian = Projection::new(&filter, AssociationMetric::GaussianLikelihood).unwrap();
         for z in [vec![3.0, 1.0, 11.0, 19.0], vec![0.0, 4.0, 9.0, 21.0]] {
             let z = DVector::from_vec(z);
-            let expected = filter.innovation(&z).unwrap().mahalanobis_squared;
-            assert!((projection.distance(&z).unwrap() - expected).abs() < 1e-13);
+            let expected = filter.innovation(&z).unwrap();
+            let distance = projection.distance(&z).unwrap();
+            assert!((distance - expected.mahalanobis_squared).abs() < 1e-13);
+            assert_eq!(projection.association_cost(distance).unwrap(), distance);
+            let expected_cost =
+                -2.0 * expected.log_likelihood - 4.0 * (2.0 * std::f64::consts::PI).ln();
+            assert!((gaussian.association_cost(distance).unwrap() - expected_cost).abs() < 1e-13);
         }
+    }
+
+    #[test]
+    fn gaussian_log_determinant_stays_finite_when_determinant_would_underflow_or_overflow() {
+        for variance in [1e-200, 0.01, 4.0, 1e200] {
+            let config = TrackerConfig {
+                measurement_variance: variance,
+                ..TrackerConfig::default()
+            };
+            let filter =
+                birth_filter(&DVector::from_vec(vec![1.0, 2.0, 10.0, 20.0]), &config).unwrap();
+            let projection =
+                Projection::new(&filter, AssociationMetric::GaussianLikelihood).unwrap();
+            let expected = 4.0 * (2.0 * variance).ln();
+            assert!((projection.log_determinant.unwrap() - expected).abs() < 1e-11);
+        }
+        let artificial_overflow = Projection {
+            mean: DVector::zeros(4),
+            lower: DMatrix::identity(4, 4),
+            log_determinant: Some(f64::MAX),
+        };
+        assert!(artificial_overflow.association_cost(f64::MAX).is_err());
     }
 
     #[test]

@@ -12,6 +12,13 @@ opt-in high/low-confidence association, bounded lost-track retention and guarded
 reactivation. Existing interfaces and default association behavior are preserved.
 The preferred Python namespace is `covryn`, with `filterpy_rust` retained.
 
+The next development priority is object tracking and its supporting algorithms.
+An opt-in Gaussian-likelihood association metric now addresses one form of
+competition between stale predictions and recent tracks. Exact detection-index
+assignments expose the resulting decisions to adapters and applications. The
+synthetic comparison retains a counterexample where the new metric is worse;
+neither policy establishes physical identity in ambiguous observations.
+
 The [SKAB IIoT evaluation](IIOT_SKAB.md) now provides a reproducible real-data baseline with a frozen calibration/evaluation split, overlap and annotation-conflict handling, causal prediction metrics, separately labeled corruption tests and measured replay costs. It shows comparable behavior to a tuned EMA and substantial failures from fixed gating during some process changes. It is an initial testbed study, not a general industrial accuracy qualification.
 
 ## Evaluation gates
@@ -35,13 +42,28 @@ Synthetic demonstrations verify controlled behavior. They do not replace held-ou
 
 ## Next work
 
-1. Evaluate the explicit scalar staleness/recovery policy on a new holdout and intended hardware. Keep the development regression separate from independent accuracy evidence. Seek independent sensor references before claiming improved physical accuracy, and measure the additional audit/atomicity cost before applying earlier speed ratios.
-2. Add an external evaluation harness for standard detection formats and TrackEval-compatible output. Keep annotations out of association and parameter tuning on held-out data.
-3. Publish ARM and x86-64 measurements using the same replay inputs and complete output contract. Include dense scenes and long runs when evaluating capacity and latency tails.
-4. Extend the measured small-matrix and boundary optimizations only where profiling
-   shows remaining costs. Evaluate dense assignment workspace and retained-track
-   capacity before introducing concurrency or new dependencies.
-5. Produce a versioned community release after the documented behavior, installation and reproducibility checks pass.
+1. Build the shared webcam/public-video replay and directional-counting example
+   in the [two-volunteer guide](CONTRIBUTOR_TRACKING_TASKS.md). Preserve exact
+   detections and independent event/identity labels. Keep whole recordings out
+   of parameter tuning and turn failures into small numerical reproducers.
+2. Add standard detection import/export and an external TrackEval runner. Compare
+   Covryn, ByteTrack and OC-SORT on identical frozen detections and disclose
+   frame-time adaptations. Report identity, coverage and event errors separately.
+3. Experiment with observation-history direction and gap recovery for crossings
+   and nonlinear motion. Include reversals, stationary targets and noisy boxes.
+   The current likelihood metric cannot add a crossing cue when all candidate
+   tracks are matched; retain simpler baselines and losing cases.
+4. Profile assignment, projection and the Python boundary. Evaluate candidate
+   graph components and workspace reuse while preserving the documented matching
+   objective and rollback behavior. Record sparse/crowded scenes, raw latency
+   samples and memory on ARM and x86-64. Historical timings do not measure the
+   current audit-record output or optional likelihood policy.
+5. Evaluate optional external appearance/geometry evidence only when measured
+   failures justify it, with a dependency-free fallback. Cross-camera identity,
+   camera-motion compensation and calibrated 3D require separate designs.
+6. Retain the sensor holdout/hardware evaluation and versioned release gates.
+   Scalar reacquisition still needs independent sensor evidence; the current
+   development replay is separate from qualification of a customer process.
 
 Additional filter families, appearance models, automatic covariance adaptation and embedded static-matrix support require separate designs and evidence. No schedule or performance guarantee is attached to these proposals.
 

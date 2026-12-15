@@ -1,0 +1,15 @@
+{
+  "base_commit": "0f8248d2a46d8cc86d646d2c6f1a9c03f301bbb4",
+  "fixture": "verification/association_default_fixture.py",
+  "fixture_sha256": "2eaf683f83368fe2ca501e825eb308f6af7cc1d9d9b215cbc1bcf227731d1695",
+  "frames_per_mode": 240,
+  "modes": [
+    "single_stage",
+    "two_stage"
+  ],
+  "byte_identical": true,
+  "before_sha256": "bc458fa62a02abed0234232db49c65ca2dd3a0aceca76c791a539af8d8366103",
+  "after_sha256": "bc458fa62a02abed0234232db49c65ca2dd3a0aceca76c791a539af8d8366103",
+  "output_bytes": 954968,
+  "scope": "Existing default track fields, lost-track snapshots and lifecycle diagnostics. New exact-association snapshots are not present in the baseline. Not a tracking-accuracy or performance benchmark."
+}

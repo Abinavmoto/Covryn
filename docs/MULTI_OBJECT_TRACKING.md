@@ -2,11 +2,11 @@
 
 `MultiObjectTracker` accepts unordered axis-aligned detections and maintains local track IDs across timestamped frames. It combines a linear motion model, innovation gating, global assignment and an explicit track lifecycle. Inputs can come from any detector that provides boxes in a consistent coordinate system. The default mode preserves single-stage association; optional confidence thresholds add weak-detection recovery, birth suppression and bounded lost-track reactivation.
 
-The tracking component requires no neural runtime, model weights, video decoder, OpenCV or assignment-library dependency. Python uses the package's existing NumPy dependency. Native Rust users enable the optional `tracking` Cargo feature; it is disabled by default for the core crate. Standard Python wheels include it.
+The tracking component requires no neural runtime, model weights, video decoder, OpenCV or assignment-library dependency. Python uses the package's existing NumPy dependency. Native Rust users enable the optional `tracking` Cargo feature; it is disabled by default for the core crate. Standard Python wheels include it. The optional Gaussian-likelihood metric changes the ranking of gated pairs; the default metric remains normalized innovation squared (NIS).
 
 ## Native Rust usage
 
-Enable `features = ["tracking"]` on the `filterpy-rust-core` dependency. The public types are in `filterpy_rust_core::tracking`: `MultiObjectTracker`, `TrackerConfig`, `TwoStageConfig`, `AssociationDiagnostics`, `Detection`, `BoundingBox` and `TrackedObject`.
+Enable `features = ["tracking"]` on the `filterpy-rust-core` dependency. The public types are in `filterpy_rust_core::tracking`: `MultiObjectTracker`, `TrackerConfig`, `TwoStageConfig`, `AssociationMetric`, `AssociationDiagnostics`, `DetectionAssociation`, `AssociationStage`, `Detection`, `BoundingBox` and `TrackedObject`.
 
 The [native example](../examples/multi_object_tracking.rs) shows unordered detections, confirmation and a short occlusion:
 
@@ -92,7 +92,7 @@ With `two_stage=None`, each frame follows the existing policy:
 2. Predict each remaining track to the new timestamp.
 3. Score candidate observations `[center_x, center_y, width, height]` using normalized innovation squared (squared Mahalanobis distance).
 4. Exclude pairs above the configured gate. Pairs with two known, different class labels are also excluded; an unknown label does not block a match.
-5. Use global Hungarian assignment to maximize the number of valid matches, then minimize their total innovation score.
+5. Use global Hungarian assignment to maximize the number of valid matches, then minimize their total association cost (NIS by default).
 6. Correct matched tracks, retain unmatched predictions, and create tracks for unmatched detections. A new track is immediately confirmed when `min_hits=1`; otherwise it begins as tentative.
 
 The gate excludes an association; it does not discard an unmatched detection. False positives can therefore create new tracks. Apply a detector-score policy upstream if the application requires one. Scores are metadata and are never converted automatically to measurement covariance.
@@ -117,7 +117,7 @@ tracker = MultiObjectTracker(
 )
 ```
 
-The confidence policy uses two score buckets, with an active-before-lost cascade in the high-confidence bucket. All passes use the same class compatibility and motion gate as the default tracker. Global assignment maximizes valid match count and then minimizes innovation distance within each pass.
+The confidence policy uses two score buckets, with an active-before-lost cascade in the high-confidence bucket. All passes use the same class compatibility and motion gate as the default tracker. Global assignment maximizes valid match count and then minimizes the selected association cost within each pass.
 
 1. Expire tentative tracks whose observation age exceeds `max_age_s` and confirmed tracks whose observation age exceeds `max_lost_age_s`. Predict the retained tracks to the current source timestamp. Retained confirmed tracks whose observation age exceeds `max_age_s` are lost.
 2. Match detections with `score >= high_confidence_threshold` against active tracks, including tentative tracks.
@@ -149,6 +149,95 @@ Active and lost tracks share `max_tracks`. Retention therefore trades storage an
 Motion, class and IoU checks constrain recovery; they do not establish identity. Longer gaps, abrupt motion, camera movement and similar objects can invalidate prediction. `min_reactivation_iou=0` removes the overlap requirement but retains class and innovation gating. Tune recovery on separate evaluation data rather than increasing the window to mask ID errors.
 
 ## Association diagnostics
+
+### Choosing the association metric
+
+```python
+tracker = MultiObjectTracker(
+    association_metric="gaussian_likelihood",
+    two_stage=TwoStageConfig(),  # Optional; the metric also works in single-stage mode.
+)
+```
+
+`association_metric` accepts exactly `"mahalanobis"` (the default) or
+`"gaussian_likelihood"`. For predicted measurement covariance `S` and innovation
+`r`, the two costs are:
+
+| Metric | Cost for an eligible pair |
+| --- | --- |
+| `mahalanobis` | `rᵀ S⁻¹ r` (NIS) |
+| `gaussian_likelihood` | `rᵀ S⁻¹ r + log(det(S))` |
+
+The latter is twice the Gaussian negative log likelihood, omitting the common
+four-dimensional constant. The Cholesky factor already used for NIS supplies
+the log determinant as `2 * sum(log(diagonal(L)))`; no explicit inverse or
+determinant is formed. Class, NIS and lost-track IoU gates are unchanged. The
+log determinant only changes assignment ranking. In particular, a high cost
+does not independently reject a valid edge: maximum valid cardinality still
+has priority.
+
+NIS alone divides residuals by uncertainty. An old prediction with growing
+covariance can therefore look attractive even when a recently observed track
+is the better explanation. The likelihood cost also accounts for covariance
+volume. It can reduce that specific form of identity theft, but depends on
+useful uncertainty calibration and can prefer the wrong recent track when an
+older object truly returns. It does not supply appearance evidence, solve
+ambiguous crossings, or implement OC-SORT/ByteTrack. Tune and compare on held-out
+recordings before adopting it for an application.
+
+With the current shared measurement covariance, `log(det(S))` is constant for
+all candidate detections of a given track. If every candidate track is matched,
+its total contribution is therefore constant across complete assignments. This
+policy principally changes which tracks win when detections are scarce; it
+does not add a direction or appearance cue for equal-count crossings.
+
+Likelihood costs can be negative. A single affine transformation of all valid
+costs in an assignment pass places them in the solver's nonnegative range.
+This preserves the minimum-cost solution at fixed cardinality. Per-row offsets
+would not preserve that solution when some tracks go unmatched and are not used.
+Existing Mahalanobis scoring keeps its original normalization and tie behavior.
+
+Rust callers use `MultiObjectTracker::with_association_metric(config, metric)`
+or `MultiObjectTracker::with_two_stage_and_association_metric(config, stage, metric)`
+with `AssociationMetric::GaussianLikelihood`. Existing constructors retain
+`AssociationMetric::Mahalanobis`. `association_metric()` reports the native
+configuration, and `reset()` preserves the selected policy.
+
+### Exact detection assignments
+
+```python
+tracks = tracker.update(timestamp_s, boxes, scores=scores, class_ids=class_ids)
+for assignment in tracker.associations():
+    original_box = boxes[assignment.detection_index]
+    print(assignment.track_id, assignment.stage, original_box)
+```
+
+`associations()` returns an immutable tuple of `DetectionAssociation` records,
+ordered by the original zero-based detection index. Each consumed detection
+has exactly one record; each currently observed track has exactly one record.
+Indices refer to the input order before confidence filtering or association.
+They are not indexes into the returned tracks, which are ordered by track ID.
+
+| Field | Meaning |
+| --- | --- |
+| `detection_index` | Row of the exact original `boxes` input consumed in this frame |
+| `track_id` | Local ID assigned to that row |
+| `stage` | `birth`, `single_stage`, `high_confidence`, `low_confidence` or `reactivation` |
+
+Predicted tracks and suppressed/ignored detections have no assignment record.
+Births and lost-track reactivations do. Querying the method never advances time.
+A successful empty frame clears the records; a failed frame preserves records
+from the last successful frame, just like diagnostics. `reset()` clears them.
+An old Python snapshot remains unchanged after later updates.
+
+Rust returns `&[DetectionAssociation]` and uses the `AssociationStage` enum for
+the stage. Applications should consume the records together with that successful
+frame's timestamp and stream/session identifiers. Use them to join detector
+attributes, masks or input provenance to track IDs; a filtered bounding box
+need not equal the box that produced it. The records report the algorithm's
+decision, not verified physical identity.
+
+### Frame counts and lifecycle
 
 ```python
 decisions = tracker.diagnostics()
@@ -246,6 +335,24 @@ With default settings, the short gap should preserve an object's ID, while retur
 Reference comparison happens after tracker output. It scores only a unique observed output with compatible class and box IoU of at least `0.5`; ambiguous or unmatched comparisons are counted separately. Duplicate reference IDs within a frame are also left unscored. This diagnostic matching does not influence tracking. An ID change after intentional expiry is included in the count and is expected behavior, not automatically an association error.
 
 ## Limits and evaluation
+
+### Association-policy comparison
+
+```bash
+python examples/association_policy.py
+python examples/association_policy.py --output benchmark-output/association_policy.json
+```
+
+This deterministic comparison feeds identical detections to both metrics and
+uses exact assignment records for reference diagnostics. It retains the input
+fingerprint, configuration and source hashes. Reference labels are consumed
+only after tracker output. The scenarios include an uncertain stale prediction
+competing with a recently observed object, plus control and ambiguous scenes.
+These are targeted synthetic regression cases; they establish neither HOTA/
+IDF1 on camera data nor a universal advantage for the likelihood metric.
+
+The [contributor task guide](CONTRIBUTOR_TRACKING_TASKS.md) defines the next
+same-detection evaluations, optional connectors and event applications.
 
 ### Reproducible confidence-policy comparison
 

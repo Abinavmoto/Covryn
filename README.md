@@ -20,6 +20,7 @@ Use it to estimate trajectories, process timestamped sensor readings, or associa
 - Timestamped scalar sensor estimation with freshness diagnostics and opt-in, auditable reacquisition.
 - Optional class-compatible bounding-box association, local track IDs, confirmation and expiry.
 - Opt-in confidence-based association, low-confidence track maintenance and bounded lost-track recovery.
+- Optional Gaussian-likelihood association costs and exact detection-row to track-ID records.
 - Fixed-model batch filtering with missing observations and configurable update order.
 - Fixed-model RTS smoothing and discrete/continuous white-noise covariance helpers.
 - State and covariance histories, residuals, Kalman gain, likelihood and Mahalanobis diagnostics.
@@ -88,6 +89,19 @@ predictions = tracker.update(0.3, [])
 The tracker combines a motion/size model, class-compatible innovation gating and global assignment. Confidence-based association is opt-in: high-confidence detections match first, and low-confidence detections can maintain confirmed active tracks. Confirmed lost tracks can retain their IDs through a bounded gap when a new high-confidence detection also passes motion, class and predicted-box overlap checks. Omitting `two_stage` preserves the existing single-stage behavior.
 
 Tentative, predicted and retained lost tracks are explicit, and association diagnostics report recovery decisions. Motion-only association cannot guarantee real-world identity through crossings or prolonged occlusions. See the [tracking guide](docs/MULTI_OBJECT_TRACKING.md) for the input contract, tuning, capacity limits and JSONL replay.
+
+For uncertain predictions competing with recently observed tracks, opt in with
+`association_metric="gaussian_likelihood"`. This ranks eligible pairs using both
+innovation distance and covariance volume; the default remains NIS-only ranking.
+Both policies keep the same motion gate and maximize valid match count first.
+The [association comparison](examples/association_policy.py) records a synthetic
+stale-track failure, controls and limits; it is not a real-camera accuracy result.
+
+Use `tracker.associations()` to join original detection rows to their assigned
+track IDs, including births and reactivations. This avoids matching the detector
+boxes to the filtered output a second time. The [contributor task guide](docs/CONTRIBUTOR_TRACKING_TASKS.md)
+defines connector ownership, common stream metadata, evaluation tasks and the
+first counting/dwell applications.
 
 ## Batch estimation
 
@@ -211,6 +225,7 @@ Runnable examples:
 ```bash
 python examples/tracking_demo.py
 python examples/multi_object_tracking.py
+python examples/association_policy.py
 python examples/detection_stream.py
 python examples/iiot_sensor_stream.py
 python examples/iiot_recovery.py
