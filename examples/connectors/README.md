@@ -6,6 +6,10 @@ The two optional packages add video decoding, image transforms and DNN inference
 (OpenCV), plus a second CPU inference backend (ONNX Runtime). The detector
 stack and checkpoints are separate from the Covryn wheel.
 
+Try the [directional counter](COUNTING.md) to turn a detection log into
+left-to-right and right-to-left events. Run a synthetic round trip without
+a camera or weights using `python -m examples.connectors.count --demo`.
+
 ## Run
 
 From the repository root, use a Python 3.12 virtual environment and the Rust

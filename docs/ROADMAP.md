@@ -42,10 +42,11 @@ Synthetic demonstrations verify controlled behavior. They do not replace held-ou
 
 ## Next work
 
-1. Build the shared webcam/public-video replay and directional-counting example
-   in the [two-volunteer guide](CONTRIBUTOR_TRACKING_TASKS.md). Preserve exact
-   detections and independent event/identity labels. Keep whole recordings out
-   of parameter tuning and turn failures into small numerical reproducers.
+1. Evaluate the [directional counter](../examples/connectors/COUNTING.md) on
+   webcam or permitted public clips following the
+   [tracking tasks](CONTRIBUTOR_TRACKING_TASKS.md). Preserve exact detections
+   and independent event/identity labels. Keep whole recordings out of
+   parameter tuning and turn failures into small numerical reproducers.
 2. Add standard detection import/export and an external TrackEval runner. Compare
    Covryn, ByteTrack and OC-SORT on identical frozen detections and disclose
    frame-time adaptations. Report identity, coverage and event errors separately.
