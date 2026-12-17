@@ -1,7 +1,0 @@
-Processing ./dist/optimized/filterpy_rust-0.1.0-cp312-cp312-manylinux_2_34_x86_64.whl
-Installing collected packages: filterpy-rust
-  Attempting uninstall: filterpy-rust
-    Found existing installation: filterpy-rust 0.1.0
-    Uninstalling filterpy-rust-0.1.0:
-      Successfully uninstalled filterpy-rust-0.1.0
-Successfully installed filterpy-rust-0.1.0

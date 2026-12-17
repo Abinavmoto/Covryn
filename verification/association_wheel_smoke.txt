@@ -1,4 +1,0 @@
-Imported covryn 0.1.0 from /workspace/scratch/3c32ee6802f0/covryn-test-venv/lib/python3.12/site-packages/covryn/__init__.py
-Legacy namespace: /workspace/scratch/3c32ee6802f0/covryn-test-venv/lib/python3.12/site-packages/filterpy_rust/__init__.py
-Native extension: /workspace/scratch/3c32ee6802f0/covryn-test-venv/lib/python3.12/site-packages/filterpy_rust/_core.cpython-312-x86_64-linux-gnu.so
-Installed-wheel imports, submodule identities, and Kalman smoke check passed.
