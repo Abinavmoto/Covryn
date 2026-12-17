@@ -11,6 +11,8 @@ from urllib.request import urlopen
 import cv2
 import numpy as np
 
+from browser.replay import build as replay
+from browser.paper import build as whitepaper
 from examples.connectors.nanodet import CLASSES, MODEL_URL, MODEL_SHA256
 from examples.connectors.yolox import YOLOX_SHA, YOLOX_URL
 
@@ -34,7 +36,7 @@ def get(path, url, digest):
 
 
 def samples(directory):
-    records = json.loads((HERE / "photos.json").read_text())
+    records = json.loads((HERE / "photos.json").read_text(encoding="utf-8"))
     output = []
     for i, name in [(2, "London"), (0, "Street"), (1, "Cups"), (3, "Taxis")]:
         record = records[i]
@@ -49,7 +51,7 @@ def samples(directory):
 
 
 def summaries():
-    models = json.loads((BENCH / "results.json").read_text())["models"]
+    models = json.loads((BENCH / "results.json").read_text(encoding="utf-8"))["models"]
     metrics = []
     for key, row in sorted(models.items(), key=lambda item: item[1]["p50_ms"]):
         scores = row["score_0.35"]
@@ -58,11 +60,16 @@ def summaries():
                         f"{row['p50_ms']:.1f} ms", f"{row['p95_ms']:.1f} ms"])
     video = []
     for name, filename in [("YOLOX-Nano", "video_yolox.json"), ("NanoDet", "video.json")]:
-        result = json.loads((BENCH / filename).read_text())
+        result = json.loads((BENCH / filename).read_text(encoding="utf-8"))
         latency = result["latency"]["track_ms"]["p50"]
         fps = result["combined_frames_per_second"]
         video.append(f"{name} with Covryn processed {fps:.2f} frames/s. Median tracking took {latency:.2f} ms.")
     return metrics, " ".join(video)
+
+
+def stylesheet():
+    css = (SOURCE / "style.css").read_text(encoding="utf-8")
+    return css.replace("/* fonts */", replay.font_faces())
 
 
 def main():
@@ -87,11 +94,19 @@ def main():
         + YOLOX_URL + "\nOpenCV Zoo NanoDet, Apache-2.0.\n" + MODEL_URL
         + "\nONNX Runtime Web © Microsoft, MIT. https://github.com/microsoft/onnxruntime\n"
         + "Open Images validation samples re-encoded as WebP with an optional box overlay.\n"
-        + (HERE / "tracker/NOTICES.txt").read_text() + (HERE / "YOLOX-LICENSE.txt").read_text()
+        + (HERE / "tracker/NOTICES.txt").read_text(encoding="utf-8") + (HERE / "YOLOX-LICENSE.txt").read_text(encoding="utf-8")
     )
-    page = (SOURCE / "index.html").read_text()
-    for marker, filename in [("/*CSS*/", "style.css"), ("/*DETECTOR*/", "detector.js"), ("/*APP*/", "app.js")]:
-        page = page.replace(marker, (SOURCE / filename).read_text())
+    for license_path in sorted(replay.FONTS.glob("*-OFL.txt")):
+        notice += "\n" + license_path.read_text(encoding="utf-8")
+    page = (SOURCE / "index.html").read_text(encoding="utf-8")
+    page = page.replace("/*CSS*/", stylesheet())
+    logo = (replay.IDENTITY / "covryn-lockup-light.svg").read_text(encoding="utf-8")
+    page = page.replace("__COVRYN_LOCKUP__", logo)
+    page = page.replace("__FAVICON__", replay.uri(replay.IDENTITY / "favicon.svg", "image/svg+xml"))
+    for marker, filename in [("/*DETECTOR*/", "detector.js"), ("/*APP*/", "app.js")]:
+        page = page.replace(marker, (SOURCE / filename).read_text(encoding="utf-8"))
+    replay.build(dist / "replay.html")
+    whitepaper.build(dist)
     page = page.replace("__LICENSES__", html.escape(notice))
     page = page.replace("__DATA__", json.dumps(data, separators=(",", ":")).replace("<", r"\u003c"))
     (dist / "index.html").write_text(page, encoding="utf-8")

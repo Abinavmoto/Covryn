@@ -1,8 +1,12 @@
-# Covryn browser demo
+# Covryn playground, replay and whitepaper
 
-[Try Covryn on GitHub Pages](https://abinavmoto.github.io/Covryn/) · [Published files](https://github.com/Abinavmoto/Covryn/tree/gh-pages) · [CPU measurements](../benchmarks/detection/README.md)
+[Playground](https://abinavmoto.github.io/Covryn/) · [Whitepaper](https://abinavmoto.github.io/Covryn/whitepaper.html) · [Interactive replay](https://abinavmoto.github.io/Covryn/replay.html) · [Published files](https://github.com/Abinavmoto/Covryn/tree/gh-pages) · [CPU measurements](../benchmarks/detection/README.md)
 
-Try the **Cups** scene. Select YOLOX-Nano and NanoDet on the same image and
+Start with the [whitepaper](https://abinavmoto.github.io/Covryn/whitepaper.html)
+for the origin story, a 30-second film, three tracking tests and examples
+of what you could build. Use **Print / PDF** for a printable copy.
+
+In the playground, try the **Cups** scene. Select YOLOX-Nano and NanoDet on the same image and
 count the visible cups yourself. Change the display threshold from 35% to 50%.
 For a motion test open a short public MP4 or WebM supported by your browser.
 A video adds track IDs. An asterisk means the second observation needed to
@@ -20,7 +24,8 @@ can refer to one bus. A box count is not a count of unique objects.
 For camera access open [Covryn on GitHub Pages](https://abinavmoto.github.io/Covryn/)
 directly, or run the site on localhost. Camera access requires browser
 permission. To run a local copy without building, download [index.html](https://github.com/Abinavmoto/Covryn/raw/refs/heads/gh-pages/index.html)
-and open it in a recent Chromium browser. Alternatively, serve the published branch.
+and open it in a recent Chromium browser. For the whitepaper, replay,
+video and captions together, serve the published branch.
 
 ```sh
 git clone --depth 1 --branch gh-pages https://github.com/Abinavmoto/Covryn.git covryn-demo
@@ -50,10 +55,35 @@ Avoid sensitive footage and keep the Python CLI available for offline use.
   by detection index. A null ID means no track claimed the row. Use
   `python -m examples.connectors.replay covryn-yolo.jsonl` to replay the
   detections with the same tracking settings. Exports use processed frame
-  numbers, not original video frame numbers. Save before switching sources.
+  numbers starting at zero. These may differ from the original video frame
+  numbers. Save before switching sources.
+- The [directional counter](../examples/connectors/COUNTING.md) can replay a
+  video or webcam export after you install Covryn. Run
+  `python -m examples.connectors.count covryn-yolo.jsonl --class-id 41 > events.jsonl`
+  for cups. The default rule uses a vertical line halfway across the image.
+  Each event records the two observations that bracket a possible crossing.
+  The guide includes a public video comparison and its limitations.
 - The benchmark table comes from the committed Python runs. The live timer
   covers browser preprocessing through suppression, then the tracker bridge.
   Screen rendering, file reading and model load are separate.
+
+## The missing box test
+
+After building the site, open `dist/site/replay.html` in a browser. The file
+runs offline. Keep it next to `index.html` so the **Replay** link works.
+Inspect the three synthetic scenes at 10 samples per second. Covryn keeps
+the original ID through gaps of 3 and 8 missed observations. Both Covryn
+and a previous-frame greedy IoU baseline (threshold 0.50) change ID after
+16 misses and exchange both IDs at the crossing in frame 10. These tests
+only measure association on the specified inputs.
+
+The viewer uses [recorded assignments](replay/traces.json). With Covryn
+installed, run `python browser/replay/replay.py` to verify the expected
+switches and regenerate the data, then rebuild the site. The final still
+shows [Hot Chocolate by Richard King](https://www.flickr.com/photos/zombie/2224571280),
+[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), re-encoded with
+YOLOX-Nano predictions overlaid. Keep the creator, source and license credits
+when sharing the replay or film.
 
 ## Rebuild the static site
 
@@ -70,6 +100,56 @@ python -m browser.build
 python -m http.server 8080 --directory dist/site --bind 127.0.0.1
 ```
 
+The [playground builder](build.py) writes `index.html`, the interactive
+`replay.html`, the YOLOX-Nano weights and the license to `dist/site/`.
+It also invokes the [whitepaper builder](paper/build.py), which assembles the chapters in
+[paper/index.html](paper/index.html) with the [interactive figure](paper/figure.html),
+[reader controls](paper/reader.js) and [stylesheet](paper/style.css). It writes `dist/site/whitepaper.html`
+and copies the bundled `Covryn-Tracking.mp4`, `poster.jpg` and `captions.vtt`
+alongside it. Open [the local whitepaper](http://127.0.0.1:8080/whitepaper.html)
+and test the video and English captions over HTTP. These builds use the
+checked-in media, so rendering a new film is optional. For article-only edits,
+run `python -m browser.paper.build` to refresh the whitepaper and media.
+The builder checks the frame rate and ID-switch totals against the published
+results. Review the article and captions if those measurements change.
+
+## Regenerate the film and poster
+
+Install FFmpeg with libx264 and AAC support. The renderer captures the
+built replay in Chromium with Playwright and generates an instrumental score.
+The replay samples represent 10 observations per second. The 30-second film
+plays selected scenes at a slower pace and encodes 30 video frames per second.
+
+```sh
+python -m pip install numpy playwright
+python -m playwright install chromium
+python browser/replay/replay.py
+python -m browser.build
+python browser/replay/render.py --check --output benchmark-output/replay-check
+python browser/replay/render.py --output dist/site/Covryn-Tracking.mp4
+```
+
+Set `CHROMIUM_PATH` to use an existing Chromium executable. The check command
+saves the opening poster, sampled frames and two browser screenshots in the
+specified directory. Inspect these and the new MP4 before replacing the
+source assets. Review [captions.vtt](paper/captions.vtt) against the edited
+film and update its cue times and text if the scenes change. The captions
+are a separate WebVTT track linked from the whitepaper. To retain a new
+render in future builds, run the following after review.
+
+```sh
+cp benchmark-output/replay-check/poster.jpg browser/paper/poster.jpg
+cp dist/site/Covryn-Tracking.mp4 browser/paper/Covryn-Tracking.mp4
+python -m browser.paper.build
+```
+
+## Sources and publication
+
+The pages embed local WOFF2 copies of [Lato](https://fonts.google.com/specimen/Lato)
+by Łukasz Dziedzic in weights 500, 700 and 900. Retain the original
+[SIL Open Font License 1.1](replay/fonts/Lato-OFL.txt) when redistributing
+the font files. The pages do not request fonts from Google.
+
 The build downloads four checksum-pinned photos from the Open Images
 validation split plus the unmodified [YOLOX-Nano checkpoint](https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0).
 See [photo sources and credits](photos.json), [YOLOX license](YOLOX-LICENSE.txt)
@@ -79,6 +159,6 @@ the tracker and notices. It fetches the alternate
 from OpenCV Zoo. The original photos are licensed under CC BY 2.0.
 
 Publish only the contents of `dist/site/` to the root of `gh-pages`, including
-`.nojekyll` and the checkpoint license. GitHub Pages can use **Deploy from a
+`.nojekyll`, the checkpoint license, whitepaper, poster, video and captions. GitHub Pages can use **Deploy from a
 branch → gh-pages → / (root)**. Rebuild after any change to the tracker,
 connectors, model hashes, benchmark reports or demo sources.

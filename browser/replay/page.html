@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="__FAVICON__"><title>Covryn | Tracking replay</title>
+<style>
+/* fonts */
+*{box-sizing:border-box}
+body{margin:0;background:#F4F8FF;color:#556576;font:500 16px/1.5 Lato,sans-serif}
+nav,main{margin:auto;width:min(1220px,100%);padding:0 32px}
+header{background:#FAFCFF;border-bottom:1px solid #EAEFF5}
+nav{display:flex;align-items:center;gap:24px;height:48px;font-size:14px;font-weight:700}
+nav img{display:block;width:120px;max-height:38px}
+nav a:first-child{margin-right:auto}
+main{padding-top:32px;padding-bottom:48px}
+.heading,.controls,.modes{display:flex;align-items:center;gap:12px}
+.heading{justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}
+.modes{flex-wrap:wrap;gap:8px}
+h1{font-size:24px;font-weight:900;color:#242424;margin:0}
+h2{font-size:18px;color:#242424;margin:0 0 8px}
+p{margin:0 0 16px}
+a{color:#2C66DD;text-underline-offset:3px}
+nav a{text-decoration:none}
+a:hover{color:#1E52BB;text-decoration:underline}
+button,.cta{display:inline-flex;align-items:center;justify-content:center;background:#FAFCFF;border:1px solid #2C66DD;color:#2C66DD;text-decoration:none;border-radius:4px;cursor:pointer;font:700 14px Lato,sans-serif;height:32px;padding:0 16px}
+button:hover{background:#EAF0FC}
+#play,button[aria-pressed=true],.cta{background:#2C66DD;color:#FFFFFF}
+#play:hover,button[aria-pressed=true]:hover,.cta:hover{background:#1E52BB;text-decoration:none}
+#play{min-width:80px}
+button:disabled{cursor:default;opacity:.65}
+:focus-visible{outline:2px solid #2C66DD;outline-offset:3px}
+.content{display:grid;grid-template-columns:minmax(0,1fr) 272px;align-items:start;gap:24px}
+canvas{display:block;width:100%;border:1px solid #EAEFF5;border-radius:4px}
+.controls{margin:8px 0}
+input{height:40px;min-width:24px;flex:1;width:100%;margin:0;accent-color:#2C66DD}
+output{font-size:14px;font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
+aside{font-size:16px}
+aside a:not(.cta){font-weight:700;font-size:14px}
+aside p:last-child{margin:12px 0}
+details{font-size:14px;border-top:1px solid #EAEFF5;padding:12px 0;margin-top:16px}
+summary{font-size:15px;font-weight:700;color:#333D47;cursor:pointer;margin-bottom:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 12px/1.45 Lato,sans-serif}
+@media(max-width:920px){.content{display:block}aside{margin-top:20px}}
+@media(max-width:640px){nav,main{padding-left:16px;padding-right:16px}main{padding-top:16px}nav{gap:16px}nav img{width:100px}.heading{gap:8px;margin-bottom:12px}.modes{display:grid;grid-template-columns:1fr 1fr;width:100%}.controls{gap:8px}button{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main">
+<a href="./"><img src="__LOCKUP__" alt="Covryn"></a>
+<a href="whitepaper.html">Whitepaper</a><a href="./">Detector</a></nav></header>
+<main>
+<div class="heading"><h1>The missing box test</h1>
+<div class="modes" role="group" aria-label="Choose a replay">
+<button data-mode="movie" aria-pressed="true">Overview</button>
+<button data-mode="short_gaps" aria-pressed="false">Short gaps</button>
+<button data-mode="expired" aria-pressed="false">Long gap</button>
+<button data-mode="crossing" aria-pressed="false">Crossing</button>
+</div></div>
+<div class="content">
+<section aria-label="Replay">
+<canvas id="scene" width="1600" height="900" aria-label="A replay of Covryn and a previous-frame overlap tracker using the same synthetic detections. The results are described alongside."></canvas>
+<div class="controls"><button id="play" disabled>Play</button><input id="scrub" type="range" min="0" max="1000" step="1" value="0" aria-label="Playback position"><output id="clock"></output></div>
+</section>
+<aside>
+<h2 id="topic">Follow the ID</h2>
+<p id="report" aria-live="polite">A detector finds boxes. Covryn gives them IDs so you can follow them across frames. Watch what happens when a box disappears or two boxes cross.</p>
+<p>Both trackers receive the same synthetic detections. Drag the slider to inspect a frame.</p>
+<a class="cta" href="./">Try the detector</a>
+<p><a href="https://github.com/Abinavmoto/Covryn/issues/new">Report an ID switch</a> &nbsp; · &nbsp; <a href="https://github.com/Abinavmoto/Covryn/pull/6">Source</a></p>
+</aside>
+</div>
+<details><summary>How the experiment works</summary>
+<p>This offline replay uses saved tracker outputs. The two methods receive the same boxes sampled at 10 frames per second. We show the motion more slowly and enlarge horizontal distances for clarity. The carton drawings and the letters A and B are visual guides. Neither method sees them.</p>
+<p>The baseline greedily matches boxes to the preceding frame when their intersection over union (IoU) is at least 0.50. Covryn uses the connector’s two-stage settings. A change occurs when a target’s assigned ID differs between consecutive sightings, including sightings separated by a gap.</p>
+<p>After 3 and 8 misses Covryn keeps ID 1. The baseline changes IDs twice. After 16 misses both give the object a new ID. Both swap IDs during the crossing, even with every box detected. These controlled examples cannot establish accuracy on real video.</p>
+<p>The final still shows YOLOX-Nano detections overlaid on <a href="https://www.flickr.com/photos/zombie/2224571280">Hot Chocolate by Richard King</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.</p>
+</details>
+<details><summary>Font licence</summary><pre>__NOTICES__</pre></details>
+</main>
+<script>
+const trace=__TRACE__;
+const markArt='__LOCKUP__';
+const photo='__PHOTO__';
+/* script */
+</script></body></html>

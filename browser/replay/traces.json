@@ -1,0 +1,1420 @@
+{
+  "fps": 10,
+  "width": 416,
+  "height": 416,
+  "box_width": 40,
+  "box_height": 80,
+  "center_y": 160,
+  "iou_threshold": 0.5,
+  "scenes": {
+    "short_gaps": [
+      {
+        "frame": 0,
+        "time_s": 0.0,
+        "detections": [
+          {
+            "x": 60,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 1,
+        "time_s": 0.1,
+        "detections": [
+          {
+            "x": 65,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 2,
+        "time_s": 0.2,
+        "detections": [
+          {
+            "x": 70,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 3,
+        "time_s": 0.3,
+        "detections": [
+          {
+            "x": 75,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 4,
+        "time_s": 0.4,
+        "detections": [
+          {
+            "x": 80,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 5,
+        "time_s": 0.5,
+        "detections": [
+          {
+            "x": 85,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 6,
+        "time_s": 0.6,
+        "detections": [
+          {
+            "x": 90,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 7,
+        "time_s": 0.7,
+        "detections": [
+          {
+            "x": 95,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 8,
+        "time_s": 0.8,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 9,
+        "time_s": 0.9,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 10,
+        "time_s": 1.0,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 11,
+        "time_s": 1.1,
+        "detections": [
+          {
+            "x": 115,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 12,
+        "time_s": 1.2,
+        "detections": [
+          {
+            "x": 120,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 13,
+        "time_s": 1.3,
+        "detections": [
+          {
+            "x": 125,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 14,
+        "time_s": 1.4,
+        "detections": [
+          {
+            "x": 130,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 15,
+        "time_s": 1.5,
+        "detections": [
+          {
+            "x": 135,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 16,
+        "time_s": 1.6,
+        "detections": [
+          {
+            "x": 140,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 17,
+        "time_s": 1.7,
+        "detections": [
+          {
+            "x": 145,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 18,
+        "time_s": 1.8,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 19,
+        "time_s": 1.9,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 20,
+        "time_s": 2.0,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 21,
+        "time_s": 2.1,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 22,
+        "time_s": 2.2,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 23,
+        "time_s": 2.3,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 24,
+        "time_s": 2.4,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 25,
+        "time_s": 2.5,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 26,
+        "time_s": 2.6,
+        "detections": [
+          {
+            "x": 190,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 3
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 27,
+        "time_s": 2.7,
+        "detections": [
+          {
+            "x": 195,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 3
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 28,
+        "time_s": 2.8,
+        "detections": [
+          {
+            "x": 200,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 3
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 29,
+        "time_s": 2.9,
+        "detections": [
+          {
+            "x": 205,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 3
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 30,
+        "time_s": 3.0,
+        "detections": [
+          {
+            "x": 210,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 3
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 31,
+        "time_s": 3.1,
+        "detections": [
+          {
+            "x": 215,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 3
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 32,
+        "time_s": 3.2,
+        "detections": [
+          {
+            "x": 220,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 3
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 33,
+        "time_s": 3.3,
+        "detections": [
+          {
+            "x": 225,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 3
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 34,
+        "time_s": 3.4,
+        "detections": [
+          {
+            "x": 230,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 3
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 35,
+        "time_s": 3.5,
+        "detections": [
+          {
+            "x": 235,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 3
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 2
+        }
+      }
+    ],
+    "expired": [
+      {
+        "frame": 0,
+        "time_s": 0.0,
+        "detections": [
+          {
+            "x": 60,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 1,
+        "time_s": 0.1,
+        "detections": [
+          {
+            "x": 65,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 2,
+        "time_s": 0.2,
+        "detections": [
+          {
+            "x": 70,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 3,
+        "time_s": 0.3,
+        "detections": [
+          {
+            "x": 75,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 4,
+        "time_s": 0.4,
+        "detections": [
+          {
+            "x": 80,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 5,
+        "time_s": 0.5,
+        "detections": [
+          {
+            "x": 85,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 6,
+        "time_s": 0.6,
+        "detections": [
+          {
+            "x": 90,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 7,
+        "time_s": 0.7,
+        "detections": [
+          {
+            "x": 95,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 8,
+        "time_s": 0.8,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 9,
+        "time_s": 0.9,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 10,
+        "time_s": 1.0,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 11,
+        "time_s": 1.1,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 12,
+        "time_s": 1.2,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 13,
+        "time_s": 1.3,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 14,
+        "time_s": 1.4,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 15,
+        "time_s": 1.5,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 16,
+        "time_s": 1.6,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 17,
+        "time_s": 1.7,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 18,
+        "time_s": 1.8,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 19,
+        "time_s": 1.9,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 20,
+        "time_s": 2.0,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 21,
+        "time_s": 2.1,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 22,
+        "time_s": 2.2,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 23,
+        "time_s": 2.3,
+        "detections": [],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 24,
+        "time_s": 2.4,
+        "detections": [
+          {
+            "x": 180,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 1,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 25,
+        "time_s": 2.5,
+        "detections": [
+          {
+            "x": 185,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 1,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 26,
+        "time_s": 2.6,
+        "detections": [
+          {
+            "x": 190,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 1,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 27,
+        "time_s": 2.7,
+        "detections": [
+          {
+            "x": 195,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 1,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 28,
+        "time_s": 2.8,
+        "detections": [
+          {
+            "x": 200,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 1,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 29,
+        "time_s": 2.9,
+        "detections": [
+          {
+            "x": 205,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 1,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 30,
+        "time_s": 3.0,
+        "detections": [
+          {
+            "x": 210,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 1,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 31,
+        "time_s": 3.1,
+        "detections": [
+          {
+            "x": 215,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 1,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 32,
+        "time_s": 3.2,
+        "detections": [
+          {
+            "x": 220,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 1,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 33,
+        "time_s": 3.3,
+        "detections": [
+          {
+            "x": 225,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 1,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 34,
+        "time_s": 3.4,
+        "detections": [
+          {
+            "x": 230,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 1,
+          "iou": 1
+        }
+      },
+      {
+        "frame": 35,
+        "time_s": 3.5,
+        "detections": [
+          {
+            "x": 235,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 1,
+          "iou": 1
+        }
+      }
+    ],
+    "crossing": [
+      {
+        "frame": 0,
+        "time_s": 0.0,
+        "detections": [
+          {
+            "x": 180,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 236,
+            "gt": "B",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 1,
+        "time_s": 0.1,
+        "detections": [
+          {
+            "x": 182,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 234,
+            "gt": "B",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 2,
+        "time_s": 0.2,
+        "detections": [
+          {
+            "x": 184,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 232,
+            "gt": "B",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 3,
+        "time_s": 0.3,
+        "detections": [
+          {
+            "x": 186,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 230,
+            "gt": "B",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 4,
+        "time_s": 0.4,
+        "detections": [
+          {
+            "x": 188,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 228,
+            "gt": "B",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 5,
+        "time_s": 0.5,
+        "detections": [
+          {
+            "x": 190,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 226,
+            "gt": "B",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 6,
+        "time_s": 0.6,
+        "detections": [
+          {
+            "x": 192,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 224,
+            "gt": "B",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 7,
+        "time_s": 0.7,
+        "detections": [
+          {
+            "x": 194,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 222,
+            "gt": "B",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 8,
+        "time_s": 0.8,
+        "detections": [
+          {
+            "x": 196,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 220,
+            "gt": "B",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 9,
+        "time_s": 0.9,
+        "detections": [
+          {
+            "x": 198,
+            "gt": "A",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 218,
+            "gt": "B",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 0,
+          "iou": 0
+        }
+      },
+      {
+        "frame": 10,
+        "time_s": 1.0,
+        "detections": [
+          {
+            "x": 200,
+            "gt": "B",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 216,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 2,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 11,
+        "time_s": 1.1,
+        "detections": [
+          {
+            "x": 196,
+            "gt": "B",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 220,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 2,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 12,
+        "time_s": 1.2,
+        "detections": [
+          {
+            "x": 192,
+            "gt": "B",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 224,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 2,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 13,
+        "time_s": 1.3,
+        "detections": [
+          {
+            "x": 188,
+            "gt": "B",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 228,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 2,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 14,
+        "time_s": 1.4,
+        "detections": [
+          {
+            "x": 184,
+            "gt": "B",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 232,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 2,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 15,
+        "time_s": 1.5,
+        "detections": [
+          {
+            "x": 180,
+            "gt": "B",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 236,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 2,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 16,
+        "time_s": 1.6,
+        "detections": [
+          {
+            "x": 176,
+            "gt": "B",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 240,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 2,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 17,
+        "time_s": 1.7,
+        "detections": [
+          {
+            "x": 172,
+            "gt": "B",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 244,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 2,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 18,
+        "time_s": 1.8,
+        "detections": [
+          {
+            "x": 168,
+            "gt": "B",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 248,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 2,
+          "iou": 2
+        }
+      },
+      {
+        "frame": 19,
+        "time_s": 1.9,
+        "detections": [
+          {
+            "x": 164,
+            "gt": "B",
+            "covryn": 1,
+            "iou": 1
+          },
+          {
+            "x": 252,
+            "gt": "A",
+            "covryn": 2,
+            "iou": 2
+          }
+        ],
+        "switches": {
+          "covryn": 2,
+          "iou": 2
+        }
+      }
+    ]
+  }
+}

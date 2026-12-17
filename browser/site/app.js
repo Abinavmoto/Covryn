@@ -6,7 +6,7 @@ const capture = incoming.getContext('2d');
 const trackerPromise = WebAssembly.instantiate(Uint8Array.from(atob(data.wasm), c => c.charCodeAt(0)))
   .then(({instance}) => instance.exports);
 const models = new Map();
-const palette = ['#42e8c3','#ffca60','#72baff','#ff9c89','#cea2ff','#fbec54'];
+const palette = ['#2C66DD','#333D47','#1E52BB','#556576','#424242','#616161'];
 const percent = value => Math.round(value*100) + '%';
 const fixed = x => x.toFixed(1);
 let generation = 0, video, current, fileUrl, historyRows = [], latest;
@@ -53,9 +53,10 @@ function render() {
   ctx.drawImage(frame,0,0);
   $('screen').style.setProperty('--aspect', w+'/'+h);
   const colors = new Map(), labels = [], list = document.createDocumentFragment();
-  const scale = Math.max(w,h) / (window.innerWidth < 600 ? 665 : 1000);
-  ctx.lineWidth = 2.7 * scale;
-  ctx.font = 'bold ' + (16 * scale) + 'px Arial';
+  // Keep labels readable when the same source is viewed on a narrow screen.
+  const fit = Math.min(canvas.clientWidth / w, canvas.clientHeight / h);
+  const scale = Math.min(Math.max(w,h) / 430, Math.max(Math.max(w,h) / 1000, 0.75 / fit));
+  ctx.font = '700 ' + (16 * scale) + 'px Lato, sans-serif';
   const height = 23*scale;
   let total = 0, tracked = 0;
   detections.forEach((row,i) => {
@@ -67,6 +68,11 @@ function render() {
     const [x,y,x2,y2] = row.bbox;
     const id = link?.track_id ? ' #' + link.track_id + (link.confirmed ? '' : '*') : '';
     if (id) tracked++;
+    // Add a contrasting edge so dark boxes stay legible against dark footage.
+    ctx.strokeStyle = '#FAFAFA';
+    ctx.lineWidth = 5 * scale;
+    ctx.strokeRect(x,y,x2-x,y2-y);
+    ctx.lineWidth = 2.7 * scale;
     ctx.strokeStyle = color;
     ctx.strokeRect(x,y,x2-x,y2-y);
     const title = name + id + '  ' + score;
@@ -79,7 +85,7 @@ function render() {
       labels.push([left,top,left+width,top+height]);
       ctx.fillStyle = color;
       ctx.fillRect(left,top,width,height);
-      ctx.fillStyle = '#101928';
+      ctx.fillStyle = '#FFFFFF';
       ctx.fillText(title,left+6*scale,top+17*scale);
     }
     const li = document.createElement('li');
@@ -219,6 +225,101 @@ data.samples.forEach((photo,index) => {
   p.append(credit(photo));
   $('credits').append(p);
 });
+// Keep the native value and change event as the single source for model selection.
+function enhanceDetector() {
+  const picker = $('picker'), select = $('detector'), button = $('detector-button');
+  const panel = $('detector-panel'), search = $('model-search'), list = $('model-options');
+  const options = Array.from(select.options);
+  let active = -1;
+
+  function close(restoreFocus = false) {
+    panel.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+    search.removeAttribute('aria-activedescendant');
+    if (restoreFocus) button.focus();
+  }
+
+  function choose(index) {
+    close(true);
+    if (index === select.selectedIndex) return;
+    select.selectedIndex = index;
+    select.dispatchEvent(new Event('change', {bubbles:true}));
+  }
+
+  function highlight(index) {
+    active = index;
+    for (const item of list.children) item.classList.toggle('highlight', item === list.children[index]);
+    if (index < 0) search.removeAttribute('aria-activedescendant');
+    else search.setAttribute('aria-activedescendant', list.children[index].id);
+  }
+
+  function filter() {
+    const term = search.value.trim().toLowerCase();
+    const available = [];
+    for (const [i, item] of Array.from(list.children).entries()) {
+      item.hidden = !options[i].text.toLowerCase().includes(term);
+      item.setAttribute('aria-selected', String(i === select.selectedIndex));
+      if (!item.hidden) available.push(i);
+    }
+    $('empty-models').hidden = available.length > 0;
+    highlight(available.includes(select.selectedIndex) ? select.selectedIndex : (available[0] ?? -1));
+  }
+
+  function open() {
+    search.value = '';
+    filter();
+    panel.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    search.focus();
+  }
+
+  options.forEach((option, i) => {
+    const item = document.createElement('li');
+    item.id = 'model-option-' + i;
+    item.textContent = option.text;
+    item.setAttribute('role', 'option');
+    item.onpointermove = () => highlight(i);
+    item.onmousedown = event => event.preventDefault();
+    item.onclick = () => choose(i);
+    list.append(item);
+  });
+  button.onclick = () => panel.hidden ? open() : close();
+  button.onkeydown = e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      open();
+    }
+  };
+  search.oninput = filter;
+  search.onkeydown = e => {
+    if (e.key === 'Escape') close(true);
+    else if (e.key === 'Enter' && active >= 0) choose(active);
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const visible = options.map((_, i) => i).filter(i => !list.children[i].hidden);
+      const n = visible.length;
+      if (n) highlight(visible[(visible.indexOf(active) + (e.key === 'ArrowDown' ? 1 : -1) + n) % n]);
+    } else return;
+    e.preventDefault();
+  };
+  document.addEventListener('pointerdown', e => {
+    if (!panel.hidden && !picker.contains(e.target)) close();
+  });
+  picker.addEventListener('focusout', e => {
+    if (!picker.contains(e.relatedTarget)) close();
+  });
+  const sync = () => { $('detector-value').textContent = options[select.selectedIndex].text; };
+  select.addEventListener('change', sync);
+  sync();
+  select.tabIndex = -1;
+  select.setAttribute('aria-hidden', 'true');
+  $('detector-label').htmlFor = button.id;
+  button.hidden = false;
+}
+enhanceDetector();
+
+if (window.ResizeObserver) new ResizeObserver(() => {
+  if (latest && !video) render();
+}).observe($('screen'));
 $('threshold').oninput = render;
 $('detector').onchange = () => run(current || data.samples[0]);
 $('open').onclick = () => $('file').click();

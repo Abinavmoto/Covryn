@@ -1,0 +1,60 @@
+name: Tracking report
+description: Report an ID change, a lost track or a detection problem.
+title: "[Tracking] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing Covryn. Use public or staged scenes. Keep faces, proprietary footage, session identifiers and other sensitive data off GitHub. A short synthetic trace is ideal.
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: What happened?
+      options:
+        - An object switched IDs
+        - A track disappeared or split
+        - A detection was missing or duplicated
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device and software
+      placeholder: "OS, browser or Python version, Covryn commit if known"
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Input and detector settings
+      placeholder: "Example – webcam, two cups, YOLOX-Nano, 35% display confidence"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can someone reproduce this?
+      description: Include movement, overlap and number of affected attempts out of total runs.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed result
+      description: Include old and new IDs, exported frame_id and timestamp_s when available. Did each object still have a detection? The export starts at frame 0.
+    validations:
+      required: true
+  - type: textarea
+    id: trace
+    attributes:
+      label: Optional minimal example
+      description: Include a safe synthetic example or relevant redacted detection rows with enough prior context to recreate tracker state. Omit sensitive metadata.
+      render: text
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked this report for private data and have permission to share the included material.
+          required: true
