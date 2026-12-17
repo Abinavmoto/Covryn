@@ -1,0 +1,36 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.950
+[Instrumental music]
+A detector finds objects. Covryn assigns IDs across frames.
+
+00:00:04.000 --> 00:00:06.150
+One synthetic box moves along a conveyor.
+Both trackers start with ID 1.
+
+00:00:06.200 --> 00:00:08.550
+The box disappears for three frames.
+The overlap tracker switches to ID 2.
+
+00:00:08.600 --> 00:00:10.450
+Eight more detections go missing.
+
+00:00:10.500 --> 00:00:14.450
+The overlap tracker assigns ID 3.
+Covryn keeps the original ID 1.
+
+00:00:14.500 --> 00:00:17.800
+Two boxes approach each other.
+A has ID 1 and B has ID 2.
+
+00:00:17.850 --> 00:00:22.450
+Both methods swap the IDs at frame 10.
+Every box was detected.
+
+00:00:22.500 --> 00:00:26.200
+Try moving two cups past each other on a webcam.
+Does each cup keep its ID?
+
+00:00:26.250 --> 00:00:30.000
+Export the detections if an ID changes.
+abinavmoto.github.io/Covryn/
