@@ -8,6 +8,11 @@
 
 ### Added
 
+- Optional YOLOX-Nano and NanoDet CPU connectors for image, webcam and video
+  input with replayable detection records, track assignments and overlays.
+- Browser demo with Rust tracking via WebAssembly, a labeled image comparison,
+  recorded video timings and deterministic occlusion checks.
+
 - Opt-in Gaussian-likelihood tracking association, preserving the default NIS
   ranking, class/motion gates, confidence cascade and cardinality-first objective.
 - Exact detection-index/track-ID association records in Rust and Python, with

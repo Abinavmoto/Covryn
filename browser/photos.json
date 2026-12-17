@@ -1,0 +1,58 @@
+[
+  {
+    "ImageID": "71df582bfb39b541",
+    "Title": "_DSC9844",
+    "Author": "Nina",
+    "AuthorProfileURL": "https://www.flickr.com/people/nstawski/",
+    "OriginalLandingURL": "https://www.flickr.com/photos/nstawski/8705327363/",
+    "License": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://open-images-dataset.s3.amazonaws.com/validation/71df582bfb39b541.jpg",
+    "sha256": "8f84db27ad1a89d6b3de8d9dcd38500d7c4aa0d61424ff2683367c10841dd889",
+    "size": [
+      1024,
+      681
+    ]
+  },
+  {
+    "ImageID": "0071f62f5d703904",
+    "Title": "Hot Chocolate",
+    "Author": "Richard King",
+    "AuthorProfileURL": "https://www.flickr.com/people/zombie/",
+    "OriginalLandingURL": "https://www.flickr.com/photos/zombie/2224571280",
+    "License": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://open-images-dataset.s3.amazonaws.com/validation/0071f62f5d703904.jpg",
+    "sha256": "078a0948203fbb1edde24d9b75bdfd2361e75266b04f3ca94a9c7558a6b46ab2",
+    "size": [
+      1024,
+      768
+    ]
+  },
+  {
+    "ImageID": "7e19197da3818c53",
+    "Title": "London",
+    "Author": "spacedust2019",
+    "AuthorProfileURL": "https://www.flickr.com/people/ruben9/",
+    "OriginalLandingURL": "https://www.flickr.com/photos/ruben9/1313155495",
+    "License": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://open-images-dataset.s3.amazonaws.com/validation/7e19197da3818c53.jpg",
+    "sha256": "84fc87feb7b8474009efa2aed7dd92605959d69dd321e7e330ddc8da40a3d479",
+    "size": [
+      1024,
+      576
+    ]
+  },
+  {
+    "ImageID": "3241f09a8964ddfb",
+    "Title": "NYC Yellow Cabs",
+    "Author": "fscc102599",
+    "AuthorProfileURL": "https://www.flickr.com/people/joshuapaquin/",
+    "OriginalLandingURL": "https://www.flickr.com/photos/joshuapaquin/18227284",
+    "License": "https://creativecommons.org/licenses/by/2.0/",
+    "url": "https://open-images-dataset.s3.amazonaws.com/validation/3241f09a8964ddfb.jpg",
+    "sha256": "037b71577de16b373e6b9754fc4692627adfdea9f2d95247c0b7638804209a7b",
+    "size": [
+      1024,
+      768
+    ]
+  }
+]

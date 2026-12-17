@@ -1,0 +1,3 @@
+# Optional CPU demo stack. Install the local Covryn wheel separately.
+opencv-python-headless==4.12.0.88
+onnxruntime==1.23.2

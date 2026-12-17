@@ -1,0 +1,132 @@
+{
+  "fps": 10,
+  "iou_threshold": 0.5,
+  "short_gaps": {
+    "frames": 36,
+    "reference_boxes": 36,
+    "detections": 25,
+    "previous_frame_iou": {
+      "matched": 25,
+      "id_switches": 2,
+      "switches": [
+        {
+          "target": "A",
+          "frame": 11
+        },
+        {
+          "target": "A",
+          "frame": 26
+        }
+      ],
+      "returns": [
+        {
+          "target": "A",
+          "missing_frames": 3,
+          "return_frame": 11,
+          "same_id_delay_frames": null
+        },
+        {
+          "target": "A",
+          "missing_frames": 8,
+          "return_frame": 26,
+          "same_id_delay_frames": null
+        }
+      ]
+    },
+    "covryn": {
+      "matched": 25,
+      "id_switches": 0,
+      "switches": [],
+      "returns": [
+        {
+          "target": "A",
+          "missing_frames": 3,
+          "return_frame": 11,
+          "same_id_delay_frames": 0
+        },
+        {
+          "target": "A",
+          "missing_frames": 8,
+          "return_frame": 26,
+          "same_id_delay_frames": 0
+        }
+      ]
+    }
+  },
+  "expired": {
+    "frames": 36,
+    "reference_boxes": 36,
+    "detections": 20,
+    "previous_frame_iou": {
+      "matched": 20,
+      "id_switches": 1,
+      "switches": [
+        {
+          "target": "A",
+          "frame": 24
+        }
+      ],
+      "returns": [
+        {
+          "target": "A",
+          "missing_frames": 16,
+          "return_frame": 24,
+          "same_id_delay_frames": null
+        }
+      ]
+    },
+    "covryn": {
+      "matched": 20,
+      "id_switches": 1,
+      "switches": [
+        {
+          "target": "A",
+          "frame": 24
+        }
+      ],
+      "returns": [
+        {
+          "target": "A",
+          "missing_frames": 16,
+          "return_frame": 24,
+          "same_id_delay_frames": null
+        }
+      ]
+    }
+  },
+  "crossing": {
+    "frames": 20,
+    "reference_boxes": 40,
+    "detections": 40,
+    "previous_frame_iou": {
+      "matched": 40,
+      "id_switches": 2,
+      "switches": [
+        {
+          "target": "A",
+          "frame": 10
+        },
+        {
+          "target": "B",
+          "frame": 10
+        }
+      ],
+      "returns": []
+    },
+    "covryn": {
+      "matched": 40,
+      "id_switches": 2,
+      "switches": [
+        {
+          "target": "A",
+          "frame": 10
+        },
+        {
+          "target": "B",
+          "frame": 10
+        }
+      ],
+      "returns": []
+    }
+  }
+}

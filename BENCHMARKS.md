@@ -4,6 +4,14 @@ This report retains historical results and links the current Covryn
 engineering measurements separately. Workloads and output contracts differ;
 their timing ratios must not be combined.
 
+## Object detection and tracking
+
+The [CPU detector comparison](benchmarks/detection/README.md) includes
+32 labeled COCO validation images, two detectors, two runtimes and a 120-frame
+video timing run per detector. The [synthetic continuity check](benchmarks/detection/occlusion.md)
+isolates missed observations and a difficult crossing. See the
+[browser demo](https://abinavmoto.github.io/Covryn/) to test your own inputs.
+
 ## Current optimization and tracking measurements
 
 The [core and boundary report](docs/PERFORMANCE_OPTIMIZATION.md) compares the

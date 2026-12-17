@@ -1,15 +1,11 @@
-# Volunteer work: connectors and tracking applications
+# Volunteer work on detection and tracking
 
-**Plan date: 15 December 2026. Team: two volunteers. Sources: public videos or a
-webcam.** Build one shared demonstration: a tabletop directional counter for
-bottles or cups. Then reuse its input and event interfaces for zone occupancy
-and dwell. Core maintainers own the tracking algorithms; volunteers build the
-inputs, replay evidence and applications around them.
-
-Covryn currently provides an alpha Rust/Python estimation and association
-engine. See [Multi-object tracking](MULTI_OBJECT_TRACKING.md) for its API. The
-connector envelope and applications below are proposed work; this guide does
-not claim that the webcam adapter or counting demonstration is implemented.
+Two volunteers can build a tabletop directional counter using a webcam or
+permitted public videos. Start with bottles or cups, then reuse the events
+for zone occupancy and dwell. The [browser demo](https://abinavmoto.github.io/Covryn/),
+[Python connectors](../examples/connectors/) and detector-free replay are ready.
+The directional counter and dwell application remain open tasks. Core
+maintainers own the tracker and [controlled comparisons](../benchmarks/detection/).
 
 ## First demonstration and ownership
 
@@ -29,7 +25,7 @@ industrial camera suitability or performance on a real conveyor.
 | Owner | Scope | First reviewable result |
 | --- | --- | --- |
 | Core maintainers | Motion, uncertainty, gating, assignment, lifecycle and native performance | Tested algorithm changes and documented interfaces |
-| Volunteer 1 | Python video/webcam input and detector adapter | Detection JSONL, source manifest and a small geometry check |
+| Volunteer 1 | Camera validation and detector comparison | Two detection logs on the same clips, manifests, timing and failure cases |
 | Volunteer 2 | Replay, independent manual labels and counting application | Directional events, a count/error report and a reproducible failure clip |
 
 These packages do not assume either volunteer's experience or weekly
@@ -39,21 +35,22 @@ while camera/detector work is underway.
 
 ## Copy these two assignments to the volunteers
 
-### Volunteer 1 — Video/webcam and detector adapter
+### Volunteer 1 — Validate the connector and reduce processing delay
 
-Build a Python example that reads a permitted public video file or a webcam and
-runs one chosen pretrained detector. Call its **detection/prediction operation**,
-not its `track()` operation: Covryn must own the associations. Restore boxes to
-original-image pixels, preserve detector scores and class labels, and emit one
-JSONL record per successfully processed frame, including empty detections. Keep
-source timestamps and record skipped frames or failures separately.
+Use the [Python connector](../examples/connectors/README.md) to record and
+replay the same test clips with both pretrained detectors. Begin with the
+webcam on one stationary cup. Check frame timestamps, class IDs and overlay
+alignment on landscape and portrait input. Save source details, hashes,
+manifests, detection logs and a short report of missed and duplicate boxes.
+Use the same clips for both models. Confirm a second person can replay the
+logs without weights or a camera.
 
-Deliver the example, optional dependency setup, `detections.jsonl`, a manifest,
-and a short README. Include a generated geometry fixture so someone can check
-resize/letterbox conversion without downloading a model. The JSONL must replay
-through Covryn without the detector or video stack. Suggested location:
-`examples/connectors/`. Complete the recorded-file path first, then use the same
-adapter contract for webcam capture.
+Measure the capture-to-result delay and the detector and tracker timings
+separately on the intended laptop. Try one change at a time, such as bounding
+the camera queue or sampling fewer frames. Compare latency, dropped frames,
+ID switches and counts on held-out clips before recommending a faster mode.
+The browser processes available frames, so use Python for frame-by-frame
+comparisons. Hand the frozen detection logs to Volunteer 2.
 
 ### Volunteer 2 — Replay, labels and tabletop counter
 

@@ -11,6 +11,22 @@ Covryn, formerly FliterRs, implements linear Kalman filtering and Rauch–Tung�
 
 Use it to estimate trajectories, process timestamped sensor readings, or associate bounding boxes from an existing detector. The batch API processes complete measurement sequences in Rust. The project is alpha software; current development changes are listed in the [changelog](CHANGELOG.md).
 
+## Try object detection and tracking
+
+[**Open the browser demo**](https://abinavmoto.github.io/Covryn/) · [Python connector](examples/connectors/README.md) · [Measured results](benchmarks/detection/README.md) · [Browser build](browser/README.md)
+
+Try the **Cups** image with YOLOX-Nano and NanoDet. Open a short video or
+enable the webcam to add Covryn track IDs, then export the detections as
+JSONL for replay. The browser runs detection and the Rust tracker locally.
+No signup, API key or GPU server is required. Python video and inference
+dependencies are optional.
+
+[![YOLOX-Nano detecting buses, motorcycles and people in the Covryn browser demo](browser/demo.jpg)](https://abinavmoto.github.io/Covryn/)
+
+[London by spacedust2019](https://www.flickr.com/photos/ruben9/1313155495),
+[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), with detection overlay.
+The screenshot shows model predictions. A single bus can receive overlapping boxes.
+
 ## Features
 
 - Linear prediction and measurement updates, control inputs and fading-memory covariance scaling.
