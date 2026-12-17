@@ -12,7 +12,8 @@
   input with replayable detection records, track assignments and overlays.
 - Browser demo with Rust tracking via WebAssembly, a labeled image comparison,
   recorded video timings and deterministic occlusion checks.
-
+- Frame-aware video sampling, a directional counter for exported detections
+  and a whitepaper with a captioned film and interactive ID comparisons.
 - Opt-in Gaussian-likelihood tracking association, preserving the default NIS
   ranking, class/motion gates, confidence cascade and cardinality-first objective.
 - Exact detection-index/track-ID association records in Rust and Python, with

@@ -98,7 +98,7 @@
     <p class="note">First 120 frames of OpenCV’s vtest.avi. Separate CPU runs exclude video decoding and rendering. This clip measures speed only. Your browser timing appears below the image.</p>
   </section>
   <details><summary>How to test and export</summary>
-    <p>Open a photo or a short video. Switch models to rerun the same file. Video runs at playback speed and skips frames while the detector is busy. Stop freezes the latest result and releases the camera. IDs restart for each new run.</p>
+    <p>Open a photo or a short video. Switch models to rerun the same file. Video runs at playback speed. The tracker waits for a new video frame and may skip frames while the detector is busy. Stop freezes the latest result and releases the camera. IDs restart for each new run.</p>
     <p>The confidence slider only changes visible boxes. Export includes all processed detections from 10% confidence, in source pixels, plus video associations. A new track requires 35% and two observations confirm it. Export is limited to 600 processed frames per session.</p>
     <p>Use only public material on shared previews. Webcam testing is enabled on Covryn’s own Pages domain, localhost and downloaded copies. The app fetches ONNX Runtime Web and the selected model over the network.</p>
   </details>
@@ -108,6 +108,7 @@
 'use strict';
 const data = __DATA__;
 /*DETECTOR*/
+/*FRAMES*/
 /*APP*/
 </script>
 </body>

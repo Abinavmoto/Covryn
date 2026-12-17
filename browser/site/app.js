@@ -9,7 +9,7 @@ const models = new Map();
 const palette = ['#2C66DD','#333D47','#1E52BB','#556576','#424242','#616161'];
 const percent = value => Math.round(value*100) + '%';
 const fixed = x => x.toFixed(1);
-let generation = 0, video, current, fileUrl, historyRows = [], latest;
+let generation = 0, video, reader, current, fileUrl, historyRows = [], latest;
 const trusted = ['abinavmoto.github.io','localhost','127.0.0.1','[::1]'].includes(location.hostname)
   || location.protocol === 'file:';
 
@@ -22,6 +22,8 @@ function message(text) {
   $('notice').hidden = !text;
 }
 function closeMedia() {
+  reader?.cancel();
+  reader = null;
   if (video) {
     video.pause();
     video.srcObject?.getTracks().forEach(t => t.stop());
@@ -141,6 +143,7 @@ async function run(source) {
     const [detector, tracker] = await Promise.all([models.get(key), trackerPromise]);
     if (token !== generation) return;
     tracker.reset();
+    let pending;
     if (motion) {
       $('stop').hidden = false;
       $('camera').hidden = true;
@@ -152,6 +155,9 @@ async function run(source) {
         if (token !== generation) { stream.getTracks().forEach(t=>t.stop()); return; }
         video.srcObject = stream;
       } else video.src = url;
+      // Subscribe before playback, including clips with only one frame.
+      reader = frameReader(video);
+      pending = reader.next();
       await video.play();
       if (token !== generation) return;
     }
@@ -161,35 +167,32 @@ async function run(source) {
     $('dimensions').textContent = w+' × '+h;
     frame.width = incoming.width = w;
     frame.height = incoming.height = h;
-    let previous = -1;
     while (token === generation) {
+      const time = motion ? await pending : 0;
+      if (token !== generation) return;
       if (motion && video.error) throw Error('Video decode failed. Try an MP4 file.');
-      if (motion && video.ended) { stop('Video complete'); break; }
-      const time = motion ? video.currentTime : 0;
-      if (time > previous) {
-        capture.drawImage(motion ? video : image, 0,0,w,h);
-        const start = performance.now();
-        const prep = preprocess(incoming, key === 'yolo');
-        const outputs = await detector.run({[detector.inputNames[0]]:prep.tensor});
-        if (token !== generation) return;
-        const detections = decode(outputs,prep,key === 'yolo');
-        const mid = performance.now();
-        const associations = motion ? associate(tracker,detections,time,w,h) : undefined;
-        const end = performance.now();
-        frame.getContext('2d').drawImage(incoming, 0, 0);
-        previous = time;
-        latest = {schema_version:'covryn.detection-frame.v1',stream_id:'browser',session_id:sessionId,
-          frame_id:historyRows.length,timestamp_s:time,frame_size:[w,h],detector:data.models[key].name,
-          detections,associations};
-        historyRows.push(JSON.stringify(latest));
-        $('timer').textContent = fixed(mid-start)+' ms detect' + (motion ? ' · '+fixed(end-mid)+' ms track' : '');
-        render();
-        $('save').disabled = false;
-        status(motion ? 'Tracking · frame '+historyRows.length : 'Detector ready',true);
-        if (!motion) break;
-        if (historyRows.length >= 600) {stop('600 frames · export ready');break;}
-      }
-      await new Promise(requestAnimationFrame);
+      if (time === null) { stop('Video complete'); break; }
+      capture.drawImage(motion ? video : image, 0,0,w,h);
+      const start = performance.now();
+      const prep = preprocess(incoming, key === 'yolo');
+      const outputs = await detector.run({[detector.inputNames[0]]:prep.tensor});
+      if (token !== generation) return;
+      const detections = decode(outputs,prep,key === 'yolo');
+      const mid = performance.now();
+      const associations = motion ? associate(tracker,detections,time,w,h) : undefined;
+      const end = performance.now();
+      frame.getContext('2d').drawImage(incoming, 0, 0);
+      latest = {schema_version:'covryn.detection-frame.v1',stream_id:'browser',session_id:sessionId,
+        frame_id:historyRows.length,timestamp_s:time,frame_size:[w,h],detector:data.models[key].name,
+        detections,associations};
+      historyRows.push(JSON.stringify(latest));
+      $('timer').textContent = fixed(mid-start)+' ms detect' + (motion ? ' · '+fixed(end-mid)+' ms track' : '');
+      render();
+      $('save').disabled = false;
+      status(motion ? 'Tracking · frame '+historyRows.length : 'Detector ready',true);
+      if (!motion) break;
+      if (historyRows.length >= 600) {stop('600 frames · export ready');break;}
+      pending = reader.next();
     }
   } catch (error) {
     if (token !== generation) return;

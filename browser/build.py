@@ -103,7 +103,7 @@ def main():
     logo = (replay.IDENTITY / "covryn-lockup-light.svg").read_text(encoding="utf-8")
     page = page.replace("__COVRYN_LOCKUP__", logo)
     page = page.replace("__FAVICON__", replay.uri(replay.IDENTITY / "favicon.svg", "image/svg+xml"))
-    for marker, filename in [("/*DETECTOR*/", "detector.js"), ("/*APP*/", "app.js")]:
+    for marker, filename in [("/*DETECTOR*/", "detector.js"), ("/*FRAMES*/", "frames.js"), ("/*APP*/", "app.js")]:
         page = page.replace(marker, (SOURCE / filename).read_text(encoding="utf-8"))
     replay.build(dist / "replay.html")
     whitepaper.build(dist)
