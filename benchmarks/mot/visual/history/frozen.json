@@ -1,0 +1,124 @@
+{
+  "split": "holdout",
+  "primary": "history",
+  "sequences": {
+    "dancetrack0079": {
+      "frames": 1202,
+      "detections": 16276,
+      "observations": 7707,
+      "inputs": "7cc05518abb37bbf44dc63ceab37e0e6a37e660b670f1d27eab0d75b37ca8b63",
+      "prefix_frames": 120,
+      "outputs": {
+        "ocsort": "4a4744d586f14b2a5e760ab5b3d43a5dc0451986110214fb72828a606723d446",
+        "ocsort_byte": "4341c41cca85a78bea0f01c60a547f09fb76a20a981ff423037a273944408bfc",
+        "ocsort_one": "28855fa88fcc6d70e662bb3dd83ed706e2cfa19f9e7ee6da2743978c3bde9a14",
+        "ocsort_20": "0298796774f382c159d86a82bf2d68325bb1038b7d13620f83ae2403a357568d",
+        "ocsort_30": "e0fa51d028583cef2d2db378661c022ce3350302974a9bb727151df1943cc48c",
+        "merged": "f97f8780a3a0b2d49687df683a64630982658e23c77e03e5c69d7fdf12fb2d61",
+        "measured": "4e0acbfaf99e54e3865f8b7d13cf18fae5c015e880421faebcbb17330cf8d311",
+        "strong": "a63c99ecd67ac4d432a07a1b850673ef70181a8af60e4dc0b043c142a9087e0f",
+        "streak": "0a1e6c70a2de7a99b05d8ade4632ed8ec476594ec82c7f6a26b07562d31d2c5f",
+        "size": "13d51efe6748c8dacd288ced095dce1b374a2588e1babae01264a2e4ab0e17cc",
+        "motion": "f064cc9c3ae5da4887cf6cba53a9d6a983a5ae49356a215301a960f04fcd5c3a",
+        "duplicate": "f4a13dddb62d267cbd39682cab7e5ddee2e94a033a77ed0ea654050cd8c56048",
+        "history": "e998a8b4313d9e0ce92dec915e7154a1499dd628fba77e2f8b91fed2fb380b8b"
+      }
+    },
+    "dancetrack0004": {
+      "frames": 1203,
+      "detections": 4971,
+      "observations": 3648,
+      "inputs": "649eba1d1a90f27a4a0e47f51a2ef526b503b8020ca7f911eede4c936134af52",
+      "prefix_frames": 120,
+      "outputs": {
+        "ocsort": "2703fe7ee6ab38f0d1c20ced3e16840b22a0d66f57871f4777798daa60664c1d",
+        "ocsort_byte": "a4e39a669dd2b6f6fad6a325c5c448a09ff6c55b6c163dac452d00a3a078425a",
+        "ocsort_one": "28469fdb46b93b46ac5b4de458d4e284d6e678c5f628d440726821eaf7b0bf3e",
+        "ocsort_20": "23bc434199f1b76b14c61a3dc6671a240bbd5d4267d59f14a7ccfd6035359c8d",
+        "ocsort_30": "6159ced9cc58926d012eca7b7725baa6d3abaf0b29e6e728a9917428812fec7a",
+        "merged": "16e9ad65f7ded43ee0897df206410b5d3940590d268c80117c8ed96f77370440",
+        "measured": "fb2c4af30c663a0fae92b5600381d3a173908a961cea8146beeff4f3e64a2705",
+        "strong": "c72afec2802e7221d42cd07ff33bc51f3aee01ada2d94da6d0ee5c4a06c8b65a",
+        "streak": "29fbc10d0ed617189cc51dde022dc4b2e7aa0883d6db19a443bb778ed7de4385",
+        "size": "b277aa97109367d096db676e89dfa8a22fd4eacd09fb5a771e22a25e913dce8b",
+        "motion": "51c793ff58428d915a6a8313f543bf8a163629287f317579d40224a382212411",
+        "duplicate": "e3f59fa722fa3309f0a585d8f14b448b6cd57b32e6df7f14ea10eaab45609266",
+        "history": "9c659de7ffa822db8f31e542bd59a73f9f630a08281224d54c55ea77b24c569b"
+      }
+    },
+    "dancetrack0005": {
+      "frames": 1203,
+      "detections": 5408,
+      "observations": 4443,
+      "inputs": "646c5d33a02e32c1de86fd7e964c319ad5b1fb51f8d8571e911a436b35f3c625",
+      "prefix_frames": 120,
+      "outputs": {
+        "ocsort": "7eced727e8a31e8f85eedfcd7bfbe8020eef07fca160cdeb9cafbd700f1510c8",
+        "ocsort_byte": "fb4d7e33e67e18f717bf732bebe9395383d3204934e5f0376f9b0e10c777d701",
+        "ocsort_one": "2f9593c535ab8cf675bfdfc58625763a01de68dfba0071355bb55cbb5c3a8c28",
+        "ocsort_20": "6624632472ce92e7dc10b6aa6fa903d6f6b7f145ab2c35c6dd76b863636022d3",
+        "ocsort_30": "f28c99f4f58b4464a2b600fab99c3540972f4607fa7456ce409a6b5bf4548d07",
+        "merged": "50a3b4edf4a3470aa8dddba20caf0421bca55a88768b76c1a5b668b4c90d37af",
+        "measured": "3496c254f2155d11a3cb666b066539d2c1eff26d7d1d5c9f559ad573a20c3b79",
+        "strong": "d4e493cda993c0ca176fdee8d894c201332d5d7c559dcbd333a69966c7b3140a",
+        "streak": "41e3f19f5a7c0ea405ae8f3f2417c79e78569e48c91620a066a2b7c4cf7e4315",
+        "size": "a9cfb010c8bcdbe4227e656b81c6efd3a58a0759c11b91d43bb4093c3f58b813",
+        "motion": "6f418f507199d5bdc62a8839970e72aa4e47111ad606da494b92e91ffa9fb4b1",
+        "duplicate": "50a3b4edf4a3470aa8dddba20caf0421bca55a88768b76c1a5b668b4c90d37af",
+        "history": "6f418f507199d5bdc62a8839970e72aa4e47111ad606da494b92e91ffa9fb4b1"
+      }
+    },
+    "dancetrack0007": {
+      "frames": 1203,
+      "detections": 13485,
+      "observations": 8669,
+      "inputs": "11a6a1941a7ad5d8fd0f0b1c94fd5339e8a24c897839ecf2eab68074c149d7a9",
+      "prefix_frames": 120,
+      "outputs": {
+        "ocsort": "9d1f4e8d88b2fb7ba96fb3209d24ea7a13fd175c30015f1703e2e02ed1f92878",
+        "ocsort_byte": "e43c4f1958aba3b41e7b6bfa6b2ba492f75d4b8e52b018180868163501e74904",
+        "ocsort_one": "bd0c58205762e27dfe828628c5d5dfbba1d8eddb1af90f91992a8ffd7c2bd73f",
+        "ocsort_20": "59c7a8a7cb7bda76dbbf560da481a919a9e52b87c6183738a1b29a70ce9dc9b8",
+        "ocsort_30": "5458d74bf103e1cf903d4f9906c7732188a252118eb24be025fce7377609660c",
+        "merged": "e7d664e5d0593ade8d12b93e2b94e7b8b34a83d6ddd2e5ddba1b24344e2f9979",
+        "measured": "9b5a0874b6a1aba2022d840ed0d2ce978b14e4e24aaf94ce774b32290e3e4170",
+        "strong": "6b07b4b80f5778c5536f5f23b83db01061a685e683a1fe7c8aaf8acd77177708",
+        "streak": "1cbe2f6ceb860576be3821f51492cbd744764137a79bdd1bb7b46b41d16c924b",
+        "size": "438060df1476dbf25d89cb99bb7cd13822e63082ddae0e727c8ef33bc586d2a9",
+        "motion": "4badc5b792703d11672ef63d1ea38b7ce19c5f5d059525b98ca1b0efe42f6619",
+        "duplicate": "2240ab40dd3f9de309a8924df40644491f887980e16ae739c7b1d15986c19d35",
+        "history": "44da8da41c2068e51aff68ff8e3b5f4a3c29f40709215b11fe50b5e4cb68fa81"
+      }
+    }
+  },
+  "ocsort": "8462e7e729a93ccd3bd995c0a79a890336cb3a0b",
+  "yolox": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d",
+  "controls": {
+    "ocsort": [
+      0.5,
+      3,
+      false
+    ],
+    "ocsort_byte": [
+      0.5,
+      3,
+      true
+    ],
+    "ocsort_one": [
+      0.5,
+      1,
+      false
+    ],
+    "ocsort_20": [
+      0.2,
+      3,
+      false
+    ],
+    "ocsort_30": [
+      0.3,
+      3,
+      false
+    ]
+  },
+  "specs": "7356f15a05cf515a6c77e357172f6cb6e3d42980d7247dfe5d3824050abaf71b"
+}

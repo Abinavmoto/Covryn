@@ -1,0 +1,46 @@
+{
+  "post_hoc": true,
+  "manifest_sha256": "7d731eeb77fab85e9a16df6e9447f8f2b12f9979dad055e02f2f791d4576be48",
+  "sequences": {
+    "dancetrack0079": {
+      "excess_reports": 1,
+      "false_positives": 499,
+      "fp_on_never_matched_id": 11,
+      "fp_closest_label_matched": 38,
+      "narrow_fp": 167,
+      "narrow_tp": 841
+    },
+    "dancetrack0004": {
+      "excess_reports": 76,
+      "false_positives": 304,
+      "fp_on_never_matched_id": 14,
+      "fp_closest_label_matched": 107,
+      "narrow_fp": 164,
+      "narrow_tp": 577
+    },
+    "dancetrack0005": {
+      "excess_reports": 53,
+      "false_positives": 288,
+      "fp_on_never_matched_id": 8,
+      "fp_closest_label_matched": 130,
+      "narrow_fp": 166,
+      "narrow_tp": 879
+    },
+    "dancetrack0007": {
+      "excess_reports": 483,
+      "false_positives": 1054,
+      "fp_on_never_matched_id": 417,
+      "fp_closest_label_matched": 784,
+      "narrow_fp": 834,
+      "narrow_tp": 1677
+    }
+  },
+  "combined": {
+    "excess_reports": 613,
+    "false_positives": 2145,
+    "fp_on_never_matched_id": 450,
+    "fp_closest_label_matched": 1059,
+    "narrow_fp": 1331,
+    "narrow_tp": 3974
+  }
+}
