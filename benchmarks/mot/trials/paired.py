@@ -44,8 +44,8 @@ def trace(root: Path, output: Path, name: str, method: str, benchmark: str) -> T
     from trackeval.datasets import MotChallenge2DBox
     from trackeval.metrics import CLEAR
 
-    if benchmark not in ("MOT17", "MOT20"):
-        raise ValueError("Expected MOT17 or MOT20")
+    if benchmark not in ("MOT15", "MOT17", "MOT20"):
+        raise ValueError("Expected MOT15, MOT17 or MOT20")
     ds = MotChallenge2DBox({
         "BENCHMARK": benchmark, "SPLIT_TO_EVAL": "train", "SKIP_SPLIT_FOL": True,
         "GT_FOLDER": str(root), "TRACKERS_FOLDER": str(output), "TRACKERS_TO_EVAL": [method],
@@ -67,7 +67,10 @@ def trace(root: Path, output: Path, name: str, method: str, benchmark: str) -> T
     for t, (gt, pred) in enumerate(zip(data["gt_ids"], data["tracker_ids"])):
         index = slice(start, start + len(gt))
         start += len(gt)
-        people = (raw["gt_classes"][t] == 1) & (raw["gt_extras"][t]["zero_marked"] != 0)
+        people = raw["gt_extras"][t]["zero_marked"] != 0
+        # MOT15 column eight is a world coordinate, not a class label.
+        if benchmark != "MOT15":
+            people &= raw["gt_classes"][t] == 1
         keys[index, 0] = t + 1
         keys[index, 1] = raw["gt_ids"][t][people]
         keep = _retained(raw, data, t, benchmark)

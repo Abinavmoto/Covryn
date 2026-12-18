@@ -8,8 +8,11 @@ from ...trials.risk import _iou
 class Forecast:
     """Track up to five filtered observations and their shared image displacement."""
 
-    def __init__(self, extent, fps, *, dense, compensate):
+    def __init__(self, extent, fps, *, dense, compensate, hold_size=False):
         self.extent = extent
+        if hold_size and (dense or not compensate):
+            raise ValueError("Holding size requires compensated forecasts")
+        self.hold_size = hold_size
         self.frame = 0
         self.recent = {}
         self.path = np.zeros(2)
@@ -66,6 +69,10 @@ class Forecast:
             if self.compensate:
                 if _iou(pred, last) <= .25:
                     continue
+                if self.hold_size:
+                    # Keep the extrapolated center but discard noisy size velocity.
+                    shift = (pred[:2] + pred[2:] - last[:2] - last[2:]) / 2
+                    pred = last + np.tile(shift, 2)
                 # Replace the common motion already counted in the slope.
                 drift = self.path - end - (end - start) * (missed / span)
                 pred += np.tile(drift, 2) + .05 * w * np.array([-1., 0., 1., 0.])
