@@ -1,0 +1,93 @@
+{
+  "split": "holdout",
+  "primary": "combined",
+  "sequences": {
+    "dancetrack0010": {
+      "frames": 1203,
+      "detections": 7405,
+      "observations": 6385,
+      "inputs": "ffd3aa001f02f00140ac2ce7ab07286de1b514f3125641dff31bf2215dfface7",
+      "prefix_frames": 120,
+      "outputs": {
+        "ocsort": "c417ec3fe2e6b6cae801eccae9e525e0c888fa65747971e700333dd1e16b2cde",
+        "merged": "fc792d5e8f75e10c0c0e4cca701019dca2cc9b0995d8c97aac8005d7dd8f2405",
+        "streak": "8dbfb79716e7a03296ddef0a52bdf5a467e22de71cba95a381ee473d9036fcc2",
+        "movement": "fc792d5e8f75e10c0c0e4cca701019dca2cc9b0995d8c97aac8005d7dd8f2405",
+        "confirmation": "fc792d5e8f75e10c0c0e4cca701019dca2cc9b0995d8c97aac8005d7dd8f2405",
+        "aggressive": "fc792d5e8f75e10c0c0e4cca701019dca2cc9b0995d8c97aac8005d7dd8f2405",
+        "motion_pixels": "fc792d5e8f75e10c0c0e4cca701019dca2cc9b0995d8c97aac8005d7dd8f2405",
+        "correction": "d1a959eea0d9d8481193d8446bb7a62e066d5840f83c3d92caa216e803ef2476",
+        "unprotected": "fc792d5e8f75e10c0c0e4cca701019dca2cc9b0995d8c97aac8005d7dd8f2405",
+        "protected": "fc792d5e8f75e10c0c0e4cca701019dca2cc9b0995d8c97aac8005d7dd8f2405",
+        "combined": "d1a959eea0d9d8481193d8446bb7a62e066d5840f83c3d92caa216e803ef2476",
+        "with_pixels": "d1a959eea0d9d8481193d8446bb7a62e066d5840f83c3d92caa216e803ef2476"
+      }
+    },
+    "dancetrack0014": {
+      "frames": 1203,
+      "detections": 19765,
+      "observations": 7713,
+      "inputs": "82dd0c54e9739a4c29d6d842790bf8623f93781df23cbe78d401cda4dbe53134",
+      "prefix_frames": 120,
+      "outputs": {
+        "ocsort": "00e30aa47568029e824ba9fb633f8030e31d1a4d88629ada7c408d759a7dc9a8",
+        "merged": "9e98087d77823ff040a6de2e43ef919eea3e25754dd9d42c42435a4c79503613",
+        "streak": "830f0fb594f462d0076e51f3a87cb28a946f4d0894c79aa9417b60e0325ba2b2",
+        "movement": "9e98087d77823ff040a6de2e43ef919eea3e25754dd9d42c42435a4c79503613",
+        "confirmation": "9e98087d77823ff040a6de2e43ef919eea3e25754dd9d42c42435a4c79503613",
+        "aggressive": "c5797775214923ba1c6e11d89023d60ba35b3887f6801d00d9c4e58523a6612d",
+        "motion_pixels": "c90bf7f9358ab2a5c143e2b85d0182c53ae9dfd54167fb27bff9ed501b49fef4",
+        "correction": "eb3684047bdea2d292290971cf82391b85641c0448a7c0de273b29c68f6e1732",
+        "unprotected": "9e98087d77823ff040a6de2e43ef919eea3e25754dd9d42c42435a4c79503613",
+        "protected": "9e98087d77823ff040a6de2e43ef919eea3e25754dd9d42c42435a4c79503613",
+        "combined": "eb3684047bdea2d292290971cf82391b85641c0448a7c0de273b29c68f6e1732",
+        "with_pixels": "86f47e322b38c686e0761d743f878325f697d2cf5ff49501822c870353a8156f"
+      }
+    },
+    "dancetrack0047": {
+      "frames": 1203,
+      "detections": 9472,
+      "observations": 5742,
+      "inputs": "4f57aad5582f4a17c85338dce4081324add0303a629a4466c32114df072ff758",
+      "prefix_frames": 120,
+      "outputs": {
+        "ocsort": "bf014c8b0714112ddc64ad4894d554c413e0e966666eff83b2fd959e84936a9c",
+        "merged": "4522b703ce929f76cf7aef1596522addab9360d87704c854088d1a9f305cda40",
+        "streak": "3837e9256795f060569baea0aa004103072d4c98317957e106275dd57d9781c7",
+        "movement": "fe4b1223775c763a71feeb6c792592b52ba21d54431558147b7ec5ef4ad9b97b",
+        "confirmation": "4522b703ce929f76cf7aef1596522addab9360d87704c854088d1a9f305cda40",
+        "aggressive": "5e88f3146745f83ff16211f6c96089bd7a64ce5c1d0d0b2274eb5e32d5b18a03",
+        "motion_pixels": "4522b703ce929f76cf7aef1596522addab9360d87704c854088d1a9f305cda40",
+        "correction": "f06ddce50665c99e69bb8af727934b8a51522197ee6dce88726f18669711fabf",
+        "unprotected": "fe4b1223775c763a71feeb6c792592b52ba21d54431558147b7ec5ef4ad9b97b",
+        "protected": "fe4b1223775c763a71feeb6c792592b52ba21d54431558147b7ec5ef4ad9b97b",
+        "combined": "c42382a8d8ccbbd043256631b154b8deae9e0bccaea59725d0ed218ee1846a58",
+        "with_pixels": "c42382a8d8ccbbd043256631b154b8deae9e0bccaea59725d0ed218ee1846a58"
+      }
+    },
+    "dancetrack0077": {
+      "frames": 1203,
+      "detections": 11494,
+      "observations": 6567,
+      "inputs": "4e7a2df04eb912f1368d21fb53dd701c2706535861101756535d1a58e0670b50",
+      "prefix_frames": 120,
+      "outputs": {
+        "ocsort": "158e809ec7743baa59bc40b1b496d83dedb94f117f25228fa108480cccdb09fa",
+        "merged": "151032347e6567451749534405299a871b291f7d9cc26f097d745217e85b5b2c",
+        "streak": "07f967488c9712ce7e8c81897311ababff393e5e9aea51df969e57193653915d",
+        "movement": "53e5ec5f8454b6e077250ad8683f0638f3404a04716fc82675443c7c0dfc15ea",
+        "confirmation": "151032347e6567451749534405299a871b291f7d9cc26f097d745217e85b5b2c",
+        "aggressive": "151032347e6567451749534405299a871b291f7d9cc26f097d745217e85b5b2c",
+        "motion_pixels": "321f84fc7c3b0e4734c95bf27e673cddae2e27620243c72fd7aefe72376f204a",
+        "correction": "c3ac40d95f59723ec150749a0664936f0b0174c7e49fda1ea9fc7887049c44a9",
+        "unprotected": "53e5ec5f8454b6e077250ad8683f0638f3404a04716fc82675443c7c0dfc15ea",
+        "protected": "53e5ec5f8454b6e077250ad8683f0638f3404a04716fc82675443c7c0dfc15ea",
+        "combined": "8a98ac9bfd5a72078f583dece96c53eebf85c2719213ef3ccdf26dc891749d25",
+        "with_pixels": "7c55eb80e0ee733f8c10751e23039c8783e8f464304e41a9a449ecb11015cfc5"
+      }
+    }
+  },
+  "ocsort": "8462e7e729a93ccd3bd995c0a79a890336cb3a0b",
+  "yolox": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d",
+  "specs": "c0df9b4e510c2a8ec13f1627c516ad9f218ba3e3b88ab1082485318a72048be3"
+}
