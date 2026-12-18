@@ -42,3 +42,18 @@ frame(2.6, [box(16)], [[3, 0]]);
 core.reset();
 frame(0, [box(16)], [[1, 0]]);
 console.log("Covryn WASM passed association, gaps, expiry, rollback, and reset checks.");
+
+// The legacy update ignores both scratch columns. RGB updates use column 6.
+core.reset();
+for (const bad of [-2, 1.5, 0x1000000, NaN]) {
+  view().set([...box(10), bad, 0]);
+  assert.equal(core.update_with_appearance(0, 1), -2);
+}
+for (const [i, colors] of [[0,[0,0xffffff]], [1,[0xffffff,0]]]) {
+  colors.forEach((rgb,j) => view().set([...box(10+2*j), rgb, 0], j*8));
+  assert.equal(core.update_with_appearance(i/10,2), 2);
+  assert.deepEqual([view()[6],view()[14]], i===0?[1,2]:[2,1]);
+}
+view().set([...box(12),-1,0]);
+assert.equal(core.update_with_appearance(.2,1),1);
+console.log('RGB channel packing, rollback and optional matching passed.');

@@ -111,13 +111,3 @@ function decode(outputs, {w,h,rw,rh,left,top}, yolo) {
   }
   return keep;
 }
-
-function associate(tracker, rows, time, w, h) {
-  const scale = size / Math.max(w,h);
-  const view = () => new Float64Array(tracker.memory.buffer, tracker.buffer_ptr(), rows.length * 8);
-  const inputs = view();
-  rows.forEach((row,i) => inputs.set([...row.bbox.map(x => x*scale),row.confidence,row.class_id,0,0],8*i));
-  if (tracker.update(time, rows.length) < 0) throw Error('Tracker rejected this frame. Restart the stream.');
-  const out = view();
-  return rows.map((_,i) => ({detection_index:i, track_id:out[i*8+6] || null, confirmed:Boolean(out[i*8+7])}));
-}

@@ -1,0 +1,126 @@
+{
+  "source_sha256": "45cddc9490be69345cbdab64ca583be65987e864ca408038e648db99e10516cf",
+  "model_sha256": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d",
+  "frames": 120,
+  "detections": 1507,
+  "assigned_both": 1308,
+  "assigned_motion_only": 9,
+  "assigned_rgb_only": 22,
+  "changed_predecessors_for_shared_assignments": 37,
+  "changed_frames": [
+    23,
+    24,
+    25,
+    28,
+    30,
+    36,
+    40,
+    51,
+    52,
+    54,
+    56,
+    60,
+    61,
+    62,
+    64,
+    73,
+    74,
+    106,
+    107
+  ],
+  "same_crossing_intervals_and_detections": false,
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "opencv": "4.12.0",
+    "onnxruntime": "1.23.2"
+  },
+  "procedure": "One untimed replay per mode. Ten timed passes per mode in alternating order with fresh trackers. Milliseconds per frame, pooled. Excludes detection, decoding, copying, counting, and serialization. No labels.",
+  "motion": {
+    "assigned": 1317,
+    "rgb_samples": 0,
+    "distinct_ids": 17,
+    "counts": {
+      "left_to_right": 2,
+      "right_to_left": 2
+    },
+    "crossings": [
+      [
+        "right_to_left",
+        59,
+        10,
+        60,
+        9
+      ],
+      [
+        "right_to_left",
+        56,
+        10,
+        61,
+        4
+      ],
+      [
+        "left_to_right",
+        61,
+        11,
+        62,
+        11
+      ],
+      [
+        "left_to_right",
+        102,
+        5,
+        105,
+        1
+      ]
+    ],
+    "latency_ms": {
+      "p50": 0.095003,
+      "p95": 0.182876
+    }
+  },
+  "rgb": {
+    "assigned": 1330,
+    "rgb_samples": 1181,
+    "distinct_ids": 18,
+    "counts": {
+      "left_to_right": 2,
+      "right_to_left": 2
+    },
+    "crossings": [
+      [
+        "left_to_right",
+        19,
+        2,
+        24,
+        8
+      ],
+      [
+        "right_to_left",
+        59,
+        10,
+        60,
+        9
+      ],
+      [
+        "right_to_left",
+        73,
+        9,
+        76,
+        13
+      ],
+      [
+        "left_to_right",
+        102,
+        5,
+        105,
+        1
+      ]
+    ],
+    "latency_ms": {
+      "p50": 0.533902,
+      "p95": 0.909932
+    }
+  },
+  "median_paired_delta_ms": 0.433184
+}

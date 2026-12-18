@@ -22,7 +22,7 @@
 <main>
   <div class="intro" id="demo">
     <div><h1>Object detection &amp; tracking</h1>
-      <p>Open a photo to detect objects. Follow IDs on video or try the <a href="#challenge">two-cup challenge</a>.</p></div>
+      <p>Open a photo to detect objects. Follow IDs on video or <a href="crossing.html">compare two tracking methods</a>.</p></div>
     <span id="status" role="status">Loading detector</span>
   </div>
   <div id="notice" role="alert" hidden></div>
@@ -57,6 +57,8 @@
         </div>
         <label for="threshold">Display confidence <output id="percent" for="threshold">35%</output></label>
         <input id="threshold" type="range" min="10" max="95" step="1" value="35">
+        <label class="color-option"><input id="use-color" type="checkbox">Use color on video</label>
+        <a class="color-info" href="crossing.html">When does color help?</a>
       </div>
       <div class="summary"><h2>Detections <span id="count">0</span></h2><span id="ids"></span></div>
       <ul id="objects" aria-label="Visible detections" tabindex="0"></ul>
@@ -73,14 +75,14 @@
     </div>
     <div>
       <ol>
-        <li>Place two cups in view and select <strong>Webcam</strong>. Wait until both cups have IDs without an asterisk.</li>
+        <li>Try two different-colored cups. Select <strong>Use color on video</strong>, then <strong>Webcam</strong>. Wait for IDs without an asterisk.</li>
         <li>Slide the cups past each other. Watch whether each ID follows the same cup.</li>
         <li>Select <strong>Stop</strong>, then <strong>Export JSONL</strong>. If an ID changes, share the frame number, old and new IDs, detector and browser. Keep private footage off GitHub.</li>
       </ol>
       <div class="links">
         <a href="replay.html" target="_blank" rel="noopener">Watch the replay</a>
         <a href="https://github.com/Abinavmoto/Covryn/issues/new?title=Tracking%20report%20-%20two%20cups&amp;body=Browser%20and%20OS%3A%20%0AModel%3A%20%0AExported%20frame_id%20and%20time%3A%20%0AExpected%20ID%3A%20%0AObserved%20ID%3A%20%0ABoxes%20missing%20or%20duplicated%3F%20%0ASteps%20to%20reproduce%3A%20%0APlease%20omit%20private%20footage." target="_blank" rel="noopener">Report an ID switch </a>
-        <a href="https://github.com/Abinavmoto/Covryn/pull/6" target="_blank" rel="noopener">View connector source</a>
+        <a href="https://github.com/Abinavmoto/Covryn/tree/main/examples/connectors" target="_blank" rel="noopener">View connector source</a>
       </div>
     </div>
   </section>
@@ -98,6 +100,7 @@
     <p class="note">First 120 frames of OpenCV’s vtest.avi. Separate CPU runs exclude video decoding and rendering. This clip measures speed only. Your browser timing appears below the image.</p>
   </section>
   <details><summary>How to test and export</summary>
+    <p>Color is experimental. It can help with distinct, stable colors. Shadows, similar colors or a changing background can mislead it. Changing this setting restarts video tracking and clears the current export. Each enabled video row includes a median RGB sample or null. Save before switching modes.</p>
     <p>Open a photo or a short video. Switch models to rerun the same file. Video runs at playback speed. The tracker waits for a new video frame and may skip frames while the detector is busy. Stop freezes the latest result and releases the camera. IDs restart for each new run.</p>
     <p>The confidence slider only changes visible boxes. Export includes all processed detections from 10% confidence, in source pixels, plus video associations. A new track requires 35% and two observations confirm it. Export is limited to 600 processed frames per session.</p>
     <p>Use only public material on shared previews. Webcam testing is enabled on Covryn’s own Pages domain, localhost and downloaded copies. The app fetches ONNX Runtime Web and the selected model over the network.</p>
@@ -108,6 +111,7 @@
 'use strict';
 const data = __DATA__;
 /*DETECTOR*/
+/*TRACKING*/
 /*FRAMES*/
 /*APP*/
 </script>

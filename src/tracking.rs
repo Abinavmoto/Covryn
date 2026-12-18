@@ -10,8 +10,8 @@
 //! to prioritize association and suppress weak births, with bounded lost-track
 //! reactivation. Confidence is never converted into measurement covariance.
 //!
-//! This module provides motion-based identities, without appearance features
-//! or re-identification. Ambiguous crossings and long occlusions can change
+//! Motion-only by default. Optional RGB observations can disambiguate some
+//! crossings. Similar appearances and long occlusions can still change
 //! identities. It uses bounded, heap-allocated storage and makes no hard
 //! real-time or allocation-free guarantee.
 
@@ -306,12 +306,38 @@ impl From<FilterError> for TrackingError {
 struct Track {
     id: u64,
     filter: KalmanFilter,
+    color: Option<[f64; 3]>,
     class_id: Option<u32>,
     confidence: f64,
     created_s: f64,
     last_seen_s: f64,
     hits: usize,
     observed: bool,
+}
+
+// Keep one running RGB estimate per track. Never retain source pixels.
+type Colors<'a> = Option<&'a [Option<[u8; 3]>]>;
+
+impl Track {
+    fn observe_color(&mut self, rgb: [u8; 3]) {
+        let color = rgb.map(f64::from);
+        self.color = Some(match self.color {
+            None => color,
+            Some(old) => std::array::from_fn(|i| old[i] + 0.2 * (color[i] - old[i])),
+        });
+    }
+
+    fn color_cost(&self, colors: Colors<'_>, index: usize) -> f64 {
+        let (Some(old), Some(rgb)) = (self.color, colors.and_then(|c| c[index])) else {
+            return 0.0;
+        };
+        let distance: f64 = old
+            .iter()
+            .zip(rgb)
+            .map(|(a, b)| (a - f64::from(b)).powi(2))
+            .sum();
+        4.0 * (distance / 255.0_f64.powi(2)).min(1.0)
+    }
 }
 
 /// A bounded tracker accepting strictly increasing timestamps in seconds.
@@ -430,6 +456,33 @@ impl MultiObjectTracker {
         timestamp_s: f64,
         detections: &[Detection],
     ) -> Result<Vec<TrackedObject>, TrackingError> {
+        self.update_frame(timestamp_s, detections, None)
+    }
+
+    /// Optionally supply one RGB sample or None per detection in input order.
+    /// Color adds at most four ranking units after all ordinary gates pass.
+    /// Low-confidence matches in the two-stage policy ignore color entirely.
+    /// Missing samples add zero cost and leave the track's estimate unchanged.
+    pub fn update_with_appearance(
+        &mut self,
+        timestamp_s: f64,
+        detections: &[Detection],
+        appearance_rgb: &[Option<[u8; 3]>],
+    ) -> Result<Vec<TrackedObject>, TrackingError> {
+        if appearance_rgb.len() != detections.len() {
+            return Err(TrackingError::InvalidInput(
+                "appearance_rgb must have one entry per detection",
+            ));
+        }
+        self.update_frame(timestamp_s, detections, Some(appearance_rgb))
+    }
+
+    fn update_frame(
+        &mut self,
+        timestamp_s: f64,
+        detections: &[Detection],
+        colors: Colors<'_>,
+    ) -> Result<Vec<TrackedObject>, TrackingError> {
         if !timestamp_s.is_finite() || timestamp_s < 0.0 {
             return Err(TrackingError::InvalidInput(
                 "timestamp_s must be finite and nonnegative",
@@ -466,7 +519,7 @@ impl MultiObjectTracker {
             diagnostics: AssociationDiagnostics::default(),
             associations: Vec::new(),
         };
-        let result = working.update_validated(timestamp_s, detections, &measurements)?;
+        let result = working.update_validated(timestamp_s, detections, &measurements, colors)?;
         *self = working;
         Ok(result)
     }
@@ -476,6 +529,7 @@ impl MultiObjectTracker {
         timestamp_s: f64,
         detections: &[Detection],
         measurements: &[DVector<f64>],
+        colors: Colors<'_>,
     ) -> Result<Vec<TrackedObject>, TrackingError> {
         let mut diagnostics = AssociationDiagnostics::default();
         let mut associations = Vec::new();
@@ -507,6 +561,7 @@ impl MultiObjectTracker {
                 &self.tracks,
                 detections,
                 measurements,
+                colors,
                 timestamp_s,
                 &self.config,
                 &stage,
@@ -518,6 +573,7 @@ impl MultiObjectTracker {
                     &self.tracks,
                     detections,
                     measurements,
+                    colors,
                     &self.config,
                     self.association_metric,
                 )?;
@@ -552,6 +608,11 @@ impl MultiObjectTracker {
                     }
                     Some(_) => AssociationStage::HighConfidence,
                 };
+                if stage != AssociationStage::LowConfidence {
+                    if let Some(rgb) = colors.and_then(|c| c[index]) {
+                        track.observe_color(rgb);
+                    }
+                }
                 associations.push(DetectionAssociation {
                     detection_index: index,
                     track_id: track.id,
@@ -603,6 +664,7 @@ impl MultiObjectTracker {
             self.tracks.push(Track {
                 id: self.next_id,
                 filter: birth_filter(&measurements[index], &self.config)?,
+                color: colors.and_then(|c| c[index]).map(|rgb| rgb.map(f64::from)),
                 class_id: detection.class_id,
                 confidence: detection.confidence,
                 created_s: timestamp_s,
@@ -857,6 +919,7 @@ impl AssociationFrame<'_> {
         track_indices: &[usize],
         detection_indices: &[usize],
         min_reactivation_iou: Option<f64>,
+        colors: Colors<'_>,
     ) -> Result<Vec<Option<usize>>, TrackingError> {
         let rows = track_indices.len();
         let count = detection_indices.len();
@@ -885,8 +948,9 @@ impl AssociationFrame<'_> {
                 let distance =
                     self.projections[track_index].distance(&self.measurements[detection_index])?;
                 if distance <= self.config.max_mahalanobis_squared {
-                    costs[row * columns + col] =
-                        self.projections[track_index].association_cost(distance)?;
+                    costs[row * columns + col] = self.projections[track_index]
+                        .association_cost(distance)?
+                        + track.color_cost(colors, detection_index);
                 }
             }
         }
@@ -904,6 +968,7 @@ fn associate_two_stage(
     tracks: &[Track],
     detections: &[Detection],
     measurements: &[DVector<f64>],
+    colors: Colors<'_>,
     timestamp_s: f64,
     config: &TrackerConfig,
     stage: &TwoStageConfig,
@@ -943,7 +1008,10 @@ fn associate_two_stage(
     // First confidence stage: protect active identities before offering
     // remaining high-confidence detections to the retained lost pool.
     let mut used = vec![false; detections.len()];
-    for (&index, assignment) in active.iter().zip(frame.subset(&active, &high, None)?) {
+    for (&index, assignment) in active
+        .iter()
+        .zip(frame.subset(&active, &high, None, colors)?)
+    {
         if let Some(detection) = assignment {
             assignments[index] = Some(detection);
             used[detection] = true;
@@ -951,10 +1019,12 @@ fn associate_two_stage(
         }
     }
     let remaining_high: Vec<_> = high.into_iter().filter(|&index| !used[index]).collect();
-    for (&index, assignment) in
-        lost.iter()
-            .zip(frame.subset(&lost, &remaining_high, Some(stage.min_reactivation_iou))?)
-    {
+    for (&index, assignment) in lost.iter().zip(frame.subset(
+        &lost,
+        &remaining_high,
+        Some(stage.min_reactivation_iou),
+        colors,
+    )?) {
         if let Some(detection) = assignment {
             assignments[index] = Some(detection);
             diagnostics.high_confidence_matches += 1;
@@ -970,7 +1040,7 @@ fn associate_two_stage(
     for (&index, assignment) in
         remaining_active
             .iter()
-            .zip(frame.subset(&remaining_active, &low, None)?)
+            .zip(frame.subset(&remaining_active, &low, None, None)?)
     {
         if let Some(detection) = assignment {
             assignments[index] = Some(detection);
@@ -1005,6 +1075,7 @@ fn associate(
     tracks: &[Track],
     detections: &[Detection],
     measurements: &[DVector<f64>],
+    colors: Colors<'_>,
     config: &TrackerConfig,
     association_metric: AssociationMetric,
 ) -> Result<Vec<Option<usize>>, TrackingError> {
@@ -1025,7 +1096,8 @@ fn associate(
             }
             let distance = projection.distance(&measurements[col])?;
             if distance <= config.max_mahalanobis_squared {
-                costs[row * columns + col] = projection.association_cost(distance)?;
+                costs[row * columns + col] =
+                    projection.association_cost(distance)? + track.color_cost(colors, col);
             }
         }
     }
@@ -1230,6 +1302,7 @@ mod tests {
         assert_eq!(actual.next_id, before.next_id);
         assert_eq!(actual.tracks.len(), before.tracks.len());
         for (a, b) in actual.tracks.iter().zip(&before.tracks) {
+            assert_eq!(a.color, b.color);
             assert_eq!(
                 (
                     a.id,
@@ -1874,6 +1947,157 @@ mod tests {
             },
         )
         .unwrap()
+    }
+
+    const DARK: Option<[u8; 3]> = Some([0; 3]);
+    const LIGHT: Option<[u8; 3]> = Some([255; 3]);
+    const METRICS: [AssociationMetric; 2] = [
+        AssociationMetric::Mahalanobis,
+        AssociationMetric::GaussianLikelihood,
+    ];
+
+    #[test]
+    fn appearance_cannot_bypass_lost_track_gates() {
+        let mut tracker = MultiObjectTracker::with_two_stage(
+            TrackerConfig {
+                min_hits: 1,
+                max_age_s: 0.125,
+                max_mahalanobis_squared: 2.0,
+                ..TrackerConfig::default()
+            },
+            TwoStageConfig {
+                min_reactivation_iou: 0.5,
+                ..TwoStageConfig::default()
+            },
+        )
+        .unwrap();
+        tracker
+            .update_with_appearance(0.0, &[box_at(0.0)], &[DARK])
+            .unwrap();
+        // Each candidate fails exactly one gate despite identical color.
+        for candidate in [
+            Detection {
+                class_id: Some(2),
+                ..box_at(0.0)
+            },
+            box_at(4.0),                              // IoU 6/14, center NIS below 2
+            detection(0.0, 0.0, 16.0, 20.0, Some(1)), // IoU 10/16, size NIS 4
+        ] {
+            let mut trial = tracker.clone();
+            trial
+                .update_with_appearance(0.25, &[candidate], &[DARK])
+                .unwrap();
+            assert_eq!(trial.associations()[0].track_id, 2);
+            assert_eq!(trial.lost_tracks().unwrap()[0].id, 1);
+        }
+        // A color penalty greater than the gate must not prevent reactivation.
+        tracker
+            .update_with_appearance(0.25, &[box_at(0.0)], &[LIGHT])
+            .unwrap();
+        assert_eq!(tracker.diagnostics().reactivated_track_ids, [1]);
+    }
+
+    #[test]
+    fn appearance_preserves_cardinality_before_cost() {
+        for metric in METRICS {
+            let mut tracker = MultiObjectTracker::with_association_metric(
+                TrackerConfig {
+                    max_mahalanobis_squared: 1.0,
+                    ..TrackerConfig::default()
+                },
+                metric,
+            )
+            .unwrap();
+            let unknown = Detection {
+                class_id: None,
+                ..box_at(0.0)
+            };
+            let other = Detection {
+                class_id: Some(2),
+                ..box_at(2.0)
+            };
+            tracker
+                .update_with_appearance(0.0, &[unknown, box_at(2.0)], &[DARK, LIGHT])
+                .unwrap();
+            // A perfect match for track 1 at row 0 would strand track 2.
+            tracker
+                .update_with_appearance(0.1, &[box_at(0.0), other], &[DARK, LIGHT])
+                .unwrap();
+            assert_eq!(tracker.associations()[0].track_id, 2);
+            assert_eq!(tracker.associations()[1].track_id, 1);
+        }
+    }
+
+    #[test]
+    fn appearance_uses_strong_evidence_only_and_clears_on_reset() {
+        for metric in METRICS {
+            let mut tracker = MultiObjectTracker::with_two_stage_and_association_metric(
+                TrackerConfig {
+                    min_hits: 1,
+                    ..TrackerConfig::default()
+                },
+                TwoStageConfig::default(),
+                metric,
+            )
+            .unwrap();
+            let pair = [box_at(0.0), box_at(2.0)];
+            tracker
+                .update_with_appearance(0.0, &pair, &[DARK, LIGHT])
+                .unwrap();
+            let mut strong = tracker.clone();
+            strong
+                .update_with_appearance(0.1, &pair, &[LIGHT, DARK])
+                .unwrap();
+            assert_eq!(strong.associations()[0].track_id, 2);
+
+            // Weak, conflicting evidence must affect neither IDs nor templates.
+            let weak = [scored(0.0, 0.3), scored(2.0, 0.3)];
+            let mut ordinary = tracker.clone();
+            ordinary.update(0.1, &weak).unwrap();
+            tracker
+                .update_with_appearance(0.1, &weak, &[LIGHT, DARK])
+                .unwrap();
+            assert_unchanged(&tracker, &ordinary);
+            ordinary.update(0.2, &pair).unwrap();
+            tracker
+                .update_with_appearance(0.2, &pair, &[None, None])
+                .unwrap();
+            assert_unchanged(&tracker, &ordinary);
+            assert_eq!(tracker.tracks[0].color, Some([0.0; 3]));
+            tracker.reset();
+            tracker.update(0.0, &pair).unwrap();
+            assert_eq!(tracker.tracks[0].id, 1);
+            assert!(tracker.tracks.iter().all(|t| t.color.is_none()));
+        }
+    }
+
+    #[test]
+    fn appearance_rolls_back_invalid_lengths_and_late_capacity_failures() {
+        let mut tracker = two_stage(TrackerConfig {
+            max_tracks: 1,
+            ..TrackerConfig::default()
+        });
+        tracker
+            .update_with_appearance(0.0, &[box_at(0.0)], &[DARK])
+            .unwrap();
+        let before = tracker.clone();
+        for samples in [&[][..], &[DARK, LIGHT][..]] {
+            assert!(matches!(
+                tracker.update_with_appearance(0.1, &[box_at(1.0)], samples),
+                Err(TrackingError::InvalidInput(_))
+            ));
+            assert_unchanged(&tracker, &before);
+        }
+        // The first row updates the template before the second birth overflows.
+        assert!(matches!(
+            tracker.update_with_appearance(0.1, &[box_at(1.0), box_at(500.0)], &[LIGHT, DARK]),
+            Err(TrackingError::CapacityExceeded { kind: "tracks", .. })
+        ));
+        assert_unchanged(&tracker, &before);
+        tracker
+            .update_with_appearance(0.1, &[box_at(1.0)], &[LIGHT])
+            .unwrap();
+        assert_eq!(tracker.tracks[0].color, Some([51.0; 3]));
     }
 
     #[test]

@@ -73,6 +73,9 @@ label{font:700 15px/1.4 var(--font);color:var(--ink);margin-bottom:4px}
 #model-options li[aria-selected=true]{background:var(--blue);color:#FFF}
 input[type=range]{max-width:320px;width:100%;margin:0;height:40px;display:block;accent-color:var(--blue);cursor:pointer}
 output,#count{color:var(--blue)}
+.color-option{justify-content:flex-start;gap:8px;cursor:pointer;margin-top:4px}
+.color-option input{width:16px;height:16px;margin:0;accent-color:var(--blue)}
+.color-info{font-size:12px;display:inline-block;margin-left:24px}
 .summary{border-top:1px solid var(--line);margin:8px 0;padding-top:12px;flex-wrap:wrap;gap:4px}
 #count{margin-left:4px}
 #ids{font-size:12px}

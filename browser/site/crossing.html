@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FAFCFF">
+<meta name="description" content="Watch Covryn associate the same detections twice, with and without color. Step through frame 10 and see when IDs change.">
+<link rel="icon" href="__FAVICON__">
+<title>Covryn · Crossing experiment</title>
+<style>
+/*CSS*/
+main{max-width:1200px}
+.experiment{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.experiment [aria-pressed=true]{background:var(--blue);color:#FFF}
+.experiment [aria-pressed=true]:hover{background:var(--active)}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.panel{padding:16px;background:#FFF;border:1px solid var(--line);border-radius:4px}
+.panel-head,.legend,.reading,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.panel-head{justify-content:space-between}
+.panel output,.reading{font:700 15px/1.4 var(--font)}
+.panel output[data-error=true]{color:var(--error)}
+.plot{display:block;width:100%;height:294px;margin:12px 0}
+.reading{color:var(--ink);justify-content:space-between}
+.legend{font-size:14px;margin:12px 0 16px;justify-content:center}
+.legend span:before{content:"";display:inline-block;width:20px;margin-right:8px;vertical-align:middle;border-top:3px solid var(--blue)}
+.legend span+span:before{border-top:3px dashed var(--body)}
+.controls{padding:12px 16px;gap:8px;border-radius:4px;background:var(--hover)}
+.controls input[type=range]{flex:1;min-width:100px;max-width:none}
+.controls output{font:700 15px/1.4 var(--font);min-width:100px;text-align:right}
+#lesson{margin:16px 0 20px;border-left:4px solid var(--blue);padding:4px 16px}
+#lesson p,details p{font-size:14px}
+#lesson a{font:700 14px/1.4 var(--font);display:inline-block;margin-top:8px}
+@media(max-width:760px){
+  .compare{grid-template-columns:1fr;gap:8px}
+  .panel{padding:8px 12px}
+  .panel h2{font-size:18px}
+  .plot{height:192px;margin:4px 0}
+  .panel-head{gap:4px}
+  .controls{padding:8px}
+  .controls input[type=range]{order:2;flex-basis:100%}
+  .controls output{margin-left:auto}
+  .experiment{margin-bottom:12px}
+  .legend{margin:8px 0}
+}
+@media(max-width:390px){.controls output{text-align:left}.panel-head h2{max-width:160px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main">
+<a href="./" class="brand" aria-label="Covryn playground">__COVRYN_LOCKUP__</a>
+<span class="page-name">Crossing</span><span class="spacer"></span>
+<a href="./">Playground</a><a class="wide" href="whitepaper.html">Whitepaper</a><a class="wide" href="replay.html">Replay</a>
+<a class="wide" href="https://github.com/Abinavmoto/Covryn">GitHub</a>
+</nav></header>
+<main>
+<div class="intro"><div><h1>Which object kept its ID?</h1>
+<p>Both trackers receive the same boxes. At frame 10 the objects can pass each other or turn back.</p></div>
+<span id="status" role="status">Loading Rust tracker</span></div>
+<div class="experiment" role="group" aria-label="Synthetic scene">
+<button data-scene="crossing" aria-pressed="true">Crossing</button>
+<button data-scene="reversal" aria-pressed="false">Turn back</button>
+<button data-scene="same_color" aria-pressed="false">Same color</button>
+<button data-scene="missing" aria-pressed="false">No samples</button>
+<button data-scene="changed_color" aria-pressed="false">Swapped colors</button>
+</div>
+<div class="compare">
+  <section class="panel"><div class="panel-head"><h2>Motion only</h2><output id="count-m"></output></div>
+    <canvas class="plot" id="motion" aria-label="Track IDs by frame using motion alone"></canvas><div class="reading" id="read-m"></div></section>
+  <section class="panel"><div class="panel-head"><h2>Motion + color</h2><output id="count-c"></output></div>
+    <canvas class="plot" id="color" aria-label="Track IDs by frame using motion and visible color"></canvas><div class="reading" id="read-c"></div></section>
+</div>
+<div class="legend"><span>Track 1</span><span>Track 2</span> A and B are the reference objects</div>
+<div class="controls">
+  <button class="primary" id="play" disabled>Play</button>
+  <button id="jump" disabled>Frame 10</button>
+  <input type="range" id="scrub" min="0" max="19" step="1" value="19" aria-label="Frame" disabled>
+  <output for="scrub" id="position"></output>
+</div>
+<div id="lesson" aria-live="polite"><h2 id="finding">Comparing assignments</h2><p id="detail"></p><a href="./?color=1#demo">Try color tracking on your own video →</a></div>
+<details><summary>How to read this experiment</summary>
+<p>The lines trace each track ID over time. Height shows horizontal position in the image. The solid and dashed lines start with A and B, respectively. An ID switch occurs whenever a reference object receives a different ID from its previous observation.</p>
+<p>Each scene has 20 synthetic frames at 10 fps. Playback is slowed down. Both methods start fresh and receive two perfect boxes per frame, sorted from left to right. Only the second can use RGB samples. Covryn runs both assignments in WebAssembly locally. The tracker never receives the reference letters.</p>
+<p>Each sample is the median color of visible pixels on a 9 × 9 grid, excluding regions shared by both boxes. Select <strong>No samples</strong> to hide color from the second tracker. This experiment measures association with controlled boxes. It cannot estimate accuracy on real video.</p></details>
+<details><summary>Software and font licenses</summary><pre>__NOTICES__</pre></details>
+</main>
+<script>
+'use strict';
+const inputScenes = __SCENES__;
+const wasm = '__WASM__';
+/*TRACKING*/
+/*CROSSING*/
+</script>
+</body>
+</html>

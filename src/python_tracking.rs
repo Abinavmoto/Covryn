@@ -114,6 +114,7 @@ impl PyMultiObjectTracker {
         })
     }
 
+    #[pyo3(signature = (timestamp_s, boxes, scores, class_ids, appearance_rgb=None))]
     fn update(
         &mut self,
         py: Python<'_>,
@@ -121,6 +122,7 @@ impl PyMultiObjectTracker {
         boxes: PyReadonlyArray2<'_, f64>,
         scores: &Bound<'_, PyAny>,
         class_ids: &Bound<'_, PyAny>,
+        appearance_rgb: Option<&Bound<'_, PyAny>>,
     ) -> PyResult<Vec<TrackRow>> {
         let mut detections: Vec<_> = {
             let view = boxes.as_array();
@@ -165,10 +167,27 @@ impl PyMultiObjectTracker {
             detection.confidence = scores.get_item(index)?.extract()?;
             detection.class_id = class_ids.get_item(index)?.extract()?;
         }
+        let colors = if let Some(rows) = appearance_rgb {
+            if rows.len()? != count {
+                return Err(PyValueError::new_err("appearance_rgb must have length N"));
+            }
+            let mut colors = Vec::with_capacity(count);
+            for i in 0..count {
+                colors.push(rows.get_item(i)?.extract::<Option<[u8; 3]>>()?);
+            }
+            Some(colors)
+        } else {
+            None
+        };
         // Own all inputs before releasing the GIL. Independent tracker instances
         // may run concurrently; PyO3 guards mutable borrowing of this instance.
         let tracks = py
-            .detach(|| self.inner.update(timestamp_s, &detections))
+            .detach(|| match colors {
+                Some(rgb) => self
+                    .inner
+                    .update_with_appearance(timestamp_s, &detections, &rgb),
+                None => self.inner.update(timestamp_s, &detections),
+            })
             .map_err(|error| PyValueError::new_err(error.to_string()))?;
         Ok(tracks.into_iter().map(track_row).collect())
     }

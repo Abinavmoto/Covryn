@@ -43,6 +43,23 @@ the CLI works offline. Choose a model and runtime as follows.
 | `--detector nanodet` (default) | `--backend onnxruntime` (default) or `--backend opencv` | [OpenCV Zoo NanoDet-Plus m 1.5x 416, November 2022](https://github.com/opencv/opencv_zoo/tree/main/models/object_detection_nanodet), Apache-2.0 |
 | `--detector yolox` | `--backend onnxruntime` | [YOLOX-Nano 0.1.1rc0](https://github.com/Megvii-BaseDetection/YOLOX/releases/tag/0.1.1rc0), [Apache-2.0](https://github.com/Megvii-BaseDetection/YOLOX/blob/main/LICENSE) |
 
+## Optional color samples
+
+Add `--appearance` to the video or webcam command to try a color cue.
+It works with either detector. Try a pair of differently colored cups,
+then repeat with matching cups. Motion remains the default.
+
+Each enabled detection gets an optional `appearance_rgb` field. This is an
+array of three integer RGB bytes or `null` for an unavailable sample.
+The manifest identifies the sampler as `median_rgb_9x9_v1`. Replay and
+directional counting read the samples from the JSONL automatically.
+Use a build with RGB support. Older builds may ignore the extra field.
+Remove the field from all detections to rerun motion alone on identical boxes.
+
+The [crossing experiment](../../benchmarks/detection/appearance.md)
+shows how a misleading sample can cause an ID change. Check individual
+events against footage before using these counts.
+
 ## Inspect and replay
 
 - `detections.jsonl` carries one [DetectionFrame v1](../../docs/CONTRIBUTOR_TRACKING_TASKS.md)

@@ -8,6 +8,9 @@
 
 ### Added
 
+- Experimental, opt-in RGB association in Rust, Python and the browser.
+  A five-scene comparison shows when the extra evidence helps and when it
+  misleads. Existing motion-only calls and detection records remain valid.
 - Optional YOLOX-Nano and NanoDet CPU connectors for image, webcam and video
   input with replayable detection records, track assignments and overlays.
 - Browser demo with Rust tracking via WebAssembly, a labeled image comparison,
