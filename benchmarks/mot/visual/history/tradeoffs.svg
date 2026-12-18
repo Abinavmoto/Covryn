@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="762" viewBox="0 0 1120 762" role="img" aria-labelledby="title desc">
+<title id="title">False positives and recall at different reporting settings</title>
+<desc id="desc">Each point is one setting on the same four videos. The bottom right represents higher recall and fewer false positives. The table below gives the exact scores.</desc>
+<rect width="1120" height="762" fill="#f8fbff"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="54" y="47" font-size="18" fill="#2259c9" font-weight="700" text-anchor="start">COVRYN   /   FOUR NEW DANCETRACK VIDEOS   /   4,811 FRAMES</text>
+<text x="52" y="104" font-size="39" fill="#112846" font-weight="700" text-anchor="start">What happens when a tracker reports more boxes?</text>
+<text x="54" y="147" font-size="20" fill="#112846" font-weight="700" text-anchor="start">False positives</text>
+<path d="M110 615 L1060 615" stroke="#d7e2ef" stroke-width="1.5"/>
+<text x="94" y="622" font-size="19" fill="#445c77" font-weight="400" text-anchor="end">0</text>
+<path d="M110 516 L1060 516" stroke="#d7e2ef" stroke-width="1.5"/>
+<text x="94" y="523" font-size="19" fill="#445c77" font-weight="400" text-anchor="end">1,000</text>
+<path d="M110 417 L1060 417" stroke="#d7e2ef" stroke-width="1.5"/>
+<text x="94" y="424" font-size="19" fill="#445c77" font-weight="400" text-anchor="end">2,000</text>
+<path d="M110 318 L1060 318" stroke="#d7e2ef" stroke-width="1.5"/>
+<text x="94" y="325" font-size="19" fill="#445c77" font-weight="400" text-anchor="end">3,000</text>
+<path d="M110 219 L1060 219" stroke="#d7e2ef" stroke-width="1.5"/>
+<text x="94" y="226" font-size="19" fill="#445c77" font-weight="400" text-anchor="end">4,000</text>
+<path d="M110 615 L110 179" stroke="#d7e2ef" stroke-width="1.5"/>
+<text x="110" y="647" font-size="19" fill="#445c77" font-weight="400" text-anchor="middle">50%</text>
+<path d="M300 615 L300 179" stroke="#d7e2ef" stroke-width="1.5"/>
+<text x="300" y="647" font-size="19" fill="#445c77" font-weight="400" text-anchor="middle">55%</text>
+<path d="M490 615 L490 179" stroke="#d7e2ef" stroke-width="1.5"/>
+<text x="490" y="647" font-size="19" fill="#445c77" font-weight="400" text-anchor="middle">60%</text>
+<path d="M680 615 L680 179" stroke="#d7e2ef" stroke-width="1.5"/>
+<text x="680" y="647" font-size="19" fill="#445c77" font-weight="400" text-anchor="middle">65%</text>
+<path d="M870 615 L870 179" stroke="#d7e2ef" stroke-width="1.5"/>
+<text x="870" y="647" font-size="19" fill="#445c77" font-weight="400" text-anchor="middle">70%</text>
+<path d="M1060 615 L1060 179" stroke="#d7e2ef" stroke-width="1.5"/>
+<text x="1060" y="647" font-size="19" fill="#445c77" font-weight="400" text-anchor="middle">75%</text>
+<path d="M189 521 l10 10 -10 10 -10 -10Z" fill="#ac431e"/>
+<text x="201" y="509" font-size="19" fill="#ac431e" font-weight="700" text-anchor="start">OC-SORT standard</text>
+<circle cx="202" cy="535" r="8" stroke="white" stroke-width="1.5" fill="#2259c9"/>
+<text x="217" y="564" font-size="19" fill="#2259c9" font-weight="700" text-anchor="start">Covryn, three strong reports</text>
+<path d="M414 465 l10 10 -10 10 -10 -10Z" fill="#ac431e"/>
+<text x="404" y="456" font-size="19" fill="#ac431e" font-weight="700" text-anchor="end">OC-SORT, one update</text>
+<circle cx="410" cy="486" r="8" stroke="white" stroke-width="1.5" fill="#2259c9"/>
+<text x="426" y="495" font-size="19" fill="#2259c9" font-weight="700" text-anchor="start">Covryn, strong only</text>
+<path d="M563 407 l10 10 -10 10 -10 -10Z" fill="#ac431e"/>
+<text x="547" y="424" font-size="19" fill="#ac431e" font-weight="700" text-anchor="end">OC-SORT, cutoff 0.30</text>
+<path d="M723 291 l10 10 -10 10 -10 -10Z" fill="#ac431e"/>
+<text x="705" y="307" font-size="19" fill="#ac431e" font-weight="700" text-anchor="end">OC-SORT, cutoff 0.20</text>
+<path d="M881 195 l10 10 -10 10 -10 -10Z" fill="#ac431e"/>
+<text x="863" y="211" font-size="19" fill="#ac431e" font-weight="700" text-anchor="end">OC-SORT with BYTE</text>
+<circle cx="756" cy="403" r="8" stroke="white" stroke-width="1.5" fill="#2259c9"/>
+<text x="773" y="410" font-size="19" fill="#2259c9" font-weight="700" text-anchor="start">Covryn source</text>
+<text x="583" y="691" font-size="21" fill="#112846" font-weight="700" text-anchor="middle">Recall (share of labelled appearances found)</text>
+<text x="54" y="735" font-size="18" fill="#445c77" font-weight="400" text-anchor="start">The history experiment is almost identical to the source here. Only the source point is shown.</text>
+</g></svg>
