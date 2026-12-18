@@ -1,0 +1,141 @@
+{
+  "group": "dance_new",
+  "post_hoc": true,
+  "counts": {
+    "dancetrack0035": {
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 30,
+        "near_missed": 189,
+        "near_matched_only": 10,
+        "eligible": 2
+      },
+      "unchanged_box": {
+        "no_overlap": 0,
+        "low": 25,
+        "near_missed": 215,
+        "near_matched_only": 11,
+        "eligible": 15
+      },
+      "adaptive": {
+        "no_overlap": 0,
+        "low": 16,
+        "near_missed": 138,
+        "near_matched_only": 12,
+        "eligible": 14
+      },
+      "coordinates": {
+        "reports": 3664,
+        "moved": 3513
+      }
+    },
+    "dancetrack0073": {
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 28,
+        "near_missed": 186,
+        "near_matched_only": 1,
+        "eligible": 2
+      },
+      "unchanged_box": {
+        "no_overlap": 0,
+        "low": 34,
+        "near_missed": 277,
+        "near_matched_only": 9,
+        "eligible": 8
+      },
+      "adaptive": {
+        "no_overlap": 0,
+        "low": 21,
+        "near_missed": 256,
+        "near_matched_only": 10,
+        "eligible": 8
+      },
+      "coordinates": {
+        "reports": 3955,
+        "moved": 3875
+      }
+    },
+    "dancetrack0025": {
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 36,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "unchanged_box": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 43,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "adaptive": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 37,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "coordinates": {
+        "reports": 160,
+        "moved": 159
+      }
+    },
+    "dancetrack0034": {
+      "ocsort": {
+        "no_overlap": 1,
+        "low": 8,
+        "near_missed": 122,
+        "near_matched_only": 1,
+        "eligible": 4
+      },
+      "unchanged_box": {
+        "no_overlap": 1,
+        "low": 6,
+        "near_missed": 199,
+        "near_matched_only": 5,
+        "eligible": 32
+      },
+      "adaptive": {
+        "no_overlap": 1,
+        "low": 0,
+        "near_missed": 146,
+        "near_matched_only": 6,
+        "eligible": 35
+      },
+      "coordinates": {
+        "reports": 6506,
+        "moved": 6397
+      }
+    },
+    "COMBINED_SEQ": {
+      "ocsort": {
+        "no_overlap": 1,
+        "low": 66,
+        "near_missed": 533,
+        "near_matched_only": 12,
+        "eligible": 8
+      },
+      "unchanged_box": {
+        "no_overlap": 1,
+        "low": 65,
+        "near_missed": 734,
+        "near_matched_only": 25,
+        "eligible": 55
+      },
+      "adaptive": {
+        "no_overlap": 1,
+        "low": 37,
+        "near_missed": 577,
+        "near_matched_only": 28,
+        "eligible": 57
+      },
+      "coordinates": {
+        "reports": 14285,
+        "moved": 13944
+      }
+    }
+  }
+}

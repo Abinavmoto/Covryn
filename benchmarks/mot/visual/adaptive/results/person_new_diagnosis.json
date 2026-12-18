@@ -1,0 +1,222 @@
+{
+  "group": "person_new",
+  "post_hoc": true,
+  "counts": {
+    "PP22-00007": {
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 2,
+        "near_missed": 12,
+        "near_matched_only": 1,
+        "eligible": 0
+      },
+      "unchanged_box": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 16,
+        "near_matched_only": 0,
+        "eligible": 2
+      },
+      "adaptive": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 10,
+        "near_matched_only": 0,
+        "eligible": 2
+      },
+      "coordinates": {
+        "reports": 562,
+        "moved": 547
+      }
+    },
+    "PP22-00010": {
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 0,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "unchanged_box": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 0,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "adaptive": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 1,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "coordinates": {
+        "reports": 8,
+        "moved": 8
+      }
+    },
+    "PP22-00012": {
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 8,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "unchanged_box": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 4,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "adaptive": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 1,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "coordinates": {
+        "reports": 192,
+        "moved": 192
+      }
+    },
+    "PP22-00014": {
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 2,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "unchanged_box": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 8,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "adaptive": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 0,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "coordinates": {
+        "reports": 559,
+        "moved": 557
+      }
+    },
+    "PP22-00015": {
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 0,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "unchanged_box": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 6,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "adaptive": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 0,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "coordinates": {
+        "reports": 349,
+        "moved": 349
+      }
+    },
+    "PP22-00016": {
+      "ocsort": {
+        "no_overlap": 25,
+        "low": 3,
+        "near_missed": 24,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "unchanged_box": {
+        "no_overlap": 17,
+        "low": 0,
+        "near_missed": 14,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "adaptive": {
+        "no_overlap": 17,
+        "low": 0,
+        "near_missed": 13,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "coordinates": {
+        "reports": 680,
+        "moved": 678
+      }
+    },
+    "PP22-00017": {
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 7,
+        "near_matched_only": 0,
+        "eligible": 1
+      },
+      "unchanged_box": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 15,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "adaptive": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 6,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "coordinates": {
+        "reports": 382,
+        "moved": 382
+      }
+    },
+    "COMBINED_SEQ": {
+      "ocsort": {
+        "no_overlap": 25,
+        "low": 5,
+        "near_missed": 53,
+        "near_matched_only": 1,
+        "eligible": 1
+      },
+      "unchanged_box": {
+        "no_overlap": 17,
+        "low": 0,
+        "near_missed": 63,
+        "near_matched_only": 0,
+        "eligible": 2
+      },
+      "adaptive": {
+        "no_overlap": 17,
+        "low": 0,
+        "near_missed": 31,
+        "near_matched_only": 0,
+        "eligible": 2
+      },
+      "coordinates": {
+        "reports": 2732,
+        "moved": 2713
+      }
+    }
+  }
+}

@@ -14,6 +14,9 @@ boxes can be corrected and audits all 355 isolated losses by person and ID.
 The [return verification study](returning/README.md) compares calibrated
 risk, crop evidence and box correction with OC-SORT on 17 new videos.
 
+The [adaptive localization experiment](adaptive/README.md) isolates the
+effect of changing box coordinates on 14 additional videos.
+
 ## Experiment
 
 We used **8,527 original JPEGs** from seven Faster R-CNN streams in

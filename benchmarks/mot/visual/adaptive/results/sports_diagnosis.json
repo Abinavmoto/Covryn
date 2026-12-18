@@ -1,0 +1,114 @@
+{
+  "group": "sports",
+  "post_hoc": true,
+  "counts": {
+    "v_2QhNRucNC7E_c017": {
+      "ocsort": {
+        "no_overlap": 190,
+        "low": 120,
+        "near_missed": 128,
+        "near_matched_only": 4,
+        "eligible": 0
+      },
+      "unchanged_box": {
+        "no_overlap": 185,
+        "low": 113,
+        "near_missed": 126,
+        "near_matched_only": 1,
+        "eligible": 1
+      },
+      "adaptive": {
+        "no_overlap": 172,
+        "low": 127,
+        "near_missed": 138,
+        "near_matched_only": 1,
+        "eligible": 1
+      },
+      "coordinates": {
+        "reports": 4280,
+        "moved": 4213
+      }
+    },
+    "v_9MHDmAMxO5I_c003": {
+      "ocsort": {
+        "no_overlap": 802,
+        "low": 217,
+        "near_missed": 57,
+        "near_matched_only": 2,
+        "eligible": 1
+      },
+      "unchanged_box": {
+        "no_overlap": 383,
+        "low": 231,
+        "near_missed": 47,
+        "near_matched_only": 1,
+        "eligible": 3
+      },
+      "adaptive": {
+        "no_overlap": 374,
+        "low": 239,
+        "near_missed": 48,
+        "near_matched_only": 1,
+        "eligible": 3
+      },
+      "coordinates": {
+        "reports": 2094,
+        "moved": 2052
+      }
+    },
+    "v_BgwzTUxJaeU_c008": {
+      "ocsort": {
+        "no_overlap": 477,
+        "low": 163,
+        "near_missed": 170,
+        "near_matched_only": 0,
+        "eligible": 1
+      },
+      "unchanged_box": {
+        "no_overlap": 380,
+        "low": 219,
+        "near_missed": 165,
+        "near_matched_only": 5,
+        "eligible": 1
+      },
+      "adaptive": {
+        "no_overlap": 363,
+        "low": 235,
+        "near_missed": 76,
+        "near_matched_only": 5,
+        "eligible": 1
+      },
+      "coordinates": {
+        "reports": 2680,
+        "moved": 2651
+      }
+    },
+    "COMBINED_SEQ": {
+      "ocsort": {
+        "no_overlap": 1469,
+        "low": 500,
+        "near_missed": 355,
+        "near_matched_only": 6,
+        "eligible": 2
+      },
+      "unchanged_box": {
+        "no_overlap": 948,
+        "low": 563,
+        "near_missed": 338,
+        "near_matched_only": 7,
+        "eligible": 5
+      },
+      "adaptive": {
+        "no_overlap": 909,
+        "low": 601,
+        "near_missed": 262,
+        "near_matched_only": 7,
+        "eligible": 5
+      },
+      "coordinates": {
+        "reports": 9054,
+        "moved": 8916
+      }
+    }
+  }
+}

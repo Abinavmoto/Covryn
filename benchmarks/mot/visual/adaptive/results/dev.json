@@ -1,0 +1,4145 @@
+{
+  "detector": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d",
+  "group": "dev",
+  "ocsort": "8462e7e729a93ccd3bd995c0a79a890336cb3a0b",
+  "primary": "adaptive",
+  "risk_sha256": "05390ba540486733c5a739cbb0d02040b9792ad21f89948208a8182a17b4c943",
+  "sequences": {
+    "ETH-Bahnhof": {
+      "arrays_sha256": "24b09f99f89e04512702fdc006d556de4058e9e1523609efb91623bfecedd480",
+      "crops": 7457,
+      "descriptor_sha256": "14cfeca9c0169943d0266a4411b7735318aeecb9b6043f2c863d8cb977c0949f",
+      "detections": 20943,
+      "frames": 1000,
+      "output_sha256": {
+        "adaptive": "019c1fb780307243c9c1eff2b24fb365d165fa7cad0f658ac02dee9d8ee15e4a",
+        "appearance": "2285d5965f52a3bef61d1953fd25fb497127a748dab0091a3e2091089ca2c46e",
+        "combined": "2285d5965f52a3bef61d1953fd25fb497127a748dab0091a3e2091089ca2c46e",
+        "competition": "b4657c712907cc2d692a910700b25d8de6ddeed86f829f52d2b4bd585e8969e5",
+        "geometry_only": "215e90059ef5cb09e38a799f373735a941e01a576690d5fd637c55f884af6531",
+        "learned": "5333d659f5e3113f04b593c926737fc3aaa69ac7bee441584701e879c549bc68",
+        "merged": "f3693aa6e7af8cdafba1e2b1dd24434a3e850f338799cd73cfad464a53d53636",
+        "ocsort": "23fb75de4a991cb031ca8a68d64f5d1758ed251ce5fa87b37688bc13a2e6a74b",
+        "unchanged_box": "905d101f02eeacc00861774231edf4337bb91fa23ac19db7641ba31ce5f03c6c",
+        "unrestricted": "2f04f3504f9e761a844dde2d8162755e383a3d3bf3efdc20eaea303591c4dbe6",
+        "verified_return": "2f35dfb23c6e119d7f85a0df73b2b2a0676d8d568b4e5a37d822eca2375d520e"
+      },
+      "stats": {
+        "adaptive": {
+          "adjusted": 4763,
+          "predictions": 0,
+          "withheld": 2624
+        },
+        "appearance": {
+          "adjusted": 4350,
+          "predictions": 14,
+          "withheld": 2607
+        },
+        "combined": {
+          "adjusted": 4350,
+          "predictions": 14,
+          "withheld": 2607
+        },
+        "competition": {
+          "adjusted": 4508,
+          "predictions": 14,
+          "withheld": 2607
+        },
+        "geometry_only": {
+          "adjusted": 7192,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "learned": {
+          "adjusted": 4833,
+          "predictions": 0,
+          "withheld": 2624
+        },
+        "merged": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "unchanged_box": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 2624
+        },
+        "unrestricted": {
+          "adjusted": 4833,
+          "predictions": 0,
+          "withheld": 2624
+        },
+        "verified_return": {
+          "adjusted": 4771,
+          "predictions": 0,
+          "withheld": 2615
+        }
+      }
+    },
+    "ETH-Sunnyday": {
+      "arrays_sha256": "eedb1a3564224fbfc6391c1e06d0a3b9f907e33a414ad2839a1f99134673e12a",
+      "crops": 2261,
+      "descriptor_sha256": "b8af6873651ba8eddc8fe6f40913657c16e8398117b52e2a228b80eca6c11a08",
+      "detections": 5664,
+      "frames": 354,
+      "output_sha256": {
+        "adaptive": "618059095fee84a7039e75f20d873adc1f7ef38284e88003b800e6369bc58946",
+        "appearance": "f5b1c16928dcb4e59d09d9653da1d2dca2fde791b7496747e7ae4f3c24d92b5f",
+        "combined": "f5b1c16928dcb4e59d09d9653da1d2dca2fde791b7496747e7ae4f3c24d92b5f",
+        "competition": "e615e8e48ab92b7ffcfd0a61121d851b45221f8e398427544a5a793d4ce99d99",
+        "geometry_only": "106525daa7ff6da2a6fe1069b2bb1cb8b3946034729616b23f910e578534437c",
+        "learned": "0fb02597aab8478ce560e1f70b31a9afc31be084e1b1b510ca606a2cf0805b6c",
+        "merged": "0888d5aafeafea49ff9bbc7cf91dd3c3a16012a760a211603c39ea7a207debf2",
+        "ocsort": "72724a3240afa0fe5e5aa1b1547a5bdbc2aea9db4aeeef410b58c6e01f110e3a",
+        "unchanged_box": "6b3063e265a782c5d077194c8109fd307556a5015410b552dfafdff2ba3ad81c",
+        "unrestricted": "edd1305fbc36f36c267a0c6e779cb9cdfc68275eb2c084cfdb260f38cd53f9be",
+        "verified_return": "7e00dd9110262835091bf9ec379d482ffe8f17265bdfcb081fda378be6a75b55"
+      },
+      "stats": {
+        "adaptive": {
+          "adjusted": 1747,
+          "predictions": 0,
+          "withheld": 494
+        },
+        "appearance": {
+          "adjusted": 1518,
+          "predictions": 4,
+          "withheld": 484
+        },
+        "combined": {
+          "adjusted": 1518,
+          "predictions": 4,
+          "withheld": 484
+        },
+        "competition": {
+          "adjusted": 1688,
+          "predictions": 4,
+          "withheld": 484
+        },
+        "geometry_only": {
+          "adjusted": 2220,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "learned": {
+          "adjusted": 1767,
+          "predictions": 0,
+          "withheld": 494
+        },
+        "merged": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "unchanged_box": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 494
+        },
+        "unrestricted": {
+          "adjusted": 1767,
+          "predictions": 0,
+          "withheld": 494
+        },
+        "verified_return": {
+          "adjusted": 1748,
+          "predictions": 0,
+          "withheld": 492
+        }
+      }
+    },
+    "KITTI-13": {
+      "arrays_sha256": "ad38a362f20e6f5a1314663722a700901a577ada33285c766ba0cd78232441f8",
+      "crops": 389,
+      "descriptor_sha256": "ea682e0c8a05015383093d953e739c319a2fa1a83d740f6fcdb58b38f189ce6a",
+      "detections": 2774,
+      "frames": 340,
+      "output_sha256": {
+        "adaptive": "7fa3e930eafae06fd698f6b81ec672d2957f99119681e2a25368ac512e6e6b12",
+        "appearance": "52c5256d1c08753c03c0502ba9d53450d479a5ee435c9962f17488a7197e1b9e",
+        "combined": "52c5256d1c08753c03c0502ba9d53450d479a5ee435c9962f17488a7197e1b9e",
+        "competition": "409ea7ebc6763a2dfdcb2e3373684d27ee4bdfa6e8aa332779a39ab824a80bde",
+        "geometry_only": "572380bd64cad7845431dff576a746029fbf70ff5241d3e67d460cb0e3e469f0",
+        "learned": "8175a96f95962e50c99fc2215ef3f9a18859e5ba9f8c1539844df1dbf46d1a4a",
+        "merged": "9983e8a51ab94314a1b7444427c95daead03f2e27d4b10dab49e76467cef32ed",
+        "ocsort": "7222bf79bb18710d5f51f041c738ec6f3cc1e987898745ee8ac223d3a7364e89",
+        "unchanged_box": "88a5a0b692275a012ce1d06349616f234d79f4c1a03367ccc233e6ea2a598b72",
+        "unrestricted": "34c389a962b7a5d7a40d53eb649366527929ffe7ccf1f20a349cba3963688049",
+        "verified_return": "7fa3e930eafae06fd698f6b81ec672d2957f99119681e2a25368ac512e6e6b12"
+      },
+      "stats": {
+        "adaptive": {
+          "adjusted": 199,
+          "predictions": 0,
+          "withheld": 189
+        },
+        "appearance": {
+          "adjusted": 101,
+          "predictions": 3,
+          "withheld": 188
+        },
+        "combined": {
+          "adjusted": 101,
+          "predictions": 3,
+          "withheld": 188
+        },
+        "competition": {
+          "adjusted": 111,
+          "predictions": 3,
+          "withheld": 188
+        },
+        "geometry_only": {
+          "adjusted": 387,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "learned": {
+          "adjusted": 200,
+          "predictions": 0,
+          "withheld": 189
+        },
+        "merged": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "unchanged_box": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 189
+        },
+        "unrestricted": {
+          "adjusted": 200,
+          "predictions": 0,
+          "withheld": 189
+        },
+        "verified_return": {
+          "adjusted": 199,
+          "predictions": 0,
+          "withheld": 189
+        }
+      }
+    },
+    "KITTI-17": {
+      "arrays_sha256": "00a17f48ba76fe96c96f27070bab8f74f77b6c67853aeb9ae52e5add36fcc805",
+      "crops": 522,
+      "descriptor_sha256": "90e6faea5260a3000a2fc6628447c96355abd5860d1d7db7098a74622dc82892",
+      "detections": 1227,
+      "frames": 145,
+      "output_sha256": {
+        "adaptive": "c432a2e51eca67e6d7b038059fcb0f1e5cc07721bb3d4fdce4e2c67ee349de59",
+        "appearance": "81c39106b2164d92890fc8a64c41ea64b15074f8d469c0d160a0c99d8a7f547e",
+        "combined": "81c39106b2164d92890fc8a64c41ea64b15074f8d469c0d160a0c99d8a7f547e",
+        "competition": "3b049d2731769dca5bbaf0ea40397d039bf8e28135b0206d1c94effca6de8bcc",
+        "geometry_only": "f531ff41ae2da39eebdaacd07f4fd84a610d32843dbf16370a16c56612de1536",
+        "learned": "121e5b9b57d705a16462384d0db46eb7dff25ff9be5f250d6da4092621028197",
+        "merged": "bb455ce9cf2136233d25b17c0425369c44d4e79d41b7b522ea6583cb0b7ae782",
+        "ocsort": "478a3dce3308f075ea39cc8656306b80f241051532584f6b8e6cd84ca8eed106",
+        "unchanged_box": "98a86ae92a0850acb63252dc323495146c53f0c86118c2ebe37ebfdfcaf469e7",
+        "unrestricted": "87b6d6f3cb7f3175a2db2f690afe942d3f525c121e1e7e3229f44b0feed5868d",
+        "verified_return": "c432a2e51eca67e6d7b038059fcb0f1e5cc07721bb3d4fdce4e2c67ee349de59"
+      },
+      "stats": {
+        "adaptive": {
+          "adjusted": 435,
+          "predictions": 0,
+          "withheld": 82
+        },
+        "appearance": {
+          "adjusted": 248,
+          "predictions": 4,
+          "withheld": 70
+        },
+        "combined": {
+          "adjusted": 248,
+          "predictions": 4,
+          "withheld": 70
+        },
+        "competition": {
+          "adjusted": 304,
+          "predictions": 4,
+          "withheld": 70
+        },
+        "geometry_only": {
+          "adjusted": 508,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "learned": {
+          "adjusted": 440,
+          "predictions": 0,
+          "withheld": 82
+        },
+        "merged": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "unchanged_box": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 82
+        },
+        "unrestricted": {
+          "adjusted": 440,
+          "predictions": 0,
+          "withheld": 82
+        },
+        "verified_return": {
+          "adjusted": 435,
+          "predictions": 0,
+          "withheld": 82
+        }
+      }
+    },
+    "PETS09-S2L1": {
+      "arrays_sha256": "b65e6cb931750446866ab0e2d3fa1dda35e8070ac7488efffd0adfa505364d01",
+      "crops": 5205,
+      "descriptor_sha256": "7293bb44ce5070b973a61d4efbcc01923b24372cd50fc53ec41bd5633891098f",
+      "detections": 6894,
+      "frames": 795,
+      "output_sha256": {
+        "adaptive": "e945d0b0aa3083fde38da99b8e4a40b752098ca60b82d51290025f61c3e18506",
+        "appearance": "60420a1484175d0399f2e11d65f8cd915ac8a4858d92065075fdadde5aa0f01b",
+        "combined": "60420a1484175d0399f2e11d65f8cd915ac8a4858d92065075fdadde5aa0f01b",
+        "competition": "3fdb246a4f55513bfa4c8552c501156fa15af29326b58e447e3af2f1729ed1ca",
+        "geometry_only": "931f0292a6707d90cc30e7503e5ee9b581217905bcf5c0456982de002111ec3d",
+        "learned": "40c2cc0ad63326f715af60e98d4208a564458cbf97a1eb36f3b462ec640254ea",
+        "merged": "dfcd408fc227f3cedba73725b822dafefd8f6f8782cef2170b821d97555ddebc",
+        "ocsort": "5440c25bd6df220a841d683f81c1df9c83f504e73b518ad42f9a508590ce2473",
+        "unchanged_box": "4355db4306f50cc8240eaece88d176694511a7547f6f586d7d880ae21ea8d8c4",
+        "unrestricted": "28712543c9cf388d8c4a7d45ec8a2a8e3bac9e5bb4a35a525194a50e33b24e01",
+        "verified_return": "fefbe65158e5390d841112c49fcc3fd4bf9bb3ece369e190ca79e2bc702a6481"
+      },
+      "stats": {
+        "adaptive": {
+          "adjusted": 4216,
+          "predictions": 0,
+          "withheld": 976
+        },
+        "appearance": {
+          "adjusted": 3953,
+          "predictions": 2,
+          "withheld": 961
+        },
+        "combined": {
+          "adjusted": 3953,
+          "predictions": 2,
+          "withheld": 961
+        },
+        "competition": {
+          "adjusted": 4008,
+          "predictions": 2,
+          "withheld": 961
+        },
+        "geometry_only": {
+          "adjusted": 5179,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "learned": {
+          "adjusted": 4229,
+          "predictions": 0,
+          "withheld": 976
+        },
+        "merged": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "unchanged_box": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 976
+        },
+        "unrestricted": {
+          "adjusted": 4229,
+          "predictions": 0,
+          "withheld": 976
+        },
+        "verified_return": {
+          "adjusted": 4223,
+          "predictions": 0,
+          "withheld": 969
+        }
+      }
+    },
+    "TUD-Campus": {
+      "arrays_sha256": "08781f9ce12d2b501efb0c228f93fa487424531a8285bc711316ddfb29b72ec3",
+      "crops": 315,
+      "descriptor_sha256": "45e160ad47ea4d21d38014ed7e9eae14cca51863787c6d4ba62404bdb777f3aa",
+      "detections": 935,
+      "frames": 71,
+      "output_sha256": {
+        "adaptive": "0e3a10998a7b46701477016d131155175e7b8f11c957da637f6197d5ee66abdb",
+        "appearance": "3bbff4d047cc35bada8935a26fdf96032cff837affe00485ce9481bf372d2ea2",
+        "combined": "ebc7b2c61c6efe5f84020b2f07fa88cef6a8a04c49c7c5c43a301d1e76b2c8a5",
+        "competition": "5be9cdba346a79d16e1c51aee3dc79b2e274d9d59847c786f670968a82b602d7",
+        "geometry_only": "2f55343da63d4a1d623ffc33edcb322cdf9080d7ff4103e8adeea0984cdaed30",
+        "learned": "b2acdd0b6f6addeb3738ee1e1913a462b0ca41ee82aeaa9451bc3d2a5d99db24",
+        "merged": "b674ab8c9577af8bb8eb5345e829c21bbf327a042cee0937fe489c9a8eda7bb2",
+        "ocsort": "22e114b21ba5edddb135f5bc21352bba2e94d4a1ccf2f3b902d40b51c5f38994",
+        "unchanged_box": "8b0a5c495e71469c0c21a82e9fc561ee54acbcd36baead6eafb73b3c8e2f4025",
+        "unrestricted": "c63026fbad1f614dde681f6753858a657e95ab6db76a780e3a9f3fe4dc161023",
+        "verified_return": "b1fe7b7e0d8b8151f704902e800e2f79cba1c9307fa0cc5df716b4b31f608ce2"
+      },
+      "stats": {
+        "adaptive": {
+          "adjusted": 264,
+          "predictions": 0,
+          "withheld": 42
+        },
+        "appearance": {
+          "adjusted": 126,
+          "predictions": 0,
+          "withheld": 33
+        },
+        "combined": {
+          "adjusted": 127,
+          "predictions": 0,
+          "withheld": 32
+        },
+        "competition": {
+          "adjusted": 198,
+          "predictions": 0,
+          "withheld": 32
+        },
+        "geometry_only": {
+          "adjusted": 302,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "learned": {
+          "adjusted": 273,
+          "predictions": 0,
+          "withheld": 42
+        },
+        "merged": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "unchanged_box": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 42
+        },
+        "unrestricted": {
+          "adjusted": 273,
+          "predictions": 0,
+          "withheld": 42
+        },
+        "verified_return": {
+          "adjusted": 265,
+          "predictions": 0,
+          "withheld": 41
+        }
+      }
+    },
+    "TUD-Stadtmitte": {
+      "arrays_sha256": "e3f53bd6808d516986c7d2fcb81d52e851c18488435d4222af41c8f6db322640",
+      "crops": 1004,
+      "descriptor_sha256": "e14eb3a83732f54f9953824583a05d2539c4c05d8c7d32aafe993e4b0924565a",
+      "detections": 1543,
+      "frames": 179,
+      "output_sha256": {
+        "adaptive": "5d5cc2e2d398dafca0f9dba955936889999c5d095b8bb92162874ce26fa48d1c",
+        "appearance": "f4532f8a2deceaa706839e2b52edbf438d8bb37441b337b018e128880232a2d1",
+        "combined": "f4532f8a2deceaa706839e2b52edbf438d8bb37441b337b018e128880232a2d1",
+        "competition": "620590e549f22900f31305c2248e38ac432c7d86e8bb6422df409aa0ea584765",
+        "geometry_only": "13075ad967c671423a52cff29261a1c7b76af625af575b10459bce71e661c127",
+        "learned": "655099c0619db95217f33268ee0e516c72fa300b7b8a8c71b66caf92d0735097",
+        "merged": "4588bfee47de697b2084c78ea70ee0ae8d1b8cd386ae2f4d78122db105d1af80",
+        "ocsort": "7b21d26d3cf60d01be80f71e1d42f0699767d1a4585f5c8295d5bec907424cee",
+        "unchanged_box": "bd515acd0bae2da803d2b685c7971f091f96377bd82eec5b3ecaf866663029bf",
+        "unrestricted": "1a7c0331cb5f1e1e0f8b5a6fb95604e8f4641e6651d5b44c7544a3d755df1339",
+        "verified_return": "b82940e3f2cddc54bb508b8f6631e4d57a43135f4928fb2099e9b1408e894093"
+      },
+      "stats": {
+        "adaptive": {
+          "adjusted": 918,
+          "predictions": 0,
+          "withheld": 78
+        },
+        "appearance": {
+          "adjusted": 809,
+          "predictions": 3,
+          "withheld": 73
+        },
+        "combined": {
+          "adjusted": 809,
+          "predictions": 3,
+          "withheld": 73
+        },
+        "competition": {
+          "adjusted": 863,
+          "predictions": 3,
+          "withheld": 73
+        },
+        "geometry_only": {
+          "adjusted": 982,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "learned": {
+          "adjusted": 926,
+          "predictions": 0,
+          "withheld": 78
+        },
+        "merged": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "unchanged_box": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 78
+        },
+        "unrestricted": {
+          "adjusted": 926,
+          "predictions": 0,
+          "withheld": 78
+        },
+        "verified_return": {
+          "adjusted": 920,
+          "predictions": 0,
+          "withheld": 76
+        }
+      }
+    }
+  },
+  "sources_sha256": "22c676fc112ed1374a65f1d91d00ab92b9f17f3269312263c5081c78f89d752c",
+  "weights_sha256": "cef3d8b7e2557c9975629e6ef0526168690ee6991744c6bce5a4957c1d8960dd",
+  "manifest_sha256": "fc2ea511d3a9aaf21f999f27c83a5fb4a10bded5bae3c2dcf111d9f8b6ae3c3f",
+  "development": true,
+  "lookahead": 0,
+  "scores": {
+    "merged": {
+      "ETH-Bahnhof": {
+        "HOTA": 39.68414361269037,
+        "DetA": 39.742083330638856,
+        "AssA": 39.9696114220985,
+        "MOTA": 26.88827331486611,
+        "IDF1": 51.802361715351154,
+        "IDSW": 67,
+        "FP": 2967,
+        "FN": 925,
+        "Frag": 146,
+        "TP": 4490
+      },
+      "ETH-Sunnyday": {
+        "HOTA": 62.282688700184664,
+        "DetA": 55.858457281357644,
+        "AssA": 69.86621871511312,
+        "MOTA": 62.378902045209905,
+        "IDF1": 78.5142024763292,
+        "IDSW": 10,
+        "FP": 546,
+        "FN": 143,
+        "Frag": 19,
+        "TP": 1715
+      },
+      "KITTI-13": {
+        "HOTA": 23.082781376422442,
+        "DetA": 21.41893991591824,
+        "AssA": 25.121473742730306,
+        "MOTA": 8.398950131233596,
+        "IDF1": 31.4509122502172,
+        "IDSW": 43,
+        "FP": 141,
+        "FN": 514,
+        "Frag": 14,
+        "TP": 248
+      },
+      "KITTI-17": {
+        "HOTA": 48.86033142766986,
+        "DetA": 51.81629729909169,
+        "AssA": 46.12450111274849,
+        "MOTA": 62.95754026354319,
+        "IDF1": 68.71369294605809,
+        "IDSW": 10,
+        "FP": 41,
+        "FN": 202,
+        "Frag": 19,
+        "TP": 481
+      },
+      "PETS09-S2L1": {
+        "HOTA": 42.22267507071823,
+        "DetA": 51.63656425078539,
+        "AssA": 34.669776828542545,
+        "MOTA": 56.411974977658616,
+        "IDF1": 49.76758599318252,
+        "IDSW": 50,
+        "FP": 1315,
+        "FN": 586,
+        "Frag": 111,
+        "TP": 3890
+      },
+      "TUD-Campus": {
+        "HOTA": 46.73243494830041,
+        "DetA": 52.22065997786869,
+        "AssA": 42.06039418602572,
+        "MOTA": 67.96657381615599,
+        "IDF1": 63.50148367952523,
+        "IDSW": 5,
+        "FP": 33,
+        "FN": 77,
+        "Frag": 9,
+        "TP": 282
+      },
+      "TUD-Stadtmitte": {
+        "HOTA": 58.64700800439749,
+        "DetA": 59.423273450622595,
+        "AssA": 57.9428137114946,
+        "MOTA": 76.90311418685121,
+        "IDF1": 81.01851851851852,
+        "IDSW": 5,
+        "FP": 55,
+        "FN": 207,
+        "Frag": 10,
+        "TP": 949
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 45.13532818402985,
+        "DetA": 46.21001954716086,
+        "AssA": 44.5874851172126,
+        "MOTA": 46.005846760486776,
+        "IDF1": 56.769819848094905,
+        "IDSW": 190,
+        "FP": 5098,
+        "FN": 2654,
+        "Frag": 328,
+        "TP": 12055
+      }
+    },
+    "combined": {
+      "ETH-Bahnhof": {
+        "HOTA": 44.81903288144501,
+        "DetA": 45.92032398207751,
+        "AssA": 43.92355828712824,
+        "MOTA": 52.55771006463527,
+        "IDF1": 57.70989395855628,
+        "IDSW": 36,
+        "FP": 991,
+        "FN": 1542,
+        "Frag": 119,
+        "TP": 3873
+      },
+      "ETH-Sunnyday": {
+        "HOTA": 64.35447965043679,
+        "DetA": 60.48746437988264,
+        "AssA": 68.73817977453601,
+        "MOTA": 72.06673842841765,
+        "IDF1": 80.7914262159934,
+        "IDSW": 10,
+        "FP": 216,
+        "FN": 293,
+        "Frag": 27,
+        "TP": 1565
+      },
+      "KITTI-13": {
+        "HOTA": 17.913828428111742,
+        "DetA": 13.49010254399532,
+        "AssA": 24.025381364918484,
+        "MOTA": 10.62992125984252,
+        "IDF1": 26.08695652173913,
+        "IDSW": 11,
+        "FP": 56,
+        "FN": 614,
+        "Frag": 7,
+        "TP": 148
+      },
+      "KITTI-17": {
+        "HOTA": 47.23965205667678,
+        "DetA": 48.36239085355011,
+        "AssA": 46.21225300145566,
+        "MOTA": 60.76134699853587,
+        "IDF1": 69.53467954345918,
+        "IDSW": 7,
+        "FP": 17,
+        "FN": 244,
+        "Frag": 16,
+        "TP": 439
+      },
+      "PETS09-S2L1": {
+        "HOTA": 43.77455142648749,
+        "DetA": 56.190650361740936,
+        "AssA": 34.42788165630793,
+        "MOTA": 72.20732797140303,
+        "IDF1": 54.024306351754184,
+        "IDSW": 44,
+        "FP": 485,
+        "FN": 715,
+        "Frag": 115,
+        "TP": 3761
+      },
+      "TUD-Campus": {
+        "HOTA": 46.257556307457946,
+        "DetA": 52.288266236331694,
+        "AssA": 41.16936730929287,
+        "MOTA": 69.08077994428969,
+        "IDF1": 63.55140186915887,
+        "IDSW": 5,
+        "FP": 15,
+        "FN": 91,
+        "Frag": 11,
+        "TP": 268
+      },
+      "TUD-Stadtmitte": {
+        "HOTA": 57.81842172928749,
+        "DetA": 58.329102222242604,
+        "AssA": 57.3801181129452,
+        "MOTA": 79.06574394463668,
+        "IDF1": 82.29665071770334,
+        "IDSW": 4,
+        "FP": 8,
+        "FN": 230,
+        "Frag": 9,
+        "TP": 926
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 47.85351709145195,
+        "DetA": 50.246665245691524,
+        "AssA": 46.18421489995795,
+        "MOTA": 61.69692025290638,
+        "IDF1": 60.98191214470285,
+        "IDSW": 117,
+        "FP": 1788,
+        "FN": 3729,
+        "Frag": 304,
+        "TP": 10980
+      }
+    },
+    "geometry_only": {
+      "ETH-Bahnhof": {
+        "HOTA": 41.87581678896523,
+        "DetA": 42.229579716651514,
+        "AssA": 41.748737581965685,
+        "MOTA": 28.975069252077564,
+        "IDF1": 52.20633934120572,
+        "IDSW": 70,
+        "FP": 2909,
+        "FN": 867,
+        "Frag": 134,
+        "TP": 4548
+      },
+      "ETH-Sunnyday": {
+        "HOTA": 63.87049001667948,
+        "DetA": 58.2453983091758,
+        "AssA": 70.13594174176464,
+        "MOTA": 64.63939720129171,
+        "IDF1": 79.53386744355426,
+        "IDSW": 10,
+        "FP": 525,
+        "FN": 122,
+        "Frag": 10,
+        "TP": 1736
+      },
+      "KITTI-13": {
+        "HOTA": 26.818637066126854,
+        "DetA": 24.761124611900083,
+        "AssA": 29.52027732944524,
+        "MOTA": 15.616797900262466,
+        "IDF1": 34.926151172893135,
+        "IDSW": 48,
+        "FP": 111,
+        "FN": 484,
+        "Frag": 12,
+        "TP": 278
+      },
+      "KITTI-17": {
+        "HOTA": 50.520123889250435,
+        "DetA": 53.465200125219525,
+        "AssA": 47.79406411804191,
+        "MOTA": 67.34992679355784,
+        "IDF1": 69.70954356846472,
+        "IDSW": 10,
+        "FP": 26,
+        "FN": 187,
+        "Frag": 19,
+        "TP": 496
+      },
+      "PETS09-S2L1": {
+        "HOTA": 42.547112610820264,
+        "DetA": 52.04801748934654,
+        "AssA": 35.125909016447245,
+        "MOTA": 62.73458445040214,
+        "IDF1": 51.255035636814384,
+        "IDSW": 49,
+        "FP": 1174,
+        "FN": 445,
+        "Frag": 97,
+        "TP": 4031
+      },
+      "TUD-Campus": {
+        "HOTA": 45.98296570867944,
+        "DetA": 51.657507004084124,
+        "AssA": 41.143522665802514,
+        "MOTA": 67.96657381615599,
+        "IDF1": 63.20474777448071,
+        "IDSW": 5,
+        "FP": 33,
+        "FN": 77,
+        "Frag": 9,
+        "TP": 282
+      },
+      "TUD-Stadtmitte": {
+        "HOTA": 54.57490406943013,
+        "DetA": 55.34687948298903,
+        "AssA": 53.963479775880984,
+        "MOTA": 76.03806228373703,
+        "IDF1": 80.55555555555556,
+        "IDSW": 5,
+        "FP": 60,
+        "FN": 212,
+        "Frag": 9,
+        "TP": 944
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 46.184682714736155,
+        "DetA": 47.5474438314264,
+        "AssA": 45.31849250769639,
+        "MOTA": 49.4935073764362,
+        "IDF1": 57.64233255916138,
+        "IDSW": 197,
+        "FP": 4838,
+        "FN": 2394,
+        "Frag": 290,
+        "TP": 12315
+      }
+    },
+    "competition": {
+      "ETH-Bahnhof": {
+        "HOTA": 45.13472562551349,
+        "DetA": 46.27037919799432,
+        "AssA": 44.19762729556173,
+        "MOTA": 52.742382271468145,
+        "IDF1": 57.74880824982975,
+        "IDSW": 38,
+        "FP": 985,
+        "FN": 1536,
+        "Frag": 120,
+        "TP": 3879
+      },
+      "ETH-Sunnyday": {
+        "HOTA": 64.76188105602104,
+        "DetA": 60.90649602181283,
+        "AssA": 69.12213292339632,
+        "MOTA": 72.38966630785791,
+        "IDF1": 80.9563066776587,
+        "IDSW": 10,
+        "FP": 213,
+        "FN": 290,
+        "Frag": 27,
+        "TP": 1568
+      },
+      "KITTI-13": {
+        "HOTA": 18.18423005708519,
+        "DetA": 13.729227481759256,
+        "AssA": 24.259963445485305,
+        "MOTA": 10.62992125984252,
+        "IDF1": 26.08695652173913,
+        "IDSW": 11,
+        "FP": 56,
+        "FN": 614,
+        "Frag": 7,
+        "TP": 148
+      },
+      "KITTI-17": {
+        "HOTA": 47.45826725577548,
+        "DetA": 48.58383378840909,
+        "AssA": 46.39916593352943,
+        "MOTA": 61.05417276720352,
+        "IDF1": 69.71027216856892,
+        "IDSW": 7,
+        "FP": 16,
+        "FN": 243,
+        "Frag": 16,
+        "TP": 440
+      },
+      "PETS09-S2L1": {
+        "HOTA": 43.955505922432465,
+        "DetA": 56.481880235989124,
+        "AssA": 34.5270091866933,
+        "MOTA": 72.92225201072387,
+        "IDF1": 54.161889474891076,
+        "IDSW": 44,
+        "FP": 469,
+        "FN": 699,
+        "Frag": 116,
+        "TP": 3777
+      },
+      "TUD-Campus": {
+        "HOTA": 46.25998933459526,
+        "DetA": 52.344982276919495,
+        "AssA": 41.114672016605574,
+        "MOTA": 69.08077994428969,
+        "IDF1": 63.55140186915887,
+        "IDSW": 5,
+        "FP": 15,
+        "FN": 91,
+        "Frag": 11,
+        "TP": 268
+      },
+      "TUD-Stadtmitte": {
+        "HOTA": 57.928158847620146,
+        "DetA": 58.46488987192471,
+        "AssA": 57.48069607530676,
+        "MOTA": 79.06574394463668,
+        "IDF1": 82.29665071770334,
+        "IDSW": 4,
+        "FP": 8,
+        "FN": 230,
+        "Frag": 9,
+        "TP": 926
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 48.11297894838727,
+        "DetA": 50.545063166253165,
+        "AssA": 46.397522360273626,
+        "MOTA": 62.0368481881841,
+        "IDF1": 61.06925792480984,
+        "IDSW": 119,
+        "FP": 1762,
+        "FN": 3703,
+        "Frag": 306,
+        "TP": 11006
+      }
+    },
+    "appearance": {
+      "ETH-Bahnhof": {
+        "HOTA": 44.81903288144501,
+        "DetA": 45.92032398207751,
+        "AssA": 43.92355828712824,
+        "MOTA": 52.55771006463527,
+        "IDF1": 57.70989395855628,
+        "IDSW": 36,
+        "FP": 991,
+        "FN": 1542,
+        "Frag": 119,
+        "TP": 3873
+      },
+      "ETH-Sunnyday": {
+        "HOTA": 64.35447965043679,
+        "DetA": 60.48746437988264,
+        "AssA": 68.73817977453601,
+        "MOTA": 72.06673842841765,
+        "IDF1": 80.7914262159934,
+        "IDSW": 10,
+        "FP": 216,
+        "FN": 293,
+        "Frag": 27,
+        "TP": 1565
+      },
+      "KITTI-13": {
+        "HOTA": 17.913828428111742,
+        "DetA": 13.49010254399532,
+        "AssA": 24.025381364918484,
+        "MOTA": 10.62992125984252,
+        "IDF1": 26.08695652173913,
+        "IDSW": 11,
+        "FP": 56,
+        "FN": 614,
+        "Frag": 7,
+        "TP": 148
+      },
+      "KITTI-17": {
+        "HOTA": 47.23965205667678,
+        "DetA": 48.36239085355011,
+        "AssA": 46.21225300145566,
+        "MOTA": 60.76134699853587,
+        "IDF1": 69.53467954345918,
+        "IDSW": 7,
+        "FP": 17,
+        "FN": 244,
+        "Frag": 16,
+        "TP": 439
+      },
+      "PETS09-S2L1": {
+        "HOTA": 43.77455142648749,
+        "DetA": 56.190650361740936,
+        "AssA": 34.42788165630793,
+        "MOTA": 72.20732797140303,
+        "IDF1": 54.024306351754184,
+        "IDSW": 44,
+        "FP": 485,
+        "FN": 715,
+        "Frag": 115,
+        "TP": 3761
+      },
+      "TUD-Campus": {
+        "HOTA": 46.26548537276181,
+        "DetA": 52.133466543489845,
+        "AssA": 41.29770651298282,
+        "MOTA": 68.80222841225627,
+        "IDF1": 63.65054602184087,
+        "IDSW": 5,
+        "FP": 15,
+        "FN": 92,
+        "Frag": 11,
+        "TP": 267
+      },
+      "TUD-Stadtmitte": {
+        "HOTA": 57.81842172928749,
+        "DetA": 58.329102222242604,
+        "AssA": 57.3801181129452,
+        "MOTA": 79.06574394463668,
+        "IDF1": 82.29665071770334,
+        "IDSW": 4,
+        "FP": 8,
+        "FN": 230,
+        "Frag": 9,
+        "TP": 926
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 47.853735322863386,
+        "DetA": 50.2431830896088,
+        "AssA": 46.18751323984972,
+        "MOTA": 61.690121694200826,
+        "IDF1": 60.984131605765036,
+        "IDSW": 117,
+        "FP": 1788,
+        "FN": 3730,
+        "Frag": 304,
+        "TP": 10979
+      }
+    },
+    "unchanged_box": {
+      "ETH-Bahnhof": {
+        "HOTA": 43.913577890632105,
+        "DetA": 44.657092812384704,
+        "AssA": 43.44122290064767,
+        "MOTA": 52.2437673130194,
+        "IDF1": 57.66978922716628,
+        "IDSW": 36,
+        "FP": 984,
+        "FN": 1566,
+        "Frag": 122,
+        "TP": 3849
+      },
+      "ETH-Sunnyday": {
+        "HOTA": 63.66821048268578,
+        "DetA": 59.598675896431494,
+        "AssA": 68.38303793409929,
+        "MOTA": 71.85145317545748,
+        "IDF1": 80.71724137931035,
+        "IDSW": 10,
+        "FP": 211,
+        "FN": 302,
+        "Frag": 30,
+        "TP": 1556
+      },
+      "KITTI-13": {
+        "HOTA": 17.724586893820724,
+        "DetA": 13.33638254421341,
+        "AssA": 23.827828699000648,
+        "MOTA": 10.761154855643044,
+        "IDF1": 25.987525987525988,
+        "IDSW": 10,
+        "FP": 54,
+        "FN": 616,
+        "Frag": 6,
+        "TP": 146
+      },
+      "KITTI-17": {
+        "HOTA": 45.40045179235562,
+        "DetA": 46.59035384070748,
+        "AssA": 44.272252717524005,
+        "MOTA": 58.565153733528554,
+        "IDF1": 67.67586821015138,
+        "IDSW": 6,
+        "FP": 17,
+        "FN": 260,
+        "Frag": 17,
+        "TP": 423
+      },
+      "PETS09-S2L1": {
+        "HOTA": 44.35907222669721,
+        "DetA": 57.103043711619215,
+        "AssA": 34.61883875162797,
+        "MOTA": 71.00089365504914,
+        "IDF1": 53.60137851809304,
+        "IDSW": 45,
+        "FP": 503,
+        "FN": 750,
+        "Frag": 116,
+        "TP": 3726
+      },
+      "TUD-Campus": {
+        "HOTA": 45.69827930857983,
+        "DetA": 51.14202097186759,
+        "AssA": 41.062813202775544,
+        "MOTA": 67.40947075208913,
+        "IDF1": 62.65822784810127,
+        "IDSW": 5,
+        "FP": 13,
+        "FN": 99,
+        "Frag": 10,
+        "TP": 260
+      },
+      "TUD-Stadtmitte": {
+        "HOTA": 59.18103052000404,
+        "DetA": 59.40998744907331,
+        "AssA": 58.99612581525617,
+        "MOTA": 78.54671280276817,
+        "IDF1": 82.42074927953891,
+        "IDSW": 4,
+        "FP": 7,
+        "FN": 237,
+        "Frag": 9,
+        "TP": 919
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 47.55247415873058,
+        "DetA": 49.95535682939183,
+        "AssA": 45.71499821320998,
+        "MOTA": 61.01026582364538,
+        "IDF1": 60.722504291923876,
+        "IDSW": 116,
+        "FP": 1789,
+        "FN": 3830,
+        "Frag": 310,
+        "TP": 10879
+      }
+    },
+    "learned": {
+      "ETH-Bahnhof": {
+        "HOTA": 47.176347622056,
+        "DetA": 48.10630590428385,
+        "AssA": 46.457382812992044,
+        "MOTA": 52.9455216989843,
+        "IDF1": 57.8064012490242,
+        "IDSW": 38,
+        "FP": 964,
+        "FN": 1546,
+        "Frag": 117,
+        "TP": 3869
+      },
+      "ETH-Sunnyday": {
+        "HOTA": 65.01248714107405,
+        "DetA": 61.989282193718154,
+        "AssA": 68.26678129451588,
+        "MOTA": 72.92787944025835,
+        "IDF1": 81.32413793103449,
+        "IDSW": 10,
+        "FP": 201,
+        "FN": 292,
+        "Frag": 27,
+        "TP": 1566
+      },
+      "KITTI-13": {
+        "HOTA": 19.9810030158126,
+        "DetA": 15.076142966397049,
+        "AssA": 26.757820869980787,
+        "MOTA": 13.648293963254593,
+        "IDF1": 28.06652806652807,
+        "IDSW": 12,
+        "FP": 42,
+        "FN": 604,
+        "Frag": 8,
+        "TP": 158
+      },
+      "KITTI-17": {
+        "HOTA": 46.49564823854252,
+        "DetA": 47.802153342867086,
+        "AssA": 45.26029949462927,
+        "MOTA": 58.565153733528554,
+        "IDF1": 67.49777382012466,
+        "IDSW": 6,
+        "FP": 17,
+        "FN": 260,
+        "Frag": 18,
+        "TP": 423
+      },
+      "PETS09-S2L1": {
+        "HOTA": 43.50626376767789,
+        "DetA": 56.052378353241075,
+        "AssA": 33.993532082669944,
+        "MOTA": 73.27971403038427,
+        "IDF1": 54.29063756461804,
+        "IDSW": 47,
+        "FP": 451,
+        "FN": 698,
+        "Frag": 115,
+        "TP": 3778
+      },
+      "TUD-Campus": {
+        "HOTA": 43.923637662958086,
+        "DetA": 48.84324787483313,
+        "AssA": 39.75911242585003,
+        "MOTA": 67.40947075208913,
+        "IDF1": 62.65822784810127,
+        "IDSW": 5,
+        "FP": 13,
+        "FN": 99,
+        "Frag": 9,
+        "TP": 260
+      },
+      "TUD-Stadtmitte": {
+        "HOTA": 54.428927379995194,
+        "DetA": 54.653531646014464,
+        "AssA": 54.30783473952285,
+        "MOTA": 77.94117647058823,
+        "IDF1": 82.13256484149855,
+        "IDSW": 5,
+        "FP": 10,
+        "FN": 240,
+        "Frag": 9,
+        "TP": 916
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 48.486063985282186,
+        "DetA": 50.84027911294541,
+        "AssA": 46.77013189929452,
+        "MOTA": 62.20001359711741,
+        "IDF1": 61.116996018555724,
+        "IDSW": 123,
+        "FP": 1698,
+        "FN": 3739,
+        "Frag": 303,
+        "TP": 10970
+      }
+    },
+    "unrestricted": {
+      "ETH-Bahnhof": {
+        "HOTA": 46.55340936100412,
+        "DetA": 47.66007920238373,
+        "AssA": 45.642107107398644,
+        "MOTA": 53.00092336103417,
+        "IDF1": 57.84543325526932,
+        "IDSW": 39,
+        "FP": 962,
+        "FN": 1544,
+        "Frag": 117,
+        "TP": 3871
+      },
+      "ETH-Sunnyday": {
+        "HOTA": 65.02268098719148,
+        "DetA": 61.99768477389672,
+        "AssA": 68.26328145996268,
+        "MOTA": 73.14316469321851,
+        "IDF1": 81.32413793103449,
+        "IDSW": 10,
+        "FP": 199,
+        "FN": 290,
+        "Frag": 24,
+        "TP": 1568
+      },
+      "KITTI-13": {
+        "HOTA": 20.753600793192735,
+        "DetA": 15.653029090723718,
+        "AssA": 27.890695152838795,
+        "MOTA": 14.566929133858267,
+        "IDF1": 28.274428274428274,
+        "IDSW": 11,
+        "FP": 39,
+        "FN": 601,
+        "Frag": 6,
+        "TP": 161
+      },
+      "KITTI-17": {
+        "HOTA": 46.9827242081109,
+        "DetA": 48.26466528515076,
+        "AssA": 45.7841258944109,
+        "MOTA": 60.9077598828697,
+        "IDF1": 68.38824577025824,
+        "IDSW": 6,
+        "FP": 9,
+        "FN": 252,
+        "Frag": 17,
+        "TP": 431
+      },
+      "PETS09-S2L1": {
+        "HOTA": 44.474113239006904,
+        "DetA": 57.21979009297391,
+        "AssA": 34.96425779260561,
+        "MOTA": 75.9159964253798,
+        "IDF1": 55.025847214244685,
+        "IDSW": 49,
+        "FP": 391,
+        "FN": 638,
+        "Frag": 111,
+        "TP": 3838
+      },
+      "TUD-Campus": {
+        "HOTA": 44.69913630864079,
+        "DetA": 50.0326882559345,
+        "AssA": 40.17929654265859,
+        "MOTA": 67.96657381615599,
+        "IDF1": 62.34177215189873,
+        "IDSW": 5,
+        "FP": 12,
+        "FN": 98,
+        "Frag": 10,
+        "TP": 261
+      },
+      "TUD-Stadtmitte": {
+        "HOTA": 54.59123043157107,
+        "DetA": 54.64608426051309,
+        "AssA": 54.70192539380717,
+        "MOTA": 77.94117647058823,
+        "IDF1": 82.13256484149855,
+        "IDSW": 5,
+        "FP": 10,
+        "FN": 240,
+        "Frag": 9,
+        "TP": 916
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 48.531346345818704,
+        "DetA": 51.13734804877266,
+        "AssA": 46.522497157504866,
+        "MOTA": 63.219797402950576,
+        "IDF1": 61.40190671001206,
+        "IDSW": 125,
+        "FP": 1622,
+        "FN": 3663,
+        "Frag": 294,
+        "TP": 11046
+      }
+    },
+    "verified_return": {
+      "ETH-Bahnhof": {
+        "HOTA": 46.35027629014905,
+        "DetA": 47.42409981954997,
+        "AssA": 45.4750719614933,
+        "MOTA": 52.96398891966759,
+        "IDF1": 57.79467680608364,
+        "IDSW": 38,
+        "FP": 968,
+        "FN": 1541,
+        "Frag": 120,
+        "TP": 3874
+      },
+      "ETH-Sunnyday": {
+        "HOTA": 64.89419728181089,
+        "DetA": 61.72827187460278,
+        "AssA": 68.30937357879509,
+        "MOTA": 72.92787944025835,
+        "IDF1": 81.27929418251999,
+        "IDSW": 10,
+        "FP": 202,
+        "FN": 291,
+        "Frag": 25,
+        "TP": 1567
+      },
+      "KITTI-13": {
+        "HOTA": 20.728657671917,
+        "DetA": 15.601124464738428,
+        "AssA": 27.890710294007587,
+        "MOTA": 14.304461942257218,
+        "IDF1": 28.274428274428274,
+        "IDSW": 11,
+        "FP": 40,
+        "FN": 602,
+        "Frag": 7,
+        "TP": 160
+      },
+      "KITTI-17": {
+        "HOTA": 46.94106529142654,
+        "DetA": 48.22325295890438,
+        "AssA": 45.71846075888882,
+        "MOTA": 60.9077598828697,
+        "IDF1": 68.38824577025824,
+        "IDSW": 6,
+        "FP": 9,
+        "FN": 252,
+        "Frag": 17,
+        "TP": 431
+      },
+      "PETS09-S2L1": {
+        "HOTA": 44.59930776210079,
+        "DetA": 57.358547187694995,
+        "AssA": 35.06362588132351,
+        "MOTA": 75.98302055406613,
+        "IDF1": 55.09641873278237,
+        "IDSW": 47,
+        "FP": 394,
+        "FN": 634,
+        "Frag": 110,
+        "TP": 3842
+      },
+      "TUD-Campus": {
+        "HOTA": 45.088555119459386,
+        "DetA": 50.64718933649627,
+        "AssA": 40.33909970137836,
+        "MOTA": 68.24512534818942,
+        "IDF1": 62.24328593996841,
+        "IDSW": 5,
+        "FP": 12,
+        "FN": 97,
+        "Frag": 10,
+        "TP": 262
+      },
+      "TUD-Stadtmitte": {
+        "HOTA": 54.99832153202484,
+        "DetA": 55.233515834970106,
+        "AssA": 54.897557666477546,
+        "MOTA": 78.20069204152249,
+        "IDF1": 82.14971209213053,
+        "IDSW": 4,
+        "FP": 10,
+        "FN": 238,
+        "Frag": 10,
+        "TP": 918
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 48.50762506539611,
+        "DetA": 51.1262672537545,
+        "AssA": 46.48577893031957,
+        "MOTA": 63.212998844245014,
+        "IDF1": 61.398642236659605,
+        "IDSW": 121,
+        "FP": 1635,
+        "FN": 3655,
+        "Frag": 299,
+        "TP": 11054
+      }
+    },
+    "adaptive": {
+      "ETH-Bahnhof": {
+        "HOTA": 46.32123049867143,
+        "DetA": 47.34360513144436,
+        "AssA": 45.494756160900415,
+        "MOTA": 52.83471837488458,
+        "IDF1": 57.786885245901644,
+        "IDSW": 38,
+        "FP": 967,
+        "FN": 1549,
+        "Frag": 119,
+        "TP": 3866
+      },
+      "ETH-Sunnyday": {
+        "HOTA": 64.92598800426606,
+        "DetA": 61.78680361285389,
+        "AssA": 68.31169623197735,
+        "MOTA": 73.03552206673842,
+        "IDF1": 81.32413793103449,
+        "IDSW": 10,
+        "FP": 200,
+        "FN": 291,
+        "Frag": 25,
+        "TP": 1567
+      },
+      "KITTI-13": {
+        "HOTA": 20.728657671917,
+        "DetA": 15.601124464738428,
+        "AssA": 27.890710294007587,
+        "MOTA": 14.304461942257218,
+        "IDF1": 28.274428274428274,
+        "IDSW": 11,
+        "FP": 40,
+        "FN": 602,
+        "Frag": 7,
+        "TP": 160
+      },
+      "KITTI-17": {
+        "HOTA": 46.94106529142654,
+        "DetA": 48.22325295890438,
+        "AssA": 45.71846075888882,
+        "MOTA": 60.9077598828697,
+        "IDF1": 68.38824577025824,
+        "IDSW": 6,
+        "FP": 9,
+        "FN": 252,
+        "Frag": 17,
+        "TP": 431
+      },
+      "PETS09-S2L1": {
+        "HOTA": 44.52582769368109,
+        "DetA": 57.25668846097251,
+        "AssA": 35.01116743644655,
+        "MOTA": 75.8266309204647,
+        "IDF1": 55.00287191269385,
+        "IDSW": 47,
+        "FP": 394,
+        "FN": 641,
+        "Frag": 108,
+        "TP": 3835
+      },
+      "TUD-Campus": {
+        "HOTA": 44.9989308201328,
+        "DetA": 50.45763153818571,
+        "AssA": 40.328778570401255,
+        "MOTA": 67.96657381615599,
+        "IDF1": 62.34177215189873,
+        "IDSW": 5,
+        "FP": 12,
+        "FN": 98,
+        "Frag": 10,
+        "TP": 261
+      },
+      "TUD-Stadtmitte": {
+        "HOTA": 54.987570207781886,
+        "DetA": 55.21376463510992,
+        "AssA": 54.895313961178935,
+        "MOTA": 78.02768166089965,
+        "IDF1": 82.13256484149855,
+        "IDSW": 4,
+        "FP": 10,
+        "FN": 240,
+        "Frag": 9,
+        "TP": 916
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 48.476496904718665,
+        "DetA": 51.06517156083501,
+        "AssA": 46.481747734037334,
+        "MOTA": 63.1110204636617,
+        "IDF1": 61.37268510063192,
+        "IDSW": 121,
+        "FP": 1632,
+        "FN": 3673,
+        "Frag": 295,
+        "TP": 11036
+      }
+    },
+    "ocsort": {
+      "ETH-Bahnhof": {
+        "HOTA": 43.17328773703024,
+        "DetA": 42.80480950404461,
+        "AssA": 43.904740155424136,
+        "MOTA": 43.601108033241,
+        "IDF1": 55.73429220287661,
+        "IDSW": 56,
+        "FP": 1368,
+        "FN": 1630,
+        "Frag": 158,
+        "TP": 3785
+      },
+      "ETH-Sunnyday": {
+        "HOTA": 63.30246991576311,
+        "DetA": 59.502801228311206,
+        "AssA": 67.53704775945172,
+        "MOTA": 69.64477933261571,
+        "IDF1": 79.7129450731438,
+        "IDSW": 11,
+        "FP": 230,
+        "FN": 323,
+        "Frag": 40,
+        "TP": 1535
+      },
+      "KITTI-13": {
+        "HOTA": 23.983336501983224,
+        "DetA": 18.9590172149637,
+        "AssA": 30.593969823644557,
+        "MOTA": 17.585301837270343,
+        "IDF1": 34.55809334657398,
+        "IDSW": 11,
+        "FP": 50,
+        "FN": 567,
+        "Frag": 9,
+        "TP": 195
+      },
+      "KITTI-17": {
+        "HOTA": 46.620125342257104,
+        "DetA": 46.97760113726434,
+        "AssA": 46.286604436729206,
+        "MOTA": 59.29721815519766,
+        "IDF1": 69.46428571428571,
+        "IDSW": 4,
+        "FP": 14,
+        "FN": 260,
+        "Frag": 20,
+        "TP": 423
+      },
+      "PETS09-S2L1": {
+        "HOTA": 43.524433911005715,
+        "DetA": 56.18819586034025,
+        "AssA": 33.783038984389115,
+        "MOTA": 69.81680071492404,
+        "IDF1": 53.87363250725608,
+        "IDSW": 35,
+        "FP": 661,
+        "FN": 655,
+        "Frag": 123,
+        "TP": 3821
+      },
+      "TUD-Campus": {
+        "HOTA": 49.34049694064171,
+        "DetA": 50.40528403143576,
+        "AssA": 48.452644419577986,
+        "MOTA": 64.9025069637883,
+        "IDF1": 68.64274570982839,
+        "IDSW": 3,
+        "FP": 23,
+        "FN": 100,
+        "Frag": 11,
+        "TP": 259
+      },
+      "TUD-Stadtmitte": {
+        "HOTA": 59.56635264111697,
+        "DetA": 59.8088042613235,
+        "AssA": 59.395336691488524,
+        "MOTA": 77.16262975778547,
+        "IDF1": 81.97034911525586,
+        "IDSW": 7,
+        "FP": 18,
+        "FN": 239,
+        "Frag": 9,
+        "TP": 917
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 47.1613072793301,
+        "DetA": 49.216332351089406,
+        "AssA": 45.51350767411949,
+        "MOTA": 57.40702970970154,
+        "IDF1": 60.282776349614394,
+        "IDSW": 127,
+        "FP": 2364,
+        "FN": 3774,
+        "Frag": 370,
+        "TP": 10935
+      }
+    }
+  },
+  "paired": {
+    "combined": {
+      "ETH-Bahnhof": {
+        "gained": 9,
+        "lost": 626,
+        "retained": 3864,
+        "people_with_any_loss": 123,
+        "same_id": 3857,
+        "changed_id": 7,
+        "people_worse_TP": 122,
+        "people_worse_Frag": 25,
+        "added_Frag": 56,
+        "removed_Frag": 83,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 28,
+        "removed_IDSW": 59,
+        "isolated": 0
+      },
+      "ETH-Sunnyday": {
+        "gained": 6,
+        "lost": 156,
+        "retained": 1559,
+        "people_with_any_loss": 28,
+        "same_id": 1558,
+        "changed_id": 1,
+        "people_worse_TP": 28,
+        "people_worse_Frag": 10,
+        "added_Frag": 20,
+        "removed_Frag": 12,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 8,
+        "removed_IDSW": 8,
+        "isolated": 2
+      },
+      "KITTI-13": {
+        "gained": 1,
+        "lost": 101,
+        "retained": 147,
+        "people_with_any_loss": 30,
+        "same_id": 147,
+        "changed_id": 0,
+        "people_worse_TP": 30,
+        "people_worse_Frag": 1,
+        "added_Frag": 5,
+        "removed_Frag": 12,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 6,
+        "removed_IDSW": 38,
+        "isolated": 0
+      },
+      "KITTI-17": {
+        "gained": 4,
+        "lost": 46,
+        "retained": 435,
+        "people_with_any_loss": 9,
+        "same_id": 435,
+        "changed_id": 0,
+        "people_worse_TP": 8,
+        "people_worse_Frag": 2,
+        "added_Frag": 11,
+        "removed_Frag": 14,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 6,
+        "removed_IDSW": 9,
+        "isolated": 0
+      },
+      "PETS09-S2L1": {
+        "gained": 29,
+        "lost": 158,
+        "retained": 3732,
+        "people_with_any_loss": 15,
+        "same_id": 3732,
+        "changed_id": 0,
+        "people_worse_TP": 15,
+        "people_worse_Frag": 5,
+        "added_Frag": 67,
+        "removed_Frag": 63,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 29,
+        "removed_IDSW": 35,
+        "isolated": 1
+      },
+      "TUD-Campus": {
+        "gained": 0,
+        "lost": 14,
+        "retained": 268,
+        "people_with_any_loss": 6,
+        "same_id": 268,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 2,
+        "added_Frag": 3,
+        "removed_Frag": 1,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 1,
+        "isolated": 0
+      },
+      "TUD-Stadtmitte": {
+        "gained": 6,
+        "lost": 29,
+        "retained": 920,
+        "people_with_any_loss": 10,
+        "same_id": 920,
+        "changed_id": 0,
+        "people_worse_TP": 9,
+        "people_worse_Frag": 0,
+        "added_Frag": 5,
+        "removed_Frag": 6,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 4,
+        "removed_IDSW": 5,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 55,
+        "lost": 1130,
+        "retained": 10925,
+        "people_with_any_loss": 221,
+        "same_id": 10917,
+        "changed_id": 8,
+        "people_worse_TP": 218,
+        "people_worse_Frag": 45,
+        "added_Frag": 167,
+        "removed_Frag": 191,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 82,
+        "removed_IDSW": 155,
+        "isolated": 3
+      }
+    },
+    "geometry_only": {
+      "ETH-Bahnhof": {
+        "gained": 64,
+        "lost": 6,
+        "retained": 4484,
+        "people_with_any_loss": 4,
+        "same_id": 4475,
+        "changed_id": 9,
+        "people_worse_TP": 4,
+        "people_worse_Frag": 8,
+        "added_Frag": 17,
+        "removed_Frag": 29,
+        "people_worse_IDSW": 3,
+        "added_IDSW": 11,
+        "removed_IDSW": 8,
+        "isolated": 2
+      },
+      "ETH-Sunnyday": {
+        "gained": 21,
+        "lost": 0,
+        "retained": 1715,
+        "people_with_any_loss": 0,
+        "same_id": 1714,
+        "changed_id": 1,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 4,
+        "removed_Frag": 13,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 1,
+        "isolated": 0
+      },
+      "KITTI-13": {
+        "gained": 30,
+        "lost": 0,
+        "retained": 248,
+        "people_with_any_loss": 0,
+        "same_id": 248,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 1,
+        "added_Frag": 1,
+        "removed_Frag": 3,
+        "people_worse_IDSW": 5,
+        "added_IDSW": 5,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "KITTI-17": {
+        "gained": 15,
+        "lost": 0,
+        "retained": 481,
+        "people_with_any_loss": 0,
+        "same_id": 481,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 2,
+        "added_Frag": 2,
+        "removed_Frag": 2,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "PETS09-S2L1": {
+        "gained": 158,
+        "lost": 17,
+        "retained": 3873,
+        "people_with_any_loss": 8,
+        "same_id": 3873,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 2,
+        "added_Frag": 31,
+        "removed_Frag": 45,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 8,
+        "removed_IDSW": 9,
+        "isolated": 3
+      },
+      "TUD-Campus": {
+        "gained": 2,
+        "lost": 2,
+        "retained": 280,
+        "people_with_any_loss": 2,
+        "same_id": 280,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 1,
+        "removed_Frag": 1,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 1
+      },
+      "TUD-Stadtmitte": {
+        "gained": 3,
+        "lost": 8,
+        "retained": 941,
+        "people_with_any_loss": 5,
+        "same_id": 941,
+        "changed_id": 0,
+        "people_worse_TP": 5,
+        "people_worse_Frag": 0,
+        "added_Frag": 1,
+        "removed_Frag": 2,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 1,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 293,
+        "lost": 33,
+        "retained": 12022,
+        "people_with_any_loss": 19,
+        "same_id": 12012,
+        "changed_id": 10,
+        "people_worse_TP": 10,
+        "people_worse_Frag": 13,
+        "added_Frag": 57,
+        "removed_Frag": 95,
+        "people_worse_IDSW": 8,
+        "added_IDSW": 26,
+        "removed_IDSW": 19,
+        "isolated": 6
+      }
+    },
+    "competition": {
+      "ETH-Bahnhof": {
+        "gained": 15,
+        "lost": 626,
+        "retained": 3864,
+        "people_with_any_loss": 123,
+        "same_id": 3857,
+        "changed_id": 7,
+        "people_worse_TP": 121,
+        "people_worse_Frag": 25,
+        "added_Frag": 59,
+        "removed_Frag": 85,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 31,
+        "removed_IDSW": 60,
+        "isolated": 0
+      },
+      "ETH-Sunnyday": {
+        "gained": 10,
+        "lost": 157,
+        "retained": 1558,
+        "people_with_any_loss": 28,
+        "same_id": 1557,
+        "changed_id": 1,
+        "people_worse_TP": 28,
+        "people_worse_Frag": 10,
+        "added_Frag": 22,
+        "removed_Frag": 14,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 8,
+        "removed_IDSW": 8,
+        "isolated": 2
+      },
+      "KITTI-13": {
+        "gained": 1,
+        "lost": 101,
+        "retained": 147,
+        "people_with_any_loss": 30,
+        "same_id": 147,
+        "changed_id": 0,
+        "people_worse_TP": 30,
+        "people_worse_Frag": 1,
+        "added_Frag": 5,
+        "removed_Frag": 12,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 6,
+        "removed_IDSW": 38,
+        "isolated": 0
+      },
+      "KITTI-17": {
+        "gained": 5,
+        "lost": 46,
+        "retained": 435,
+        "people_with_any_loss": 9,
+        "same_id": 435,
+        "changed_id": 0,
+        "people_worse_TP": 8,
+        "people_worse_Frag": 2,
+        "added_Frag": 11,
+        "removed_Frag": 14,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 6,
+        "removed_IDSW": 9,
+        "isolated": 0
+      },
+      "PETS09-S2L1": {
+        "gained": 49,
+        "lost": 162,
+        "retained": 3728,
+        "people_with_any_loss": 16,
+        "same_id": 3728,
+        "changed_id": 0,
+        "people_worse_TP": 14,
+        "people_worse_Frag": 5,
+        "added_Frag": 73,
+        "removed_Frag": 68,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 29,
+        "removed_IDSW": 35,
+        "isolated": 4
+      },
+      "TUD-Campus": {
+        "gained": 0,
+        "lost": 14,
+        "retained": 268,
+        "people_with_any_loss": 6,
+        "same_id": 268,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 2,
+        "added_Frag": 3,
+        "removed_Frag": 1,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 1,
+        "isolated": 0
+      },
+      "TUD-Stadtmitte": {
+        "gained": 6,
+        "lost": 29,
+        "retained": 920,
+        "people_with_any_loss": 10,
+        "same_id": 920,
+        "changed_id": 0,
+        "people_worse_TP": 9,
+        "people_worse_Frag": 0,
+        "added_Frag": 5,
+        "removed_Frag": 6,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 4,
+        "removed_IDSW": 5,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 86,
+        "lost": 1135,
+        "retained": 10920,
+        "people_with_any_loss": 222,
+        "same_id": 10912,
+        "changed_id": 8,
+        "people_worse_TP": 216,
+        "people_worse_Frag": 45,
+        "added_Frag": 178,
+        "removed_Frag": 200,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 85,
+        "removed_IDSW": 156,
+        "isolated": 6
+      }
+    },
+    "appearance": {
+      "ETH-Bahnhof": {
+        "gained": 9,
+        "lost": 626,
+        "retained": 3864,
+        "people_with_any_loss": 123,
+        "same_id": 3857,
+        "changed_id": 7,
+        "people_worse_TP": 122,
+        "people_worse_Frag": 25,
+        "added_Frag": 56,
+        "removed_Frag": 83,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 28,
+        "removed_IDSW": 59,
+        "isolated": 0
+      },
+      "ETH-Sunnyday": {
+        "gained": 6,
+        "lost": 156,
+        "retained": 1559,
+        "people_with_any_loss": 28,
+        "same_id": 1558,
+        "changed_id": 1,
+        "people_worse_TP": 28,
+        "people_worse_Frag": 10,
+        "added_Frag": 20,
+        "removed_Frag": 12,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 8,
+        "removed_IDSW": 8,
+        "isolated": 2
+      },
+      "KITTI-13": {
+        "gained": 1,
+        "lost": 101,
+        "retained": 147,
+        "people_with_any_loss": 30,
+        "same_id": 147,
+        "changed_id": 0,
+        "people_worse_TP": 30,
+        "people_worse_Frag": 1,
+        "added_Frag": 5,
+        "removed_Frag": 12,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 6,
+        "removed_IDSW": 38,
+        "isolated": 0
+      },
+      "KITTI-17": {
+        "gained": 4,
+        "lost": 46,
+        "retained": 435,
+        "people_with_any_loss": 9,
+        "same_id": 435,
+        "changed_id": 0,
+        "people_worse_TP": 8,
+        "people_worse_Frag": 2,
+        "added_Frag": 11,
+        "removed_Frag": 14,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 6,
+        "removed_IDSW": 9,
+        "isolated": 0
+      },
+      "PETS09-S2L1": {
+        "gained": 29,
+        "lost": 158,
+        "retained": 3732,
+        "people_with_any_loss": 15,
+        "same_id": 3732,
+        "changed_id": 0,
+        "people_worse_TP": 15,
+        "people_worse_Frag": 5,
+        "added_Frag": 67,
+        "removed_Frag": 63,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 29,
+        "removed_IDSW": 35,
+        "isolated": 1
+      },
+      "TUD-Campus": {
+        "gained": 0,
+        "lost": 15,
+        "retained": 267,
+        "people_with_any_loss": 6,
+        "same_id": 267,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 2,
+        "added_Frag": 4,
+        "removed_Frag": 2,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 2,
+        "removed_IDSW": 2,
+        "isolated": 0
+      },
+      "TUD-Stadtmitte": {
+        "gained": 6,
+        "lost": 29,
+        "retained": 920,
+        "people_with_any_loss": 10,
+        "same_id": 920,
+        "changed_id": 0,
+        "people_worse_TP": 9,
+        "people_worse_Frag": 0,
+        "added_Frag": 5,
+        "removed_Frag": 6,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 4,
+        "removed_IDSW": 5,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 55,
+        "lost": 1131,
+        "retained": 10924,
+        "people_with_any_loss": 221,
+        "same_id": 10916,
+        "changed_id": 8,
+        "people_worse_TP": 218,
+        "people_worse_Frag": 45,
+        "added_Frag": 168,
+        "removed_Frag": 192,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 83,
+        "removed_IDSW": 156,
+        "isolated": 3
+      }
+    },
+    "unchanged_box": {
+      "ETH-Bahnhof": {
+        "gained": 0,
+        "lost": 641,
+        "retained": 3849,
+        "people_with_any_loss": 132,
+        "same_id": 3845,
+        "changed_id": 4,
+        "people_worse_TP": 132,
+        "people_worse_Frag": 27,
+        "added_Frag": 57,
+        "removed_Frag": 81,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 27,
+        "removed_IDSW": 58,
+        "isolated": 0
+      },
+      "ETH-Sunnyday": {
+        "gained": 0,
+        "lost": 159,
+        "retained": 1556,
+        "people_with_any_loss": 28,
+        "same_id": 1555,
+        "changed_id": 1,
+        "people_worse_TP": 28,
+        "people_worse_Frag": 11,
+        "added_Frag": 18,
+        "removed_Frag": 7,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 8,
+        "removed_IDSW": 8,
+        "isolated": 2
+      },
+      "KITTI-13": {
+        "gained": 0,
+        "lost": 102,
+        "retained": 146,
+        "people_with_any_loss": 30,
+        "same_id": 146,
+        "changed_id": 0,
+        "people_worse_TP": 30,
+        "people_worse_Frag": 1,
+        "added_Frag": 5,
+        "removed_Frag": 13,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 6,
+        "removed_IDSW": 39,
+        "isolated": 0
+      },
+      "KITTI-17": {
+        "gained": 0,
+        "lost": 58,
+        "retained": 423,
+        "people_with_any_loss": 9,
+        "same_id": 423,
+        "changed_id": 0,
+        "people_worse_TP": 9,
+        "people_worse_Frag": 2,
+        "added_Frag": 13,
+        "removed_Frag": 15,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 6,
+        "removed_IDSW": 10,
+        "isolated": 0
+      },
+      "PETS09-S2L1": {
+        "gained": 0,
+        "lost": 164,
+        "retained": 3726,
+        "people_with_any_loss": 16,
+        "same_id": 3726,
+        "changed_id": 0,
+        "people_worse_TP": 16,
+        "people_worse_Frag": 6,
+        "added_Frag": 67,
+        "removed_Frag": 62,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 29,
+        "removed_IDSW": 34,
+        "isolated": 1
+      },
+      "TUD-Campus": {
+        "gained": 0,
+        "lost": 22,
+        "retained": 260,
+        "people_with_any_loss": 6,
+        "same_id": 260,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 1,
+        "added_Frag": 6,
+        "removed_Frag": 5,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 3,
+        "removed_IDSW": 3,
+        "isolated": 0
+      },
+      "TUD-Stadtmitte": {
+        "gained": 2,
+        "lost": 32,
+        "retained": 917,
+        "people_with_any_loss": 10,
+        "same_id": 917,
+        "changed_id": 0,
+        "people_worse_TP": 10,
+        "people_worse_Frag": 0,
+        "added_Frag": 8,
+        "removed_Frag": 9,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 4,
+        "removed_IDSW": 5,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 2,
+        "lost": 1178,
+        "retained": 10877,
+        "people_with_any_loss": 231,
+        "same_id": 10872,
+        "changed_id": 5,
+        "people_worse_TP": 231,
+        "people_worse_Frag": 48,
+        "added_Frag": 174,
+        "removed_Frag": 192,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 83,
+        "removed_IDSW": 157,
+        "isolated": 3
+      }
+    },
+    "learned": {
+      "ETH-Bahnhof": {
+        "gained": 19,
+        "lost": 640,
+        "retained": 3850,
+        "people_with_any_loss": 132,
+        "same_id": 3840,
+        "changed_id": 10,
+        "people_worse_TP": 127,
+        "people_worse_Frag": 26,
+        "added_Frag": 62,
+        "removed_Frag": 91,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 32,
+        "removed_IDSW": 61,
+        "isolated": 0
+      },
+      "ETH-Sunnyday": {
+        "gained": 11,
+        "lost": 160,
+        "retained": 1555,
+        "people_with_any_loss": 28,
+        "same_id": 1554,
+        "changed_id": 1,
+        "people_worse_TP": 28,
+        "people_worse_Frag": 10,
+        "added_Frag": 22,
+        "removed_Frag": 14,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 8,
+        "removed_IDSW": 8,
+        "isolated": 2
+      },
+      "KITTI-13": {
+        "gained": 12,
+        "lost": 102,
+        "retained": 146,
+        "people_with_any_loss": 30,
+        "same_id": 146,
+        "changed_id": 0,
+        "people_worse_TP": 29,
+        "people_worse_Frag": 2,
+        "added_Frag": 7,
+        "removed_Frag": 13,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 8,
+        "removed_IDSW": 39,
+        "isolated": 0
+      },
+      "KITTI-17": {
+        "gained": 3,
+        "lost": 61,
+        "retained": 420,
+        "people_with_any_loss": 9,
+        "same_id": 420,
+        "changed_id": 0,
+        "people_worse_TP": 9,
+        "people_worse_Frag": 3,
+        "added_Frag": 15,
+        "removed_Frag": 16,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 6,
+        "removed_IDSW": 10,
+        "isolated": 1
+      },
+      "PETS09-S2L1": {
+        "gained": 80,
+        "lost": 192,
+        "retained": 3698,
+        "people_with_any_loss": 18,
+        "same_id": 3698,
+        "changed_id": 0,
+        "people_worse_TP": 13,
+        "people_worse_Frag": 6,
+        "added_Frag": 96,
+        "removed_Frag": 92,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 36,
+        "removed_IDSW": 39,
+        "isolated": 12
+      },
+      "TUD-Campus": {
+        "gained": 2,
+        "lost": 24,
+        "retained": 258,
+        "people_with_any_loss": 7,
+        "same_id": 258,
+        "changed_id": 0,
+        "people_worse_TP": 7,
+        "people_worse_Frag": 2,
+        "added_Frag": 7,
+        "removed_Frag": 7,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 3,
+        "removed_IDSW": 3,
+        "isolated": 1
+      },
+      "TUD-Stadtmitte": {
+        "gained": 11,
+        "lost": 44,
+        "retained": 905,
+        "people_with_any_loss": 10,
+        "same_id": 905,
+        "changed_id": 0,
+        "people_worse_TP": 9,
+        "people_worse_Frag": 1,
+        "added_Frag": 8,
+        "removed_Frag": 9,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 5,
+        "removed_IDSW": 5,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 138,
+        "lost": 1223,
+        "retained": 10832,
+        "people_with_any_loss": 234,
+        "same_id": 10821,
+        "changed_id": 11,
+        "people_worse_TP": 222,
+        "people_worse_Frag": 50,
+        "added_Frag": 217,
+        "removed_Frag": 242,
+        "people_worse_IDSW": 4,
+        "added_IDSW": 98,
+        "removed_IDSW": 165,
+        "isolated": 16
+      }
+    },
+    "unrestricted": {
+      "ETH-Bahnhof": {
+        "gained": 22,
+        "lost": 641,
+        "retained": 3849,
+        "people_with_any_loss": 133,
+        "same_id": 3837,
+        "changed_id": 12,
+        "people_worse_TP": 127,
+        "people_worse_Frag": 26,
+        "added_Frag": 62,
+        "removed_Frag": 91,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 32,
+        "removed_IDSW": 60,
+        "isolated": 2
+      },
+      "ETH-Sunnyday": {
+        "gained": 11,
+        "lost": 158,
+        "retained": 1557,
+        "people_with_any_loss": 28,
+        "same_id": 1555,
+        "changed_id": 2,
+        "people_worse_TP": 28,
+        "people_worse_Frag": 9,
+        "added_Frag": 20,
+        "removed_Frag": 15,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 8,
+        "removed_IDSW": 8,
+        "isolated": 2
+      },
+      "KITTI-13": {
+        "gained": 14,
+        "lost": 101,
+        "retained": 147,
+        "people_with_any_loss": 29,
+        "same_id": 146,
+        "changed_id": 1,
+        "people_worse_TP": 29,
+        "people_worse_Frag": 1,
+        "added_Frag": 5,
+        "removed_Frag": 13,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 7,
+        "removed_IDSW": 39,
+        "isolated": 0
+      },
+      "KITTI-17": {
+        "gained": 8,
+        "lost": 58,
+        "retained": 423,
+        "people_with_any_loss": 9,
+        "same_id": 423,
+        "changed_id": 0,
+        "people_worse_TP": 8,
+        "people_worse_Frag": 2,
+        "added_Frag": 14,
+        "removed_Frag": 16,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 6,
+        "removed_IDSW": 10,
+        "isolated": 0
+      },
+      "PETS09-S2L1": {
+        "gained": 138,
+        "lost": 190,
+        "retained": 3700,
+        "people_with_any_loss": 17,
+        "same_id": 3700,
+        "changed_id": 0,
+        "people_worse_TP": 9,
+        "people_worse_Frag": 5,
+        "added_Frag": 94,
+        "removed_Frag": 94,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 37,
+        "removed_IDSW": 38,
+        "isolated": 5
+      },
+      "TUD-Campus": {
+        "gained": 2,
+        "lost": 23,
+        "retained": 259,
+        "people_with_any_loss": 6,
+        "same_id": 259,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 1,
+        "added_Frag": 7,
+        "removed_Frag": 6,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 3,
+        "removed_IDSW": 3,
+        "isolated": 1
+      },
+      "TUD-Stadtmitte": {
+        "gained": 11,
+        "lost": 44,
+        "retained": 905,
+        "people_with_any_loss": 10,
+        "same_id": 905,
+        "changed_id": 0,
+        "people_worse_TP": 9,
+        "people_worse_Frag": 1,
+        "added_Frag": 8,
+        "removed_Frag": 9,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 5,
+        "removed_IDSW": 5,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 206,
+        "lost": 1215,
+        "retained": 10840,
+        "people_with_any_loss": 232,
+        "same_id": 10825,
+        "changed_id": 15,
+        "people_worse_TP": 216,
+        "people_worse_Frag": 45,
+        "added_Frag": 210,
+        "removed_Frag": 244,
+        "people_worse_IDSW": 5,
+        "added_IDSW": 98,
+        "removed_IDSW": 163,
+        "isolated": 10
+      }
+    },
+    "verified_return": {
+      "ETH-Bahnhof": {
+        "gained": 18,
+        "lost": 634,
+        "retained": 3856,
+        "people_with_any_loss": 127,
+        "same_id": 3848,
+        "changed_id": 8,
+        "people_worse_TP": 121,
+        "people_worse_Frag": 28,
+        "added_Frag": 62,
+        "removed_Frag": 88,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 31,
+        "removed_IDSW": 60,
+        "isolated": 2
+      },
+      "ETH-Sunnyday": {
+        "gained": 11,
+        "lost": 159,
+        "retained": 1556,
+        "people_with_any_loss": 28,
+        "same_id": 1555,
+        "changed_id": 1,
+        "people_worse_TP": 28,
+        "people_worse_Frag": 10,
+        "added_Frag": 21,
+        "removed_Frag": 15,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 8,
+        "removed_IDSW": 8,
+        "isolated": 2
+      },
+      "KITTI-13": {
+        "gained": 14,
+        "lost": 102,
+        "retained": 146,
+        "people_with_any_loss": 30,
+        "same_id": 146,
+        "changed_id": 0,
+        "people_worse_TP": 29,
+        "people_worse_Frag": 2,
+        "added_Frag": 6,
+        "removed_Frag": 13,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 7,
+        "removed_IDSW": 39,
+        "isolated": 0
+      },
+      "KITTI-17": {
+        "gained": 8,
+        "lost": 58,
+        "retained": 423,
+        "people_with_any_loss": 9,
+        "same_id": 423,
+        "changed_id": 0,
+        "people_worse_TP": 8,
+        "people_worse_Frag": 2,
+        "added_Frag": 14,
+        "removed_Frag": 16,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 6,
+        "removed_IDSW": 10,
+        "isolated": 0
+      },
+      "PETS09-S2L1": {
+        "gained": 129,
+        "lost": 177,
+        "retained": 3713,
+        "people_with_any_loss": 15,
+        "same_id": 3713,
+        "changed_id": 0,
+        "people_worse_TP": 10,
+        "people_worse_Frag": 5,
+        "added_Frag": 85,
+        "removed_Frag": 86,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 35,
+        "removed_IDSW": 38,
+        "isolated": 4
+      },
+      "TUD-Campus": {
+        "gained": 2,
+        "lost": 22,
+        "retained": 260,
+        "people_with_any_loss": 6,
+        "same_id": 260,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 1,
+        "added_Frag": 6,
+        "removed_Frag": 5,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 3,
+        "removed_IDSW": 3,
+        "isolated": 1
+      },
+      "TUD-Stadtmitte": {
+        "gained": 2,
+        "lost": 33,
+        "retained": 916,
+        "people_with_any_loss": 10,
+        "same_id": 916,
+        "changed_id": 0,
+        "people_worse_TP": 10,
+        "people_worse_Frag": 1,
+        "added_Frag": 7,
+        "removed_Frag": 7,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 4,
+        "removed_IDSW": 5,
+        "isolated": 1
+      },
+      "COMBINED_SEQ": {
+        "gained": 184,
+        "lost": 1185,
+        "retained": 10870,
+        "people_with_any_loss": 225,
+        "same_id": 10861,
+        "changed_id": 9,
+        "people_worse_TP": 212,
+        "people_worse_Frag": 49,
+        "added_Frag": 201,
+        "removed_Frag": 230,
+        "people_worse_IDSW": 3,
+        "added_IDSW": 94,
+        "removed_IDSW": 163,
+        "isolated": 10
+      }
+    },
+    "adaptive": {
+      "ETH-Bahnhof": {
+        "gained": 18,
+        "lost": 642,
+        "retained": 3848,
+        "people_with_any_loss": 132,
+        "same_id": 3840,
+        "changed_id": 8,
+        "people_worse_TP": 126,
+        "people_worse_Frag": 27,
+        "added_Frag": 63,
+        "removed_Frag": 90,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 31,
+        "removed_IDSW": 60,
+        "isolated": 1
+      },
+      "ETH-Sunnyday": {
+        "gained": 11,
+        "lost": 159,
+        "retained": 1556,
+        "people_with_any_loss": 28,
+        "same_id": 1555,
+        "changed_id": 1,
+        "people_worse_TP": 28,
+        "people_worse_Frag": 10,
+        "added_Frag": 21,
+        "removed_Frag": 15,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 8,
+        "removed_IDSW": 8,
+        "isolated": 2
+      },
+      "KITTI-13": {
+        "gained": 14,
+        "lost": 102,
+        "retained": 146,
+        "people_with_any_loss": 30,
+        "same_id": 146,
+        "changed_id": 0,
+        "people_worse_TP": 29,
+        "people_worse_Frag": 2,
+        "added_Frag": 6,
+        "removed_Frag": 13,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 7,
+        "removed_IDSW": 39,
+        "isolated": 0
+      },
+      "KITTI-17": {
+        "gained": 8,
+        "lost": 58,
+        "retained": 423,
+        "people_with_any_loss": 9,
+        "same_id": 423,
+        "changed_id": 0,
+        "people_worse_TP": 8,
+        "people_worse_Frag": 2,
+        "added_Frag": 14,
+        "removed_Frag": 16,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 6,
+        "removed_IDSW": 10,
+        "isolated": 0
+      },
+      "PETS09-S2L1": {
+        "gained": 129,
+        "lost": 184,
+        "retained": 3706,
+        "people_with_any_loss": 16,
+        "same_id": 3706,
+        "changed_id": 0,
+        "people_worse_TP": 10,
+        "people_worse_Frag": 4,
+        "added_Frag": 90,
+        "removed_Frag": 93,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 35,
+        "removed_IDSW": 38,
+        "isolated": 4
+      },
+      "TUD-Campus": {
+        "gained": 2,
+        "lost": 23,
+        "retained": 259,
+        "people_with_any_loss": 6,
+        "same_id": 259,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 1,
+        "added_Frag": 7,
+        "removed_Frag": 6,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 3,
+        "removed_IDSW": 3,
+        "isolated": 1
+      },
+      "TUD-Stadtmitte": {
+        "gained": 2,
+        "lost": 35,
+        "retained": 914,
+        "people_with_any_loss": 10,
+        "same_id": 914,
+        "changed_id": 0,
+        "people_worse_TP": 10,
+        "people_worse_Frag": 0,
+        "added_Frag": 8,
+        "removed_Frag": 9,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 4,
+        "removed_IDSW": 5,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 184,
+        "lost": 1203,
+        "retained": 10852,
+        "people_with_any_loss": 231,
+        "same_id": 10843,
+        "changed_id": 9,
+        "people_worse_TP": 217,
+        "people_worse_Frag": 46,
+        "added_Frag": 209,
+        "removed_Frag": 242,
+        "people_worse_IDSW": 3,
+        "added_IDSW": 94,
+        "removed_IDSW": 163,
+        "isolated": 8
+      }
+    }
+  },
+  "primary_vs": {
+    "combined": {
+      "ETH-Bahnhof": {
+        "gained": 15,
+        "lost": 22,
+        "retained": 3851,
+        "people_with_any_loss": 19,
+        "same_id": 3851,
+        "changed_id": 0,
+        "people_worse_TP": 18,
+        "people_worse_Frag": 5,
+        "added_Frag": 9,
+        "removed_Frag": 9,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 3,
+        "removed_IDSW": 1,
+        "isolated": 2
+      },
+      "ETH-Sunnyday": {
+        "gained": 6,
+        "lost": 4,
+        "retained": 1561,
+        "people_with_any_loss": 2,
+        "same_id": 1561,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 2,
+        "removed_Frag": 4,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "KITTI-13": {
+        "gained": 13,
+        "lost": 1,
+        "retained": 147,
+        "people_with_any_loss": 1,
+        "same_id": 147,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 1,
+        "added_Frag": 1,
+        "removed_Frag": 1,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 1,
+        "removed_IDSW": 1,
+        "isolated": 0
+      },
+      "KITTI-17": {
+        "gained": 8,
+        "lost": 16,
+        "retained": 423,
+        "people_with_any_loss": 2,
+        "same_id": 423,
+        "changed_id": 0,
+        "people_worse_TP": 2,
+        "people_worse_Frag": 2,
+        "added_Frag": 4,
+        "removed_Frag": 3,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 2,
+        "isolated": 0
+      },
+      "PETS09-S2L1": {
+        "gained": 107,
+        "lost": 33,
+        "retained": 3728,
+        "people_with_any_loss": 11,
+        "same_id": 3728,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 3,
+        "added_Frag": 34,
+        "removed_Frag": 41,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 10,
+        "removed_IDSW": 7,
+        "isolated": 2
+      },
+      "TUD-Campus": {
+        "gained": 2,
+        "lost": 9,
+        "retained": 259,
+        "people_with_any_loss": 3,
+        "same_id": 259,
+        "changed_id": 0,
+        "people_worse_TP": 3,
+        "people_worse_Frag": 0,
+        "added_Frag": 4,
+        "removed_Frag": 5,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 2,
+        "removed_IDSW": 2,
+        "isolated": 1
+      },
+      "TUD-Stadtmitte": {
+        "gained": 0,
+        "lost": 10,
+        "retained": 916,
+        "people_with_any_loss": 4,
+        "same_id": 916,
+        "changed_id": 0,
+        "people_worse_TP": 4,
+        "people_worse_Frag": 0,
+        "added_Frag": 4,
+        "removed_Frag": 4,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 1,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 151,
+        "lost": 95,
+        "retained": 10885,
+        "people_with_any_loss": 42,
+        "same_id": 10885,
+        "changed_id": 0,
+        "people_worse_TP": 29,
+        "people_worse_Frag": 11,
+        "added_Frag": 58,
+        "removed_Frag": 67,
+        "people_worse_IDSW": 5,
+        "added_IDSW": 18,
+        "removed_IDSW": 14,
+        "isolated": 5
+      }
+    },
+    "unchanged_box": {
+      "ETH-Bahnhof": {
+        "gained": 19,
+        "lost": 2,
+        "retained": 3847,
+        "people_with_any_loss": 2,
+        "same_id": 3844,
+        "changed_id": 3,
+        "people_worse_TP": 2,
+        "people_worse_Frag": 4,
+        "added_Frag": 7,
+        "removed_Frag": 10,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 4,
+        "removed_IDSW": 2,
+        "isolated": 1
+      },
+      "ETH-Sunnyday": {
+        "gained": 11,
+        "lost": 0,
+        "retained": 1556,
+        "people_with_any_loss": 0,
+        "same_id": 1556,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 3,
+        "removed_Frag": 8,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "KITTI-13": {
+        "gained": 14,
+        "lost": 0,
+        "retained": 146,
+        "people_with_any_loss": 0,
+        "same_id": 146,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 1,
+        "added_Frag": 1,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 1,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "KITTI-17": {
+        "gained": 8,
+        "lost": 0,
+        "retained": 423,
+        "people_with_any_loss": 0,
+        "same_id": 423,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 1,
+        "added_Frag": 1,
+        "removed_Frag": 1,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "PETS09-S2L1": {
+        "gained": 129,
+        "lost": 20,
+        "retained": 3706,
+        "people_with_any_loss": 7,
+        "same_id": 3706,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 4,
+        "added_Frag": 25,
+        "removed_Frag": 33,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 7,
+        "removed_IDSW": 5,
+        "isolated": 2
+      },
+      "TUD-Campus": {
+        "gained": 2,
+        "lost": 1,
+        "retained": 259,
+        "people_with_any_loss": 1,
+        "same_id": 259,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 1,
+        "removed_Frag": 1,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 1
+      },
+      "TUD-Stadtmitte": {
+        "gained": 0,
+        "lost": 3,
+        "retained": 916,
+        "people_with_any_loss": 2,
+        "same_id": 916,
+        "changed_id": 0,
+        "people_worse_TP": 2,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 183,
+        "lost": 26,
+        "retained": 10853,
+        "people_with_any_loss": 12,
+        "same_id": 10850,
+        "changed_id": 3,
+        "people_worse_TP": 5,
+        "people_worse_Frag": 10,
+        "added_Frag": 38,
+        "removed_Frag": 53,
+        "people_worse_IDSW": 4,
+        "added_IDSW": 12,
+        "removed_IDSW": 7,
+        "isolated": 4
+      }
+    }
+  },
+  "returns": {
+    "combined": {
+      "ETH-Bahnhof": {
+        "same": 2,
+        "different": 7,
+        "unknown": 5,
+        "false": 2,
+        "ignored": 0,
+        "withheld_same": 8,
+        "withheld_different": 10,
+        "withheld_unknown": 11,
+        "withheld_false": 73,
+        "withheld_ignored": 0
+      },
+      "ETH-Sunnyday": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 4,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 9,
+        "withheld_ignored": 0
+      },
+      "KITTI-13": {
+        "same": 0,
+        "different": 0,
+        "unknown": 1,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 2,
+        "withheld_unknown": 3,
+        "withheld_false": 7,
+        "withheld_ignored": 0
+      },
+      "KITTI-17": {
+        "same": 4,
+        "different": 0,
+        "unknown": 1,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 2,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 2,
+        "withheld_ignored": 0
+      },
+      "PETS09-S2L1": {
+        "same": 10,
+        "different": 0,
+        "unknown": 4,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 11,
+        "withheld_different": 1,
+        "withheld_unknown": 0,
+        "withheld_false": 12,
+        "withheld_ignored": 0
+      },
+      "TUD-Campus": {
+        "same": 2,
+        "different": 2,
+        "unknown": 0,
+        "false": 1,
+        "ignored": 0,
+        "withheld_same": 1,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 0,
+        "withheld_ignored": 0
+      },
+      "TUD-Stadtmitte": {
+        "same": 2,
+        "different": 1,
+        "unknown": 1,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 1,
+        "withheld_different": 1,
+        "withheld_unknown": 0,
+        "withheld_false": 2,
+        "withheld_ignored": 0
+      },
+      "COMBINED_SEQ": {
+        "same": 20,
+        "different": 10,
+        "unknown": 12,
+        "false": 7,
+        "ignored": 0,
+        "withheld_same": 23,
+        "withheld_different": 14,
+        "withheld_unknown": 14,
+        "withheld_false": 105,
+        "withheld_ignored": 0
+      }
+    },
+    "appearance": {
+      "ETH-Bahnhof": {
+        "same": 2,
+        "different": 7,
+        "unknown": 5,
+        "false": 2,
+        "ignored": 0,
+        "withheld_same": 8,
+        "withheld_different": 10,
+        "withheld_unknown": 11,
+        "withheld_false": 73,
+        "withheld_ignored": 0
+      },
+      "ETH-Sunnyday": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 4,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 9,
+        "withheld_ignored": 0
+      },
+      "KITTI-13": {
+        "same": 0,
+        "different": 0,
+        "unknown": 1,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 2,
+        "withheld_unknown": 3,
+        "withheld_false": 7,
+        "withheld_ignored": 0
+      },
+      "KITTI-17": {
+        "same": 4,
+        "different": 0,
+        "unknown": 1,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 2,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 2,
+        "withheld_ignored": 0
+      },
+      "PETS09-S2L1": {
+        "same": 10,
+        "different": 0,
+        "unknown": 4,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 11,
+        "withheld_different": 1,
+        "withheld_unknown": 0,
+        "withheld_false": 12,
+        "withheld_ignored": 0
+      },
+      "TUD-Campus": {
+        "same": 2,
+        "different": 1,
+        "unknown": 0,
+        "false": 1,
+        "ignored": 0,
+        "withheld_same": 1,
+        "withheld_different": 1,
+        "withheld_unknown": 0,
+        "withheld_false": 0,
+        "withheld_ignored": 0
+      },
+      "TUD-Stadtmitte": {
+        "same": 2,
+        "different": 1,
+        "unknown": 1,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 1,
+        "withheld_different": 1,
+        "withheld_unknown": 0,
+        "withheld_false": 2,
+        "withheld_ignored": 0
+      },
+      "COMBINED_SEQ": {
+        "same": 20,
+        "different": 9,
+        "unknown": 12,
+        "false": 7,
+        "ignored": 0,
+        "withheld_same": 23,
+        "withheld_different": 15,
+        "withheld_unknown": 14,
+        "withheld_false": 105,
+        "withheld_ignored": 0
+      }
+    },
+    "verified_return": {
+      "ETH-Bahnhof": {
+        "same": 2,
+        "different": 3,
+        "unknown": 3,
+        "false": 1,
+        "ignored": 0,
+        "withheld_same": 8,
+        "withheld_different": 14,
+        "withheld_unknown": 13,
+        "withheld_false": 74,
+        "withheld_ignored": 0
+      },
+      "ETH-Sunnyday": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 2,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 11,
+        "withheld_ignored": 0
+      },
+      "KITTI-13": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 2,
+        "withheld_unknown": 4,
+        "withheld_false": 7,
+        "withheld_ignored": 0
+      },
+      "KITTI-17": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 6,
+        "withheld_different": 1,
+        "withheld_unknown": 0,
+        "withheld_false": 2,
+        "withheld_ignored": 0
+      },
+      "PETS09-S2L1": {
+        "same": 4,
+        "different": 0,
+        "unknown": 3,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 18,
+        "withheld_different": 1,
+        "withheld_unknown": 0,
+        "withheld_false": 12,
+        "withheld_ignored": 0
+      },
+      "TUD-Campus": {
+        "same": 1,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 2,
+        "withheld_different": 2,
+        "withheld_unknown": 0,
+        "withheld_false": 1,
+        "withheld_ignored": 0
+      },
+      "TUD-Stadtmitte": {
+        "same": 2,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 3,
+        "withheld_different": 1,
+        "withheld_unknown": 0,
+        "withheld_false": 2,
+        "withheld_ignored": 0
+      },
+      "COMBINED_SEQ": {
+        "same": 9,
+        "different": 3,
+        "unknown": 6,
+        "false": 3,
+        "ignored": 0,
+        "withheld_same": 37,
+        "withheld_different": 21,
+        "withheld_unknown": 17,
+        "withheld_false": 109,
+        "withheld_ignored": 0
+      }
+    },
+    "adaptive": {
+      "ETH-Bahnhof": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 10,
+        "withheld_different": 19,
+        "withheld_unknown": 14,
+        "withheld_false": 75,
+        "withheld_ignored": 0
+      },
+      "ETH-Sunnyday": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 13,
+        "withheld_ignored": 0
+      },
+      "KITTI-13": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 2,
+        "withheld_unknown": 4,
+        "withheld_false": 7,
+        "withheld_ignored": 0
+      },
+      "KITTI-17": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 6,
+        "withheld_different": 1,
+        "withheld_unknown": 0,
+        "withheld_false": 2,
+        "withheld_ignored": 0
+      },
+      "PETS09-S2L1": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 24,
+        "withheld_different": 1,
+        "withheld_unknown": 1,
+        "withheld_false": 12,
+        "withheld_ignored": 0
+      },
+      "TUD-Campus": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 3,
+        "withheld_different": 2,
+        "withheld_unknown": 0,
+        "withheld_false": 1,
+        "withheld_ignored": 0
+      },
+      "TUD-Stadtmitte": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 5,
+        "withheld_different": 1,
+        "withheld_unknown": 0,
+        "withheld_false": 2,
+        "withheld_ignored": 0
+      },
+      "COMBINED_SEQ": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 48,
+        "withheld_different": 26,
+        "withheld_unknown": 19,
+        "withheld_false": 112,
+        "withheld_ignored": 0
+      }
+    }
+  },
+  "failures": {
+    "combined": {
+      "vs_merged": [
+        "ETH-Bahnhof increased FN",
+        "ETH-Sunnyday increased FN",
+        "ETH-Sunnyday increased Frag",
+        "KITTI-13 increased FN",
+        "KITTI-13 lower IDF1",
+        "KITTI-17 increased FN",
+        "PETS09-S2L1 increased FN",
+        "PETS09-S2L1 increased Frag",
+        "TUD-Campus increased FN",
+        "TUD-Campus increased Frag",
+        "TUD-Stadtmitte increased FN"
+      ],
+      "vs_ocsort": [],
+      "videos_vs_ocsort": {
+        "KITTI-13": [
+          "FP",
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "FP",
+          "IDSW"
+        ],
+        "PETS09-S2L1": [
+          "FN",
+          "IDSW"
+        ],
+        "TUD-Campus": [
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "HOTA"
+        ]
+      },
+      "videos_vs_merged": {
+        "ETH-Bahnhof": [
+          "FN"
+        ],
+        "ETH-Sunnyday": [
+          "FN",
+          "Frag"
+        ],
+        "KITTI-13": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "FN",
+          "HOTA"
+        ],
+        "PETS09-S2L1": [
+          "FN",
+          "Frag"
+        ],
+        "TUD-Campus": [
+          "FN",
+          "Frag",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "FN",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 1130,
+        "isolated": 3,
+        "changed_id": 8,
+        "people_worse_Frag": 45
+      }
+    },
+    "geometry_only": {
+      "vs_merged": [
+        "ETH-Bahnhof increased IDSW",
+        "KITTI-13 increased IDSW",
+        "TUD-Campus lower IDF1",
+        "TUD-Stadtmitte increased FN",
+        "TUD-Stadtmitte lower IDF1"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW",
+        "Lower IDF1 than ocsort",
+        "Lower HOTA than ocsort"
+      ],
+      "videos_vs_ocsort": {
+        "ETH-Bahnhof": [
+          "FP",
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "ETH-Sunnyday": [
+          "FP",
+          "IDF1"
+        ],
+        "KITTI-13": [
+          "FP",
+          "IDSW",
+          "Frag"
+        ],
+        "KITTI-17": [
+          "FP",
+          "IDSW"
+        ],
+        "PETS09-S2L1": [
+          "FP",
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Campus": [
+          "FP",
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "FP",
+          "IDF1",
+          "HOTA"
+        ]
+      },
+      "videos_vs_merged": {
+        "ETH-Bahnhof": [
+          "IDSW"
+        ],
+        "KITTI-13": [
+          "IDSW"
+        ],
+        "TUD-Campus": [
+          "FP",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "FP",
+          "FN",
+          "IDF1",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 33,
+        "isolated": 6,
+        "changed_id": 10,
+        "people_worse_IDSW": 8,
+        "people_worse_Frag": 13
+      }
+    },
+    "competition": {
+      "vs_merged": [
+        "ETH-Bahnhof increased FN",
+        "ETH-Sunnyday increased FN",
+        "ETH-Sunnyday increased Frag",
+        "KITTI-13 increased FN",
+        "KITTI-13 lower IDF1",
+        "KITTI-17 increased FN",
+        "PETS09-S2L1 increased FN",
+        "PETS09-S2L1 increased Frag",
+        "TUD-Campus increased FN",
+        "TUD-Campus increased Frag",
+        "TUD-Stadtmitte increased FN"
+      ],
+      "vs_ocsort": [],
+      "videos_vs_ocsort": {
+        "KITTI-13": [
+          "FP",
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "FP",
+          "IDSW"
+        ],
+        "PETS09-S2L1": [
+          "FN",
+          "IDSW"
+        ],
+        "TUD-Campus": [
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "HOTA"
+        ]
+      },
+      "videos_vs_merged": {
+        "ETH-Bahnhof": [
+          "FN"
+        ],
+        "ETH-Sunnyday": [
+          "FN",
+          "Frag"
+        ],
+        "KITTI-13": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "FN",
+          "HOTA"
+        ],
+        "PETS09-S2L1": [
+          "FN",
+          "Frag"
+        ],
+        "TUD-Campus": [
+          "FN",
+          "Frag",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "FN",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 1135,
+        "isolated": 6,
+        "changed_id": 8,
+        "people_worse_IDSW": 1,
+        "people_worse_Frag": 45
+      }
+    },
+    "appearance": {
+      "vs_merged": [
+        "ETH-Bahnhof increased FN",
+        "ETH-Sunnyday increased FN",
+        "ETH-Sunnyday increased Frag",
+        "KITTI-13 increased FN",
+        "KITTI-13 lower IDF1",
+        "KITTI-17 increased FN",
+        "PETS09-S2L1 increased FN",
+        "PETS09-S2L1 increased Frag",
+        "TUD-Campus increased FN",
+        "TUD-Campus increased Frag",
+        "TUD-Stadtmitte increased FN"
+      ],
+      "vs_ocsort": [],
+      "videos_vs_ocsort": {
+        "KITTI-13": [
+          "FP",
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "FP",
+          "IDSW"
+        ],
+        "PETS09-S2L1": [
+          "FN",
+          "IDSW"
+        ],
+        "TUD-Campus": [
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "HOTA"
+        ]
+      },
+      "videos_vs_merged": {
+        "ETH-Bahnhof": [
+          "FN"
+        ],
+        "ETH-Sunnyday": [
+          "FN",
+          "Frag"
+        ],
+        "KITTI-13": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "FN",
+          "HOTA"
+        ],
+        "PETS09-S2L1": [
+          "FN",
+          "Frag"
+        ],
+        "TUD-Campus": [
+          "FN",
+          "Frag",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "FN",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 1131,
+        "isolated": 3,
+        "changed_id": 8,
+        "people_worse_Frag": 45
+      }
+    },
+    "unchanged_box": {
+      "vs_merged": [
+        "ETH-Bahnhof increased FN",
+        "ETH-Sunnyday increased FN",
+        "ETH-Sunnyday increased Frag",
+        "KITTI-13 increased FN",
+        "KITTI-13 lower IDF1",
+        "KITTI-17 increased FN",
+        "KITTI-17 lower IDF1",
+        "PETS09-S2L1 increased FN",
+        "PETS09-S2L1 increased Frag",
+        "TUD-Campus increased FN",
+        "TUD-Campus increased Frag",
+        "TUD-Campus lower IDF1",
+        "TUD-Stadtmitte increased FN"
+      ],
+      "vs_ocsort": [
+        "Lower recall than ocsort"
+      ],
+      "videos_vs_ocsort": {
+        "KITTI-13": [
+          "FP",
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "FP",
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "PETS09-S2L1": [
+          "FN",
+          "IDSW",
+          "IDF1"
+        ],
+        "TUD-Campus": [
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "HOTA"
+        ]
+      },
+      "videos_vs_merged": {
+        "ETH-Bahnhof": [
+          "FN"
+        ],
+        "ETH-Sunnyday": [
+          "FN",
+          "Frag"
+        ],
+        "KITTI-13": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "PETS09-S2L1": [
+          "FN",
+          "Frag"
+        ],
+        "TUD-Campus": [
+          "FN",
+          "Frag",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "FN"
+        ]
+      },
+      "preservation": {
+        "lost": 1178,
+        "isolated": 3,
+        "changed_id": 5,
+        "people_worse_Frag": 48
+      }
+    },
+    "learned": {
+      "vs_merged": [
+        "ETH-Bahnhof increased FN",
+        "ETH-Sunnyday increased FN",
+        "ETH-Sunnyday increased Frag",
+        "KITTI-13 increased FN",
+        "KITTI-13 lower IDF1",
+        "KITTI-17 increased FN",
+        "KITTI-17 lower IDF1",
+        "PETS09-S2L1 increased FN",
+        "PETS09-S2L1 increased Frag",
+        "TUD-Campus increased FN",
+        "TUD-Campus lower IDF1",
+        "TUD-Stadtmitte increased FN"
+      ],
+      "vs_ocsort": [],
+      "videos_vs_ocsort": {
+        "KITTI-13": [
+          "FN",
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "FP",
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "PETS09-S2L1": [
+          "FN",
+          "IDSW",
+          "HOTA"
+        ],
+        "TUD-Campus": [
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "FN",
+          "HOTA"
+        ]
+      },
+      "videos_vs_merged": {
+        "ETH-Bahnhof": [
+          "FN"
+        ],
+        "ETH-Sunnyday": [
+          "FN",
+          "Frag"
+        ],
+        "KITTI-13": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "PETS09-S2L1": [
+          "FN",
+          "Frag"
+        ],
+        "TUD-Campus": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "FN",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 1223,
+        "isolated": 16,
+        "changed_id": 11,
+        "people_worse_IDSW": 4,
+        "people_worse_Frag": 50
+      }
+    },
+    "unrestricted": {
+      "vs_merged": [
+        "ETH-Bahnhof increased FN",
+        "ETH-Sunnyday increased FN",
+        "ETH-Sunnyday increased Frag",
+        "KITTI-13 increased FN",
+        "KITTI-13 lower IDF1",
+        "KITTI-17 increased FN",
+        "KITTI-17 lower IDF1",
+        "PETS09-S2L1 increased FN",
+        "TUD-Campus increased FN",
+        "TUD-Campus increased Frag",
+        "TUD-Campus lower IDF1",
+        "TUD-Stadtmitte increased FN"
+      ],
+      "vs_ocsort": [],
+      "videos_vs_ocsort": {
+        "KITTI-13": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "IDSW",
+          "IDF1"
+        ],
+        "PETS09-S2L1": [
+          "IDSW"
+        ],
+        "TUD-Campus": [
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "FN",
+          "HOTA"
+        ]
+      },
+      "videos_vs_merged": {
+        "ETH-Bahnhof": [
+          "FN"
+        ],
+        "ETH-Sunnyday": [
+          "FN",
+          "Frag"
+        ],
+        "KITTI-13": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "PETS09-S2L1": [
+          "FN"
+        ],
+        "TUD-Campus": [
+          "FN",
+          "Frag",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "FN",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 1215,
+        "isolated": 10,
+        "changed_id": 15,
+        "people_worse_IDSW": 5,
+        "people_worse_Frag": 45
+      }
+    },
+    "verified_return": {
+      "vs_merged": [
+        "ETH-Bahnhof increased FN",
+        "ETH-Sunnyday increased FN",
+        "ETH-Sunnyday increased Frag",
+        "KITTI-13 increased FN",
+        "KITTI-13 lower IDF1",
+        "KITTI-17 increased FN",
+        "KITTI-17 lower IDF1",
+        "PETS09-S2L1 increased FN",
+        "TUD-Campus increased FN",
+        "TUD-Campus increased Frag",
+        "TUD-Campus lower IDF1",
+        "TUD-Stadtmitte increased FN"
+      ],
+      "vs_ocsort": [],
+      "videos_vs_ocsort": {
+        "KITTI-13": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "IDSW",
+          "IDF1"
+        ],
+        "PETS09-S2L1": [
+          "IDSW"
+        ],
+        "TUD-Campus": [
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "Frag",
+          "HOTA"
+        ]
+      },
+      "videos_vs_merged": {
+        "ETH-Bahnhof": [
+          "FN"
+        ],
+        "ETH-Sunnyday": [
+          "FN",
+          "Frag"
+        ],
+        "KITTI-13": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "PETS09-S2L1": [
+          "FN"
+        ],
+        "TUD-Campus": [
+          "FN",
+          "Frag",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "FN",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 1185,
+        "isolated": 10,
+        "changed_id": 9,
+        "people_worse_IDSW": 3,
+        "people_worse_Frag": 49
+      }
+    },
+    "adaptive": {
+      "vs_merged": [
+        "ETH-Bahnhof increased FN",
+        "ETH-Sunnyday increased FN",
+        "ETH-Sunnyday increased Frag",
+        "KITTI-13 increased FN",
+        "KITTI-13 lower IDF1",
+        "KITTI-17 increased FN",
+        "KITTI-17 lower IDF1",
+        "PETS09-S2L1 increased FN",
+        "TUD-Campus increased FN",
+        "TUD-Campus increased Frag",
+        "TUD-Campus lower IDF1",
+        "TUD-Stadtmitte increased FN"
+      ],
+      "vs_ocsort": [],
+      "videos_vs_ocsort": {
+        "KITTI-13": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "IDSW",
+          "IDF1"
+        ],
+        "PETS09-S2L1": [
+          "IDSW"
+        ],
+        "TUD-Campus": [
+          "IDSW",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "FN",
+          "HOTA"
+        ]
+      },
+      "videos_vs_merged": {
+        "ETH-Bahnhof": [
+          "FN"
+        ],
+        "ETH-Sunnyday": [
+          "FN",
+          "Frag"
+        ],
+        "KITTI-13": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "KITTI-17": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "PETS09-S2L1": [
+          "FN"
+        ],
+        "TUD-Campus": [
+          "FN",
+          "Frag",
+          "IDF1",
+          "HOTA"
+        ],
+        "TUD-Stadtmitte": [
+          "FN",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 1203,
+        "isolated": 8,
+        "changed_id": 9,
+        "people_worse_IDSW": 3,
+        "people_worse_Frag": 46
+      }
+    }
+  }
+}

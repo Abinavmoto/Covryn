@@ -1,0 +1,3079 @@
+{
+  "detector": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d",
+  "group": "kitti",
+  "ocsort": "8462e7e729a93ccd3bd995c0a79a890336cb3a0b",
+  "primary": "adaptive",
+  "risk_sha256": "05390ba540486733c5a739cbb0d02040b9792ad21f89948208a8182a17b4c943",
+  "sequences": {
+    "0002": {
+      "arrays_sha256": "69a717579ccfd93b367c4bc96c66de5c3889535ffd5ca5b33a36f2ec92af4178",
+      "crops": 62,
+      "descriptor_sha256": "d0b2c6a922e38298f656309c7df831cf55ba4bfd788484387324772faf08c3b5",
+      "detections": 333,
+      "frames": 233,
+      "output_sha256": {
+        "adaptive": "03f08171de08cb53a5d816a9a60df76501bb5f54d1a0aeff6a09bfda21d44e3e",
+        "appearance": "4407ac36646a50f247d5ec495f3ce44ec9fe1a5ec82264102ccbb75908fb99c4",
+        "combined": "4407ac36646a50f247d5ec495f3ce44ec9fe1a5ec82264102ccbb75908fb99c4",
+        "competition": "4407ac36646a50f247d5ec495f3ce44ec9fe1a5ec82264102ccbb75908fb99c4",
+        "geometry_only": "3efbb29cc08c3502fc4809f0034d72b73c03d5fb6cc86805a657a218cc7fe2b6",
+        "learned": "bcb7bede5509b1325e74cce22faa696642eab6974361d5a9bcc0dbf6ea1a55fa",
+        "merged": "b14adabe379b10dc99ed93116fea9eb4506f44702d4fdf13c7bb510fb6e1a096",
+        "ocsort": "7963bdb754fd40b8016591a1743fc93e01b9d02b980737dcf82ada7a782aa24d",
+        "unchanged_box": "5e1fd18a8402cbd9cf94b42a792851a7e36bacbdef6e8705dcaa6f237c4ac0e1",
+        "unrestricted": "03f08171de08cb53a5d816a9a60df76501bb5f54d1a0aeff6a09bfda21d44e3e",
+        "verified_return": "d7b26376090b1772d07e378708d7260806ca0fee0ee81304c05898261d0fe02e"
+      },
+      "stats": {
+        "adaptive": {
+          "adjusted": 42,
+          "predictions": 0,
+          "withheld": 20
+        },
+        "appearance": {
+          "adjusted": 38,
+          "predictions": 0,
+          "withheld": 19
+        },
+        "combined": {
+          "adjusted": 38,
+          "predictions": 0,
+          "withheld": 19
+        },
+        "competition": {
+          "adjusted": 38,
+          "predictions": 0,
+          "withheld": 19
+        },
+        "geometry_only": {
+          "adjusted": 62,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "learned": {
+          "adjusted": 42,
+          "predictions": 0,
+          "withheld": 20
+        },
+        "merged": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "unchanged_box": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 20
+        },
+        "unrestricted": {
+          "adjusted": 42,
+          "predictions": 0,
+          "withheld": 20
+        },
+        "verified_return": {
+          "adjusted": 43,
+          "predictions": 0,
+          "withheld": 19
+        }
+      }
+    },
+    "0011": {
+      "arrays_sha256": "0831f8dea387c616dadf4dd7e060a10d7d38773e9c3b151e6c14d82efd74ebb3",
+      "crops": 40,
+      "descriptor_sha256": "3ba2fb54da9bc390541f3742558f32d36e6484eb32357ad7f7e9d285a03cec61",
+      "detections": 268,
+      "frames": 373,
+      "output_sha256": {
+        "adaptive": "c31326b4cfb44d87de98e4309e87df31cfbc61ff51806e82a4116a78f8b1eafb",
+        "appearance": "f39ab155d9b88d41053e61a147f4e86e893d1dcd50bee9868f3549c5196a4420",
+        "combined": "f39ab155d9b88d41053e61a147f4e86e893d1dcd50bee9868f3549c5196a4420",
+        "competition": "f39ab155d9b88d41053e61a147f4e86e893d1dcd50bee9868f3549c5196a4420",
+        "geometry_only": "a65726e3f64c322682e23c1ac8283edd1ed61668fa80adc1117fa3a29901347f",
+        "learned": "6764b6285f10f5f12916845e9d79e6e58006a199c1680a25af66d72c7f5074e6",
+        "merged": "99087fba92b4eea39a47dbb9968c4216c4ecbef54fe9093ecb7ec65f1d23e4e7",
+        "ocsort": "4b054e1b3ddf1241b270f3e789c4973b2b5ad8444b075614f7cd4952edf27700",
+        "unchanged_box": "4d24a664342ef889aa4a45655e3eb2ae0cbcd7a7f3ca5e97a5206ffcfe31400b",
+        "unrestricted": "c31326b4cfb44d87de98e4309e87df31cfbc61ff51806e82a4116a78f8b1eafb",
+        "verified_return": "c31326b4cfb44d87de98e4309e87df31cfbc61ff51806e82a4116a78f8b1eafb"
+      },
+      "stats": {
+        "adaptive": {
+          "adjusted": 3,
+          "predictions": 0,
+          "withheld": 37
+        },
+        "appearance": {
+          "adjusted": 3,
+          "predictions": 0,
+          "withheld": 37
+        },
+        "combined": {
+          "adjusted": 3,
+          "predictions": 0,
+          "withheld": 37
+        },
+        "competition": {
+          "adjusted": 3,
+          "predictions": 0,
+          "withheld": 37
+        },
+        "geometry_only": {
+          "adjusted": 40,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "learned": {
+          "adjusted": 3,
+          "predictions": 0,
+          "withheld": 37
+        },
+        "merged": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "unchanged_box": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 37
+        },
+        "unrestricted": {
+          "adjusted": 3,
+          "predictions": 0,
+          "withheld": 37
+        },
+        "verified_return": {
+          "adjusted": 3,
+          "predictions": 0,
+          "withheld": 37
+        }
+      }
+    },
+    "0015": {
+      "arrays_sha256": "5e9761d3927536c3fed1bb999dd171d7dbc852cbe4ca5ad19f7663e22cef91b5",
+      "crops": 269,
+      "descriptor_sha256": "cf12d6b5366a0ffe083e9024a1397e09945483d414af3d25005a4c230c04b5f5",
+      "detections": 648,
+      "frames": 376,
+      "output_sha256": {
+        "adaptive": "2d3971f6a53b4258196b10cd704b897b8c2e54328de9de0745be2780ad1b41d9",
+        "appearance": "df7726fb3980b6647662c923524ff47a8c1a38050813de9cba8786c1436fb914",
+        "combined": "df7726fb3980b6647662c923524ff47a8c1a38050813de9cba8786c1436fb914",
+        "competition": "fe2018b8d6948afd09c06ca4ce11fbdc9a88bd0cc5e46c6d6594749f3395508e",
+        "geometry_only": "5d5ff581e01a5a19b7cdb0ed7680d51a7c6dc2f7741aa76d0a7f35065a73bb4f",
+        "learned": "82132fc723e3f0f28f4b4e7b1776a50c7284fa00acae8cebf4deeacc45f0592a",
+        "merged": "93de0f5b9cc1ca6609e34e8b65785e6b5a4aa5342093aad08b13655ca9b1f083",
+        "ocsort": "1c89dd80e3ae3c915bf63ed1a1a24b973ef2df8ec5fa565388f1e01f4eeaa3f0",
+        "unchanged_box": "e753e7cb687d91bb34b86f6c792923dd647287beae2c1f0cd255cb5814e35685",
+        "unrestricted": "d371ac48bbed0a5265dbe4c77aa156cb7b1cc07bb13959cb6a6ad577f1dfd380",
+        "verified_return": "d3c396de4dde72caa76c2b9f915af5faa1f106403cb411152872a4d3d64d16ab"
+      },
+      "stats": {
+        "adaptive": {
+          "adjusted": 211,
+          "predictions": 0,
+          "withheld": 55
+        },
+        "appearance": {
+          "adjusted": 36,
+          "predictions": 0,
+          "withheld": 49
+        },
+        "combined": {
+          "adjusted": 36,
+          "predictions": 0,
+          "withheld": 49
+        },
+        "competition": {
+          "adjusted": 45,
+          "predictions": 0,
+          "withheld": 49
+        },
+        "geometry_only": {
+          "adjusted": 265,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "learned": {
+          "adjusted": 214,
+          "predictions": 0,
+          "withheld": 55
+        },
+        "merged": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "unchanged_box": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 55
+        },
+        "unrestricted": {
+          "adjusted": 214,
+          "predictions": 0,
+          "withheld": 55
+        },
+        "verified_return": {
+          "adjusted": 213,
+          "predictions": 0,
+          "withheld": 53
+        }
+      }
+    },
+    "0016": {
+      "arrays_sha256": "925bb8a561e0dc0b54785b79ad8db21189a870e076c9044384781936d28934a6",
+      "crops": 892,
+      "descriptor_sha256": "f822213d333508271339642330110e91c5ecf1da617db415afd8f28abb84f2ca",
+      "detections": 2634,
+      "frames": 209,
+      "output_sha256": {
+        "adaptive": "a7dab11824fc5ab027863936a712e075c9e1fad9e5b89b24419cee008c027e20",
+        "appearance": "4cee9ddb88fb9ebedde564a37f197c3199dc34308da7d206a54a6b4259a486c5",
+        "combined": "4cee9ddb88fb9ebedde564a37f197c3199dc34308da7d206a54a6b4259a486c5",
+        "competition": "58f5b95789e15c04d401075910d99bae3713b9e883e995146ad9588dd62c3038",
+        "geometry_only": "5e688b35c742c303ac93c0747988e26a9f06c166a96a5ba7b536678f166ed3dc",
+        "learned": "fe18bd0343915add6c3121ed147c52b1a6fb2db6549abbbcbc05545e3605bb62",
+        "merged": "ab0288761d57ea6d1aec87de4f82c75ebea6c4903f2964dc72961e554c83def3",
+        "ocsort": "46a1f58483e27dfff29041842c1381dd1f40c3b61b3a1a4354e94da6d71b0e46",
+        "unchanged_box": "9db83de46083bff5809a664b7d69bbc2f20e6a33c0e94e45f89cd147c29e1b9a",
+        "unrestricted": "6f97865d403fdcbe3de6499d457afb71d81a8bee8350f8aae277f9b66f9665fd",
+        "verified_return": "856af0474c14cb6f85552b020f64fbc9692e86db411cd3fbac83be5f029d8438"
+      },
+      "stats": {
+        "adaptive": {
+          "adjusted": 578,
+          "predictions": 0,
+          "withheld": 299
+        },
+        "appearance": {
+          "adjusted": 326,
+          "predictions": 2,
+          "withheld": 276
+        },
+        "combined": {
+          "adjusted": 326,
+          "predictions": 2,
+          "withheld": 276
+        },
+        "competition": {
+          "adjusted": 381,
+          "predictions": 2,
+          "withheld": 276
+        },
+        "geometry_only": {
+          "adjusted": 864,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "learned": {
+          "adjusted": 593,
+          "predictions": 0,
+          "withheld": 299
+        },
+        "merged": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "unchanged_box": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 299
+        },
+        "unrestricted": {
+          "adjusted": 593,
+          "predictions": 0,
+          "withheld": 299
+        },
+        "verified_return": {
+          "adjusted": 584,
+          "predictions": 0,
+          "withheld": 290
+        }
+      }
+    },
+    "0019": {
+      "arrays_sha256": "41ecd7c89dedb481565c974149778feb46cb375dd17e7d7c22ac5bad370bd8c2",
+      "crops": 3326,
+      "descriptor_sha256": "253a5432888c510b585e8e9de84cdeac2c9342297c5b03736b8e7b564065d4f9",
+      "detections": 14272,
+      "frames": 1059,
+      "output_sha256": {
+        "adaptive": "56f98c194a37db7cc36c713ca4f228cc7febe89da4b0c33f1dae0f2cbe793594",
+        "appearance": "0c7ff28143364b147273734ab1dfc3a26bc0b07d01d0b4737f7d5c89f4c7fa1f",
+        "combined": "86a8c5a9097e117a5a82605b8e34db8710d2d4071b64ab913f7ccab432ea605e",
+        "competition": "c007e0989c95a2574b40533318b1def4c56462e20ff8c7816e69481dbd02dff3",
+        "geometry_only": "b06405b61f39def6644dcf1d20b7c0b4c9d9e5c1276fb37622800aa539ef2847",
+        "learned": "7e84eda3d1b415a88f8bf93eb0f1a1a30ff771625bdd6931c368279f4024fe20",
+        "merged": "da39c9dd8ff1520fe81a4c2fd681dd99930742befc1a360f6ab3a53725897b48",
+        "ocsort": "ec3c67f7ccdc5e68cd94993795113783325275a86893738df33a37ded88fd93a",
+        "unchanged_box": "97686ea347785c83c2e376f458e1f8c284c8e3fca335086284488d072208b78e",
+        "unrestricted": "a0ffff6a6f124a1f9aa33d65b5399fa3ff89dc2867a5d09e27946b5700f7c4a8",
+        "verified_return": "a42129a1ae00e242a2ae0eaa0801a66136ee902d264035451db68a5aca0ecdeb"
+      },
+      "stats": {
+        "adaptive": {
+          "adjusted": 2347,
+          "predictions": 0,
+          "withheld": 952
+        },
+        "appearance": {
+          "adjusted": 1145,
+          "predictions": 13,
+          "withheld": 911
+        },
+        "combined": {
+          "adjusted": 1146,
+          "predictions": 13,
+          "withheld": 910
+        },
+        "competition": {
+          "adjusted": 1421,
+          "predictions": 13,
+          "withheld": 910
+        },
+        "geometry_only": {
+          "adjusted": 3276,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "learned": {
+          "adjusted": 2374,
+          "predictions": 0,
+          "withheld": 952
+        },
+        "merged": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 0
+        },
+        "unchanged_box": {
+          "adjusted": 0,
+          "predictions": 0,
+          "withheld": 952
+        },
+        "unrestricted": {
+          "adjusted": 2374,
+          "predictions": 0,
+          "withheld": 952
+        },
+        "verified_return": {
+          "adjusted": 2355,
+          "predictions": 0,
+          "withheld": 943
+        }
+      }
+    }
+  },
+  "sources_sha256": "9036664da522cab9b9e3b721f3a0b9744573041424229c8d0ffc221ba6a87ac0",
+  "weights_sha256": "cef3d8b7e2557c9975629e6ef0526168690ee6991744c6bce5a4957c1d8960dd",
+  "manifest_sha256": "20e2a6055c47bbdcfa6f58ecb0edfce4002c58f068412ab54a86a79e19a42271",
+  "development": true,
+  "lookahead": 0,
+  "scores": {
+    "merged": {
+      "0019": {
+        "HOTA": 28.480373797771243,
+        "DetA": 27.53476471385654,
+        "AssA": 29.688354838035945,
+        "MOTA": 28.19203268641471,
+        "IDF1": 44.434409573267104,
+        "IDSW": 80,
+        "FP": 624,
+        "FN": 3514,
+        "Frag": 172,
+        "TP": 2360
+      },
+      "0016": {
+        "HOTA": 26.653217872333347,
+        "DetA": 24.196384804841735,
+        "AssA": 29.432606513771475,
+        "MOTA": 26.84903748733536,
+        "IDF1": 41.853932584269664,
+        "IDSW": 22,
+        "FP": 161,
+        "FN": 1261,
+        "Frag": 57,
+        "TP": 713
+      },
+      "0015": {
+        "HOTA": 28.8181172226195,
+        "DetA": 22.457780471947302,
+        "AssA": 37.01024191800418,
+        "MOTA": 26.14742698191933,
+        "IDF1": 41.94528875379939,
+        "IDSW": 4,
+        "FP": 38,
+        "FN": 489,
+        "Frag": 16,
+        "TP": 230
+      },
+      "0011": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "MOTA": -20.51282051282051,
+        "IDF1": 0.0,
+        "IDSW": 0,
+        "FP": 40,
+        "FN": 195,
+        "Frag": 0,
+        "TP": 0
+      },
+      "0002": {
+        "HOTA": 25.93287758107709,
+        "DetA": 25.93287758107709,
+        "AssA": 25.93287758107709,
+        "MOTA": 34.44444444444444,
+        "IDF1": 51.2396694214876,
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 118,
+        "Frag": 0,
+        "TP": 62
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 27.740763404364916,
+        "DetA": 25.69624501512468,
+        "AssA": 30.1216329210245,
+        "MOTA": 26.794900469693584,
+        "IDF1": 43.02201974183751,
+        "IDSW": 106,
+        "FP": 863,
+        "FN": 5577,
+        "Frag": 245,
+        "TP": 3365
+      }
+    },
+    "combined": {
+      "0019": {
+        "HOTA": 26.52026803884386,
+        "DetA": 23.080987175870252,
+        "AssA": 30.628300094594767,
+        "MOTA": 26.13210759278175,
+        "IDF1": 42.16202966049761,
+        "IDSW": 52,
+        "FP": 349,
+        "FN": 3938,
+        "Frag": 123,
+        "TP": 1936
+      },
+      "0016": {
+        "HOTA": 21.494339640022382,
+        "DetA": 18.351256190368048,
+        "AssA": 25.243106106968977,
+        "MOTA": 20.364741641337385,
+        "IDF1": 34.96124031007752,
+        "IDSW": 10,
+        "FP": 97,
+        "FN": 1465,
+        "Frag": 41,
+        "TP": 509
+      },
+      "0015": {
+        "HOTA": 28.1668174121586,
+        "DetA": 20.05611631948136,
+        "AssA": 39.60959781395617,
+        "MOTA": 25.312934631432544,
+        "IDF1": 40.46858359957402,
+        "IDSW": 2,
+        "FP": 18,
+        "FN": 517,
+        "Frag": 7,
+        "TP": 202
+      },
+      "0011": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "MOTA": -1.5384615384615385,
+        "IDF1": 0.0,
+        "IDSW": 0,
+        "FP": 3,
+        "FN": 195,
+        "Frag": 0,
+        "TP": 0
+      },
+      "0002": {
+        "HOTA": 18.779338371763444,
+        "DetA": 18.779338371763444,
+        "AssA": 18.779338371763444,
+        "MOTA": 23.88888888888889,
+        "IDF1": 38.56502242152467,
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 137,
+        "Frag": 0,
+        "TP": 43
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 25.242940894730364,
+        "DetA": 21.2202561629678,
+        "AssA": 30.150201032683547,
+        "MOTA": 24.14448669201521,
+        "IDF1": 39.738821390197536,
+        "IDSW": 64,
+        "FP": 467,
+        "FN": 6252,
+        "Frag": 171,
+        "TP": 2690
+      }
+    },
+    "geometry_only": {
+      "0019": {
+        "HOTA": 31.07957479890867,
+        "DetA": 29.978244826503687,
+        "AssA": 32.61005687276717,
+        "MOTA": 34.490977187606404,
+        "IDF1": 47.593342330184434,
+        "IDSW": 78,
+        "FP": 457,
+        "FN": 3313,
+        "Frag": 131,
+        "TP": 2561
+      },
+      "0016": {
+        "HOTA": 28.414550931687298,
+        "DetA": 25.895617191337923,
+        "AssA": 31.220748386990365,
+        "MOTA": 28.67274569402229,
+        "IDF1": 43.368421052631575,
+        "IDSW": 24,
+        "FP": 143,
+        "FN": 1241,
+        "Frag": 55,
+        "TP": 733
+      },
+      "0015": {
+        "HOTA": 29.46527831941784,
+        "DetA": 23.42847242040987,
+        "AssA": 37.07260087578783,
+        "MOTA": 27.816411682892905,
+        "IDF1": 42.958459979736574,
+        "IDSW": 4,
+        "FP": 32,
+        "FN": 483,
+        "Frag": 14,
+        "TP": 236
+      },
+      "0011": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "MOTA": -20.51282051282051,
+        "IDF1": 0.0,
+        "IDSW": 0,
+        "FP": 40,
+        "FN": 195,
+        "Frag": 0,
+        "TP": 0
+      },
+      "0002": {
+        "HOTA": 26.61554801306553,
+        "DetA": 26.61554801306553,
+        "AssA": 26.61554801306553,
+        "MOTA": 34.44444444444444,
+        "IDF1": 51.2396694214876,
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 118,
+        "Frag": 0,
+        "TP": 62
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 29.93456177739021,
+        "DetA": 27.76503623617264,
+        "AssA": 32.50482772505795,
+        "MOTA": 31.469469917244464,
+        "IDF1": 45.555050734514616,
+        "IDSW": 106,
+        "FP": 672,
+        "FN": 5350,
+        "Frag": 200,
+        "TP": 3592
+      }
+    },
+    "competition": {
+      "0019": {
+        "HOTA": 26.685608256946207,
+        "DetA": 23.220232326969843,
+        "AssA": 30.844674974628806,
+        "MOTA": 26.8300987402111,
+        "IDF1": 42.5,
+        "IDSW": 52,
+        "FP": 329,
+        "FN": 3917,
+        "Frag": 120,
+        "TP": 1957
+      },
+      "0016": {
+        "HOTA": 21.55464091525064,
+        "DetA": 18.420343183061743,
+        "AssA": 25.275500386372187,
+        "MOTA": 20.466058763931105,
+        "IDF1": 35.038759689922486,
+        "IDSW": 10,
+        "FP": 96,
+        "FN": 1464,
+        "Frag": 41,
+        "TP": 510
+      },
+      "0015": {
+        "HOTA": 28.19070835489841,
+        "DetA": 20.079158146587314,
+        "AssA": 39.631710193132406,
+        "MOTA": 25.591098748261476,
+        "IDF1": 40.46858359957402,
+        "IDSW": 2,
+        "FP": 17,
+        "FN": 516,
+        "Frag": 8,
+        "TP": 203
+      },
+      "0011": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "MOTA": -1.5384615384615385,
+        "IDF1": 0.0,
+        "IDSW": 0,
+        "FP": 3,
+        "FN": 195,
+        "Frag": 0,
+        "TP": 0
+      },
+      "0002": {
+        "HOTA": 18.779338371763444,
+        "DetA": 18.779338371763444,
+        "AssA": 18.779338371763444,
+        "MOTA": 23.88888888888889,
+        "IDF1": 38.56502242152467,
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 137,
+        "Frag": 0,
+        "TP": 43
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 25.366903152995075,
+        "DetA": 21.329263915514314,
+        "AssA": 30.289194990211023,
+        "MOTA": 24.647729814359202,
+        "IDF1": 39.98347107438017,
+        "IDSW": 64,
+        "FP": 445,
+        "FN": 6229,
+        "Frag": 169,
+        "TP": 2713
+      }
+    },
+    "appearance": {
+      "0019": {
+        "HOTA": 26.521462389031434,
+        "DetA": 23.081117729825195,
+        "AssA": 30.630630107097982,
+        "MOTA": 26.149131767109296,
+        "IDF1": 42.16719784260848,
+        "IDSW": 52,
+        "FP": 348,
+        "FN": 3938,
+        "Frag": 123,
+        "TP": 1936
+      },
+      "0016": {
+        "HOTA": 21.494339640022382,
+        "DetA": 18.351256190368048,
+        "AssA": 25.243106106968977,
+        "MOTA": 20.364741641337385,
+        "IDF1": 34.96124031007752,
+        "IDSW": 10,
+        "FP": 97,
+        "FN": 1465,
+        "Frag": 41,
+        "TP": 509
+      },
+      "0015": {
+        "HOTA": 28.1668174121586,
+        "DetA": 20.05611631948136,
+        "AssA": 39.60959781395617,
+        "MOTA": 25.312934631432544,
+        "IDF1": 40.46858359957402,
+        "IDSW": 2,
+        "FP": 18,
+        "FN": 517,
+        "Frag": 7,
+        "TP": 202
+      },
+      "0011": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "MOTA": -1.5384615384615385,
+        "IDF1": 0.0,
+        "IDSW": 0,
+        "FP": 3,
+        "FN": 195,
+        "Frag": 0,
+        "TP": 0
+      },
+      "0002": {
+        "HOTA": 18.779338371763444,
+        "DetA": 18.779338371763444,
+        "AssA": 18.779338371763444,
+        "MOTA": 23.88888888888889,
+        "IDF1": 38.56502242152467,
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 137,
+        "Frag": 0,
+        "TP": 43
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 25.243666884557342,
+        "DetA": 21.220210262819105,
+        "AssA": 30.15186359256024,
+        "MOTA": 24.155669872511744,
+        "IDF1": 39.742106133245166,
+        "IDSW": 64,
+        "FP": 466,
+        "FN": 6252,
+        "Frag": 171,
+        "TP": 2690
+      }
+    },
+    "unchanged_box": {
+      "0019": {
+        "HOTA": 25.915111944852516,
+        "DetA": 22.430920076279854,
+        "AssA": 30.110203558345894,
+        "MOTA": 25.485188968335038,
+        "IDF1": 41.50104925317862,
+        "IDSW": 48,
+        "FP": 341,
+        "FN": 3988,
+        "Frag": 123,
+        "TP": 1886
+      },
+      "0016": {
+        "HOTA": 20.28794562349291,
+        "DetA": 17.52086731020218,
+        "AssA": 23.558107132275662,
+        "MOTA": 19.807497467071936,
+        "IDF1": 33.97260273972603,
+        "IDSW": 10,
+        "FP": 90,
+        "FN": 1483,
+        "Frag": 42,
+        "TP": 491
+      },
+      "0015": {
+        "HOTA": 27.388720963790114,
+        "DetA": 19.573822188615146,
+        "AssA": 38.376582619367746,
+        "MOTA": 24.756606397774686,
+        "IDF1": 40.30010718113612,
+        "IDSW": 2,
+        "FP": 17,
+        "FN": 522,
+        "Frag": 8,
+        "TP": 197
+      },
+      "0011": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "MOTA": -1.5384615384615385,
+        "IDF1": 0.0,
+        "IDSW": 0,
+        "FP": 3,
+        "FN": 195,
+        "Frag": 0,
+        "TP": 0
+      },
+      "0002": {
+        "HOTA": 18.31879153815779,
+        "DetA": 18.31879153815779,
+        "AssA": 18.31879153815779,
+        "MOTA": 23.333333333333332,
+        "IDF1": 37.83783783783784,
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 138,
+        "Frag": 0,
+        "TP": 42
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 24.51798663796826,
+        "DetA": 20.560427171202445,
+        "AssA": 29.354458293247713,
+        "MOTA": 23.540594945202415,
+        "IDF1": 39.054042801232406,
+        "IDSW": 60,
+        "FP": 451,
+        "FN": 6326,
+        "Frag": 173,
+        "TP": 2616
+      }
+    },
+    "learned": {
+      "0019": {
+        "HOTA": 27.572057494541813,
+        "DetA": 23.841539066270677,
+        "AssA": 32.083129515997285,
+        "MOTA": 28.243105209397346,
+        "IDF1": 43.135321666255855,
+        "IDSW": 43,
+        "FP": 269,
+        "FN": 3903,
+        "Frag": 93,
+        "TP": 1971
+      },
+      "0016": {
+        "HOTA": 21.270712477103455,
+        "DetA": 18.478057493584,
+        "AssA": 24.527526050245825,
+        "MOTA": 20.77001013171226,
+        "IDF1": 34.792806880375295,
+        "IDSW": 10,
+        "FP": 82,
+        "FN": 1472,
+        "Frag": 35,
+        "TP": 502
+      },
+      "0015": {
+        "HOTA": 27.712524382122883,
+        "DetA": 20.46396094626377,
+        "AssA": 37.57176504441606,
+        "MOTA": 26.14742698191933,
+        "IDF1": 41.157556270096464,
+        "IDSW": 2,
+        "FP": 12,
+        "FN": 517,
+        "Frag": 8,
+        "TP": 202
+      },
+      "0011": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "MOTA": -1.5384615384615385,
+        "IDF1": 0.0,
+        "IDSW": 0,
+        "FP": 3,
+        "FN": 195,
+        "Frag": 0,
+        "TP": 0
+      },
+      "0002": {
+        "HOTA": 20.050570943403134,
+        "DetA": 20.050570943403134,
+        "AssA": 20.050570943403134,
+        "MOTA": 23.333333333333332,
+        "IDF1": 37.83783783783784,
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 138,
+        "Frag": 0,
+        "TP": 42
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 25.940199784259775,
+        "DetA": 21.801660763096393,
+        "AssA": 31.032930022282663,
+        "MOTA": 25.676582420040262,
+        "IDF1": 40.3991683991684,
+        "IDSW": 55,
+        "FP": 366,
+        "FN": 6225,
+        "Frag": 136,
+        "TP": 2717
+      }
+    },
+    "unrestricted": {
+      "0019": {
+        "HOTA": 28.384751704535276,
+        "DetA": 24.452575076751383,
+        "AssA": 33.22274776701239,
+        "MOTA": 30.01361933946204,
+        "IDF1": 44.11330049261083,
+        "IDSW": 49,
+        "FP": 217,
+        "FN": 3845,
+        "Frag": 89,
+        "TP": 2029
+      },
+      "0016": {
+        "HOTA": 21.350340404702116,
+        "DetA": 18.503129892188163,
+        "AssA": 24.673698060705245,
+        "MOTA": 20.77001013171226,
+        "IDF1": 34.96284708642941,
+        "IDSW": 11,
+        "FP": 81,
+        "FN": 1472,
+        "Frag": 36,
+        "TP": 502
+      },
+      "0015": {
+        "HOTA": 27.945414218240046,
+        "DetA": 20.31315431364404,
+        "AssA": 38.475329911173986,
+        "MOTA": 25.591098748261476,
+        "IDF1": 40.30010718113612,
+        "IDSW": 2,
+        "FP": 14,
+        "FN": 519,
+        "Frag": 7,
+        "TP": 200
+      },
+      "0011": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "MOTA": -1.5384615384615385,
+        "IDF1": 0.0,
+        "IDSW": 0,
+        "FP": 3,
+        "FN": 195,
+        "Frag": 0,
+        "TP": 0
+      },
+      "0002": {
+        "HOTA": 19.01881320609247,
+        "DetA": 19.01881320609247,
+        "AssA": 19.01881320609247,
+        "MOTA": 23.333333333333332,
+        "IDF1": 37.83783783783784,
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 138,
+        "Frag": 0,
+        "TP": 42
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 26.49273950764261,
+        "DetA": 22.181232131869812,
+        "AssA": 31.803148640363087,
+        "MOTA": 26.794900469693584,
+        "IDF1": 41.03075644222776,
+        "IDSW": 62,
+        "FP": 315,
+        "FN": 6169,
+        "Frag": 132,
+        "TP": 2773
+      }
+    },
+    "verified_return": {
+      "0019": {
+        "HOTA": 28.36532268342225,
+        "DetA": 24.429021764070573,
+        "AssA": 33.2221903811689,
+        "MOTA": 29.53694245829077,
+        "IDF1": 43.996062992125985,
+        "IDSW": 51,
+        "FP": 234,
+        "FN": 3854,
+        "Frag": 99,
+        "TP": 2020
+      },
+      "0016": {
+        "HOTA": 21.63080056811322,
+        "DetA": 18.67648109907324,
+        "AssA": 25.086895831833978,
+        "MOTA": 20.7193515704154,
+        "IDF1": 35.22992985190959,
+        "IDSW": 13,
+        "FP": 85,
+        "FN": 1467,
+        "Frag": 40,
+        "TP": 507
+      },
+      "0015": {
+        "HOTA": 27.817493905644604,
+        "DetA": 20.394593061788107,
+        "AssA": 37.97141737412304,
+        "MOTA": 25.591098748261476,
+        "IDF1": 40.42780748663102,
+        "IDSW": 2,
+        "FP": 15,
+        "FN": 518,
+        "Frag": 7,
+        "TP": 201
+      },
+      "0011": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "MOTA": -1.5384615384615385,
+        "IDF1": 0.0,
+        "IDSW": 0,
+        "FP": 3,
+        "FN": 195,
+        "Frag": 0,
+        "TP": 0
+      },
+      "0002": {
+        "HOTA": 19.506415595388283,
+        "DetA": 19.506415595388283,
+        "AssA": 19.506415595388283,
+        "MOTA": 23.88888888888889,
+        "IDF1": 38.56502242152467,
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 137,
+        "Frag": 0,
+        "TP": 43
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 26.52630240709844,
+        "DetA": 22.219287481255204,
+        "AssA": 31.834612318904465,
+        "MOTA": 26.48177141579065,
+        "IDF1": 41.02904564315353,
+        "IDSW": 66,
+        "FP": 337,
+        "FN": 6171,
+        "Frag": 146,
+        "TP": 2771
+      }
+    },
+    "adaptive": {
+      "0019": {
+        "HOTA": 28.290207989634176,
+        "DetA": 24.347910647988225,
+        "AssA": 33.155893775226005,
+        "MOTA": 29.50289410963568,
+        "IDF1": 43.97093238083507,
+        "IDSW": 50,
+        "FP": 231,
+        "FN": 3860,
+        "Frag": 95,
+        "TP": 2014
+      },
+      "0016": {
+        "HOTA": 21.288865218690503,
+        "DetA": 18.404499097219425,
+        "AssA": 24.664015695155985,
+        "MOTA": 20.466058763931105,
+        "IDF1": 34.80641376613219,
+        "IDSW": 13,
+        "FP": 83,
+        "FN": 1474,
+        "Frag": 36,
+        "TP": 500
+      },
+      "0015": {
+        "HOTA": 27.653007287875614,
+        "DetA": 20.28065293141646,
+        "AssA": 37.734842579840375,
+        "MOTA": 25.591098748261476,
+        "IDF1": 40.30010718113612,
+        "IDSW": 2,
+        "FP": 14,
+        "FN": 519,
+        "Frag": 7,
+        "TP": 200
+      },
+      "0011": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "MOTA": -1.5384615384615385,
+        "IDF1": 0.0,
+        "IDSW": 0,
+        "FP": 3,
+        "FN": 195,
+        "Frag": 0,
+        "TP": 0
+      },
+      "0002": {
+        "HOTA": 19.01881320609247,
+        "DetA": 19.01881320609247,
+        "AssA": 19.01881320609247,
+        "MOTA": 23.333333333333332,
+        "IDF1": 37.83783783783784,
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 138,
+        "Frag": 0,
+        "TP": 42
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 26.390469001878202,
+        "DetA": 22.0878631187146,
+        "AssA": 31.69882837751052,
+        "MOTA": 26.392305971818388,
+        "IDF1": 40.90115554077646,
+        "IDSW": 65,
+        "FP": 331,
+        "FN": 6186,
+        "Frag": 138,
+        "TP": 2756
+      }
+    },
+    "ocsort": {
+      "0019": {
+        "HOTA": 23.37413250771975,
+        "DetA": 21.381420502618624,
+        "AssA": 25.66178174910485,
+        "MOTA": 24.20837589376915,
+        "IDF1": 35.85215087675035,
+        "IDSW": 51,
+        "FP": 290,
+        "FN": 4111,
+        "Frag": 152,
+        "TP": 1763
+      },
+      "0016": {
+        "HOTA": 17.20282986513862,
+        "DetA": 13.19842265273816,
+        "AssA": 22.462775699948327,
+        "MOTA": 13.728470111448834,
+        "IDF1": 28.501026694045173,
+        "IDSW": 14,
+        "FP": 88,
+        "FN": 1601,
+        "Frag": 62,
+        "TP": 373
+      },
+      "0015": {
+        "HOTA": 21.21978372401484,
+        "DetA": 16.94283063038389,
+        "AssA": 26.59021980111665,
+        "MOTA": 21.974965229485395,
+        "IDF1": 36.80709534368071,
+        "IDSW": 3,
+        "FP": 11,
+        "FN": 547,
+        "Frag": 11,
+        "TP": 172
+      },
+      "0011": {
+        "HOTA": 0.0,
+        "DetA": 0.0,
+        "AssA": 0.0,
+        "MOTA": -4.615384615384616,
+        "IDF1": 0.0,
+        "IDSW": 0,
+        "FP": 9,
+        "FN": 195,
+        "Frag": 0,
+        "TP": 0
+      },
+      "0002": {
+        "HOTA": 10.959828404097953,
+        "DetA": 10.959828404097953,
+        "AssA": 10.959828404097953,
+        "MOTA": 13.88888888888889,
+        "IDF1": 24.390243902439025,
+        "IDSW": 0,
+        "FP": 0,
+        "FN": 155,
+        "Frag": 0,
+        "TP": 25
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 21.537778227229797,
+        "DetA": 18.553298479390484,
+        "AssA": 25.083488936579656,
+        "MOTA": 20.87899798702751,
+        "IDF1": 33.56463634027242,
+        "IDSW": 68,
+        "FP": 398,
+        "FN": 6609,
+        "Frag": 225,
+        "TP": 2333
+      }
+    }
+  },
+  "paired": {
+    "combined": {
+      "0019": {
+        "gained": 43,
+        "lost": 467,
+        "retained": 1893,
+        "people_with_any_loss": 55,
+        "same_id": 1887,
+        "changed_id": 6,
+        "people_worse_TP": 47,
+        "people_worse_Frag": 7,
+        "added_Frag": 50,
+        "removed_Frag": 99,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 35,
+        "removed_IDSW": 63,
+        "isolated": 3
+      },
+      "0016": {
+        "gained": 3,
+        "lost": 207,
+        "retained": 506,
+        "people_with_any_loss": 15,
+        "same_id": 506,
+        "changed_id": 0,
+        "people_worse_TP": 15,
+        "people_worse_Frag": 2,
+        "added_Frag": 14,
+        "removed_Frag": 30,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 5,
+        "removed_IDSW": 17,
+        "isolated": 2
+      },
+      "0015": {
+        "gained": 1,
+        "lost": 29,
+        "retained": 201,
+        "people_with_any_loss": 6,
+        "same_id": 201,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 0,
+        "added_Frag": 1,
+        "removed_Frag": 10,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 3,
+        "isolated": 0
+      },
+      "0011": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "people_with_any_loss": 0,
+        "same_id": 0,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0002": {
+        "gained": 0,
+        "lost": 19,
+        "retained": 43,
+        "people_with_any_loss": 1,
+        "same_id": 43,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 47,
+        "lost": 722,
+        "retained": 2643,
+        "people_with_any_loss": 77,
+        "same_id": 2637,
+        "changed_id": 6,
+        "people_worse_TP": 69,
+        "people_worse_Frag": 9,
+        "added_Frag": 65,
+        "removed_Frag": 139,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 41,
+        "removed_IDSW": 83,
+        "isolated": 5
+      }
+    },
+    "geometry_only": {
+      "0019": {
+        "gained": 228,
+        "lost": 27,
+        "retained": 2333,
+        "people_with_any_loss": 9,
+        "same_id": 2328,
+        "changed_id": 5,
+        "people_worse_TP": 4,
+        "people_worse_Frag": 7,
+        "added_Frag": 49,
+        "removed_Frag": 90,
+        "people_worse_IDSW": 5,
+        "added_IDSW": 14,
+        "removed_IDSW": 16,
+        "isolated": 0
+      },
+      "0016": {
+        "gained": 34,
+        "lost": 14,
+        "retained": 699,
+        "people_with_any_loss": 7,
+        "same_id": 699,
+        "changed_id": 0,
+        "people_worse_TP": 4,
+        "people_worse_Frag": 4,
+        "added_Frag": 11,
+        "removed_Frag": 13,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 6,
+        "removed_IDSW": 4,
+        "isolated": 1
+      },
+      "0015": {
+        "gained": 6,
+        "lost": 0,
+        "retained": 230,
+        "people_with_any_loss": 0,
+        "same_id": 230,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 2,
+        "removed_Frag": 4,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0011": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "people_with_any_loss": 0,
+        "same_id": 0,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0002": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 62,
+        "people_with_any_loss": 0,
+        "same_id": 62,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 268,
+        "lost": 41,
+        "retained": 3324,
+        "people_with_any_loss": 16,
+        "same_id": 3319,
+        "changed_id": 5,
+        "people_worse_TP": 8,
+        "people_worse_Frag": 11,
+        "added_Frag": 62,
+        "removed_Frag": 107,
+        "people_worse_IDSW": 7,
+        "added_IDSW": 20,
+        "removed_IDSW": 20,
+        "isolated": 1
+      }
+    },
+    "competition": {
+      "0019": {
+        "gained": 68,
+        "lost": 471,
+        "retained": 1889,
+        "people_with_any_loss": 55,
+        "same_id": 1882,
+        "changed_id": 7,
+        "people_worse_TP": 47,
+        "people_worse_Frag": 9,
+        "added_Frag": 58,
+        "removed_Frag": 110,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 35,
+        "removed_IDSW": 63,
+        "isolated": 5
+      },
+      "0016": {
+        "gained": 5,
+        "lost": 208,
+        "retained": 505,
+        "people_with_any_loss": 15,
+        "same_id": 505,
+        "changed_id": 0,
+        "people_worse_TP": 14,
+        "people_worse_Frag": 3,
+        "added_Frag": 15,
+        "removed_Frag": 31,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 5,
+        "removed_IDSW": 17,
+        "isolated": 2
+      },
+      "0015": {
+        "gained": 2,
+        "lost": 29,
+        "retained": 201,
+        "people_with_any_loss": 6,
+        "same_id": 201,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 0,
+        "added_Frag": 2,
+        "removed_Frag": 10,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 3,
+        "isolated": 0
+      },
+      "0011": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "people_with_any_loss": 0,
+        "same_id": 0,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0002": {
+        "gained": 0,
+        "lost": 19,
+        "retained": 43,
+        "people_with_any_loss": 1,
+        "same_id": 43,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 75,
+        "lost": 727,
+        "retained": 2638,
+        "people_with_any_loss": 77,
+        "same_id": 2631,
+        "changed_id": 7,
+        "people_worse_TP": 68,
+        "people_worse_Frag": 12,
+        "added_Frag": 75,
+        "removed_Frag": 151,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 41,
+        "removed_IDSW": 83,
+        "isolated": 7
+      }
+    },
+    "appearance": {
+      "0019": {
+        "gained": 43,
+        "lost": 467,
+        "retained": 1893,
+        "people_with_any_loss": 55,
+        "same_id": 1887,
+        "changed_id": 6,
+        "people_worse_TP": 47,
+        "people_worse_Frag": 7,
+        "added_Frag": 50,
+        "removed_Frag": 99,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 35,
+        "removed_IDSW": 63,
+        "isolated": 3
+      },
+      "0016": {
+        "gained": 3,
+        "lost": 207,
+        "retained": 506,
+        "people_with_any_loss": 15,
+        "same_id": 506,
+        "changed_id": 0,
+        "people_worse_TP": 15,
+        "people_worse_Frag": 2,
+        "added_Frag": 14,
+        "removed_Frag": 30,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 5,
+        "removed_IDSW": 17,
+        "isolated": 2
+      },
+      "0015": {
+        "gained": 1,
+        "lost": 29,
+        "retained": 201,
+        "people_with_any_loss": 6,
+        "same_id": 201,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 0,
+        "added_Frag": 1,
+        "removed_Frag": 10,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 3,
+        "isolated": 0
+      },
+      "0011": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "people_with_any_loss": 0,
+        "same_id": 0,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0002": {
+        "gained": 0,
+        "lost": 19,
+        "retained": 43,
+        "people_with_any_loss": 1,
+        "same_id": 43,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 47,
+        "lost": 722,
+        "retained": 2643,
+        "people_with_any_loss": 77,
+        "same_id": 2637,
+        "changed_id": 6,
+        "people_worse_TP": 69,
+        "people_worse_Frag": 9,
+        "added_Frag": 65,
+        "removed_Frag": 139,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 41,
+        "removed_IDSW": 83,
+        "isolated": 5
+      }
+    },
+    "unchanged_box": {
+      "0019": {
+        "gained": 70,
+        "lost": 544,
+        "retained": 1816,
+        "people_with_any_loss": 55,
+        "same_id": 1806,
+        "changed_id": 10,
+        "people_worse_TP": 53,
+        "people_worse_Frag": 7,
+        "added_Frag": 52,
+        "removed_Frag": 101,
+        "people_worse_IDSW": 3,
+        "added_IDSW": 34,
+        "removed_IDSW": 66,
+        "isolated": 3
+      },
+      "0016": {
+        "gained": 0,
+        "lost": 222,
+        "retained": 491,
+        "people_with_any_loss": 15,
+        "same_id": 491,
+        "changed_id": 0,
+        "people_worse_TP": 15,
+        "people_worse_Frag": 1,
+        "added_Frag": 20,
+        "removed_Frag": 35,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 6,
+        "removed_IDSW": 18,
+        "isolated": 2
+      },
+      "0015": {
+        "gained": 0,
+        "lost": 33,
+        "retained": 197,
+        "people_with_any_loss": 6,
+        "same_id": 197,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 0,
+        "added_Frag": 1,
+        "removed_Frag": 9,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 3,
+        "isolated": 0
+      },
+      "0011": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "people_with_any_loss": 0,
+        "same_id": 0,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0002": {
+        "gained": 0,
+        "lost": 20,
+        "retained": 42,
+        "people_with_any_loss": 1,
+        "same_id": 42,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 70,
+        "lost": 819,
+        "retained": 2546,
+        "people_with_any_loss": 77,
+        "same_id": 2536,
+        "changed_id": 10,
+        "people_worse_TP": 75,
+        "people_worse_Frag": 8,
+        "added_Frag": 73,
+        "removed_Frag": 145,
+        "people_worse_IDSW": 3,
+        "added_IDSW": 41,
+        "removed_IDSW": 87,
+        "isolated": 5
+      }
+    },
+    "learned": {
+      "0019": {
+        "gained": 119,
+        "lost": 508,
+        "retained": 1852,
+        "people_with_any_loss": 55,
+        "same_id": 1848,
+        "changed_id": 4,
+        "people_worse_TP": 46,
+        "people_worse_Frag": 6,
+        "added_Frag": 74,
+        "removed_Frag": 153,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 33,
+        "removed_IDSW": 70,
+        "isolated": 5
+      },
+      "0016": {
+        "gained": 47,
+        "lost": 258,
+        "retained": 455,
+        "people_with_any_loss": 15,
+        "same_id": 455,
+        "changed_id": 0,
+        "people_worse_TP": 13,
+        "people_worse_Frag": 1,
+        "added_Frag": 24,
+        "removed_Frag": 46,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 7,
+        "removed_IDSW": 19,
+        "isolated": 4
+      },
+      "0015": {
+        "gained": 35,
+        "lost": 63,
+        "retained": 167,
+        "people_with_any_loss": 6,
+        "same_id": 167,
+        "changed_id": 0,
+        "people_worse_TP": 5,
+        "people_worse_Frag": 0,
+        "added_Frag": 2,
+        "removed_Frag": 10,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 3,
+        "isolated": 0
+      },
+      "0011": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "people_with_any_loss": 0,
+        "same_id": 0,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0002": {
+        "gained": 0,
+        "lost": 20,
+        "retained": 42,
+        "people_with_any_loss": 1,
+        "same_id": 42,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 201,
+        "lost": 849,
+        "retained": 2516,
+        "people_with_any_loss": 77,
+        "same_id": 2512,
+        "changed_id": 4,
+        "people_worse_TP": 65,
+        "people_worse_Frag": 7,
+        "added_Frag": 100,
+        "removed_Frag": 209,
+        "people_worse_IDSW": 3,
+        "added_IDSW": 41,
+        "removed_IDSW": 92,
+        "isolated": 9
+      }
+    },
+    "unrestricted": {
+      "0019": {
+        "gained": 210,
+        "lost": 541,
+        "retained": 1819,
+        "people_with_any_loss": 55,
+        "same_id": 1809,
+        "changed_id": 10,
+        "people_worse_TP": 41,
+        "people_worse_Frag": 5,
+        "added_Frag": 74,
+        "removed_Frag": 157,
+        "people_worse_IDSW": 4,
+        "added_IDSW": 39,
+        "removed_IDSW": 70,
+        "isolated": 3
+      },
+      "0016": {
+        "gained": 48,
+        "lost": 259,
+        "retained": 454,
+        "people_with_any_loss": 15,
+        "same_id": 452,
+        "changed_id": 2,
+        "people_worse_TP": 12,
+        "people_worse_Frag": 1,
+        "added_Frag": 24,
+        "removed_Frag": 45,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 7,
+        "removed_IDSW": 18,
+        "isolated": 3
+      },
+      "0015": {
+        "gained": 4,
+        "lost": 34,
+        "retained": 196,
+        "people_with_any_loss": 7,
+        "same_id": 196,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 0,
+        "added_Frag": 3,
+        "removed_Frag": 12,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 3,
+        "isolated": 0
+      },
+      "0011": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "people_with_any_loss": 0,
+        "same_id": 0,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0002": {
+        "gained": 0,
+        "lost": 20,
+        "retained": 42,
+        "people_with_any_loss": 1,
+        "same_id": 42,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 262,
+        "lost": 854,
+        "retained": 2511,
+        "people_with_any_loss": 78,
+        "same_id": 2499,
+        "changed_id": 12,
+        "people_worse_TP": 60,
+        "people_worse_Frag": 6,
+        "added_Frag": 101,
+        "removed_Frag": 214,
+        "people_worse_IDSW": 6,
+        "added_IDSW": 47,
+        "removed_IDSW": 91,
+        "isolated": 6
+      }
+    },
+    "verified_return": {
+      "0019": {
+        "gained": 198,
+        "lost": 538,
+        "retained": 1822,
+        "people_with_any_loss": 55,
+        "same_id": 1811,
+        "changed_id": 11,
+        "people_worse_TP": 40,
+        "people_worse_Frag": 7,
+        "added_Frag": 72,
+        "removed_Frag": 145,
+        "people_worse_IDSW": 4,
+        "added_IDSW": 39,
+        "removed_IDSW": 68,
+        "isolated": 4
+      },
+      "0016": {
+        "gained": 29,
+        "lost": 235,
+        "retained": 478,
+        "people_with_any_loss": 15,
+        "same_id": 475,
+        "changed_id": 3,
+        "people_worse_TP": 13,
+        "people_worse_Frag": 3,
+        "added_Frag": 20,
+        "removed_Frag": 37,
+        "people_worse_IDSW": 3,
+        "added_IDSW": 8,
+        "removed_IDSW": 17,
+        "isolated": 5
+      },
+      "0015": {
+        "gained": 3,
+        "lost": 32,
+        "retained": 198,
+        "people_with_any_loss": 6,
+        "same_id": 198,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 0,
+        "added_Frag": 1,
+        "removed_Frag": 10,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 3,
+        "isolated": 0
+      },
+      "0011": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "people_with_any_loss": 0,
+        "same_id": 0,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0002": {
+        "gained": 0,
+        "lost": 19,
+        "retained": 43,
+        "people_with_any_loss": 1,
+        "same_id": 43,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 230,
+        "lost": 824,
+        "retained": 2541,
+        "people_with_any_loss": 77,
+        "same_id": 2527,
+        "changed_id": 14,
+        "people_worse_TP": 60,
+        "people_worse_Frag": 10,
+        "added_Frag": 93,
+        "removed_Frag": 192,
+        "people_worse_IDSW": 7,
+        "added_IDSW": 48,
+        "removed_IDSW": 88,
+        "isolated": 9
+      }
+    },
+    "adaptive": {
+      "0019": {
+        "gained": 198,
+        "lost": 544,
+        "retained": 1816,
+        "people_with_any_loss": 55,
+        "same_id": 1805,
+        "changed_id": 11,
+        "people_worse_TP": 41,
+        "people_worse_Frag": 6,
+        "added_Frag": 73,
+        "removed_Frag": 150,
+        "people_worse_IDSW": 4,
+        "added_IDSW": 38,
+        "removed_IDSW": 68,
+        "isolated": 3
+      },
+      "0016": {
+        "gained": 29,
+        "lost": 242,
+        "retained": 471,
+        "people_with_any_loss": 15,
+        "same_id": 468,
+        "changed_id": 3,
+        "people_worse_TP": 14,
+        "people_worse_Frag": 2,
+        "added_Frag": 21,
+        "removed_Frag": 42,
+        "people_worse_IDSW": 3,
+        "added_IDSW": 9,
+        "removed_IDSW": 18,
+        "isolated": 2
+      },
+      "0015": {
+        "gained": 3,
+        "lost": 33,
+        "retained": 197,
+        "people_with_any_loss": 6,
+        "same_id": 197,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 0,
+        "added_Frag": 1,
+        "removed_Frag": 10,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 3,
+        "isolated": 0
+      },
+      "0011": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "people_with_any_loss": 0,
+        "same_id": 0,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0002": {
+        "gained": 0,
+        "lost": 20,
+        "retained": 42,
+        "people_with_any_loss": 1,
+        "same_id": 42,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 230,
+        "lost": 839,
+        "retained": 2526,
+        "people_with_any_loss": 77,
+        "same_id": 2512,
+        "changed_id": 14,
+        "people_worse_TP": 62,
+        "people_worse_Frag": 8,
+        "added_Frag": 95,
+        "removed_Frag": 202,
+        "people_worse_IDSW": 7,
+        "added_IDSW": 48,
+        "removed_IDSW": 89,
+        "isolated": 5
+      }
+    }
+  },
+  "primary_vs": {
+    "combined": {
+      "0019": {
+        "gained": 189,
+        "lost": 111,
+        "retained": 1825,
+        "people_with_any_loss": 20,
+        "same_id": 1821,
+        "changed_id": 4,
+        "people_worse_TP": 12,
+        "people_worse_Frag": 7,
+        "added_Frag": 32,
+        "removed_Frag": 60,
+        "people_worse_IDSW": 6,
+        "added_IDSW": 11,
+        "removed_IDSW": 13,
+        "isolated": 0
+      },
+      "0016": {
+        "gained": 27,
+        "lost": 36,
+        "retained": 473,
+        "people_with_any_loss": 12,
+        "same_id": 471,
+        "changed_id": 2,
+        "people_worse_TP": 9,
+        "people_worse_Frag": 2,
+        "added_Frag": 9,
+        "removed_Frag": 14,
+        "people_worse_IDSW": 3,
+        "added_IDSW": 5,
+        "removed_IDSW": 2,
+        "isolated": 0
+      },
+      "0015": {
+        "gained": 2,
+        "lost": 4,
+        "retained": 198,
+        "people_with_any_loss": 1,
+        "same_id": 198,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0011": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "people_with_any_loss": 0,
+        "same_id": 0,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0002": {
+        "gained": 0,
+        "lost": 1,
+        "retained": 42,
+        "people_with_any_loss": 1,
+        "same_id": 42,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 218,
+        "lost": 152,
+        "retained": 2538,
+        "people_with_any_loss": 34,
+        "same_id": 2532,
+        "changed_id": 6,
+        "people_worse_TP": 23,
+        "people_worse_Frag": 9,
+        "added_Frag": 41,
+        "removed_Frag": 74,
+        "people_worse_IDSW": 9,
+        "added_IDSW": 16,
+        "removed_IDSW": 15,
+        "isolated": 0
+      }
+    },
+    "unchanged_box": {
+      "0019": {
+        "gained": 153,
+        "lost": 25,
+        "retained": 1861,
+        "people_with_any_loss": 6,
+        "same_id": 1861,
+        "changed_id": 0,
+        "people_worse_TP": 5,
+        "people_worse_Frag": 6,
+        "added_Frag": 26,
+        "removed_Frag": 54,
+        "people_worse_IDSW": 6,
+        "added_IDSW": 8,
+        "removed_IDSW": 6,
+        "isolated": 0
+      },
+      "0016": {
+        "gained": 31,
+        "lost": 22,
+        "retained": 469,
+        "people_with_any_loss": 7,
+        "same_id": 468,
+        "changed_id": 1,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 2,
+        "added_Frag": 4,
+        "removed_Frag": 10,
+        "people_worse_IDSW": 3,
+        "added_IDSW": 4,
+        "removed_IDSW": 1,
+        "isolated": 0
+      },
+      "0015": {
+        "gained": 3,
+        "lost": 0,
+        "retained": 197,
+        "people_with_any_loss": 0,
+        "same_id": 197,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 1,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0011": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 0,
+        "people_with_any_loss": 0,
+        "same_id": 0,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "0002": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 42,
+        "people_with_any_loss": 0,
+        "same_id": 42,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "isolated": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 187,
+        "lost": 47,
+        "retained": 2569,
+        "people_with_any_loss": 13,
+        "same_id": 2568,
+        "changed_id": 1,
+        "people_worse_TP": 11,
+        "people_worse_Frag": 8,
+        "added_Frag": 30,
+        "removed_Frag": 65,
+        "people_worse_IDSW": 9,
+        "added_IDSW": 12,
+        "removed_IDSW": 7,
+        "isolated": 0
+      }
+    }
+  },
+  "returns": {
+    "combined": {
+      "0019": {
+        "same": 6,
+        "different": 1,
+        "unknown": 6,
+        "false": 6,
+        "ignored": 0,
+        "withheld_same": 8,
+        "withheld_different": 2,
+        "withheld_unknown": 4,
+        "withheld_false": 15,
+        "withheld_ignored": 17
+      },
+      "0016": {
+        "same": 8,
+        "different": 0,
+        "unknown": 1,
+        "false": 5,
+        "ignored": 0,
+        "withheld_same": 3,
+        "withheld_different": 0,
+        "withheld_unknown": 2,
+        "withheld_false": 4,
+        "withheld_ignored": 1
+      },
+      "0015": {
+        "same": 1,
+        "different": 0,
+        "unknown": 0,
+        "false": 1,
+        "ignored": 0,
+        "withheld_same": 1,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 1,
+        "withheld_ignored": 0
+      },
+      "0011": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 0,
+        "withheld_ignored": 0
+      },
+      "0002": {
+        "same": 0,
+        "different": 0,
+        "unknown": 1,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 0,
+        "withheld_ignored": 0
+      },
+      "COMBINED_SEQ": {
+        "same": 15,
+        "different": 1,
+        "unknown": 8,
+        "false": 12,
+        "ignored": 0,
+        "withheld_same": 12,
+        "withheld_different": 2,
+        "withheld_unknown": 6,
+        "withheld_false": 20,
+        "withheld_ignored": 18
+      }
+    },
+    "appearance": {
+      "0019": {
+        "same": 6,
+        "different": 1,
+        "unknown": 6,
+        "false": 5,
+        "ignored": 0,
+        "withheld_same": 8,
+        "withheld_different": 2,
+        "withheld_unknown": 4,
+        "withheld_false": 16,
+        "withheld_ignored": 17
+      },
+      "0016": {
+        "same": 8,
+        "different": 0,
+        "unknown": 1,
+        "false": 5,
+        "ignored": 0,
+        "withheld_same": 3,
+        "withheld_different": 0,
+        "withheld_unknown": 2,
+        "withheld_false": 4,
+        "withheld_ignored": 1
+      },
+      "0015": {
+        "same": 1,
+        "different": 0,
+        "unknown": 0,
+        "false": 1,
+        "ignored": 0,
+        "withheld_same": 1,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 1,
+        "withheld_ignored": 0
+      },
+      "0011": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 0,
+        "withheld_ignored": 0
+      },
+      "0002": {
+        "same": 0,
+        "different": 0,
+        "unknown": 1,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 0,
+        "withheld_ignored": 0
+      },
+      "COMBINED_SEQ": {
+        "same": 15,
+        "different": 1,
+        "unknown": 8,
+        "false": 11,
+        "ignored": 0,
+        "withheld_same": 12,
+        "withheld_different": 2,
+        "withheld_unknown": 6,
+        "withheld_false": 21,
+        "withheld_ignored": 18
+      }
+    },
+    "verified_return": {
+      "0019": {
+        "same": 5,
+        "different": 0,
+        "unknown": 1,
+        "false": 3,
+        "ignored": 0,
+        "withheld_same": 13,
+        "withheld_different": 2,
+        "withheld_unknown": 6,
+        "withheld_false": 18,
+        "withheld_ignored": 17
+      },
+      "0016": {
+        "same": 5,
+        "different": 1,
+        "unknown": 1,
+        "false": 2,
+        "ignored": 0,
+        "withheld_same": 5,
+        "withheld_different": 0,
+        "withheld_unknown": 2,
+        "withheld_false": 7,
+        "withheld_ignored": 1
+      },
+      "0015": {
+        "same": 1,
+        "different": 0,
+        "unknown": 0,
+        "false": 1,
+        "ignored": 0,
+        "withheld_same": 1,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 1,
+        "withheld_ignored": 0
+      },
+      "0011": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 0,
+        "withheld_ignored": 0
+      },
+      "0002": {
+        "same": 0,
+        "different": 0,
+        "unknown": 1,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 0,
+        "withheld_ignored": 0
+      },
+      "COMBINED_SEQ": {
+        "same": 11,
+        "different": 1,
+        "unknown": 3,
+        "false": 6,
+        "ignored": 0,
+        "withheld_same": 19,
+        "withheld_different": 2,
+        "withheld_unknown": 8,
+        "withheld_false": 26,
+        "withheld_ignored": 18
+      }
+    },
+    "adaptive": {
+      "0019": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 18,
+        "withheld_different": 3,
+        "withheld_unknown": 6,
+        "withheld_false": 21,
+        "withheld_ignored": 17
+      },
+      "0016": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 12,
+        "withheld_different": 0,
+        "withheld_unknown": 2,
+        "withheld_false": 9,
+        "withheld_ignored": 1
+      },
+      "0015": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 2,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 2,
+        "withheld_ignored": 0
+      },
+      "0011": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 0,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 0,
+        "withheld_ignored": 0
+      },
+      "0002": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 1,
+        "withheld_different": 0,
+        "withheld_unknown": 0,
+        "withheld_false": 0,
+        "withheld_ignored": 0
+      },
+      "COMBINED_SEQ": {
+        "same": 0,
+        "different": 0,
+        "unknown": 0,
+        "false": 0,
+        "ignored": 0,
+        "withheld_same": 33,
+        "withheld_different": 3,
+        "withheld_unknown": 8,
+        "withheld_false": 32,
+        "withheld_ignored": 18
+      }
+    }
+  },
+  "failures": {
+    "combined": {
+      "vs_merged": [
+        "0019 increased FN",
+        "0019 lower IDF1",
+        "0016 increased FN",
+        "0016 lower IDF1",
+        "0015 increased FN",
+        "0015 lower IDF1",
+        "0002 increased FN",
+        "0002 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP"
+      ],
+      "videos_vs_ocsort": {
+        "0019": [
+          "FP",
+          "IDSW"
+        ],
+        "0016": [
+          "FP"
+        ],
+        "0015": [
+          "FP"
+        ],
+        "0002": [
+          "FP"
+        ]
+      },
+      "videos_vs_merged": {
+        "0019": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0016": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0015": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0002": [
+          "FP",
+          "FN",
+          "IDF1",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 722,
+        "isolated": 5,
+        "changed_id": 6,
+        "people_worse_IDSW": 2,
+        "people_worse_Frag": 9
+      }
+    },
+    "geometry_only": {
+      "vs_merged": [
+        "0016 increased IDSW"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ],
+      "videos_vs_ocsort": {
+        "0019": [
+          "FP",
+          "IDSW"
+        ],
+        "0016": [
+          "FP",
+          "IDSW"
+        ],
+        "0015": [
+          "FP",
+          "IDSW",
+          "Frag"
+        ],
+        "0011": [
+          "FP"
+        ],
+        "0002": [
+          "FP"
+        ]
+      },
+      "videos_vs_merged": {
+        "0016": [
+          "IDSW"
+        ],
+        "0011": [
+          "FP"
+        ],
+        "0002": [
+          "FP"
+        ]
+      },
+      "preservation": {
+        "lost": 41,
+        "isolated": 1,
+        "changed_id": 5,
+        "people_worse_IDSW": 7,
+        "people_worse_Frag": 11
+      }
+    },
+    "competition": {
+      "vs_merged": [
+        "0019 increased FN",
+        "0019 lower IDF1",
+        "0016 increased FN",
+        "0016 lower IDF1",
+        "0015 increased FN",
+        "0015 lower IDF1",
+        "0002 increased FN",
+        "0002 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP"
+      ],
+      "videos_vs_ocsort": {
+        "0019": [
+          "FP",
+          "IDSW"
+        ],
+        "0016": [
+          "FP"
+        ],
+        "0015": [
+          "FP"
+        ],
+        "0002": [
+          "FP"
+        ]
+      },
+      "videos_vs_merged": {
+        "0019": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0016": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0015": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0002": [
+          "FP",
+          "FN",
+          "IDF1",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 727,
+        "isolated": 7,
+        "changed_id": 7,
+        "people_worse_IDSW": 2,
+        "people_worse_Frag": 12
+      }
+    },
+    "appearance": {
+      "vs_merged": [
+        "0019 increased FN",
+        "0019 lower IDF1",
+        "0016 increased FN",
+        "0016 lower IDF1",
+        "0015 increased FN",
+        "0015 lower IDF1",
+        "0002 increased FN",
+        "0002 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP"
+      ],
+      "videos_vs_ocsort": {
+        "0019": [
+          "FP",
+          "IDSW"
+        ],
+        "0016": [
+          "FP"
+        ],
+        "0015": [
+          "FP"
+        ],
+        "0002": [
+          "FP"
+        ]
+      },
+      "videos_vs_merged": {
+        "0019": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0016": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0015": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0002": [
+          "FP",
+          "FN",
+          "IDF1",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 722,
+        "isolated": 5,
+        "changed_id": 6,
+        "people_worse_IDSW": 2,
+        "people_worse_Frag": 9
+      }
+    },
+    "unchanged_box": {
+      "vs_merged": [
+        "0019 increased FN",
+        "0019 lower IDF1",
+        "0016 increased FN",
+        "0016 lower IDF1",
+        "0015 increased FN",
+        "0015 lower IDF1",
+        "0002 increased FN",
+        "0002 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP"
+      ],
+      "videos_vs_ocsort": {
+        "0019": [
+          "FP"
+        ],
+        "0016": [
+          "FP"
+        ],
+        "0015": [
+          "FP"
+        ],
+        "0002": [
+          "FP"
+        ]
+      },
+      "videos_vs_merged": {
+        "0019": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0016": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0015": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0002": [
+          "FP",
+          "FN",
+          "IDF1",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 819,
+        "isolated": 5,
+        "changed_id": 10,
+        "people_worse_IDSW": 3,
+        "people_worse_Frag": 8
+      }
+    },
+    "learned": {
+      "vs_merged": [
+        "0019 increased FN",
+        "0019 lower IDF1",
+        "0016 increased FN",
+        "0016 lower IDF1",
+        "0015 increased FN",
+        "0015 lower IDF1",
+        "0002 increased FN",
+        "0002 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [],
+      "videos_vs_ocsort": {
+        "0015": [
+          "FP"
+        ],
+        "0002": [
+          "FP"
+        ]
+      },
+      "videos_vs_merged": {
+        "0019": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0016": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0015": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0002": [
+          "FP",
+          "FN",
+          "IDF1",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 849,
+        "isolated": 9,
+        "changed_id": 4,
+        "people_worse_IDSW": 3,
+        "people_worse_Frag": 7
+      }
+    },
+    "unrestricted": {
+      "vs_merged": [
+        "0019 increased FN",
+        "0019 lower IDF1",
+        "0016 increased FN",
+        "0016 lower IDF1",
+        "0015 increased FN",
+        "0015 lower IDF1",
+        "0002 increased FN",
+        "0002 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [],
+      "videos_vs_ocsort": {
+        "0015": [
+          "FP"
+        ],
+        "0002": [
+          "FP"
+        ]
+      },
+      "videos_vs_merged": {
+        "0019": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0016": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0015": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0002": [
+          "FP",
+          "FN",
+          "IDF1",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 854,
+        "isolated": 6,
+        "changed_id": 12,
+        "people_worse_IDSW": 6,
+        "people_worse_Frag": 6
+      }
+    },
+    "verified_return": {
+      "vs_merged": [
+        "0019 increased FN",
+        "0019 lower IDF1",
+        "0016 increased FN",
+        "0016 lower IDF1",
+        "0015 increased FN",
+        "0015 lower IDF1",
+        "0002 increased FN",
+        "0002 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [],
+      "videos_vs_ocsort": {
+        "0015": [
+          "FP"
+        ],
+        "0002": [
+          "FP"
+        ]
+      },
+      "videos_vs_merged": {
+        "0019": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0016": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0015": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0002": [
+          "FP",
+          "FN",
+          "IDF1",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 824,
+        "isolated": 9,
+        "changed_id": 14,
+        "people_worse_IDSW": 7,
+        "people_worse_Frag": 10
+      }
+    },
+    "adaptive": {
+      "vs_merged": [
+        "0019 increased FN",
+        "0019 lower IDF1",
+        "0016 increased FN",
+        "0016 lower IDF1",
+        "0015 increased FN",
+        "0015 lower IDF1",
+        "0002 increased FN",
+        "0002 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [],
+      "videos_vs_ocsort": {
+        "0015": [
+          "FP"
+        ],
+        "0002": [
+          "FP"
+        ]
+      },
+      "videos_vs_merged": {
+        "0019": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0016": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0015": [
+          "FN",
+          "IDF1",
+          "HOTA"
+        ],
+        "0002": [
+          "FP",
+          "FN",
+          "IDF1",
+          "HOTA"
+        ]
+      },
+      "preservation": {
+        "lost": 839,
+        "isolated": 5,
+        "changed_id": 14,
+        "people_worse_IDSW": 7,
+        "people_worse_Frag": 8
+      }
+    }
+  }
+}
