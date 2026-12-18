@@ -24,9 +24,31 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Get the wheel for your operating system and CPU from
-[GitHub Releases](https://github.com/Abinavmoto/Covryn/releases) when the
-version is published. Public release downloads require no GitHub sign-in.
+### Install v0.1.0
+
+Use the [three commands in the quickstart](../README.md#installation) or
+download a single `.whl` file from the
+[GitHub release](https://github.com/Abinavmoto/Covryn/releases/tag/v0.1.0).
+No sign-in is required. The file name ends in the platform listed below.
+
+| Your computer | File ending |
+| --- | --- |
+| Linux x86-64 | `manylinux_2_28_x86_64.whl` |
+| Linux ARM64 | `manylinux_2_28_aarch64.whl` |
+| Windows x86-64 | `win_amd64.whl` |
+| Apple Silicon | `macosx_11_0_arm64.whl` |
+
+If you downloaded the file manually, type `python -m pip install ` followed
+by the path to that file. Then run `python -m covryn.count --demo`.
+Expect two events, one in each direction. The demo needs only Covryn
+and NumPy. These instructions use the GitHub release directly.
+
+### Try unreleased changes
+
+The optional video profiles require a [source build](#build-from-source)
+or a matching development wheel. The experimental box correction lives
+in a [separate research branch](TRACKING_RESULTS.md).
+
 For unreleased builds, open the [verify workflow](https://github.com/Abinavmoto/Covryn/actions/workflows/ci.yml),
 choose a successful run for your commit, sign in and extract the matching
 artifact ZIP. CI keeps these wheels for 90 days.
@@ -45,25 +67,12 @@ CI covers installation on a hosted runner. Jetson device performance and
 camera integration require separate testing. Alpine, Intel macOS and other
 platforms without a matching wheel require a source build.
 
-Install the downloaded file using its actual path. Pip installs NumPy.
-FilterPy, OpenCV, detector weights and a GPU are unnecessary for this demo.
-
-```sh
-python -m pip install /path/to/covryn-wheel.whl
-python -c "import covryn; print(covryn.__version__)"
-python -m covryn.count --demo
-```
-
-For a release already on PyPI, replace the first line with
-`python -m pip install --only-binary=:all: covryn`. That option prevents
-an unexpected local compilation. Check that the release belongs to
-[Abinavmoto/Covryn](https://github.com/Abinavmoto/Covryn) before installing.
-
 ### Check counting and replay
 
 The demo prints two JSON events and a summary of one crossing in each
 direction. From any directory, replay a JSONL export from the
-[browser demo](https://abinavmoto.github.io/Covryn/) using the same environment.
+[browser detector](https://abinavmoto.github.io/Covryn/#demo). Save the exported file as
+`detections.jsonl` in the current directory.
 
 ```sh
 covryn-replay detections.jsonl > tracks.jsonl
@@ -106,6 +115,7 @@ See [contributor setup](../CONTRIBUTING.md) for the numerical test suite.
 
 ## Native Rust
 
+For the released version, use the [tagged dependency](../README.md#rust).
 For a checkout dependency, point your application's `Cargo.toml` at the
 repository. Remove `features = ["tracking"]` for estimation only.
 

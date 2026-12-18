@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 import numpy as np
 
+from . import robustness, run
 from .run import TRACKERS, build_tracker, covryn_tracker, load_frames, replay, write_frame
 from .robustness import factory
 from .setup_baselines import sources
@@ -53,7 +54,7 @@ class ReplayTests(unittest.TestCase):
         raw = np.array([[11., 12., 21., 42., 0.], [60., 30., 70., 50., 1.]])
         raw.flags.writeable = False
         for name in ("bytetrack", "ocsort"):
-            with patch("benchmarks.mot.robustness.build_tracker", return_value=lambda x: x):
+            with patch.object(robustness, "build_tracker", return_value=lambda x: x):
                 copied = factory(name, 25, 640, 480)(raw)
                 np.testing.assert_array_equal(copied[:, :4], raw[:, :4])
                 np.testing.assert_array_equal(copied[:, 4], [1., 1.])
@@ -84,8 +85,8 @@ class ReplayTests(unittest.TestCase):
 
             return update
 
-        with patch("benchmarks.mot.run.build_tracker", record), patch(
-            "benchmarks.mot.run.covryn_tracker", lambda *args: record("covryn", *args)
+        with patch.object(run, "build_tracker", record), patch.object(
+            run, "covryn_tracker", lambda *args: record("covryn", *args)
         ):
             result = replay(self.sequence, self.root / "output")
         self.assertEqual(result["detections"], 3)

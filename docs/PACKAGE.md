@@ -11,7 +11,8 @@ IDs can change during occlusions and do not establish physical identity.
 ## Python
 
 ```sh
-python -m pip install covryn
+python -m pip install --only-binary=:all: "numpy>=1.24"
+python -m pip install --no-index --only-binary=:all: --find-links https://github.com/Abinavmoto/Covryn/releases/expanded_assets/v0.1.0 covryn==0.1.0
 python -m covryn.count --demo
 ```
 
@@ -24,7 +25,7 @@ package and NumPy. Existing `filterpy_rust` imports are supported.
 ## Rust
 
 ```sh
-cargo add covryn --features tracking
+cargo add covryn --git https://github.com/Abinavmoto/Covryn.git --tag v0.1.0 --features tracking
 ```
 
 The default crate includes filtering, smoothing and scalar sensor estimation.

@@ -23,11 +23,11 @@ __PAGE_META__
     <section class="conveyor" aria-labelledby="conveyor-title">
       <div>
         <p class="eyebrow">Fixed camera &nbsp; / &nbsp; Synthetic conveyor</p>
-        <h1 id="conveyor-title">Tracking a carton through a blind spot</h1>
-        <p>A guard hides the carton for 3 frames, then for&nbsp;8. Covryn keeps ID&nbsp;1 both times. Step through the detections to see where it loses track.</p>
+        <h1 id="conveyor-title">Is it still the same carton?</h1>
+        <p>A guard blocks the camera. When the carton comes back, Covryn has to decide whether to keep its tracking number or start a new one. Watch what happens after 3, 8 and 16 missing frames.</p>
         <div class="replay-links">
           <a href="replay.html">Open interactive replay <span aria-hidden="true">→</span></a>
-          <a href="#demo">Try the detector</a>
+          <a href="#demo">Try your own video</a>
         </div>
       </div>
       <figure>
@@ -41,12 +41,13 @@ __PAGE_META__
     <section class="replay-results" aria-labelledby="replay-title">
       <div>
         <h2 id="replay-title">When the ID changes</h2>
-        <p>At 10 frames per second, 16 missed detections leave 1.7 seconds between sightings. In this test, Covryn retires the track after 1.5 seconds.</p>
+        <p>Covryn keeps the same ID after 3 and 8 missed detections. After 16 misses, the gap between sightings is 1.7 seconds. That exceeds this test’s 1.5-second limit, so the carton gets a new ID.</p>
+        <p>The simpler tracker matches boxes by overlap with the previous frame. Both trackers swap IDs when the cartons cross.</p>
         <a class="back" href="https://github.com/Abinavmoto/Covryn/blob/main/benchmarks/detection/occlusion.md">Reproduce the tests</a>
       </div>
       <table>
-        <caption>ID switches on identical synthetic detections</caption>
-        <thead><tr><th scope="col">Scene</th><th scope="col">Covryn</th><th scope="col">Previous-frame IoU</th></tr></thead>
+        <caption>ID changes in the simulation at 10 frames per second</caption>
+        <thead><tr><th scope="col">Scene</th><th scope="col">Covryn</th><th scope="col">Overlap only</th></tr></thead>
         <tbody>
           <tr><th scope="row">3 then 8 missed frames</th><td>0</td><td>2</td></tr>
           <tr><th scope="row">16 missed frames</th><td>1</td><td>1</td></tr>
@@ -56,8 +57,9 @@ __PAGE_META__
     </section>
     <footer>
       <span>Covryn · Open-source tracking in Rust and Python</span>
+      <a href="https://github.com/Abinavmoto/Covryn/blob/main/docs/TRACKING_RESULTS.md">Results on 14 real videos</a>
       <a href="whitepaper.html">Read the whitepaper</a>
-      <a href="https://github.com/Abinavmoto/Covryn/blob/main/docs/INSTALLATION.md">Install Covryn</a>
+      <a href="https://github.com/Abinavmoto/Covryn#installation">Install Covryn</a>
     </footer>
   </div>
 
