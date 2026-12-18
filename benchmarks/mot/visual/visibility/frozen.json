@@ -1,0 +1,80 @@
+{
+  "split": "holdout",
+  "primary": "continuity",
+  "sequences": {
+    "dancetrack0081": {
+      "frames": 984,
+      "detections": 21571,
+      "observations": 11690,
+      "inputs": "f0d5e42149b36bee66ca03d779b1702ad5f90553140785472320d2b20f85385f",
+      "prefix_frames": 120,
+      "outputs": {
+        "merged": "13f8f7a32874f3d85f44ad88f53a782406e66825810cc9d58b9d25ec1b668e4a",
+        "ocsort": "63eb5c4674ee7de090185cb1e6d34ed5d3204536c4976434b59ef100d8f4dfc8",
+        "adaptive": "6c39d9e454bdf3a386480c07ea6a9799d2b034420233119e7af6b1c20f6809f0",
+        "geometry_only": "15b451ca85726874a500b9734113909b4d3384077b3d121786820973471b67ec",
+        "retention": "fccc7f4a593f4acfdd5c7a008f4597d51e4be5ce5b5ae1b044aeaef77307c929",
+        "extent": "2ecd9f4b38e68d8ab94d2915a7f30b69ed5d45e2e1d49c4a2928f0514831d22d",
+        "all_observed": "d725da9b159192015aede2d29e02473bb22d03e7a4aaea357b14438c61781f82",
+        "continuity": "bc4fcee6c90419ea1153697c57a4910df98e8fddfdc1db04708c50e600273842"
+      }
+    },
+    "dancetrack0063": {
+      "frames": 1000,
+      "detections": 9922,
+      "observations": 5304,
+      "inputs": "c8082b7308eba43b559536ec3ab9185ae3957f36a1935e9b0ee04a28360799eb",
+      "prefix_frames": 120,
+      "outputs": {
+        "merged": "237608ca76cd6e8b72f599e56546626f2334f75f71af80456630e86f87da7ee8",
+        "ocsort": "284db0fe779c293ec9792375f4465b6d8773a6111513ba6902314780d137551b",
+        "adaptive": "ae5ef83c225599b898a7010bc8784921a1bccc83bb34449aa3461292b0a98c72",
+        "geometry_only": "509f8ee9bdd36a92e85890f48085f54fd7e9dde3962f55684f356b455a21e1a5",
+        "retention": "b5acbb897c24aae45879b9b4bff61fe4d0a221d5371ff8c85517dddaf1078154",
+        "extent": "399d7e5deb5720282b11dd4b693e83f25c45a15ff019d886f58ab3eaddf0f4ec",
+        "all_observed": "02efd5f0767089cb28085466f3987a45cda9efabce1485c754cb67283898cd41",
+        "continuity": "d118b123791a392aca643eb3a4620c1b095735a9340bf5720e61895f326f60b2"
+      }
+    },
+    "dancetrack0041": {
+      "frames": 1003,
+      "detections": 26039,
+      "observations": 9419,
+      "inputs": "a6ca6375759ec7fef82661795ea09637178775666aa4e4cc41f0bee56ad7e0c1",
+      "prefix_frames": 120,
+      "outputs": {
+        "merged": "51d109984ecbf21fe18194272505c00265cf020af437e72acdd5c57d26aecaf3",
+        "ocsort": "c1fc5e75597e5e7f68c7fbc1f2177388ea25d29ea85c1fcf28809b1c26ac5170",
+        "adaptive": "59355445b65d64985de3ab92535f5d8ac1893499e2e8e95e22e7c03004763199",
+        "geometry_only": "90e3087e4ae219eb8dabb94ba6035472a5360ab69b5f12f667f146391cd620f9",
+        "retention": "ef968d32be36c222d5a7874ccce3a1af6a737dcf4ae39aa6bab27d2375d01180",
+        "extent": "252e57d39bdbdb411622bf12f9db142cea55aae68ae96c1ad6d685c166221c09",
+        "all_observed": "5432ad59870966f1dffdf762fbe9085fedeae3c9e668e56ad2e7a94af5656b97",
+        "continuity": "bfabd5637ee174ad0e0cdede421f9aafb4d4c8fd1b15992a97823dceb49330ad"
+      }
+    },
+    "dancetrack0090": {
+      "frames": 1004,
+      "detections": 14151,
+      "observations": 8143,
+      "inputs": "c7d053d0e84f4100c233ae89602c754a1a44bec19a92b53851d7a4a18ef84659",
+      "prefix_frames": 120,
+      "outputs": {
+        "merged": "b7d8af5399a2a94d0c355d2b01e084f8deababb6248039abbd7289ad1ae431ee",
+        "ocsort": "d6360652488236dfff45691aecec5f284baa1ba1511830b82f1eb77f8d5e5163",
+        "adaptive": "4ba4a146befa5fedba3680c427342451cdd349058bddcbf42adc48e8a50127e4",
+        "geometry_only": "efe643fbd3dda3d333064e8e286d8155dcfed63339ebe8d3086f7341786589e6",
+        "retention": "f0db2ed6e38464d4519d6ce6bae26376a3282c1258a7c43c39081c4c64703355",
+        "extent": "570591a6e04c89725acf05d68e9c0067bf0ad7680eb78c4df1eaaa87ec818801",
+        "all_observed": "b64d3af266734453681606e8f175c24d75835485c01d74ca98ee17a5ecb1784e",
+        "continuity": "7a1cdaf7752866502c0c53b0480a2d82e1d9ad76f08f15febdf8827d06984460"
+      }
+    }
+  },
+  "ocsort": "8462e7e729a93ccd3bd995c0a79a890336cb3a0b",
+  "yolox": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d",
+  "nanodet": "4b82da9944b88577175ee23a459dce2e26e6e4be573def65b1055dc2d9720186",
+  "risk": "05390ba540486733c5a739cbb0d02040b9792ad21f89948208a8182a17b4c943",
+  "correction": "cef3d8b7e2557c9975629e6ef0526168690ee6991744c6bce5a4957c1d8960dd",
+  "specs": "6371eef0f5d13886e06e1f0042badd0888a28e4837d8d3ac759ae91885ff7433"
+}
