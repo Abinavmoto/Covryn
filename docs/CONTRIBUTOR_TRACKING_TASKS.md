@@ -34,7 +34,7 @@ Use the same clips for both models. From the repository root, replay one
 run and compare its track rows byte for byte on the same build.
 
 ```sh
-python -m examples.connectors.replay runs/clip/detections.jsonl > replay.jsonl
+python -m covryn.replay runs/clip/detections.jsonl > replay.jsonl
 cmp runs/clip/tracks.jsonl replay.jsonl
 ```
 
@@ -47,10 +47,10 @@ comparisons. Retain the frozen detection logs for the event evaluation.
 
 ### 2. Replay crossings and measure counting errors
 
-From the repository root with Covryn installed, run the built-in example.
+With Covryn installed, run the built-in example from any directory.
 
 ```sh
-python -m examples.connectors.count --demo
+python -m covryn.count --demo
 ```
 
 The synthetic cup crosses from left to right between frames 2 and 5,
@@ -62,7 +62,7 @@ or use a Python connector detection log. Class 41 means cup in the bundled
 detectors' zero-based class map. Check the map before using another model.
 
 ```sh
-python -m examples.connectors.count detections.jsonl --class-id 41 > events.jsonl
+python -m covryn.count detections.jsonl --class-id 41 > events.jsonl
 ```
 
 Read the [counter guide](../examples/connectors/COUNTING.md) for its line,
@@ -118,7 +118,7 @@ annotations and rules; do not label a sparse manual diagnostic as those metrics.
 
 Write one line per successfully processed frame. Each line is a JSON object
 containing all detections for that frame.
-The [connector replay](../examples/connectors/replay.py) validates the
+The [connector replay](../python/covryn/replay.py) validates the
 envelope and accepts one stream, session and frame size per file. It
 recomputes associations from detections even when the browser export
 contains its own assignments. The [generic tracking example](../examples/multi_object_tracking.py)

@@ -6,7 +6,7 @@
 //! starts from the same state. JSON retains every sample and final x/P.
 //! Arguments are `[steps] [repetitions] [case-name]`; omitting the case runs all.
 
-use filterpy_rust_core::KalmanFilter;
+use covryn::KalmanFilter;
 use nalgebra::{DMatrix, DVector};
 use std::hint::black_box;
 use std::time::Instant;

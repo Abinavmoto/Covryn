@@ -15,6 +15,7 @@ Covryn provides native Rust and Python APIs for linear Kalman filtering, persist
 | [SKAB industrial evaluation](IIOT_SKAB.md) | Real recordings, causal calibration, leakage controls, forecast errors and measured runtime |
 | [Recovery development replay](IIOT_RECOVERY.md) | Known SKAB failure, explicit reinitialization, retained evidence and evaluation limits |
 | [Compatibility](COMPATIBILITY.md) | Supported FilterPy subset, 1.4.5/2.0.0 reference checks and numerical requirements |
+| [Release checklist](RELEASING.md) | Verify the archives, stage release assets and publish packages |
 | [Naming and migration](NAMING.md) | Covryn imports, retained compatibility names and Rust dependency alias |
 | [Benchmarks](../BENCHMARKS.md) | Measured timings, methodology, environment and reproduction commands |
 | [Core and boundary optimization](PERFORMANCE_OPTIMIZATION.md) | Before/after measurements, allocation counts, output buffers and scope |

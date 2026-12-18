@@ -118,7 +118,7 @@ def run(args):
         started_utc=datetime.now(timezone.utc).isoformat(),
         source=source.name if source else args.webcam, kind=kind, clock=clock,
         source_sha256=sha256(source) if source else None, source_note=args.source_note,
-        runtime=dict(opencv=cv2.__version__, numpy=np.__version__, covryn=version("filterpy-rust"),
+        runtime=dict(opencv=cv2.__version__, numpy=np.__version__, covryn=version("covryn"),
                      onnxruntime=version("onnxruntime") if args.backend == "onnxruntime" else None),
         detector=args.detector, backend=args.backend, model=url, model_sha256=digest, classes=CLASSES,
         preprocessing=(

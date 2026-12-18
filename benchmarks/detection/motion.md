@@ -37,7 +37,7 @@ python -m benchmarks.detection.motion \
   one-to-one pairs in decreasing order of intersection over union (IoU),
   down to 0.50 inclusive. Unmatched detections receive fresh IDs. An empty
   frame ends all baseline tracks.
-- Covryn uses the [connector settings](../../examples/connectors/replay.py)
+- Covryn uses the [connector settings](../../python/covryn/replay.py)
   at 30 fps. Use each detection's exact index in `tracker.associations()`,
   including new tracks. Evaluate raw boxes and omit prediction-only output.
   The score cutoff excludes the connector's weak-detection recovery stage.

@@ -8,7 +8,7 @@ stack and checkpoints are separate from the Covryn wheel.
 
 Try the [directional counter](COUNTING.md) to turn a detection log into
 left-to-right and right-to-left events. Run a synthetic round trip without
-a camera or weights using `python -m examples.connectors.count --demo`.
+a camera or weights using `python -m covryn.count --demo`.
 
 ## Run
 
@@ -83,7 +83,7 @@ Replay uses only Covryn and its NumPy dependency. On the same build, the
 following commands reproduce track rows from this connector's detection file.
 
 ```sh
-python -m examples.connectors.replay runs/clip/detections.jsonl > replay.jsonl
+python -m covryn.replay runs/clip/detections.jsonl > replay.jsonl
 cmp runs/clip/tracks.jsonl replay.jsonl
 ```
 
@@ -111,7 +111,7 @@ Tracking uses a uniform scale of `416 / max(width, height)` without padding.
 The two-stage policy allows a birth at 0.35, confirms after two hits and can
 associate weaker observations down to 0.10. Coordinates returned by the
 low-level `track` helper are in these scaled units. The CLI and replay return
-source coordinates. See [replay.py](replay.py) for all settings.
+source coordinates. See [replay.py](../../python/covryn/replay.py) for all settings.
 
 File inputs use OpenCV presentation times in seconds. Inspect timestamps for
 your decoder. For known constant-rate video only, `--fps 30` uses frame index

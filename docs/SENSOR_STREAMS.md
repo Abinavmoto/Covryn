@@ -207,7 +207,7 @@ previously inspected temperature failure and retains the ordinary-filter compari
 ## Rust API
 
 ```rust,no_run
-use filterpy_rust_core::{
+use covryn::{
     FilterError, ReacquisitionPolicy, ScalarSensorConfig, ScalarSensorFilter,
 };
 

@@ -6,8 +6,8 @@ Run from the repository root after ``maturin build --release --out dist``:
 
 The installer itself uses only the standard library. The smoke check runs in an
 isolated Python process outside the checkout and verifies both import namespaces,
-their public submodules, and the native extension. The complete parity suite runs
-separately in CI.
+their public submodules, the native extension and both installed commands.
+The complete parity suite runs separately in CI.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import tempfile
 from zipfile import BadZipFile, ZipFile
 
 
-EXPECTED_NAME = "filterpy-rust"
+EXPECTED_NAME = "covryn"
 EXPECTED_VERSION = "0.1.0"
 REQUIRED_FILES = (
     "filterpy_rust/__init__.py",
@@ -33,6 +33,9 @@ REQUIRED_FILES = (
     "filterpy_rust/tracking.py",
     "filterpy_rust/sensor.py",
     "covryn/__init__.py",
+    "covryn/_frames.py",
+    "covryn/count.py",
+    "covryn/replay.py",
     "covryn/kalman.py",
     "covryn/common.py",
     "covryn/streaming.py",
@@ -59,6 +62,8 @@ def find_wheel(dist_dir: Path) -> Path:
 
 def validate_wheel(wheel: Path) -> dict[str, str]:
     """Check the native payload, Python facade, notices and distribution identity."""
+    if not wheel.name.startswith(f"{EXPECTED_NAME}-{EXPECTED_VERSION}-cp310-abi3-"):
+        raise ValueError(f"Expected a Covryn cp310-abi3 wheel, got {wheel.name}")
     with ZipFile(wheel) as archive:
         names = archive.namelist()
         missing = [name for name in REQUIRED_FILES if name not in names]
@@ -101,9 +106,13 @@ def validate_wheel(wheel: Path) -> dict[str, str]:
 
 
 SMOKE_CHECK = r"""
-from importlib import import_module
+from importlib import import_module, metadata
+import json
+import os
 from pathlib import Path
+import subprocess
 import sys
+import sysconfig
 
 import numpy as np
 import filterpy_rust
@@ -117,7 +126,12 @@ for entry in sys.path:
     if entry and Path(entry).resolve().is_relative_to(source):
         raise RuntimeError("Checkout Python sources are present on the smoke-check import path")
 
-installed_modules = [filterpy_rust, covryn, _core]
+dist = metadata.distribution("covryn")
+if dist.version != sys.argv[2]:
+    raise RuntimeError(f"Wrong installed distribution version: {dist.version}")
+owned = {Path(dist.locate_file(path)).resolve() for path in dist.files}
+installed_modules = [filterpy_rust, covryn, _core, import_module("covryn.count"),
+                     import_module("covryn.replay"), import_module("covryn._frames")]
 for suffix in ("common", "kalman", "streaming", "tracking", "sensor"):
     preferred = import_module(f"covryn.{suffix}")
     legacy = import_module(f"filterpy_rust.{suffix}")
@@ -134,8 +148,8 @@ for suffix in ("common", "kalman", "streaming", "tracking", "sensor"):
 
 for module in installed_modules:
     installed_path = Path(module.__file__).resolve()
-    if installed_path.is_relative_to(checkout):
-        raise RuntimeError(f"Imported {module.__name__} from the checkout: {installed_path}")
+    if installed_path.is_relative_to(source) or installed_path not in owned:
+        raise RuntimeError(f"{module.__name__} is outside the installed wheel: {installed_path}")
 
 for module in (filterpy_rust, covryn):
     if module.__version__ != sys.argv[2]:
@@ -158,10 +172,31 @@ kf.update(4.0)
 np.testing.assert_allclose(kf.x, [[3.75]], rtol=1e-12, atol=1e-12)
 np.testing.assert_allclose(kf.P, [[0.4375]], rtol=1e-12, atol=1e-12)
 
+# Exercise the generated console launchers and the module forms without a checkout.
+from covryn.count import demo
+trace = Path("detections.jsonl")
+trace.write_text("".join(json.dumps(row) + "\n" for row in demo()), encoding="utf-8")
+env = os.environ.copy()
+env.pop("PYTHONPATH", None)
+env["PYTHONNOUSERSITE"] = "1"
+scripts = Path(sysconfig.get_path("scripts"))
+for name, arg in (("count", "--demo"), ("replay", str(trace))):
+    exe = scripts / ("covryn-" + name + (".exe" if os.name == "nt" else ""))
+    direct = subprocess.check_output([exe, arg], env=env)
+    module = subprocess.check_output([sys.executable, "-I", "-m", "covryn." + name, arg])
+    if direct != module:
+        raise RuntimeError(f"covryn-{name} and python -m covryn.{name} disagree")
+    rows = [json.loads(line) for line in direct.splitlines()]
+    if name == "count":
+        if [r["direction"] for r in rows] != ["left_to_right", "right_to_left"]:
+            raise RuntimeError("Unexpected count demo output")
+    elif [r["frame_id"] for r in rows] != list(range(13)) or not rows[-1]["associations"]:
+        raise RuntimeError("Unexpected replay output")
+
 print(f"Imported covryn {covryn.__version__} from {covryn.__file__}")
 print(f"Legacy namespace: {filterpy_rust.__file__}")
 print(f"Native extension: {_core.__file__}")
-print("Installed-wheel imports, submodule identities, and Kalman smoke check passed.")
+print("Installed-wheel imports, submodule identities, commands and Kalman smoke check passed.")
 """
 
 
@@ -187,7 +222,7 @@ def main() -> None:
     checkout = Path(__file__).resolve().parents[1]
     # -I ignores PYTHONPATH and user-site packages; the temporary cwd also keeps
     # the checkout away from imports. CI installs into the active environment.
-    with tempfile.TemporaryDirectory(prefix="filterpy-rust-wheel-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="covryn-wheel-") as temporary:
         subprocess.check_call([
             sys.executable, "-I", "-c", SMOKE_CHECK,
             str(checkout), EXPECTED_VERSION,

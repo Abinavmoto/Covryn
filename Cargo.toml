@@ -1,15 +1,19 @@
 [package]
-name = "filterpy-rust-core"
+name = "covryn"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.87"
 description = "Covryn: streaming state estimation and detector-independent object tracking"
 license = "MIT"
 repository = "https://github.com/Abinavmoto/Covryn"
-readme = "README.md"
+readme = "docs/PACKAGE.md"
+include = [
+    "/src/**", "/examples/*.rs", "/docs/PACKAGE.md", "/LICENSE",
+    "/THIRD_PARTY_NOTICES.md", "/upstream.lock.json",
+]
 
 [lib]
-name = "filterpy_rust_core"
+name = "covryn"
 crate-type = ["rlib", "cdylib"]
 
 [features]

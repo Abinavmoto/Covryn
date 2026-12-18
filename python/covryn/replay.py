@@ -1,0 +1,117 @@
+"""Replay a single detector session using Covryn without OpenCV or a model."""
+
+from __future__ import annotations
+
+import argparse
+from dataclasses import asdict
+import json
+from pathlib import Path
+
+from covryn import MultiObjectTracker, TwoStageConfig
+from ._frames import parse_frame, read_records
+
+
+SCHEMA = "covryn.detection-frame.v1"
+SIZE = 416
+TRACKER = dict(
+    max_tracks=256, max_detections=256, min_hits=2, max_age_s=0.5,
+    measurement_variance=100.0, initial_velocity_variance=40_000.0,
+    acceleration_spectral_density=900.0, size_spectral_density=100.0,
+    max_mahalanobis_squared=25.0,
+)
+STAGES = dict(
+    low_confidence_threshold=0.10, high_confidence_threshold=0.35,
+    new_track_threshold=0.35, max_lost_age_s=1.5, min_reactivation_iou=0.15,
+)
+
+
+def make_tracker():
+    return MultiObjectTracker(**TRACKER, two_stage=TwoStageConfig(**STAGES))
+
+
+def track(tracker, timestamp_s, detections, width, height):
+    """Update in reference pixels. Keep mapping indices in source row order."""
+    scale = SIZE / max(width, height)
+    options = {}
+    if any("appearance_rgb" in row for row in detections):
+        options["appearance_rgb"] = [row.get("appearance_rgb") for row in detections]
+    tracks = tracker.update(
+        timestamp_s,
+        [[coord * scale for coord in row["bbox"]] for row in detections],
+        scores=[row["confidence"] for row in detections],
+        class_ids=[row["class_id"] for row in detections],
+        **options,
+    )
+    return tracks, tracker.associations()
+
+
+class Session:
+    """Validate the envelope before updating. Publish associations only on success."""
+
+    def __init__(self):
+        self.tracker = make_tracker()
+        self.source = None
+        self.last_time = -1.0
+        self.last_id = -1
+
+    def update(self, record):
+        frame = parse_frame(record)
+        if record.get("schema_version") != SCHEMA:
+            raise ValueError("Expected " + SCHEMA)
+        stream, session = record.get("stream_id"), record.get("session_id")
+        if not all(isinstance(s, str) and s.strip() for s in (stream, session)):
+            raise ValueError("Missing stream_id or session_id")
+        size = record.get("frame_size")
+        if (not isinstance(size, list) or len(size) != 2
+                or not all(type(n) is int and n > 0 for n in size)):
+            raise ValueError("Invalid frame_size")
+        source = (stream, session, *size)
+        if self.source is not None and self.source != source:
+            raise ValueError("Source, session or dimensions changed. Start a new session")
+        index = record.get("frame_id")
+        if type(index) is not int or index != self.last_id + 1:
+            raise ValueError(f"Expected contiguous frame_id {self.last_id + 1}, got {index}")
+        if frame.timestamp_s <= self.last_time:
+            raise ValueError("Duplicate or late timestamp. Check the source frame times")
+        for row, detection in zip(record["detections"], frame.detections):
+            if "confidence" not in row or "class_id" not in row:
+                raise ValueError("Missing required confidence or class_id")
+            x1, y1, x2, y2 = detection.bbox
+            if x1 < 0 or y1 < 0 or x2 > size[0] or y2 > size[1]:
+                raise ValueError("Detection outside source image")
+        tracks, links = track(self.tracker, frame.timestamp_s, record["detections"], *size)
+        self.source, self.last_time, self.last_id = source, frame.timestamp_s, index
+        # Return states and velocities to source pixels. Predictions can leave the frame.
+        scale = max(size) / SIZE
+        states = []
+        for item in tracks:
+            row = asdict(item)
+            row["bbox"] = [x * scale for x in item.bbox]
+            row["velocity_x"] *= scale
+            row["velocity_y"] *= scale
+            states.append(row)
+        return dict(
+            stream_id=stream, session_id=session, frame_id=index,
+            timestamp_s=frame.timestamp_s, frame_size=size, tracks=states,
+            associations=[asdict(link) for link in links],
+        )
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path, help="One detection JSONL file")
+    args = parser.parse_args(argv)
+    session = Session()
+    frames = 0
+    try:
+        for row in read_records(args.input):
+            print(json.dumps(session.update(row), allow_nan=False))
+            frames += 1
+        if not frames:
+            raise ValueError("Empty detection stream")
+    except (ValueError, OSError, OverflowError, RuntimeError) as exc:
+        parser.error(f"Stopped after {frames} complete frames. Discard partial output. {exc}")
+
+
+if __name__ == "__main__":
+    main()

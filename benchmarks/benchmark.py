@@ -182,7 +182,7 @@ def main():
             "filterpy_installed_distribution_version": package_version("filterpy", filterpy),
             "filterpy_source": str(Path(filterpy.__file__).resolve()),
             "filterpy_source_revision": revision(checkout),
-            "filterpy_rust": package_version("filterpy-rust", filterpy_rust),
+            "filterpy_rust": package_version("covryn", filterpy_rust),
             "filterpy_rust_source": str(Path(filterpy_rust.__file__).resolve()),
             "rust_source_revision": revision(Path(__file__).resolve().parents[1]),
             "rust_build": "Must be built with maturin build --release or maturin develop --release.",

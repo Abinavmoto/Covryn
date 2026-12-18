@@ -33,7 +33,7 @@ Both methods get the same 40 × 80 boxes in left-to-right order, all class 0
 and confidence 0.9. The baseline greedily takes one-to-one pairs with the
 preceding frame, highest intersection over union first, down to 0.50
 inclusive. Unmatched boxes receive fresh IDs. Covryn uses the
-[connector settings](../../examples/connectors/replay.py) and exact
+[connector settings](../../python/covryn/replay.py) and exact
 detection indices from `tracker.associations()`.
 
 Labels are used only for scoring. Count a switch whenever a target's next

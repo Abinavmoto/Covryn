@@ -559,6 +559,7 @@ fn smooth<'py>(
 
 #[pymodule]
 fn _core(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add("__version__", env!("CARGO_PKG_VERSION"))?;
     crate::python_sensor::register(m)?;
     #[cfg(feature = "tracking")]
     crate::python_tracking::register(m)?;

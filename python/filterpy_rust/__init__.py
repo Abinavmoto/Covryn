@@ -6,6 +6,7 @@ setters; ``MultiObjectTracker`` associates externally supplied detections.
 New code may import the same public objects from ``covryn``. See the API and
 compatibility guides for supported contracts.
 """
+from ._core import __version__
 from .kalman import KalmanFilter, batch_filter, rts_smoother
 from .common import Q_discrete_white_noise, Q_continuous_white_noise
 from .streaming import StreamingKalmanFilter, Innovation, UpdateResult
@@ -15,7 +16,6 @@ from .tracking import (
 )
 from .sensor import ScalarSensorFilter, ReacquisitionPolicy, SensorEstimate, SensorHealth
 
-__version__ = "0.1.0"
 __all__ = [
     "KalmanFilter", "StreamingKalmanFilter", "Innovation", "UpdateResult",
     "MultiObjectTracker", "TrackedObject", "TwoStageConfig", "AssociationDiagnostics",
