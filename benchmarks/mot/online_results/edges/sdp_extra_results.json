@@ -1,0 +1,157 @@
+{
+  "dataset": "MOT17 train / SDP public detections",
+  "group": "sdp_extra",
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "packages": {
+    "covryn": "0.1.0",
+    "trackeval": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "baseline": {
+    "file": "shared_motion_sdp_extra_results.json",
+    "sha256": "07d0128b8d930064e7ee96cb65952a66bccbf5ebd415ee538f69c245afcc715a",
+    "tracker": "shared_motion"
+  },
+  "for_video": {
+    "shared_motion": true
+  },
+  "extent": "full",
+  "lookahead": 0,
+  "source_sha256": "2ce22a9f82bbe4478509d3f6b0776c05939fae6652e47efb5193653f24f006db",
+  "sequences": {
+    "MOT17-02-SDP": {
+      "frames": 600,
+      "fps": 30,
+      "detections": 11639,
+      "detector_sha256": "aa082dbcdd3d9c233a20740482ebf5cd8531dee48d1c20e2da6b6448d10e85a9",
+      "metadata_sha256": "f58e8717a5edb67594497a46ca8aff6212fdef8cd04aa9d0c51c811a63d6539c",
+      "labels_sha256": "2e3ecb488da8886d3200d402b2b08890c6d2879923839444e9b74fa43a551440",
+      "output_sha256": {
+        "shared_motion": "a56acfc73f5be1384180d8a7b704240907eaf78baec66f8a1271f632aef112b0",
+        "online": "b7d481ec1650bd7f9e62f58fd1188b1abba7750bc68d191ef4225f1383993508",
+        "measured": "6cb96bb82e451730f9f42159f8bcb5bf9980f70aac5444f029a217d47bc47d80"
+      },
+      "frame_id_sha256": "738f0e28f38b08546247f904fc525d5e4a4e7061e2ae93962866ba0fe36e52bd",
+      "emitted": 11114,
+      "changed": 33
+    },
+    "MOT17-04-SDP": {
+      "frames": 1050,
+      "fps": 30,
+      "detections": 37150,
+      "detector_sha256": "84096c7dc210dd1071887d6c29ffa1dbc8600623901436162f8dad7219365da1",
+      "metadata_sha256": "13d2c4f151a6738d26c701f490c0d4858b8015dbcaa5b16dc26f9f1b257f50e1",
+      "labels_sha256": "f8cfbe36ef38a2e1857d7ebfe7d754b2355a3ffb9e1f9cedea435e86e4fbc948",
+      "output_sha256": {
+        "shared_motion": "df7fcdffe28112c153c34961f5eeebb462eed079eae12546f8968975f5fb63c7",
+        "online": "885024ed39f8b011438b9068ba5e29da01a1cd10ea5600bd24e82607054f388f",
+        "measured": "6eb6fd11172d5aff812c4b9c527436fb27932552284307b54816c3a259585fe2"
+      },
+      "frame_id_sha256": "b3b82a15c2e18c4f0d569c8f144ac422a490bb84cee423950265481b40ef2644",
+      "emitted": 36815,
+      "changed": 545
+    },
+    "MOT17-10-SDP": {
+      "frames": 654,
+      "fps": 30,
+      "detections": 10371,
+      "detector_sha256": "1f29a5614d40edaae331ae6c79be52c171d289f3fdf3016d54f4f2162ab7ded5",
+      "metadata_sha256": "6867998f66753629b7a4e4093d1e473131be0fa6a23fa7263b4f197bef9db3d8",
+      "labels_sha256": "f8cca05d98fa36d8b6f2b807e03d32407d00d40299d679e4da320e42862677c0",
+      "output_sha256": {
+        "shared_motion": "aa286effc6fb92c059d0113438b5b052d97889e2661d9e959349ec7fd0f7a2e0",
+        "online": "88ba88ef78f049e15124de940656a683476a89956d6e17a41fbb44a4bf4b830c",
+        "measured": "aad517edcf24746b250bf8529ce70c2c5e5d83bf7efd15cc84801d31243af32e"
+      },
+      "frame_id_sha256": "0a2d0346102280d35eb9d2608f66ea97c2ffd99993fcbaca0d0c5a4eae8ee6cc",
+      "emitted": 9962,
+      "changed": 29
+    },
+    "MOT17-13-SDP": {
+      "frames": 750,
+      "fps": 25,
+      "detections": 7744,
+      "detector_sha256": "1d7ab7e3264600e8c73a741b6a54e4686014f32386217efdcbcdcbb1c431e716",
+      "metadata_sha256": "dc583f1ea7ace41f5ff4a8f3bd506fd92f20c5f3ccf78400eb02c69233d2283e",
+      "labels_sha256": "4827603ef87bbd61123cb4c5f194b3bf23531bd78ed9cd916084e53dca998013",
+      "output_sha256": {
+        "shared_motion": "5577f8533cefa3171cfcb5f5946215948797613e249380e0a67d0542ec29d026",
+        "online": "59d650874c86f321f94b1ed9f6c45ddb734087b1d4fc41e4b3f3c8fa956cf5f6",
+        "measured": "f2c404da51f79189c61309ea8aa6ed2205e7b8196f1dfb556ac58bdea092fa8c"
+      },
+      "frame_id_sha256": "3bb039b1107ede4e29aba4248d62be96fc0c756bdca401418f9c436408937307",
+      "emitted": 7171,
+      "changed": 16
+    }
+  },
+  "scores": {
+    "online": {
+      "MOT17-02-SDP": {
+        "HOTA": 34.99696681021026,
+        "DetA": 37.562019534724165,
+        "AssA": 32.79399458344823,
+        "MOTA": 43.10855174640762,
+        "IDF1": 44.90556570978031,
+        "IDSW": 178,
+        "FP": 567,
+        "FN": 9826,
+        "TP": 8755
+      },
+      "MOT17-04-SDP": {
+        "HOTA": 64.28548249991137,
+        "DetA": 64.96075321062436,
+        "AssA": 63.67664715546406,
+        "MOTA": 74.61362154887819,
+        "IDF1": 76.14763635491262,
+        "IDSW": 98,
+        "FP": 114,
+        "FN": 11861,
+        "TP": 35696
+      },
+      "MOT17-10-SDP": {
+        "HOTA": 52.395673056967,
+        "DetA": 57.28793935590022,
+        "AssA": 48.144145025032145,
+        "MOTA": 68.40096580730587,
+        "IDF1": 64.66516774677072,
+        "IDSW": 162,
+        "FP": 450,
+        "FN": 3445,
+        "TP": 9394
+      },
+      "MOT17-13-SDP": {
+        "HOTA": 49.62819241305711,
+        "DetA": 43.13047806549212,
+        "AssA": 57.33945932050567,
+        "MOTA": 50.180381377770146,
+        "IDF1": 58.43831393185563,
+        "IDSW": 95,
+        "FP": 617,
+        "FN": 5088,
+        "TP": 6554
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 55.769856746522436,
+        "DetA": 55.17252105995476,
+        "AssA": 56.55064964619264,
+        "MOTA": 64.13445303964951,
+        "IDF1": 66.5553853606169,
+        "IDSW": 533,
+        "FP": 1748,
+        "FN": 30220,
+        "TP": 60399
+      }
+    }
+  },
+  "failed_checks": [
+    "MOT17-02-SDP added switches",
+    "MOT17-04-SDP lost matches",
+    "COMBINED_SEQ added switches",
+    "False positives did not decrease",
+    "Pooled HOTA fell",
+    "Pooled IDF1 fell"
+  ],
+  "ablation": "edges_only"
+}

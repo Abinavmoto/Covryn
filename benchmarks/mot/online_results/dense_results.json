@@ -1,0 +1,150 @@
+{
+  "dataset": "MOT20 train",
+  "group": "dense",
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "packages": {
+    "covryn": "0.1.0",
+    "trackeval": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "baseline": {
+    "file": "dense_results.json",
+    "sha256": "e4764caff403402eb37eda411aee5dfb1e5ee0abe9bdb4b146582385f3ffed74",
+    "tracker": "dense"
+  },
+  "for_video": {
+    "unscored": true,
+    "dense": true
+  },
+  "extent": "visible",
+  "lookahead": 0,
+  "source_sha256": "2ce22a9f82bbe4478509d3f6b0776c05939fae6652e47efb5193653f24f006db",
+  "sequences": {
+    "MOT20-01": {
+      "frames": 429,
+      "fps": 25,
+      "detections": 12610,
+      "detector_sha256": "c1760544d0ffb236623a99d5e8dfc1caa412ba822ab7986837318b3463aaefe8",
+      "metadata_sha256": "5850098d845d1a92c4b8649ee7ab4e2b7ef2b0a2104eb855cdef9a8e93da0a5e",
+      "labels_sha256": "89fd0196d67a5eb6011a470dc2a49b02255403b49e8848031cdf99add8a36d9c",
+      "output_sha256": {
+        "dense": "5d377e438e2e190f594b8e411791bdb3a54d1d69f166e75f580639b77c79566a",
+        "online": "dcead940cc056a3713cda0771227dba7211921ffd0689080eef0d3a5d8eec3d7",
+        "measured": "dfc549275b9572f1771363c7646c6bc36fc74272b903970f9b29c3abbc84f456"
+      },
+      "frame_id_sha256": "97206fb86f3b3a52f6dc55100dbe95a5ca7491f86dd433bf98c703b8fe6c5595",
+      "emitted": 12516,
+      "changed": 518
+    },
+    "MOT20-02": {
+      "frames": 2782,
+      "fps": 25,
+      "detections": 89837,
+      "detector_sha256": "8e4c525617011bd821ad12f2eef4288ee3108fb5ed7ad4932e42fbca4e155f10",
+      "metadata_sha256": "e94c47840038e71e84613eeda0a9635728de1e488b56c5b05b16f68ff7305a44",
+      "labels_sha256": "10abe457a67d9919a9cbfe821d3619c8e6174c2b0ed7ecf4cb68c1fd6cad58de",
+      "output_sha256": {
+        "dense": "7b4713265802b80709168c762a611eee6df47177fa9deb2016a20638c006b439",
+        "online": "46b888ac9500465f7140abdde4fe464437747efff4a0a836bdc18a57879f5aa9",
+        "measured": "c87f17cf68bbe43f040a4a93c45e84f0c742417de028a5d040c03185b002e74b"
+      },
+      "frame_id_sha256": "ae5a90928647a878c66abf17894156be782d91ebccd91626f5c744557bf87634",
+      "emitted": 89300,
+      "changed": 2763
+    },
+    "MOT20-03": {
+      "frames": 2405,
+      "fps": 25,
+      "detections": 177347,
+      "detector_sha256": "53aa7ccb2ec5bacc99717a2b3d6f0ae674639797f8d3c2211337b3ae572c3133",
+      "metadata_sha256": "fb62095bce77a2e422e258d76266d767c7ea04816e8462f631b9b65ec2a64b5e",
+      "labels_sha256": "350fbc950c6dc00e3cc8a71358b3d0b8958906c8be57a7bf5fb9db34bff70f28",
+      "output_sha256": {
+        "dense": "951fc5d38d1620362c3a99051f2b7aecafee2e78a2fd7d4461a56b9c1557970f",
+        "online": "1dcf48f05bcc93fdc3ebc3ff612878d892dfa2f545cf7a3e542012c6e0e66e22",
+        "measured": "4d5f56d1b3bdec44915a79de2cbfe1e82dab487b06523d4795a6962640c0108f"
+      },
+      "frame_id_sha256": "986078b9b99e423e65cb52a674284195d5eacc8dc5f2125e67fe20d632f2bed1",
+      "emitted": 176013,
+      "changed": 8988
+    },
+    "MOT20-05": {
+      "frames": 3315,
+      "fps": 25,
+      "detections": 381349,
+      "detector_sha256": "7b1f405b15c2fb724d95e1ee60ebfec63a75f8567600a32a8cf5d4d92e9e559e",
+      "metadata_sha256": "1834b94212c439addf4662acba986e80f63f1b2a22f4f92ef7181ee2be47088e",
+      "labels_sha256": "6da1ad9a528c39203c181aa93fc492d194358c50856695a7fe17656c928f5c17",
+      "output_sha256": {
+        "dense": "68b4b98dcf3dd41f251c55bb5923403f2c45b38a1fc35063532ec6144028a801",
+        "online": "15a801d02417e787a6a8cf1a37da4b0461826c834959485b1ac06711f1db3821",
+        "measured": "3c6f51435a34848058f28bd65c4797e799af8bbfe80be3c03651f68c8dce93ee"
+      },
+      "frame_id_sha256": "5f71d9b422848eb69b7564feaf45b76efb45059891dba8bd6a44b885837bd1b3",
+      "emitted": 378790,
+      "changed": 11619
+    }
+  },
+  "scores": {
+    "online": {
+      "MOT20-01": {
+        "HOTA": 50.84303834937431,
+        "DetA": 49.96594656345241,
+        "AssA": 51.87290181270331,
+        "MOTA": 56.21036738802214,
+        "IDF1": 58.43573988735279,
+        "IDSW": 83,
+        "FP": 63,
+        "FN": 8555,
+        "TP": 11315
+      },
+      "MOT20-02": {
+        "HOTA": 43.9600170743368,
+        "DetA": 46.73699736336584,
+        "AssA": 41.45431853082726,
+        "MOTA": 52.108024970596226,
+        "IDF1": 49.678688746083886,
+        "IDSW": 517,
+        "FP": 475,
+        "FN": 73117,
+        "TP": 81625
+      },
+      "MOT20-03": {
+        "HOTA": 45.55525814420122,
+        "DetA": 44.17713962731987,
+        "AssA": 47.089499972857176,
+        "MOTA": 51.64287217287619,
+        "IDF1": 58.64496864239016,
+        "IDSW": 1082,
+        "FP": 2091,
+        "FN": 148503,
+        "TP": 165155
+      },
+      "MOT20-05": {
+        "HOTA": 43.464666985073755,
+        "DetA": 45.026264891040725,
+        "AssA": 42.029313653358436,
+        "MOTA": 52.22482145730447,
+        "IDF1": 52.16418498703409,
+        "IDSW": 1976,
+        "FP": 1823,
+        "FN": 304993,
+        "TP": 341351
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 44.325633415880986,
+        "DetA": 45.08858526849689,
+        "AssA": 43.71271036353196,
+        "MOTA": 52.11781275394098,
+        "IDF1": 53.731006745998876,
+        "IDSW": 3658,
+        "FP": 4452,
+        "FN": 535168,
+        "TP": 599446
+      }
+    }
+  },
+  "failed_checks": []
+}
