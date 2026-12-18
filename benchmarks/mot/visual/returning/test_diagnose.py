@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from .diagnose import bins, source_breakdown
+from .diagnose import bins, identity, source_breakdown
 
 
 class DiagnosisTests(unittest.TestCase):
@@ -14,6 +14,19 @@ class DiagnosisTests(unittest.TestCase):
                                           near_matched_only=1, eligible=1))
         with self.assertRaises(ValueError):
             bins(overlap, status - 1, np.array([False, True]))
+
+    def test_gap_requires_a_match_on_both_observed_endpoints(self):
+        base = {(t, i): 1 for t in (1, 3) for i in range(4)}
+        actual = {k: 1 for k in base if k not in ((1, 2), (3, 3))}
+        actual[2, 2] = 1  # A forecast on the gap frame does not count.
+        before = {(t, i): i for t, i in base}
+        after = {(t, i): i for t, i in actual}
+        after[3, 1] = 5
+        result = identity(base, actual, before, after, 2)
+        for k in ("same", "different", "unknown", "withheld_same"):
+            self.assertEqual(result[k], 1)
+        self.assertEqual(result.total(), 4)
+        self.assertEqual(identity(base, actual, before, after, 1).total(), 0)
 
     def test_no_ground_truth_and_empty_frame(self):
         empty = np.zeros(0, bool)

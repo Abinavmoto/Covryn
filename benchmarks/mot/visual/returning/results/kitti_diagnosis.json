@@ -176,5 +176,79 @@
         "consecutive": 449
       }
     }
+  },
+  "return_identity": {
+    "0019": {
+      "same": 6,
+      "different": 1,
+      "unknown": 6,
+      "false": 6,
+      "ignored": 0,
+      "withheld_same": 8,
+      "withheld_different": 2,
+      "withheld_unknown": 4,
+      "withheld_false": 15,
+      "withheld_ignored": 17
+    },
+    "0016": {
+      "same": 8,
+      "different": 0,
+      "unknown": 1,
+      "false": 5,
+      "ignored": 0,
+      "withheld_same": 3,
+      "withheld_different": 0,
+      "withheld_unknown": 2,
+      "withheld_false": 4,
+      "withheld_ignored": 1
+    },
+    "0015": {
+      "same": 1,
+      "different": 0,
+      "unknown": 0,
+      "false": 1,
+      "ignored": 0,
+      "withheld_same": 1,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 1,
+      "withheld_ignored": 0
+    },
+    "0011": {
+      "same": 0,
+      "different": 0,
+      "unknown": 0,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 0,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 0,
+      "withheld_ignored": 0
+    },
+    "0002": {
+      "same": 0,
+      "different": 0,
+      "unknown": 1,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 0,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 0,
+      "withheld_ignored": 0
+    },
+    "COMBINED_SEQ": {
+      "same": 15,
+      "different": 1,
+      "unknown": 8,
+      "false": 12,
+      "ignored": 0,
+      "withheld_same": 12,
+      "withheld_different": 2,
+      "withheld_unknown": 6,
+      "withheld_false": 20,
+      "withheld_ignored": 18
+    }
   }
 }

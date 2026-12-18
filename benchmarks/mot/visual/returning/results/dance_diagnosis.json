@@ -176,5 +176,79 @@
         "consecutive": 538
       }
     }
+  },
+  "return_identity": {
+    "dancetrack0043": {
+      "same": 2,
+      "different": 1,
+      "unknown": 4,
+      "false": 4,
+      "ignored": 0,
+      "withheld_same": 4,
+      "withheld_different": 4,
+      "withheld_unknown": 0,
+      "withheld_false": 1,
+      "withheld_ignored": 0
+    },
+    "dancetrack0026": {
+      "same": 1,
+      "different": 2,
+      "unknown": 5,
+      "false": 1,
+      "ignored": 0,
+      "withheld_same": 4,
+      "withheld_different": 2,
+      "withheld_unknown": 0,
+      "withheld_false": 0,
+      "withheld_ignored": 0
+    },
+    "dancetrack0018": {
+      "same": 1,
+      "different": 1,
+      "unknown": 1,
+      "false": 25,
+      "ignored": 0,
+      "withheld_same": 0,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 3,
+      "withheld_ignored": 0
+    },
+    "dancetrack0094": {
+      "same": 12,
+      "different": 0,
+      "unknown": 13,
+      "false": 1,
+      "ignored": 0,
+      "withheld_same": 2,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 0,
+      "withheld_ignored": 0
+    },
+    "dancetrack0065": {
+      "same": 17,
+      "different": 1,
+      "unknown": 16,
+      "false": 14,
+      "ignored": 0,
+      "withheld_same": 12,
+      "withheld_different": 2,
+      "withheld_unknown": 2,
+      "withheld_false": 8,
+      "withheld_ignored": 0
+    },
+    "COMBINED_SEQ": {
+      "same": 33,
+      "different": 5,
+      "unknown": 39,
+      "false": 45,
+      "ignored": 0,
+      "withheld_same": 22,
+      "withheld_different": 8,
+      "withheld_unknown": 2,
+      "withheld_false": 12,
+      "withheld_ignored": 0
+    }
   }
 }

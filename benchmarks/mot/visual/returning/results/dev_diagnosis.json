@@ -234,5 +234,103 @@
         "consecutive": 1763
       }
     }
+  },
+  "return_identity": {
+    "ETH-Bahnhof": {
+      "same": 2,
+      "different": 7,
+      "unknown": 5,
+      "false": 2,
+      "ignored": 0,
+      "withheld_same": 8,
+      "withheld_different": 10,
+      "withheld_unknown": 11,
+      "withheld_false": 73,
+      "withheld_ignored": 0
+    },
+    "ETH-Sunnyday": {
+      "same": 0,
+      "different": 0,
+      "unknown": 0,
+      "false": 4,
+      "ignored": 0,
+      "withheld_same": 0,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 9,
+      "withheld_ignored": 0
+    },
+    "KITTI-13": {
+      "same": 0,
+      "different": 0,
+      "unknown": 1,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 0,
+      "withheld_different": 2,
+      "withheld_unknown": 3,
+      "withheld_false": 7,
+      "withheld_ignored": 0
+    },
+    "KITTI-17": {
+      "same": 4,
+      "different": 0,
+      "unknown": 1,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 2,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 2,
+      "withheld_ignored": 0
+    },
+    "PETS09-S2L1": {
+      "same": 10,
+      "different": 0,
+      "unknown": 4,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 11,
+      "withheld_different": 1,
+      "withheld_unknown": 0,
+      "withheld_false": 12,
+      "withheld_ignored": 0
+    },
+    "TUD-Campus": {
+      "same": 2,
+      "different": 2,
+      "unknown": 0,
+      "false": 1,
+      "ignored": 0,
+      "withheld_same": 1,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 0,
+      "withheld_ignored": 0
+    },
+    "TUD-Stadtmitte": {
+      "same": 2,
+      "different": 1,
+      "unknown": 1,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 1,
+      "withheld_different": 1,
+      "withheld_unknown": 0,
+      "withheld_false": 2,
+      "withheld_ignored": 0
+    },
+    "COMBINED_SEQ": {
+      "same": 20,
+      "different": 10,
+      "unknown": 12,
+      "false": 7,
+      "ignored": 0,
+      "withheld_same": 23,
+      "withheld_different": 14,
+      "withheld_unknown": 14,
+      "withheld_false": 105,
+      "withheld_ignored": 0
+    }
   }
 }

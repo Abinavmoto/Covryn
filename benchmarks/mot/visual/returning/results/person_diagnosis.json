@@ -234,5 +234,103 @@
         "consecutive": 219
       }
     }
+  },
+  "return_identity": {
+    "PP22-00000": {
+      "same": 2,
+      "different": 0,
+      "unknown": 0,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 0,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 1,
+      "withheld_ignored": 0
+    },
+    "PP22-00001": {
+      "same": 1,
+      "different": 0,
+      "unknown": 1,
+      "false": 1,
+      "ignored": 2,
+      "withheld_same": 2,
+      "withheld_different": 0,
+      "withheld_unknown": 1,
+      "withheld_false": 0,
+      "withheld_ignored": 0
+    },
+    "PP22-00002": {
+      "same": 2,
+      "different": 2,
+      "unknown": 2,
+      "false": 1,
+      "ignored": 0,
+      "withheld_same": 1,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 2,
+      "withheld_ignored": 0
+    },
+    "PP22-00003": {
+      "same": 0,
+      "different": 0,
+      "unknown": 2,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 2,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 10,
+      "withheld_ignored": 0
+    },
+    "PP22-00004": {
+      "same": 0,
+      "different": 0,
+      "unknown": 0,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 0,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 0,
+      "withheld_ignored": 0
+    },
+    "PP22-00005": {
+      "same": 5,
+      "different": 1,
+      "unknown": 4,
+      "false": 1,
+      "ignored": 0,
+      "withheld_same": 3,
+      "withheld_different": 4,
+      "withheld_unknown": 2,
+      "withheld_false": 4,
+      "withheld_ignored": 0
+    },
+    "PP22-00006": {
+      "same": 2,
+      "different": 0,
+      "unknown": 2,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 2,
+      "withheld_different": 1,
+      "withheld_unknown": 0,
+      "withheld_false": 0,
+      "withheld_ignored": 0
+    },
+    "COMBINED_SEQ": {
+      "same": 12,
+      "different": 3,
+      "unknown": 11,
+      "false": 3,
+      "ignored": 2,
+      "withheld_same": 10,
+      "withheld_different": 5,
+      "withheld_unknown": 3,
+      "withheld_false": 17,
+      "withheld_ignored": 0
+    }
   }
 }

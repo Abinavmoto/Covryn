@@ -44,13 +44,44 @@ def source_breakdown(base, actual, memory):
     return count
 
 
+def people(run):
+    """Map a matched output ID back to its annotated person on this frame."""
+    return {(t, k): label for (t, label), k in zip(run.keys, run.tracker, strict=True) if k >= 0}
+
+
+def identity(base, actual, before, after, memory):
+    """Compare both sides of observed gaps. A forecast cannot establish identity."""
+    stats = Counter(same=0, different=0, unknown=0, false=0, ignored=0,
+                    withheld_same=0, withheld_different=0, withheld_unknown=0,
+                    withheld_false=0, withheld_ignored=0)
+    last = {}
+    for t, k in base:
+        prior = last.get(k)
+        last[k] = t
+        if prior is None or not 1 < t - prior <= memory:
+            continue
+        # Evaluate both endpoints inside the candidate for accepted rows.
+        # Only the merged trajectory can describe a withheld return.
+        emit = (t, k) in actual
+        source, matches = (actual, after) if emit else (base, before)
+        value = source[t, k]
+        if value != 1:
+            reason = "false" if value == 0 else "ignored"
+        elif (prior, k) not in matches:
+            reason = "unknown"
+        else:
+            reason = "same" if matches[prior, k] == matches[t, k] else "different"
+        stats[reason if emit else "withheld_" + reason] += 1
+    return stats
+
+
 def inspect(group, root, out):
     target = out / group
     record = verify(group, target, root)
     names = specs(group)
     methods = ("merged", "ocsort", PRIMARY)
     ds, benchmark = dataset(group, root, target, names, methods)
-    result = {}
+    result, identities = {}, {}
     for name, spec in names.items():
         stats = result[name] = {}
         for key in methods:
@@ -71,9 +102,15 @@ def inspect(group, root, out):
             stats[key] = histogram
             if key == "merged":
                 base = emissions(target, group, name, key, run)
+                before = people(run)
+                keys = run.keys
             elif key == PRIMARY:
                 actual = emissions(target, group, name, key, run)
-                phase = source_breakdown(base, actual, max(1, round(2.5 * spec["fps"])))
+                if not np.array_equal(keys, run.keys):
+                    raise ValueError("Annotation IDs differ")
+                memory = max(1, round(2.5 * spec["fps"]))
+                identities[name] = identity(base, actual, before, people(run), memory)
+                phase = source_breakdown(base, actual, memory)
                 if phase.total() != histogram.total():
                     raise ValueError("Incorrect phase counts")
                 stats["source"] = phase
@@ -82,7 +119,11 @@ def inspect(group, root, out):
         for k, counts in row.items():
             pooled[k].update(counts)
     result[POOLED] = pooled
-    return dict(group=record["group"], post_hoc=True, false_positives=result)
+    identities[POOLED] = Counter()
+    for name in names:
+        identities[POOLED].update(identities[name])
+    return dict(group=record["group"], post_hoc=True, false_positives=result,
+                return_identity=identities)
 
 
 if __name__ == "__main__":
@@ -94,4 +135,4 @@ if __name__ == "__main__":
     result = inspect(args.group, args.root, args.out)
     path = args.out / (args.group + "_diagnosis.json")
     path.write_bytes((json.dumps(result, indent=2) + "\n").encode("ascii"))
-    print(args.group, result["false_positives"][POOLED])
+    print(args.group, result["return_identity"][POOLED])

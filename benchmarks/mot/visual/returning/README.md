@@ -72,6 +72,24 @@ votes offer little separation on DanceTrack. The original returns included 61 fa
 and 105 matched observations. After verification and box correction there
 were 45 false and 77 matched returns. CLEAR can reassign individual matches.
 
+**Did the same person return?** A post-hoc audit compared the annotated
+person matched to the same tracker ID at the last observed frame before
+each gap and the first observed frame afterwards. It uses the combined
+outputs at both endpoints. Predictions inside the gap cannot prove identity.
+When the earlier observation was withheld, unmatched or ignored, identity
+remains unknown. Each row partitions the matched returns above.
+
+| Dataset | Same person | Different person | Earlier identity unknown |
+| --- | ---: | ---: | ---: |
+| KITTI | 15 | 1 | 8 |
+| PersonPath22 | 12 | 3 | 11 |
+| DanceTrack | 33 | 5 | 39 |
+
+The return rule checks whether a person is present. The nine mismatches
+show why that evidence alone cannot establish who returned. These counts
+compare the same tracker ID across a gap. CLEAR switches count a change in
+the tracker ID associated with a ground-truth person, a different question.
+
 **Confidence calibration.** On the unchanged Covryn reports, compare
 false-positive ranking (average precision, higher is better) and probability
 error (Brier, lower is better). The reference is the earlier risk model.

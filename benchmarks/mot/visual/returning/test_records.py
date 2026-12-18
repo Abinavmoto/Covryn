@@ -44,6 +44,12 @@ class FrozenRecords(unittest.TestCase):
                             self.assertEqual(original["TP"] - paired["lost"] + paired["gained"],
                                              row["TP"])
                     reentry = report["returns"][name]
+                    ids = labels["return_identity"][name]
+                    self.assertEqual(sum(ids.values()), reentry["returns"])
+                    self.assertEqual(ids["same"] + ids["different"] + ids["unknown"],
+                                     reentry["accepted_TP"])
+                    self.assertEqual(ids["false"], reentry["accepted_FP"])
+                    self.assertEqual(ids["ignored"], reentry["accepted_ignored"])
                     self.assertEqual(stats["source"]["forecast"], reentry["forecast_FP"])
                     self.assertEqual(stats["source"]["returning"], reentry["accepted_FP"])
                     self.assertEqual(sum(stats["source"].values()), report["scores"][PRIMARY][name]["FP"])
