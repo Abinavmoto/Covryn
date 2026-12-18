@@ -1,0 +1,6 @@
+# Optional follow-up in a copy of the field benchmark environment.
+# PyPI supervision-0.34.1-py3-none-any.whl SHA256
+# cf6229dc015f4762a00780d316b5007eb3ab97d9093375924a1daacfaa1b2936
+supervision==0.34.1
+av==19.1.0
+pydeprecate==0.16.0

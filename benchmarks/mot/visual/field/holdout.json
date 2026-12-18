@@ -1,0 +1,44 @@
+{
+  "sequences": {
+    "dancetrack0097": {
+      "digits": 8,
+      "width": 1920,
+      "height": 1080,
+      "frames": 1203,
+      "fps": 20,
+      "jpeg_sha256": "ba4628406b9ae1e30138d3a88ba04f3c24a54e5b4b87e12b406cc9477e7c5dd0",
+      "metadata_sha256": "e8e2fb16225c20f0a523e5bddc86ab28dd647395c1c69d1734272d8d5a76c342",
+      "labels_sha256": "5a5b518c51612761abaaae90e2452c89437fad28e7bb7f71129047b80645de2d"
+    },
+    "dancetrack0030": {
+      "digits": 8,
+      "width": 1920,
+      "height": 1080,
+      "frames": 1263,
+      "fps": 20,
+      "jpeg_sha256": "fddbb317959bb4ef6552e7b5bfd8dc86ee1527f1e7f29af61ee0cbddfa324bf6",
+      "metadata_sha256": "d4957901e4e49e51d88947d16e80f5800d2f721a420d2219e454eb4e9c1c18d9",
+      "labels_sha256": "dd091b6ad1c4cdb54737582ed0d0850ceacae5a5b64efafc046be8330177cf41"
+    },
+    "dancetrack0058": {
+      "digits": 8,
+      "width": 1920,
+      "height": 1080,
+      "frames": 1601,
+      "fps": 20,
+      "jpeg_sha256": "e25bb47afef2bbe4a4c069b868f1e83829b4b32ca077a2e81da5ff738b9e3b8c",
+      "metadata_sha256": "b2daa1ac8274eae550c68b0bdab05b9f39f3fab1a1884a65918b33f28671ff5b",
+      "labels_sha256": "b4f0e6ffd926afcf8f00ebd41b925c407cf699dbb91f0304898619092b9aa179"
+    },
+    "dancetrack0019": {
+      "digits": 8,
+      "width": 1280,
+      "height": 720,
+      "frames": 2402,
+      "fps": 20,
+      "jpeg_sha256": "49af9963631602e9a6ffee52af4f6c0d650a4338d403a108606fafb8a8bf8f57",
+      "metadata_sha256": "5bcf7fae807ad91b20d1fdd1a4e249b189e26e2488e6ea64531d922974572361",
+      "labels_sha256": "eef3d602c3a515d37eeb88c6f401de01646fd5b569dae584535de57431dbcd72"
+    }
+  }
+}
