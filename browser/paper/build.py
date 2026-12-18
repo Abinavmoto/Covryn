@@ -5,6 +5,7 @@ from pathlib import Path
 from shutil import copyfile
 
 from browser.replay import build as replay
+from browser.social import write_page
 
 HERE = Path(__file__).resolve().parent
 REPO = "https://github.com/Abinavmoto/Covryn"
@@ -48,7 +49,7 @@ def build(dist):
     dist.mkdir(parents=True, exist_ok=True)
     for filename in ("poster.jpg", "Covryn-Tracking.mp4", "captions.vtt"):
         copyfile(HERE / filename, dist / filename)
-    (dist / "whitepaper.html").write_text(paper, encoding="utf-8")
+    write_page(dist / "whitepaper.html", paper)
 
 
 if __name__ == "__main__":

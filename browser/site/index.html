@@ -4,23 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FAFCFF">
-<meta name="description" content="Test two object detectors, follow track IDs on video and try the Covryn two-cup challenge. Your media stays on your device.">
 <link rel="icon" href="__FAVICON__">
-<title>Covryn · Object detection and tracking</title>
+__PAGE_META__
 <style>/*CSS*/</style>
 </head>
 <body>
-<header><nav aria-label="Main">
-  <a href="https://github.com/Abinavmoto/Covryn" class="brand" aria-label="Covryn on GitHub">__COVRYN_LOCKUP__</a>
-  <span class="page-name">Playground</span>
+<header><nav aria-label="Main" class="site-nav">
+  <a href="#home" class="brand" aria-label="Covryn home">__COVRYN_LOCKUP__</a>
   <span class="spacer"></span>
-  <a href="whitepaper.html">Whitepaper</a>
-  <a class="wide" href="replay.html">Replay</a>
+  <a href="replay.html">Replay</a>
+  <a href="#demo">Detector</a>
   <a class="wide" href="#benchmarks">Benchmarks</a>
-  <a class="wide" href="https://github.com/Abinavmoto/Covryn" target="_blank" rel="noopener">GitHub</a>
+  <a class="wide" href="whitepaper.html">Whitepaper</a>
+  <a href="https://github.com/Abinavmoto/Covryn">GitHub</a>
 </nav></header>
 <main>
-  <div class="intro" id="demo">
+  <div id="home" tabindex="-1">
+    <section class="conveyor" aria-labelledby="conveyor-title">
+      <div>
+        <p class="eyebrow">Fixed camera &nbsp; / &nbsp; Synthetic conveyor</p>
+        <h1 id="conveyor-title">Tracking a carton through a blind spot</h1>
+        <p>A guard hides the carton for 3 frames, then for&nbsp;8. Covryn keeps ID&nbsp;1 both times. Step through the detections to see where it loses track.</p>
+        <div class="replay-links">
+          <a href="replay.html">Open interactive replay <span aria-hidden="true">→</span></a>
+          <a href="#demo">Try the detector</a>
+        </div>
+      </div>
+      <figure>
+        <video id="film" playsinline controls preload="none" poster="poster.jpg" aria-label="Tracking a hidden carton and two crossing boxes">
+          <source src="Covryn-Tracking.mp4" type="video/mp4">
+          <track kind="captions" srclang="en" label="English" src="captions.vtt">
+        </video>
+        <figcaption><span>30-second overview</span><a href="Covryn-Tracking.mp4" download>Download MP4</a></figcaption>
+      </figure>
+    </section>
+    <section class="replay-results" aria-labelledby="replay-title">
+      <div>
+        <h2 id="replay-title">When the ID changes</h2>
+        <p>At 10 frames per second, 16 missed detections leave 1.7 seconds between sightings. In this test, Covryn retires the track after 1.5 seconds.</p>
+        <a class="back" href="https://github.com/Abinavmoto/Covryn/blob/main/benchmarks/detection/occlusion.md">Reproduce the tests</a>
+      </div>
+      <table>
+        <caption>ID switches on identical synthetic detections</caption>
+        <thead><tr><th scope="col">Scene</th><th scope="col">Covryn</th><th scope="col">Previous-frame IoU</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">3 then 8 missed frames</th><td>0</td><td>2</td></tr>
+          <tr><th scope="row">16 missed frames</th><td>1</td><td>1</td></tr>
+          <tr><th scope="row"><a href="crossing.html">Two boxes crossing</a></th><td>2</td><td>2</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <footer>
+      <span>Covryn · Open-source tracking in Rust and Python</span>
+      <a href="whitepaper.html">Read the whitepaper</a>
+      <a href="https://github.com/Abinavmoto/Covryn/blob/main/docs/INSTALLATION.md">Install Covryn</a>
+    </footer>
+  </div>
+
+  <div id="playground" hidden>
+  <div class="intro" id="demo" tabindex="-1">
     <div><h1>Object detection &amp; tracking</h1>
       <p>Open a photo to detect objects. Follow IDs on video or <a href="crossing.html">compare two tracking methods</a>.</p></div>
     <span id="status" role="status">Loading detector</span>
@@ -67,7 +109,7 @@
   </section>
   <div class="footnote"><span id="credit"></span><span class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Processing runs in your browser. Media stays on this device.</span></div>
 
-  <section id="challenge" aria-labelledby="challenge-title">
+  <section id="challenge" aria-labelledby="challenge-title" tabindex="-1">
     <div>
       <h2 id="challenge-title">The two-cup challenge</h2>
       <p>Can each cup keep its ID when the cups cross?</p>
@@ -87,7 +129,7 @@
     </div>
   </section>
 
-  <section id="benchmarks" aria-labelledby="benchmark-title">
+  <section id="benchmarks" aria-labelledby="benchmark-title" tabindex="-1">
     <h2 id="benchmark-title">Detector benchmarks</h2>
     <p>32 COCO validation images · 187 labeled objects · AMD EPYC 7763 · one CPU thread</p>
     <div class="table" role="region" aria-label="Detector measurements" tabindex="0"><table>
@@ -106,11 +148,15 @@
     <p>Use only public material on shared previews. Webcam testing is enabled on Covryn’s own Pages domain, localhost and downloaded copies. The app fetches ONNX Runtime Web and the selected model over the network.</p>
   </details>
   <details><summary>Image credits and software licenses</summary><div id="credits"></div><pre>__LICENSES__</pre></details>
+  </div>
 </main>
 <script>
 'use strict';
 const data = __DATA__;
+function createDetector() {
 /*DETECTOR*/
+  return {loadDetector, preprocess, decode};
+}
 /*TRACKING*/
 /*FRAMES*/
 /*APP*/

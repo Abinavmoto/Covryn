@@ -1,8 +1,13 @@
 # Covryn playground, replay and whitepaper
 
-[Playground](https://abinavmoto.github.io/Covryn/) · [Whitepaper](https://abinavmoto.github.io/Covryn/whitepaper.html) · [Interactive replay](https://abinavmoto.github.io/Covryn/replay.html) · [Published files](https://github.com/Abinavmoto/Covryn/tree/gh-pages) · [CPU measurements](../benchmarks/detection/README.md)
+[Detector](https://abinavmoto.github.io/Covryn/#demo) · [Whitepaper](https://abinavmoto.github.io/Covryn/whitepaper.html) · [Interactive replay](https://abinavmoto.github.io/Covryn/replay.html) · [Published files](https://github.com/Abinavmoto/Covryn/tree/gh-pages) · [CPU measurements](../benchmarks/detection/README.md)
 
-Start with the [whitepaper](https://abinavmoto.github.io/Covryn/whitepaper.html)
+The [home page](https://abinavmoto.github.io/Covryn/) opens on a synthetic
+conveyor test. Play the captioned film or scrub through the interactive replay
+to see which ID returned after a gap. Neither view needs model weights or a
+camera. Select **Detector** to load the in-browser inference tools.
+
+Read the [whitepaper](https://abinavmoto.github.io/Covryn/whitepaper.html)
 for the origin story, a 30-second film, three tracking tests and examples
 of what you could build. Use **Print / PDF** for a printable copy.
 
@@ -21,7 +26,7 @@ can refer to one bus. A box count is not a count of unique objects.
 
 ## Local use and webcam
 
-For camera access open [Covryn on GitHub Pages](https://abinavmoto.github.io/Covryn/)
+For camera access open [Covryn on GitHub Pages](https://abinavmoto.github.io/Covryn/#demo)
 directly, or run the site on localhost. Camera access requires browser
 permission. To run a local copy without building, download [index.html](https://github.com/Abinavmoto/Covryn/raw/refs/heads/gh-pages/index.html)
 and open it in a recent Chromium browser. For the whitepaper, replay,
@@ -115,6 +120,7 @@ RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-p
   cargo build --manifest-path browser/tracker/Cargo.toml --target wasm32-unknown-unknown --release --locked
 node browser/tracker/test.mjs
 node browser/test-frames.mjs
+python -m unittest browser.test_social
 python -m browser.build
 python -m http.server 8080 --directory dist/site --bind 127.0.0.1
 ```
@@ -162,6 +168,23 @@ cp dist/site/Covryn-Tracking.mp4 browser/paper/Covryn-Tracking.mp4
 python -m browser.paper.build
 ```
 
+## Social previews
+
+The build writes Open Graph and X card tags into the four HTML pages. Each
+page has its own canonical URL, title and description. The shared 1200 × 630
+[card](identity/social-preview.png) shows only the synthetic short-gap case.
+The README links a [looping extract](replay/conveyor.gif) to the full replay.
+Both assets are checked in. To regenerate them after changing the traces, use
+Node.js, FFmpeg and the canvas package from the repository root.
+
+```sh
+npm install --no-save --no-package-lock --prefix benchmark-output/share @napi-rs/canvas@0.1.100
+NODE_PATH="$PWD/benchmark-output/share/node_modules" node browser/replay/share.cjs
+```
+
+Inspect the card and GIF after regeneration. GitHub uses its own repository
+social preview setting. The same PNG can be uploaded there separately.
+
 ## Sources and publication
 
 The pages embed local WOFF2 copies of [Lato](https://fonts.google.com/specimen/Lato)
@@ -178,6 +201,6 @@ the tracker and notices. It fetches the alternate
 from OpenCV Zoo. The original photos are licensed under CC BY 2.0.
 
 Publish only the contents of `dist/site/` to the root of `gh-pages`, including
-`.nojekyll`, the checkpoint license, whitepaper, poster, video and captions. GitHub Pages can use **Deploy from a
+`.nojekyll`, the checkpoint license, whitepaper, `social-preview.png`, poster, video and captions. GitHub Pages can use **Deploy from a
 branch → gh-pages → / (root)**. Rebuild after any change to the tracker,
 connectors, model hashes, benchmark reports or demo sources.

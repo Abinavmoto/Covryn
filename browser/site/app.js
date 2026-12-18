@@ -3,8 +3,7 @@ const canvas = $('output'), ctx = canvas.getContext('2d');
 const frame = document.createElement('canvas');
 const incoming = document.createElement('canvas');
 const capture = incoming.getContext('2d');
-const trackerPromise = WebAssembly.instantiate(Uint8Array.from(atob(data.wasm), c => c.charCodeAt(0)))
-  .then(({instance}) => instance.exports);
+let detectorEngine, trackerPromise;
 const models = new Map();
 const palette = ['#2C66DD','#333D47','#1E52BB','#556576','#424242','#616161'];
 const percent = value => Math.round(value*100) + '%';
@@ -143,6 +142,10 @@ async function run(source) {
       canvas.height = image.naturalHeight;
       ctx.drawImage(image,0,0);
     }
+    // The replay and benchmark table need neither the CDN runtime nor model weights.
+    const {loadDetector, preprocess, decode} = detectorEngine ??= createDetector();
+    trackerPromise ??= WebAssembly.instantiate(Uint8Array.from(atob(data.wasm), c => c.charCodeAt(0)))
+      .then(({instance}) => instance.exports);
     if (!models.has(key)) models.set(key, loadDetector(key).catch(e => {models.delete(key); throw e;}));
     const [detector, tracker] = await Promise.all([models.get(key), trackerPromise]);
     if (token !== generation) return;
@@ -331,7 +334,8 @@ if (window.ResizeObserver) new ResizeObserver(() => {
   if (latest && !video) render();
 }).observe($('screen'));
 $('threshold').oninput = render;
-$('use-color').checked = new URLSearchParams(location.search).get('color') === '1';
+const initialColor = new URLSearchParams(location.search).get('color') === '1';
+$('use-color').checked = initialColor;
 $('use-color').onchange = () => {
   if (current?.camera || current?.file?.type.startsWith('video/')) run(current);
 };
@@ -372,4 +376,31 @@ for (const row of data.metrics) {
   $('results').append(tr);
 }
 $('videoStats').textContent = data.video;
-run(data.samples[0]);
+
+const homeTitle = document.title;
+function showView(event) {
+  // A standalone download of index.html has no sibling film or replay files.
+  const defaultView = initialColor || location.protocol === 'file:' ? 'demo' : 'home';
+  const target = location.hash.slice(1) || defaultView;
+  const playground = ['demo', 'benchmarks', 'challenge'].includes(target);
+  $('home').hidden = playground;
+  $('playground').hidden = !playground;
+  document.title = playground ? 'Covryn · Object detection and tracking' : homeTitle;
+  if (playground) {
+    $('film').pause();
+    if (!detectorEngine && !current) {
+      if (target === 'benchmarks') {
+        status('Choose a source');
+        $('timer').textContent = '';
+      } else run(data.samples[0]);
+    }
+  } else if (video || current?.camera || current?.file?.type.startsWith('video/')) {
+    stop('Stopped');
+  }
+  const section = $(playground ? target : 'home');
+  if (event) section.focus({preventScroll:true});
+  if (target === 'benchmarks' || target === 'challenge') section.scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showView);
+showView();
