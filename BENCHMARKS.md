@@ -27,6 +27,13 @@ interruptions and missed the OC-SORT target. A [synthetic conveyor
 experiment](benchmarks/mot/trials/ENCODER.md) tests sensor timing and
 belt motion separately.
 
+The [selective visual verification study](benchmarks/mot/visual/README.md)
+uses 8,527 real frames. A three-model vote gave 810 false positives
+and 374 ID switches on MOT17 FRCNN against OC-SORT's 879 and 463.
+It lost 1,685 matches versus merged Covryn and interrupted more tracks
+on every scene. This exploratory result uses extra image evidence and
+does not meet the release criteria.
+
 ### Earlier video profiles
 
 The [opt-in video profile](benchmarks/mot/VIDEO.md) reached 48.20 HOTA,

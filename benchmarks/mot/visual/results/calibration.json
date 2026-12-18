@@ -1,0 +1,321 @@
+{
+  "group": "MOT17 train FRCNN",
+  "train": [
+    "MOT17-02-FRCNN",
+    "MOT17-04-FRCNN",
+    "MOT17-10-FRCNN",
+    "MOT17-13-FRCNN"
+  ],
+  "held_out": [
+    "MOT17-05-FRCNN",
+    "MOT17-09-FRCNN",
+    "MOT17-11-FRCNN"
+  ],
+  "selected_interval": 5,
+  "target": "Original CLEAR FP, excluding distractors",
+  "sequences": {
+    "MOT17-02-FRCNN": {
+      "fold": "MOT17-02-FRCNN",
+      "risk_sha256": "27dfae40b74da32d9519bf8bbb8b2e5c28a9d9376746b64ec689ca235b77fc32",
+      "selected": 1517,
+      "jpeg_sha256": "da0ac675988f6c8159a6fd51bf295a19080fa947a76253a9281949363f41c98d",
+      "zoom_sha256": "238d00beaf9ccfb8773c3fd1510b342b702dbcd3f1424936fad3c2981f732fd5",
+      "other_sha256": "262326b4b49da3f013841ca9378e075f402d4929400eee64ee3bca826295a153",
+      "ignored": 324,
+      "evaluated": 1193,
+      "fp": 129,
+      "missing": {
+        "zoom": 0,
+        "proposal_iou": 72,
+        "continuity": 77,
+        "ink": 487,
+        "hog": 0,
+        "nanodet": 0
+      }
+    },
+    "MOT17-04-FRCNN": {
+      "fold": "MOT17-04-FRCNN",
+      "risk_sha256": "dcaa6a2b296b49da541115914e49c9c500c3858d17424d4899df14205a916bd5",
+      "selected": 5577,
+      "jpeg_sha256": "a9d4ee8b6a24f9b68c67d970c60e048a78a9fac9d0cd18393d71cb6fd098cd87",
+      "zoom_sha256": "4d088c8d0c098db34d0a0db8ba0bd7157954c178cf7fc82393d5c1b5b8df0cfd",
+      "other_sha256": "892f1057bfae5da73774fb68d23c57ac063dcf995912c59f06a49ff0cb187a62",
+      "ignored": 1350,
+      "evaluated": 4227,
+      "fp": 19,
+      "missing": {
+        "zoom": 0,
+        "proposal_iou": 45,
+        "continuity": 134,
+        "ink": 1027,
+        "hog": 0,
+        "nanodet": 0
+      }
+    },
+    "MOT17-10-FRCNN": {
+      "fold": "MOT17-10-FRCNN",
+      "risk_sha256": "67d618a39771cc086c28bcbb58dcb909552f1406f51254de4de695240b8c9fc9",
+      "selected": 1752,
+      "jpeg_sha256": "ae7824a88b80027396c52f4cc31eb9e78f6d84070704ac87d652b40edb663d83",
+      "zoom_sha256": "bfd884465d41775438575825b1e6455f6393c317e7fcd9f33d7ca058c3921532",
+      "other_sha256": "c37138a47e8d4a60149c5824171cfb68a8e6d8d1dacac2cffb3633ebc5124bda",
+      "ignored": 98,
+      "evaluated": 1654,
+      "fp": 532,
+      "missing": {
+        "zoom": 0,
+        "proposal_iou": 323,
+        "continuity": 128,
+        "ink": 1099,
+        "hog": 0,
+        "nanodet": 0
+      }
+    },
+    "MOT17-13-FRCNN": {
+      "fold": "MOT17-13-FRCNN",
+      "risk_sha256": "c8ca2ef28fd8f95a7c1e74559cfdfa414efa172e359a5d4eb2c25d26aba6438e",
+      "selected": 1446,
+      "jpeg_sha256": "d7e50ccbf46eaa5765ae14e4cb8bc52faa0e11bf4543f7c6246a1663f9df5f30",
+      "zoom_sha256": "d85fa4ed3a9d9d3e42cfe7441335ecfeafbd89f557b2010c5fa380099a5eb379",
+      "other_sha256": "8f861e0f252fccc18d852decbbdeb5230bafaa82b5daeed73b2864d7dadcf1c2",
+      "ignored": 0,
+      "evaluated": 1446,
+      "fp": 505,
+      "missing": {
+        "zoom": 0,
+        "proposal_iou": 414,
+        "continuity": 160,
+        "ink": 1119,
+        "hog": 0,
+        "nanodet": 0
+      }
+    },
+    "MOT17-05-FRCNN": {
+      "fold": "full",
+      "risk_sha256": "6b1225ac45aa316ad1490385879d84decc0de81e892775ee2e3a0e2be5cf2683",
+      "selected": 705,
+      "jpeg_sha256": "5660551776967ea154cea1a3bcfbc40a0d845026fb153b7db607927798fecbaa",
+      "zoom_sha256": "54975eb2d9989c89fc495cf564f6ee1a4ff8a54154a26a905f6245f04ec13070",
+      "other_sha256": "fc806862dfedb120c4a52de4c6b0f449f03cce6da1ebae20bfcfd43ca3ee9eee",
+      "ignored": 3,
+      "evaluated": 702,
+      "fp": 39,
+      "missing": {
+        "zoom": 0,
+        "proposal_iou": 49,
+        "continuity": 107,
+        "ink": 440,
+        "hog": 0,
+        "nanodet": 0
+      }
+    },
+    "MOT17-09-FRCNN": {
+      "fold": "full",
+      "risk_sha256": "f53eb5eab1b060a5bdc39f65c153e30fd2228d567a3d648fca4c536684745641",
+      "selected": 591,
+      "jpeg_sha256": "37ae864ba37276d5717be23053740d5e03b5b6f8ed7c8b3070b88a69c05d0b94",
+      "zoom_sha256": "177c8f8173211c968c5a009bc5e3dfebd99baa67a67b0d71642992cfc2ddbe43",
+      "other_sha256": "dfcfd08a3cd7a11b76802a9ebf2428924f35dc247dcefecdd98b73927730cf86",
+      "ignored": 0,
+      "evaluated": 591,
+      "fp": 12,
+      "missing": {
+        "zoom": 0,
+        "proposal_iou": 2,
+        "continuity": 34,
+        "ink": 279,
+        "hog": 0,
+        "nanodet": 0
+      }
+    },
+    "MOT17-11-FRCNN": {
+      "fold": "full",
+      "risk_sha256": "f6608e8e74d1682de0575270c8aa19a9a28907b7d5a8b2bf806894b5ae030b80",
+      "selected": 1137,
+      "jpeg_sha256": "1451e74be8a4db94c48db5857baf11a6f9a07a61cf2333128fd24075b8947b00",
+      "zoom_sha256": "c96447c53306fa99ec7f9cdcf7257f298a50408ecd74b0be45c2058c098d85ea",
+      "other_sha256": "f67a3a5829858340f9d0873f7656c4d9e6f191c0f51ff4cf8083c962b18989b2",
+      "ignored": 0,
+      "evaluated": 1137,
+      "fp": 101,
+      "missing": {
+        "zoom": 0,
+        "proposal_iou": 255,
+        "continuity": 81,
+        "ink": 399,
+        "hog": 0,
+        "nanodet": 0
+      }
+    }
+  },
+  "models": {
+    "risk": {
+      "features": [
+        "risk_logit"
+      ],
+      "fill": [
+        -3.445788084942911
+      ],
+      "mean": [
+        -3.445788084942911
+      ],
+      "std": [
+        2.1820909294501734
+      ],
+      "intercept": -3.015399436242599,
+      "slopes": [
+        1.980190422267608
+      ]
+    },
+    "risk_visual": {
+      "features": [
+        "risk_logit",
+        "zoom",
+        "proposal_iou",
+        "continuity",
+        "ink",
+        "hog",
+        "nanodet",
+        "zoom_missing",
+        "proposal_iou_missing",
+        "continuity_missing",
+        "ink_missing",
+        "hog_missing",
+        "nanodet_missing"
+      ],
+      "fill": [
+        -3.4457880849429263,
+        0.4726773209572538,
+        0.6739164945579595,
+        0.9252656700909174,
+        0.9685315675182635,
+        0.33856272837538526,
+        0.3208177926045069
+      ],
+      "mean": [
+        -3.4457880849429263,
+        0.4726773209572538,
+        0.6739164945579961,
+        0.92526567009092,
+        0.9685315675181554,
+        0.33856272837538526,
+        0.3208177926045069,
+        0.0,
+        0.10023474178403756,
+        0.058568075117370895,
+        0.43802816901408453,
+        0.0,
+        0.0
+      ],
+      "std": [
+        2.182090929450171,
+        0.30779518433709785,
+        0.17800402008620686,
+        0.05738485707426243,
+        0.045895945657533965,
+        0.2601406666927106,
+        0.20092953998534244,
+        1.0,
+        0.3003127342013971,
+        0.23481451338114764,
+        0.496144628273103,
+        1.0,
+        1.0
+      ],
+      "intercept": -4.001155186945288,
+      "slopes": [
+        1.2564860815186352,
+        -0.10236305403433062,
+        -0.5980012356529226,
+        -0.08571554284684312,
+        0.06039558013386827,
+        -1.2555201429090588,
+        -0.2982991560584131,
+        0.0,
+        0.35392119438072445,
+        0.04716349263247504,
+        0.04206456480016069,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "scores": {
+    "risk": {
+      "MOT17-05-FRCNN": {
+        "n": 702,
+        "fp": 39,
+        "prevalence": 0.05555555555555555,
+        "mean_risk": 0.09265806753103702,
+        "ap": 0.15358296866311852,
+        "brier": 0.057229471565681256,
+        "log_loss": 0.20201142102183214
+      },
+      "MOT17-09-FRCNN": {
+        "n": 591,
+        "fp": 12,
+        "prevalence": 0.02030456852791878,
+        "mean_risk": 0.03918427809935176,
+        "ap": 0.11537422999170328,
+        "brier": 0.022183111031390035,
+        "log_loss": 0.09559121315751802
+      },
+      "MOT17-11-FRCNN": {
+        "n": 1137,
+        "fp": 101,
+        "prevalence": 0.08883025505716799,
+        "mean_risk": 0.11162564033268912,
+        "ap": 0.4616961048600106,
+        "brier": 0.0656634431425245,
+        "log_loss": 0.23700369134491833
+      },
+      "COMBINED_SEQ": {
+        "n": 2430,
+        "fp": 152,
+        "prevalence": 0.06255144032921811,
+        "mean_risk": 0.08852766453570882,
+        "ap": 0.3618115472494107,
+        "brier": 0.052652116259963,
+        "log_loss": 0.1925019018899553
+      }
+    },
+    "risk_visual": {
+      "MOT17-05-FRCNN": {
+        "n": 702,
+        "fp": 39,
+        "prevalence": 0.05555555555555555,
+        "mean_risk": 0.03626095845239769,
+        "ap": 0.12835945550056702,
+        "brier": 0.05683188490206396,
+        "log_loss": 0.23436792468543463
+      },
+      "MOT17-09-FRCNN": {
+        "n": 591,
+        "fp": 12,
+        "prevalence": 0.02030456852791878,
+        "mean_risk": 0.007988832870202224,
+        "ap": 0.13962921330588388,
+        "brier": 0.0195761720311257,
+        "log_loss": 0.10690657486059771
+      },
+      "MOT17-11-FRCNN": {
+        "n": 1137,
+        "fp": 101,
+        "prevalence": 0.08883025505716799,
+        "mean_risk": 0.11914269066169911,
+        "ap": 0.4932001302847929,
+        "brier": 0.07483540361226547,
+        "log_loss": 0.28198053877588974
+      },
+      "COMBINED_SEQ": {
+        "n": 2430,
+        "fp": 152,
+        "prevalence": 0.06255144032921811,
+        "mean_risk": 0.06816536310379612,
+        "ap": 0.3780961075713235,
+        "brier": 0.05619479620526339,
+        "log_loss": 0.2256460664444342
+      }
+    }
+  }
+}
