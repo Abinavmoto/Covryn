@@ -1,0 +1,310 @@
+{
+  "post_hoc": true,
+  "manifest_sha256": "186f7299759b372b1e904d6990dc6c1c12f085099598c6d89dd1edb90039e8f7",
+  "endpoints": {
+    "ocsort": {
+      "dancetrack0097": {
+        "missed": {
+          "same": 2,
+          "different": 0,
+          "one_missing": 1,
+          "both_missing": 2
+        },
+        "extra": {
+          "same": 3,
+          "different": 0,
+          "one_missing": 0,
+          "both_missing": 0
+        }
+      },
+      "dancetrack0030": {
+        "missed": {
+          "same": 0,
+          "different": 0,
+          "one_missing": 2,
+          "both_missing": 13
+        },
+        "extra": {
+          "same": 0,
+          "different": 1,
+          "one_missing": 1,
+          "both_missing": 1
+        }
+      },
+      "dancetrack0058": {
+        "missed": {
+          "same": 5,
+          "different": 0,
+          "one_missing": 2,
+          "both_missing": 4
+        },
+        "extra": {
+          "same": 6,
+          "different": 0,
+          "one_missing": 2,
+          "both_missing": 1
+        }
+      },
+      "dancetrack0019": {
+        "missed": {
+          "same": 5,
+          "different": 1,
+          "one_missing": 7,
+          "both_missing": 31
+        },
+        "extra": {
+          "same": 1,
+          "different": 0,
+          "one_missing": 2,
+          "both_missing": 0
+        }
+      },
+      "COMBINED_SEQ": {
+        "missed": {
+          "same": 12,
+          "different": 1,
+          "one_missing": 12,
+          "both_missing": 50
+        },
+        "extra": {
+          "same": 10,
+          "different": 1,
+          "one_missing": 5,
+          "both_missing": 2
+        }
+      }
+    },
+    "merged": {
+      "dancetrack0097": {
+        "missed": {
+          "same": 1,
+          "different": 0,
+          "one_missing": 1,
+          "both_missing": 1
+        },
+        "extra": {
+          "same": 5,
+          "different": 1,
+          "one_missing": 0,
+          "both_missing": 0
+        }
+      },
+      "dancetrack0030": {
+        "missed": {
+          "same": 1,
+          "different": 1,
+          "one_missing": 3,
+          "both_missing": 9
+        },
+        "extra": {
+          "same": 1,
+          "different": 1,
+          "one_missing": 5,
+          "both_missing": 1
+        }
+      },
+      "dancetrack0058": {
+        "missed": {
+          "same": 4,
+          "different": 0,
+          "one_missing": 3,
+          "both_missing": 3
+        },
+        "extra": {
+          "same": 4,
+          "different": 0,
+          "one_missing": 1,
+          "both_missing": 2
+        }
+      },
+      "dancetrack0019": {
+        "missed": {
+          "same": 14,
+          "different": 1,
+          "one_missing": 6,
+          "both_missing": 21
+        },
+        "extra": {
+          "same": 4,
+          "different": 2,
+          "one_missing": 1,
+          "both_missing": 1
+        }
+      },
+      "COMBINED_SEQ": {
+        "missed": {
+          "same": 20,
+          "different": 2,
+          "one_missing": 13,
+          "both_missing": 34
+        },
+        "extra": {
+          "same": 14,
+          "different": 4,
+          "one_missing": 7,
+          "both_missing": 4
+        }
+      }
+    },
+    "combined": {
+      "dancetrack0097": {
+        "missed": {
+          "same": 1,
+          "different": 0,
+          "one_missing": 1,
+          "both_missing": 1
+        },
+        "extra": {
+          "same": 5,
+          "different": 1,
+          "one_missing": 0,
+          "both_missing": 0
+        }
+      },
+      "dancetrack0030": {
+        "missed": {
+          "same": 1,
+          "different": 1,
+          "one_missing": 3,
+          "both_missing": 9
+        },
+        "extra": {
+          "same": 1,
+          "different": 1,
+          "one_missing": 5,
+          "both_missing": 1
+        }
+      },
+      "dancetrack0058": {
+        "missed": {
+          "same": 4,
+          "different": 0,
+          "one_missing": 3,
+          "both_missing": 3
+        },
+        "extra": {
+          "same": 4,
+          "different": 0,
+          "one_missing": 1,
+          "both_missing": 2
+        }
+      },
+      "dancetrack0019": {
+        "missed": {
+          "same": 14,
+          "different": 1,
+          "one_missing": 6,
+          "both_missing": 21
+        },
+        "extra": {
+          "same": 4,
+          "different": 2,
+          "one_missing": 1,
+          "both_missing": 1
+        }
+      },
+      "COMBINED_SEQ": {
+        "missed": {
+          "same": 20,
+          "different": 2,
+          "one_missing": 13,
+          "both_missing": 34
+        },
+        "extra": {
+          "same": 14,
+          "different": 4,
+          "one_missing": 7,
+          "both_missing": 4
+        }
+      }
+    },
+    "strict_width": {
+      "dancetrack0097": {
+        "missed": {
+          "same": 2,
+          "different": 0,
+          "one_missing": 1,
+          "both_missing": 2
+        },
+        "extra": {
+          "same": 3,
+          "different": 1,
+          "one_missing": 0,
+          "both_missing": 0
+        }
+      },
+      "dancetrack0030": {
+        "missed": {
+          "same": 0,
+          "different": 0,
+          "one_missing": 2,
+          "both_missing": 13
+        },
+        "extra": {
+          "same": 0,
+          "different": 1,
+          "one_missing": 0,
+          "both_missing": 0
+        }
+      },
+      "dancetrack0058": {
+        "missed": {
+          "same": 4,
+          "different": 0,
+          "one_missing": 3,
+          "both_missing": 3
+        },
+        "extra": {
+          "same": 3,
+          "different": 0,
+          "one_missing": 0,
+          "both_missing": 1
+        }
+      },
+      "dancetrack0019": {
+        "missed": {
+          "same": 9,
+          "different": 1,
+          "one_missing": 7,
+          "both_missing": 29
+        },
+        "extra": {
+          "same": 3,
+          "different": 1,
+          "one_missing": 1,
+          "both_missing": 1
+        }
+      },
+      "COMBINED_SEQ": {
+        "missed": {
+          "same": 15,
+          "different": 1,
+          "one_missing": 13,
+          "both_missing": 47
+        },
+        "extra": {
+          "same": 9,
+          "different": 3,
+          "one_missing": 1,
+          "both_missing": 2
+        }
+      }
+    }
+  },
+  "source_detector_rows": {
+    "only_oc_fp": 10,
+    "only_oc_tp": 51,
+    "shared_source_tp": 23300,
+    "shared_source_fp": 921,
+    "shared_oc_fp": 919,
+    "shared_oc_tp": 23302,
+    "only_source_high_fp": 591,
+    "only_source_low_tp": 2657,
+    "only_source_high_tp": 2419,
+    "only_source_low_fp": 948,
+    "source_fp": 2460,
+    "oc_fp": 929,
+    "source_tp": 28376,
+    "oc_tp": 23353
+  }
+}
