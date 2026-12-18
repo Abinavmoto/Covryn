@@ -30,10 +30,10 @@ def load_frames(path, length):
     groups = [[] for _ in range(length)]
     with path.open(newline="", encoding="utf-8") as source:
         for line, row in enumerate(csv.reader(source), 1):
-            if len(row) != 7:
-                raise ValueError(f"{path}:{line}: expected seven MOT17 FRCNN fields")
+            if len(row) != 7 and row[7:] != ["-1", "-1", "-1"]:
+                raise ValueError(f"{path}:{line}: expected a MOT detection with optional -1 placeholders")
             frame = int(row[0])
-            x, y, w, h, score = map(float, row[2:])
+            x, y, w, h, score = map(float, row[2:7])
             if not (1 <= frame <= length and w > 0 and h > 0 and 0 <= score <= 1
                     and np.isfinite([x, y, w, h]).all()):
                 raise ValueError(f"{path}:{line}: invalid detection")
@@ -49,6 +49,10 @@ def load_frames(path, length):
 def covryn_tracker(fps, width, height):
     tracker = MultiObjectTracker(**TRACKER, two_stage=TwoStageConfig(**STAGE_CONFIG))
     scale = SIZE / max(width, height)
+    return covryn_updates(tracker, fps, scale)
+
+
+def covryn_updates(tracker, fps, scale):
     frame = 0
 
     def update(rows):
@@ -82,7 +86,13 @@ def file_hash(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def replay(directory, output):
+def make_tracker(name, fps, width, height):
+    if name == "covryn":
+        return covryn_tracker(fps, width, height)
+    return build_tracker(name, fps, width, height)
+
+
+def replay(directory, output, *, trackers=TRACKERS, factory=make_tracker):
     parser = ConfigParser()
     metadata = directory / "seqinfo.ini"
     parser.read(metadata, encoding="utf-8")
@@ -93,9 +103,8 @@ def replay(directory, output):
     detections = directory / "det/det.txt"
     frames = list(load_frames(detections, length))
     hashes = {}
-    for name in TRACKERS:
-        update = (covryn_tracker(fps, width, height) if name == "covryn"
-                  else build_tracker(name, fps, width, height))
+    for name in trackers:
+        update = factory(name, fps, width, height)
         path = output / name / "data" / (directory.name + ".txt")
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("w", encoding="ascii", newline="\n") as target:

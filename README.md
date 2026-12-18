@@ -161,18 +161,32 @@ independent crossing labels, so accuracy remains unknown.
 ## How does it compare on real detections?
 
 We replayed the same 67,639 public Faster R-CNN detections from seven MOT17
-training sequences through each tracker. ByteTrack led on HOTA, MOTA and IDF1.
-OC-SORT had the fewest ID switches. Covryn trailed both on all four measures.
+training videos through each tracker. The opt-in video profile cut ID
+switches from 925 to 581. **We used these videos to tune the profile.**
+The table shows local development results on pedestrians.
 
 | Tracker | HOTA ↑ | MOTA ↑ | IDF1 ↑ | ID switches ↓ |
 | --- | ---: | ---: | ---: | ---: |
 | Covryn 0.1.0 | 38.10 | 39.88 | 43.93 | 925 |
+| Covryn video profile (source) | 48.20 | 49.37 | 56.35 | 581 |
 | ByteTrack | 47.42 | 49.42 | 55.28 | 625 |
 | OC-SORT | 46.97 | 48.06 | 54.40 | 463 |
 
-These [local TrackEval results](BENCHMARKS.md#object-detection-and-tracking)
-measure pedestrian tracking. Conveyor counting accuracy still needs
-independently labelled line footage.
+ByteTrack had slightly higher MOTA and OC-SORT had fewer switches than
+the video profile. See the [MOT17 method and failure cases](benchmarks/mot/VIDEO.md).
+
+**Check the detector scores first.** On four MOT20 training videos, treating
+every supplied box equally raised recall from 3.60% to 52.64%. ID switches
+per 1,000 matches also rose from 6.0 to 14.8. Ignoring fractional scores on
+the three MOT17 videos we checked hurt identity tracking. See
+[when to use each mode](benchmarks/mot/ROBUSTNESS.md).
+Conveyor counting accuracy still needs independently labelled line footage.
+
+With a [source build](docs/INSTALLATION.md#build-from-source), try
+[`MultiObjectTracker.for_video(width=1920, height=1080, fps=30)`](docs/MULTI_OBJECT_TRACKING.md#video-profile-source-builds)
+or pass `--video-fps 10` to replay or count for a 10 fps detection stream.
+Use the rate at which you process frames. The v0.1.0 wheels and browser
+demo use the original profile.
 
 ## More ways to use Covryn
 

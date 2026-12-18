@@ -11,14 +11,14 @@ from .kalman import KalmanFilter, batch_filter, rts_smoother
 from .common import Q_discrete_white_noise, Q_continuous_white_noise
 from .streaming import StreamingKalmanFilter, Innovation, UpdateResult
 from .tracking import (
-    MultiObjectTracker, TrackedObject, TwoStageConfig, AssociationDiagnostics,
+    MultiObjectTracker, TrackedObject, TwoStageConfig, OverlapConfig, AssociationDiagnostics,
     DetectionAssociation,
 )
 from .sensor import ScalarSensorFilter, ReacquisitionPolicy, SensorEstimate, SensorHealth
 
 __all__ = [
     "KalmanFilter", "StreamingKalmanFilter", "Innovation", "UpdateResult",
-    "MultiObjectTracker", "TrackedObject", "TwoStageConfig", "AssociationDiagnostics",
+    "MultiObjectTracker", "TrackedObject", "TwoStageConfig", "OverlapConfig", "AssociationDiagnostics",
     "DetectionAssociation",
     "ScalarSensorFilter", "ReacquisitionPolicy", "SensorEstimate", "SensorHealth",
     "batch_filter", "rts_smoother", "Q_discrete_white_noise", "Q_continuous_white_noise",

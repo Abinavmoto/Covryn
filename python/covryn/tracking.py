@@ -3,11 +3,12 @@ from filterpy_rust.tracking import (
     AssociationDiagnostics,
     DetectionAssociation,
     MultiObjectTracker,
+    OverlapConfig,
     TrackedObject,
     TwoStageConfig,
 )
 
 __all__ = [
-    "MultiObjectTracker", "TrackedObject", "TwoStageConfig", "AssociationDiagnostics",
+    "MultiObjectTracker", "TrackedObject", "TwoStageConfig", "OverlapConfig", "AssociationDiagnostics",
     "DetectionAssociation",
 ]

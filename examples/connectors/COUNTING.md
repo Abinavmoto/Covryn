@@ -13,6 +13,40 @@ left-to-right interval is frames 2–5 (0.2–0.5 s) and the right-to-left inter
 is frames 8–11 (0.8–1.1 s). The command writes one event per line to stdout
 and a JSON summary to stderr.
 
+## Comparing the video profile
+
+With a [source build](../../docs/INSTALLATION.md#build-from-source), replay
+a saved trace at its expected processed frame rate. For a 10 Hz stream run
+
+```sh
+covryn-replay detections.jsonl --video-fps 10 > video-tracks.jsonl
+covryn-count detections.jsonl --video-fps 10 > video-events.jsonl
+```
+
+Two optional flags work with `--video-fps` in both commands.
+
+- `--unscored` gives all supplied boxes equal weight. A zero can start a
+  track. Use it only if every row is a candidate. The input schema still
+  requires a confidence value and the original value remains visible.
+- `--observation-recovery` checks the last observed location of a lost
+  part if the motion prediction misses. A replacement at the same location
+  may reuse an ID, so check missed and duplicate crossings on your own line.
+
+An enabled flag adds `unscored: true` or `observation_recovery: true` to
+each replay frame and to each count's rule. Omitted flags leave earlier
+records and event IDs unchanged. See the
+[comparison and failure cases](../../benchmarks/mot/ROBUSTNESS.md).
+
+Both commands still use the original observation timestamps. The option
+changes the tracking settings and may change IDs. The replay and event
+rule record `tracker_profile` and `video_fps`. Those fields affect event
+hashes, so compare crossings by direction and the two supporting detections
+when assessing a change. Keep evaluation runs separate from production
+counts. Omit the flag for the original browser-compatible settings.
+The [video profile](../../docs/MULTI_OBJECT_TRACKING.md#video-profile-source-builds)
+requires overlapping predictions and consecutive observations to start a
+confirmed track. Independently label the crossings to measure accuracy.
+
 ## Replay a recording
 
 Use a single [connector](README.md) or browser detection export. For the

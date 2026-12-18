@@ -2,10 +2,11 @@
 //!
 //! Each track has state `[cx, vx, cy, vy, width, height]`. Association uses a
 //! four-dimensional innovation gate and global minimum-cost assignment. The
-//! assignment first maximizes the number of valid matches, then minimizes
+//! default assignment first maximizes the number of valid matches, then minimizes
 //! their total ranking cost. The default cost is normalized innovation squared
 //! (NIS); optional Gaussian likelihood also accounts for innovation uncertainty.
-//! The NIS gate is the same under either cost. The default mode treats
+//! Two-stage video tracking can instead maximize overlap above a floor.
+//! The NIS gate applies to all modes. The default mode treats
 //! detector confidence as metadata. An opt-in two-stage mode uses confidence
 //! to prioritize association and suppress weak births, with bounded lost-track
 //! reactivation. Confidence is never converted into measurement covariance.
@@ -194,6 +195,29 @@ impl TwoStageConfig {
     }
 }
 
+/// Optional overlap assignment for detections in consecutive video frames.
+///
+/// Each confidence pass maximizes summed positive overlap above its floor.
+/// The high pass can multiply IoU by detector confidence before applying the
+/// floor. The low pass always uses unweighted IoU. A floor of 1 disables
+/// matches in that pass. The class, NIS and lost-track IoU gates still apply.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct OverlapConfig {
+    pub high_min_iou: f64,
+    pub low_min_iou: f64,
+    pub weight_by_confidence: bool,
+}
+
+impl Default for OverlapConfig {
+    fn default() -> Self {
+        Self {
+            high_min_iou: 0.2,
+            low_min_iou: 0.5,
+            weight_by_confidence: true,
+        }
+    }
+}
+
 /// An owned account of the last successful frame's association decisions.
 ///
 /// Queries do not change the tracker. A failed frame preserves the previous
@@ -306,6 +330,8 @@ impl From<FilterError> for TrackingError {
 struct Track {
     id: u64,
     filter: KalmanFilter,
+    // Unfiltered detection, never advanced by a missing frame.
+    last_box: BoundingBox,
     color: Option<[f64; 3]>,
     class_id: Option<u32>,
     confidence: f64,
@@ -349,6 +375,8 @@ impl Track {
 pub struct MultiObjectTracker {
     config: TrackerConfig,
     two_stage: Option<TwoStageConfig>,
+    overlap: Option<OverlapConfig>,
+    observation_recovery: bool,
     association_metric: AssociationMetric,
     tracks: Vec<Track>,
     last_timestamp_s: Option<f64>,
@@ -371,6 +399,8 @@ impl MultiObjectTracker {
         Ok(Self {
             config,
             two_stage: None,
+            overlap: None,
+            observation_recovery: false,
             association_metric,
             tracks: Vec::new(),
             last_timestamp_s: None,
@@ -408,6 +438,123 @@ impl MultiObjectTracker {
         Ok(tracker)
     }
 
+    /// Track scored boxes in source pixels at a regular processed frame rate.
+    ///
+    /// The preset expects nearby sightings to overlap the predicted box. Use
+    /// source timestamps for updates. FPS controls how long an ID stays active
+    /// before it needs a high-confidence match to return. A confirmed track
+    /// may return after a gap of up to 1.5 seconds at ordinary video rates.
+    pub fn for_video(width: u32, height: u32, fps: f64) -> Result<Self, TrackingError> {
+        let (config, stage) = Self::video_config(width, height, fps)?;
+        Self::with_overlap(config, stage, OverlapConfig::default())
+    }
+
+    /// Track a stream of candidate boxes without using detector confidence.
+    ///
+    /// Use only when the caller has already selected the candidates or when
+    /// the supplied scores have no usable ranking. Even a zero can start or
+    /// reactivate a track. Input confidence is still validated and reported.
+    pub fn for_unscored_video(width: u32, height: u32, fps: f64) -> Result<Self, TrackingError> {
+        let (config, stage) = Self::video_config(width, height, fps)?;
+        Self::with_overlap(
+            config,
+            TwoStageConfig {
+                low_confidence_threshold: 0.0,
+                high_confidence_threshold: 0.0,
+                new_track_threshold: 0.0,
+                ..stage
+            },
+            OverlapConfig {
+                weight_by_confidence: false,
+                ..OverlapConfig::default()
+            },
+        )
+    }
+
+    fn video_config(
+        width: u32,
+        height: u32,
+        fps: f64,
+    ) -> Result<(TrackerConfig, TwoStageConfig), TrackingError> {
+        if width == 0 || height == 0 || !fps.is_finite() || fps <= 0.0 {
+            return Err(TrackingError::InvalidConfig(
+                "positive video dimensions and finite positive fps required",
+            ));
+        }
+        // Map variances from the replay's 416-pixel reference to source units.
+        let variance_scale = (f64::from(width.max(height)) / 416.0).powi(2);
+        let max_age_s = 1.5 / fps;
+        let config = TrackerConfig {
+            max_age_s,
+            min_hits: 2,
+            measurement_variance: 4.0 * variance_scale,
+            initial_velocity_variance: 40_000.0 * variance_scale,
+            acceleration_spectral_density: 900.0 * variance_scale,
+            size_spectral_density: 100.0 * variance_scale,
+            // This loose outlier guard is paired with mandatory overlap.
+            // A tighter gate discards fast, overlapping large boxes.
+            max_mahalanobis_squared: 400.0,
+            ..TrackerConfig::default()
+        };
+        let stage = TwoStageConfig {
+            low_confidence_threshold: 0.1,
+            high_confidence_threshold: 0.5,
+            new_track_threshold: 0.6,
+            max_lost_age_s: max_age_s.max(1.5),
+            min_reactivation_iou: 0.2,
+        };
+        Ok((config, stage))
+    }
+
+    /// Opt into overlap assignment instead of cardinality-first NIS ranking.
+    /// Use only where a true match is expected to overlap the prediction.
+    pub fn with_overlap(
+        config: TrackerConfig,
+        two_stage: TwoStageConfig,
+        overlap: OverlapConfig,
+    ) -> Result<Self, TrackingError> {
+        for floor in [overlap.high_min_iou, overlap.low_min_iou] {
+            if !(0.0..=1.0).contains(&floor) {
+                return Err(TrackingError::InvalidConfig(
+                    "overlap floors must be finite and in [0, 1]",
+                ));
+            }
+        }
+        let mut tracker = Self::with_two_stage(config, two_stage)?;
+        tracker.overlap = Some(overlap);
+        Ok(tracker)
+    }
+
+    /// Give a retained ID a second chance if a moving object stopped or
+    /// reversed while hidden. If the prediction fails the reactivation IoU
+    /// gate within one second of the last detection, require at least 0.60
+    /// IoU with that observation. Use half the observed IoU for the usual
+    /// overlap floors and ranking. Class, score, motion and color checks
+    /// still apply.
+    ///
+    /// This can give an old ID to a new object arriving at the same place.
+    /// Only available with overlap matching. The retention time is unchanged.
+    pub fn with_observation_recovery(mut self) -> Result<Self, TrackingError> {
+        if self.overlap.is_none() {
+            return Err(TrackingError::InvalidConfig(
+                "observation recovery requires overlap matching",
+            ));
+        }
+        self.observation_recovery = true;
+        Ok(self)
+    }
+
+    /// Maximum number of detection rows accepted per frame.
+    pub fn max_detections(&self) -> usize {
+        self.config.max_detections
+    }
+
+    pub fn overlap_config(&self) -> Option<&OverlapConfig> {
+        self.overlap.as_ref()
+    }
+
+    /// The innovation metric. When overlap_config() is present, Mahalanobis
+    /// distance is used only for gating and overlap determines assignment.
     pub fn association_metric(&self) -> AssociationMetric {
         self.association_metric
     }
@@ -512,6 +659,8 @@ impl MultiObjectTracker {
         let mut working = Self {
             config: self.config.clone(),
             two_stage: self.two_stage,
+            overlap: self.overlap,
+            observation_recovery: self.observation_recovery,
             association_metric: self.association_metric,
             tracks: self.tracks.clone(),
             last_timestamp_s: self.last_timestamp_s,
@@ -566,6 +715,8 @@ impl MultiObjectTracker {
                 &self.config,
                 &stage,
                 self.association_metric,
+                self.overlap,
+                self.observation_recovery,
                 &mut diagnostics,
             )?,
             None => {
@@ -590,6 +741,7 @@ impl MultiObjectTracker {
                     diagnostics.reactivated_track_ids.push(track.id);
                 }
                 track.filter.update(Some(&measurements[index]))?;
+                track.last_box = detections[index].bbox;
                 track.hits = track
                     .hits
                     .checked_add(1)
@@ -664,6 +816,7 @@ impl MultiObjectTracker {
             self.tracks.push(Track {
                 id: self.next_id,
                 filter: birth_filter(&measurements[index], &self.config)?,
+                last_box: detection.bbox,
                 color: colors.and_then(|c| c[index]).map(|rgb| rgb.map(f64::from)),
                 class_id: detection.class_id,
                 confidence: detection.confidence,
@@ -902,6 +1055,21 @@ impl Projection {
     }
 }
 
+#[derive(Clone, Copy)]
+struct OverlapPass {
+    floor: f64,
+    weighted: bool,
+}
+
+impl OverlapPass {
+    fn cost(self, iou: f64, confidence: f64, color_cost: f64) -> Option<f64> {
+        let similarity = if self.weighted { iou * confidence } else { iou };
+        // RGB cost is in [0,4]. Normalize it to the overlap scale.
+        let benefit = similarity - color_cost * 0.25 - self.floor;
+        (benefit > 0.0).then_some(1.0 - benefit)
+    }
+}
+
 /// Reuse each predicted measurement factor across the confidence passes.
 struct AssociationFrame<'a> {
     tracks: &'a [Track],
@@ -910,6 +1078,7 @@ struct AssociationFrame<'a> {
     config: &'a TrackerConfig,
     timestamp_s: f64,
     association_metric: AssociationMetric,
+    observation_recovery: bool,
     projections: Vec<Projection>,
 }
 
@@ -919,6 +1088,7 @@ impl AssociationFrame<'_> {
         track_indices: &[usize],
         detection_indices: &[usize],
         min_reactivation_iou: Option<f64>,
+        overlap: Option<OverlapPass>,
         colors: Colors<'_>,
     ) -> Result<Vec<Option<usize>>, TrackingError> {
         let rows = track_indices.len();
@@ -927,10 +1097,16 @@ impl AssociationFrame<'_> {
             return Ok(vec![None; rows]);
         }
         let columns = count + rows;
-        let mut costs = vec![f64::NAN; rows * columns];
+        // With overlap assignment a row may decline a weak match. Unavailable
+        // edges cost 2, unmatched columns cost 1 and valid edges cost less.
+        let unavailable = if overlap.is_some() { 2.0 } else { f64::NAN };
+        let mut costs = vec![unavailable; rows * columns];
         for (row, &track_index) in track_indices.iter().enumerate() {
+            if overlap.is_some() {
+                costs[row * columns + count..(row + 1) * columns].fill(1.0);
+            }
             let track = &self.tracks[track_index];
-            let predicted_box = if min_reactivation_iou.is_some() {
+            let predicted_box = if min_reactivation_iou.is_some() || overlap.is_some() {
                 Some(tracked_object(track, self.timestamp_s, self.config)?.bbox)
             } else {
                 None
@@ -940,26 +1116,54 @@ impl AssociationFrame<'_> {
                 if matches!((track.class_id, detection.class_id), (Some(a), Some(b)) if a != b) {
                     continue;
                 }
-                if let (Some(limit), Some(predicted)) = (min_reactivation_iou, predicted_box) {
-                    if box_iou(predicted, detection.bbox) < limit {
+                let mut iou = predicted_box.map_or(0.0, |bbox| box_iou(bbox, detection.bbox));
+                if let Some(limit) = min_reactivation_iou {
+                    if self.observation_recovery
+                        && iou < limit
+                        // Compare the inclusive deadline directly. Subtracting
+                        // timestamps such as 8.3 and 7.3 can round above 1.
+                        && self.timestamp_s <= track.last_seen_s + 1.0
+                    {
+                        let observed = box_iou(track.last_box, detection.bbox);
+                        if observed >= 0.6 {
+                            iou = 0.5 * observed;
+                        }
+                    }
+                    if iou < limit {
                         continue;
                     }
                 }
-                let distance =
-                    self.projections[track_index].distance(&self.measurements[detection_index])?;
+                let color = track.color_cost(colors, detection_index);
+                let overlap_cost = if let Some(pass) = overlap {
+                    let Some(cost) = pass.cost(iou, detection.confidence, color) else {
+                        continue;
+                    };
+                    Some(cost)
+                } else {
+                    None
+                };
+                let projection = &self.projections[track_index];
+                let distance = projection.distance(&self.measurements[detection_index])?;
                 if distance <= self.config.max_mahalanobis_squared {
-                    costs[row * columns + col] = self.projections[track_index]
-                        .association_cost(distance)?
-                        + track.color_cost(colors, detection_index);
+                    costs[row * columns + col] = match overlap_cost {
+                        Some(cost) => cost,
+                        None => projection.association_cost(distance)? + color,
+                    };
                 }
             }
         }
-        Ok(
-            assign_with_metric(&mut costs, rows, count, self.association_metric)?
+        let chosen = if overlap.is_some() {
+            minimum_cost_assignment(&costs, rows, columns)?
                 .into_iter()
-                .map(|assignment| assignment.map(|column| detection_indices[column]))
-                .collect(),
-        )
+                .map(|col| (col < count).then_some(col))
+                .collect()
+        } else {
+            assign_with_metric(&mut costs, rows, count, self.association_metric)?
+        };
+        Ok(chosen
+            .into_iter()
+            .map(|assignment| assignment.map(|column| detection_indices[column]))
+            .collect())
     }
 }
 
@@ -973,6 +1177,8 @@ fn associate_two_stage(
     config: &TrackerConfig,
     stage: &TwoStageConfig,
     association_metric: AssociationMetric,
+    overlap: Option<OverlapConfig>,
+    observation_recovery: bool,
     diagnostics: &mut AssociationDiagnostics,
 ) -> Result<Vec<Option<usize>>, TrackingError> {
     let mut assignments = vec![None; tracks.len()];
@@ -999,6 +1205,7 @@ fn associate_two_stage(
         config,
         timestamp_s,
         association_metric,
+        observation_recovery,
         projections: tracks
             .iter()
             .map(|track| Projection::new(&track.filter, association_metric))
@@ -1007,10 +1214,19 @@ fn associate_two_stage(
 
     // First confidence stage: protect active identities before offering
     // remaining high-confidence detections to the retained lost pool.
+    let high_overlap = overlap.map(|o| OverlapPass {
+        floor: o.high_min_iou,
+        weighted: o.weight_by_confidence,
+    });
+    let low_overlap = overlap.map(|o| OverlapPass {
+        floor: o.low_min_iou,
+        weighted: false,
+    });
     let mut used = vec![false; detections.len()];
-    for (&index, assignment) in active
-        .iter()
-        .zip(frame.subset(&active, &high, None, colors)?)
+    for (&index, assignment) in
+        active
+            .iter()
+            .zip(frame.subset(&active, &high, None, high_overlap, colors)?)
     {
         if let Some(detection) = assignment {
             assignments[index] = Some(detection);
@@ -1023,6 +1239,7 @@ fn associate_two_stage(
         &lost,
         &remaining_high,
         Some(stage.min_reactivation_iou),
+        high_overlap,
         colors,
     )?) {
         if let Some(detection) = assignment {
@@ -1037,11 +1254,13 @@ fn associate_two_stage(
         .into_iter()
         .filter(|&index| assignments[index].is_none() && tracks[index].hits >= config.min_hits)
         .collect();
-    for (&index, assignment) in
-        remaining_active
-            .iter()
-            .zip(frame.subset(&remaining_active, &low, None, None)?)
-    {
+    for (&index, assignment) in remaining_active.iter().zip(frame.subset(
+        &remaining_active,
+        &low,
+        None,
+        low_overlap,
+        None,
+    )?) {
         if let Some(detection) = assignment {
             assignments[index] = Some(detection);
             diagnostics.low_confidence_matches += 1;
@@ -1292,9 +1511,239 @@ mod tests {
         detection(cx, 0.0, 10.0, 20.0, Some(1))
     }
 
+    fn carton(cx: f64) -> Detection {
+        detection(cx, 160.0, 40.0, 80.0, Some(1))
+    }
+
+    fn before_gap() -> MultiObjectTracker {
+        before_gap_at(0.0)
+    }
+
+    fn before_gap_at(start: f64) -> MultiObjectTracker {
+        let mut tracker = MultiObjectTracker::for_video(416, 416, 10.0).unwrap();
+        for i in 0..9 {
+            tracker
+                .update_with_appearance(
+                    start + i as f64 / 10.0,
+                    &[carton(60.0 + 6.0 * i as f64)],
+                    &[Some([0; 3])],
+                )
+                .unwrap();
+        }
+        for i in 9..14 {
+            tracker.update(start + i as f64 / 10.0, &[]).unwrap();
+        }
+        tracker
+    }
+
+    #[test]
+    fn recovery_deadline_includes_one_second_at_a_nonzero_time_origin() {
+        let mut tracker = before_gap_at(6.5).with_observation_recovery().unwrap();
+        tracker.update(8.3, &[carton(114.0)]).unwrap();
+        assert_eq!(tracker.diagnostics().reactivated_track_ids, [1]);
+    }
+
+    #[test]
+    fn last_observation_can_recover_a_stop_or_turn_behind_a_guard() {
+        let mut original = before_gap();
+        let initial = original.clone().with_observation_recovery().unwrap();
+        original.update(1.5, &[carton(114.0)]).unwrap();
+        assert_eq!(original.associations()[0].track_id, 2);
+        for step in [0.0, -6.0] {
+            let mut tracker = initial.clone();
+            for i in 0..6 {
+                let time = (15 + i) as f64 / 10.0;
+                let part = carton(114.0 + step * i as f64);
+                tracker.update(time, &[part]).unwrap();
+                assert_eq!(tracker.associations()[0].track_id, 1);
+                if i == 0 {
+                    assert_eq!(
+                        tracker.associations()[0].stage,
+                        AssociationStage::Reactivation
+                    );
+                    assert_eq!(tracker.diagnostics().reactivated_track_ids, [1]);
+                }
+                let saved = tracker.clone();
+                assert!(tracker.update(time, &[carton(80.0)]).is_err());
+                assert_unchanged(&tracker, &saved);
+            }
+        }
+    }
+
+    #[test]
+    fn observation_recovery_is_bounded_and_prefers_a_good_prediction() {
+        let initial = before_gap().with_observation_recovery().unwrap();
+        // The last observation was centered at 108 at t=0.8. A 10 pixel
+        // shift on these 40 pixel boxes gives exactly 0.60 IoU.
+        for (time, center, expected) in [(1.8, 118.0, 1), (1.81, 118.0, 2), (1.8, 118.1, 2)] {
+            let mut tracker = initial.clone();
+            tracker.update(time, &[carton(center)]).unwrap();
+            assert_eq!(tracker.associations()[0].track_id, expected);
+        }
+        // At t=1.5 a continuing carton should be near 150. A new carton at
+        // 108 qualifies for recovery but must not win over that prediction.
+        let mut tracker = initial;
+        tracker
+            .update(1.5, &[carton(108.0), carton(150.0)])
+            .unwrap();
+        assert_eq!(tracker.associations()[0].track_id, 2);
+        assert_eq!(tracker.associations()[1].track_id, 1);
+    }
+
+    #[test]
+    fn observation_recovery_preserves_gates_retention_and_active_priority() {
+        assert!(MultiObjectTracker::new(TrackerConfig::default())
+            .unwrap()
+            .with_observation_recovery()
+            .is_err());
+        let initial = before_gap().with_observation_recovery().unwrap();
+        for reason in ["weak", "class", "color", "motion", "expired"] {
+            let mut tracker = initial.clone();
+            let mut row = carton(114.0);
+            let mut color = None;
+            let mut time = 1.5;
+            match reason {
+                "weak" => row.confidence = 0.4,
+                "class" => row.class_id = Some(2),
+                "color" => color = Some([255; 3]),
+                "motion" => tracker.config.max_mahalanobis_squared = 0.01,
+                "expired" => time = 2.4,
+                _ => unreachable!(),
+            }
+            tracker
+                .update_with_appearance(time, &[row], &[color])
+                .unwrap();
+            assert!(
+                tracker.diagnostics().reactivated_track_ids.is_empty(),
+                "{reason}"
+            );
+            assert!(
+                tracker.associations().iter().all(|a| a.track_id != 1),
+                "{reason}"
+            );
+        }
+        let mut tracker = initial;
+        tracker.update(1.4, &[carton(86.0)]).unwrap();
+        tracker.update(1.5, &[carton(105.0)]).unwrap();
+        assert_eq!(tracker.associations().len(), 1);
+        assert_eq!(tracker.associations()[0].track_id, 2);
+        assert_eq!(tracker.diagnostics().lost_track_ids, [1]);
+    }
+
+    #[test]
+    fn video_configuration_is_validated_and_scales_motion_in_source_pixels() {
+        for fps in [0.0, -1.0, f64::NAN, f64::INFINITY] {
+            assert!(MultiObjectTracker::for_video(416, 240, fps).is_err());
+        }
+        assert!(MultiObjectTracker::for_video(0, 240, 30.0).is_err());
+        assert!(MultiObjectTracker::for_video(416, 0, 30.0).is_err());
+        let mut small = MultiObjectTracker::for_video(416, 240, 14.0).unwrap();
+        let mut large = MultiObjectTracker::for_video(832, 480, 14.0).unwrap();
+        assert_eq!(small.overlap_config(), Some(&OverlapConfig::default()));
+        for (i, x) in [10.0, 12.0, 14.0, 16.0].into_iter().enumerate() {
+            let time = i as f64 / 14.0;
+            let a = small.update(time, &[box_at(x)]).unwrap();
+            let b = large
+                .update(time, &[detection(x * 2.0, 0.0, 20.0, 40.0, Some(1))])
+                .unwrap();
+            assert_eq!(small.associations(), large.associations());
+            assert_eq!(a[0].id, 1);
+            assert_eq!(a[0].confirmed, i > 0);
+            assert_eq!(a[0].bbox.x_min * 2.0, b[0].bbox.x_min);
+            assert_eq!(a[0].velocity_x * 2.0, b[0].velocity_x);
+        }
+    }
+
+    #[test]
+    fn unscored_video_preserves_metadata_without_using_it_for_assignment() {
+        let mut t = MultiObjectTracker::for_unscored_video(416, 240, 10.0).unwrap();
+        let zero = Detection {
+            confidence: 0.0,
+            ..box_at(50.0)
+        };
+        let mut scored = MultiObjectTracker::for_video(416, 240, 10.0).unwrap();
+        assert!(scored.update(0.0, &[zero]).unwrap().is_empty());
+        assert!(!t.update(0.0, &[zero]).unwrap()[0].confirmed);
+        // The exact same box wins even against a nearby high score.
+        let tracks = t.update(0.1, &[box_at(52.0), zero]).unwrap();
+        assert!(tracks[0].confirmed);
+        assert_eq!(tracks[0].confidence, 0.0);
+        assert_eq!(t.associations()[1].track_id, 1);
+        t.update(0.3, &[]).unwrap();
+        let returned = t.update(0.4, &[zero]).unwrap();
+        assert_eq!(returned[0].id, 1);
+        assert_eq!(t.associations()[0].stage, AssociationStage::Reactivation);
+        assert_eq!(t.diagnostics().ignored_detections, 0);
+        let invalid = Detection {
+            confidence: f64::NAN,
+            ..zero
+        };
+        let before = t.clone();
+        assert!(t.update(0.5, &[invalid]).is_err());
+        assert_unchanged(&t, &before);
+    }
+
+    #[test]
+    fn video_weak_detections_cannot_refresh_an_unrelated_or_lost_track() {
+        let mut tracker = MultiObjectTracker::for_video(416, 240, 30.0).unwrap();
+        let strong = box_at(25.0);
+        let weak = Detection {
+            confidence: 0.4,
+            ..strong
+        };
+        tracker.update(0.0, &[strong]).unwrap();
+        tracker.update(0.03, &[strong]).unwrap();
+        let unrelated = Detection {
+            confidence: 0.4,
+            ..box_at(32.0)
+        };
+        assert!(!tracker.update(0.06, &[unrelated]).unwrap()[0].observed);
+        assert!(tracker.associations().is_empty());
+        assert!(tracker.update(0.09, &[weak]).unwrap().is_empty());
+        assert_eq!(tracker.lost_tracks().unwrap()[0].id, 1);
+        tracker.update(0.12, &[weak, strong]).unwrap();
+        assert_eq!(
+            tracker.associations(),
+            &[DetectionAssociation {
+                track_id: 1,
+                detection_index: 1,
+                stage: AssociationStage::Reactivation,
+            }]
+        );
+        tracker.reset();
+        assert_eq!(tracker.overlap_config(), Some(&OverlapConfig::default()));
+        assert!(tracker.update(0.0, &[weak]).unwrap().is_empty());
+    }
+
+    #[test]
+    fn overlap_floors_are_strict_and_color_cost_is_normalized() {
+        for floor in [f64::NAN, f64::INFINITY, -0.1, 1.1] {
+            let invalid = OverlapConfig {
+                low_min_iou: floor,
+                ..OverlapConfig::default()
+            };
+            assert!(MultiObjectTracker::with_overlap(
+                TrackerConfig::default(),
+                TwoStageConfig::default(),
+                invalid
+            )
+            .is_err());
+        }
+        let pass = OverlapPass {
+            floor: 0.25,
+            weighted: true,
+        };
+        assert_eq!(pass.cost(0.5, 0.5, 0.0), None);
+        assert_eq!(pass.cost(1.0, 1.0, 0.0), Some(0.25));
+        assert_eq!(pass.cost(1.0, 1.0, 1.0), Some(0.5));
+        assert_eq!(pass.cost(1.0, 1.0, 4.0), None);
+    }
+
     fn assert_unchanged(actual: &MultiObjectTracker, before: &MultiObjectTracker) {
         assert_eq!(actual.config, before.config);
         assert_eq!(actual.two_stage, before.two_stage);
+        assert_eq!(actual.overlap, before.overlap);
+        assert_eq!(actual.observation_recovery, before.observation_recovery);
         assert_eq!(actual.association_metric, before.association_metric);
         assert_eq!(actual.diagnostics, before.diagnostics);
         assert_eq!(actual.associations, before.associations);
@@ -1302,6 +1751,7 @@ mod tests {
         assert_eq!(actual.next_id, before.next_id);
         assert_eq!(actual.tracks.len(), before.tracks.len());
         for (a, b) in actual.tracks.iter().zip(&before.tracks) {
+            assert_eq!(a.last_box, b.last_box);
             assert_eq!(a.color, b.color);
             assert_eq!(
                 (

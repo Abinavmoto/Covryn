@@ -44,6 +44,8 @@ class EvaluationTests(unittest.TestCase):
             "IDSW": 0, "FP": 0, "FN": 0,
         })
         changed = scores["changed"]["pair"]
+        counted = evaluate(self.gt, self.tracks, ["pair"], ["changed"], include_tp=True)
+        self.assertEqual(counted["changed"]["COMBINED_SEQ"], dict(changed, TP=2))
         self.assertEqual(changed["IDSW"], 1)
         self.assertEqual(changed["MOTA"], 50)
         self.assertEqual(changed["IDF1"], 50)
@@ -60,7 +62,9 @@ class EvaluationTests(unittest.TestCase):
             "long", 2, "1,1,10,10,10,10,1,1,1\n2,1,10,10,10,10,1,1,1\n",
             {"test": "1,1,10,10,10,10,1,-1,-1,-1\n2,1,10,10,10,10,1,-1,-1,-1\n"},
         )
-        scores = evaluate(self.gt, self.tracks, ["short", "long"], ["test"])["test"]
+        scores = evaluate(self.gt, self.tracks, ["short", "long"], ["test"],
+                          subsets={"long_only": ["long"]})["test"]
+        self.assertEqual(scores["long_only"], scores["long"])
         self.assertEqual(scores["short"]["MOTA"], -100)
         pooled = scores["COMBINED_SEQ"]
         self.assertEqual((pooled["FP"], pooled["FN"], pooled["IDSW"]), (1, 1, 0))

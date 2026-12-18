@@ -25,8 +25,37 @@ STAGES = dict(
 )
 
 
-def make_tracker():
+def make_tracker(*, video_fps=None, unscored=False, observation_recovery=False):
+    for name, enabled in (("unscored", unscored), ("observation-recovery", observation_recovery)):
+        if not isinstance(enabled, bool):
+            raise TypeError(f"{name} must be a bool")
+        if enabled and video_fps is None:
+            raise ValueError(f"--{name} requires --video-fps")
+    if video_fps is not None:
+        # track() already scales the longer image dimension to SIZE.
+        return MultiObjectTracker.for_video(
+            width=SIZE, height=SIZE, fps=video_fps, unscored=unscored,
+            observation_recovery=observation_recovery,
+        )
     return MultiObjectTracker(**TRACKER, two_stage=TwoStageConfig(**STAGES))
+
+
+def _add_video_option(parser):
+    parser.add_argument(
+        "--video-fps", type=float, metavar="FPS",
+        help="Use the video tracker at the expected processed frame rate. "
+             "Motion still uses the recorded timestamps.",
+    )
+    parser.add_argument(
+        "--unscored", action="store_true",
+        help="With --video-fps, give every candidate box equal weight. "
+             "Even zero-score detections can start tracks.",
+    )
+    parser.add_argument(
+        "--observation-recovery", action="store_true",
+        help="With --video-fps, also check a lost track's last observed location. "
+             "A replacement object may inherit the old ID.",
+    )
 
 
 def track(tracker, timestamp_s, detections, width, height):
@@ -48,8 +77,17 @@ def track(tracker, timestamp_s, detections, width, height):
 class Session:
     """Validate the envelope before updating. Publish associations only on success."""
 
-    def __init__(self):
-        self.tracker = make_tracker()
+    def __init__(self, *, video_fps=None, unscored=False, observation_recovery=False):
+        self.tracker = make_tracker(
+            video_fps=video_fps, unscored=unscored, observation_recovery=observation_recovery,
+        )
+        self.provenance = {} if video_fps is None else dict(
+            tracker_profile="video", video_fps=float(video_fps),
+        )
+        if unscored:
+            self.provenance["unscored"] = True
+        if observation_recovery:
+            self.provenance["observation_recovery"] = True
         self.source = None
         self.last_time = -1.0
         self.last_id = -1
@@ -94,16 +132,19 @@ class Session:
             stream_id=stream, session_id=session, frame_id=index,
             timestamp_s=frame.timestamp_s, frame_size=size, tracks=states,
             associations=[asdict(link) for link in links],
+            **self.provenance,
         )
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="One detection JSONL file")
+    _add_video_option(parser)
     args = parser.parse_args(argv)
-    session = Session()
     frames = 0
     try:
+        session = Session(video_fps=args.video_fps, unscored=args.unscored,
+                          observation_recovery=args.observation_recovery)
         for row in read_records(args.input):
             print(json.dumps(session.update(row), allow_nan=False))
             frames += 1

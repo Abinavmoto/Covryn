@@ -1,9 +1,9 @@
-"""Score MOT17 pedestrian tracks with TrackEval, without writing reports."""
+"""Score MOTChallenge pedestrian tracks with TrackEval, without writing reports."""
 
 from pathlib import Path
 
 
-def _summary(scores: dict) -> dict[str, float | int]:
+def _summary(scores: dict, *, include_tp=False) -> dict[str, float | int]:
     """Return percentages and integer counts as JSON-native numbers."""
     hota, clear = scores["HOTA"], scores["CLEAR"]
     return {
@@ -16,18 +16,20 @@ def _summary(scores: dict) -> dict[str, float | int]:
         "IDSW": int(clear["IDSW"]),
         "FP": int(clear["CLR_FP"]),
         "FN": int(clear["CLR_FN"]),
+        **({"TP": int(clear["CLR_TP"])} if include_tp else {}),
     }
 
 
 def evaluate(
-    gt_root: Path, tracker_root: Path, sequences: list[str], trackers: list[str]
+    gt_root: Path, tracker_root: Path, sequences: list[str], trackers: list[str],
+    *, benchmark="MOT17", subsets=None, include_tp=False,
 ) -> dict[str, dict[str, dict[str, float | int]]]:
-    """Read MOT17/train and <tracker>/data/<sequence>.txt and score each tracker."""
+    """Score each tracker with the requested MOTChallenge preprocessing rules."""
     from trackeval.datasets import MotChallenge2DBox
     from trackeval.metrics import CLEAR, HOTA, Identity
 
     dataset = MotChallenge2DBox({
-        "BENCHMARK": "MOT17",
+        "BENCHMARK": benchmark,
         "SPLIT_TO_EVAL": "train",
         "SKIP_SPLIT_FOL": True,
         "GT_FOLDER": str(gt_root),
@@ -51,11 +53,14 @@ def evaluate(
             scores[seq] = {metric.get_name(): metric.eval_sequence(data) for metric in metrics}
 
         # Pool TrackEval's sufficient statistics before computing percentages.
-        scores["COMBINED_SEQ"] = {
-            metric.get_name(): metric.combine_sequences({
-                seq: values[metric.get_name()] for seq, values in scores.items()
-            })
-            for metric in metrics
-        }
-        results[tracker] = {seq: _summary(values) for seq, values in scores.items()}
+        summaries = {seq: _summary(values, include_tp=include_tp) for seq, values in scores.items()}
+        groups = {"COMBINED_SEQ": sequences, **(subsets or {})}
+        for label, names in groups.items():
+            summaries[label] = _summary({
+                metric.get_name(): metric.combine_sequences({
+                    seq: scores[seq][metric.get_name()] for seq in sorted(names)
+                })
+                for metric in metrics
+            }, include_tp=include_tp)
+        results[tracker] = summaries
     return results

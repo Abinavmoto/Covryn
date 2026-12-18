@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from itertools import islice
+from numbers import Real
 import operator
 
 import numpy as np
@@ -34,6 +35,20 @@ class TwoStageConfig:
     new_track_threshold: float = 0.7
     max_lost_age_s: float = 3.0
     min_reactivation_iou: float = 0.1
+
+
+@dataclass(frozen=True)
+class OverlapConfig:
+    """Opt-in IoU assignment for a tracker with a TwoStageConfig.
+
+    The class and motion gates still apply. In the high-confidence pass,
+    weight_by_confidence multiplies IoU by the detection score. The low pass
+    uses unweighted IoU. Thresholds are validated when creating the tracker.
+    """
+
+    high_min_iou: float = 0.2
+    low_min_iou: float = 0.5
+    weight_by_confidence: bool = True
 
 
 @dataclass(frozen=True)
@@ -126,13 +141,16 @@ class MultiObjectTracker:
     predictions. The default ``"mahalanobis"`` keeps NIS-only ranking. Both
     maximize valid match count first and use the same NIS gate and lifecycle.
     Neither metric establishes physical identity in an ambiguous scene.
+
+    With two stages, pass ``overlap=OverlapConfig(...)`` to replace NIS ranking
+    with IoU assignment. Leave ``association_metric`` at its default in this mode.
     """
 
     def __init__(self, *, max_tracks=256, max_detections=256, max_age_s=1.0,
                  min_hits=2, max_mahalanobis_squared=16.0,
                  acceleration_spectral_density=25.0, size_spectral_density=4.0,
                  measurement_variance=4.0, initial_velocity_variance=100.0,
-                 two_stage=None, association_metric="mahalanobis"):
+                 two_stage=None, association_metric="mahalanobis", overlap=None):
         if not hasattr(_core, "_MultiObjectTracker"):
             raise RuntimeError("This build lacks the Rust 'tracking' feature; standard Python wheels include it")
         validated_max_detections = _dim(max_detections, "max_detections")
@@ -140,6 +158,21 @@ class MultiObjectTracker:
             raise TypeError("two_stage must be a TwoStageConfig or None")
         if not isinstance(association_metric, str):
             raise TypeError("association_metric must be a string")
+        overlap_options = None
+        if overlap is not None:
+            if not isinstance(overlap, OverlapConfig):
+                raise TypeError("overlap must be an OverlapConfig or None")
+            if two_stage is None:
+                raise ValueError("overlap requires two_stage")
+            if association_metric != "mahalanobis":
+                raise ValueError("overlap requires association_metric='mahalanobis'")
+            if not isinstance(overlap.weight_by_confidence, bool):
+                raise TypeError("weight_by_confidence must be a bool")
+            overlap_options = (
+                float(overlap.high_min_iou),
+                float(overlap.low_min_iou),
+                overlap.weight_by_confidence,
+            )
         association = None if two_stage is None else (
             float(two_stage.low_confidence_threshold),
             float(two_stage.high_confidence_threshold),
@@ -158,8 +191,42 @@ class MultiObjectTracker:
             initial_velocity_variance=float(initial_velocity_variance),
             two_stage=association,
             association_metric=association_metric,
+            overlap=overlap_options,
         )
         self._max_detections = validated_max_detections
+
+    @classmethod
+    def for_video(cls, *, width, height, fps, unscored=False, observation_recovery=False):
+        """Track source-pixel boxes at a regular processed frame rate.
+
+        Use actual source timestamps when calling update(). The video preset
+        assumes successive observations overlap the predicted box. FPS sets
+        the active time window. Two observations are required for confirmation.
+        By default only scores of at least 0.6 can start tracks.
+
+        Set unscored=True only for preselected boxes or unusable scores.
+        Every row, including a zero score, may then start a track. Scores are
+        validated and retained as metadata but have no effect on matching.
+
+        Set observation_recovery=True to also check the last observed box
+        when a lost target could have stopped while hidden. Another object
+        arriving at that location may inherit the lost ID.
+        """
+        if not isinstance(unscored, bool):
+            raise TypeError("unscored must be a bool")
+        if not isinstance(observation_recovery, bool):
+            raise TypeError("observation_recovery must be a bool")
+        if isinstance(fps, bool) or not isinstance(fps, Real):
+            raise ValueError("fps must be a finite positive number")
+        w, h = _dim(width, "width"), _dim(height, "height")
+        if max(w, h) > 2**32 - 1:
+            raise ValueError("Video dimensions must fit unsigned 32-bit integers")
+        instance = cls.__new__(cls)
+        instance._native = _core._MultiObjectTracker.for_video(
+            w, h, float(fps), unscored, observation_recovery,
+        )
+        instance._max_detections = instance._native.max_detections
+        return instance
 
     def _check_detection_count(self, count):
         if count is not None and count > self._max_detections:
