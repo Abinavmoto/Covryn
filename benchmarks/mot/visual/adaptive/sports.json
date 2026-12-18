@@ -1,0 +1,31 @@
+{
+  "sequences": {
+    "v_2QhNRucNC7E_c017": {
+      "fps": 25,
+      "frames": 450,
+      "height": 720,
+      "jpeg_sha256": "b894fb54b2cfda74d2b4fd44261510f1fcd85a7b201edc12cdd1bbd49f028539",
+      "labels_sha256": "21e371ea579f087bd79617e7195c29fd2b9152b980ccaad8110f0fb1105d1a29",
+      "metadata_sha256": "9f528bbeac8edf7eb6a69a7664cbb73ba25f797c9a04331c5c94d57e469e6929",
+      "width": 1280
+    },
+    "v_9MHDmAMxO5I_c003": {
+      "fps": 25,
+      "frames": 226,
+      "height": 720,
+      "jpeg_sha256": "09101caeeab6558330902092b29471dda30e082dbe0f1c765cd832a3c7f89007",
+      "labels_sha256": "d57e0bff20822dc54e1cb66b8a8d25fadf2995b1eb826c6f447ea69ba58ea253",
+      "metadata_sha256": "b6f23303ba93249faffb396bf45a419ebdc0807325f176ea486c2f7c9d3dc744",
+      "width": 1280
+    },
+    "v_BgwzTUxJaeU_c008": {
+      "fps": 25,
+      "frames": 500,
+      "height": 720,
+      "jpeg_sha256": "9ee2a3ce1a00c722a2df1cbb682842b3993f5b92760612427af3b7a1fab36ad3",
+      "labels_sha256": "31a8ca921f4d24f64096b9e00b8134cf3fc91899ff3f2f2856b1eb5fcae87d5c",
+      "metadata_sha256": "3f70f12defc0bacfb36559d0b8680291bd25a9ad06da239d2e4fe90a58cec4b9",
+      "width": 1280
+    }
+  }
+}
