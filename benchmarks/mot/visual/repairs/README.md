@@ -8,6 +8,10 @@ It passed the earlier per-video checks but lost 500 existing matches, changed
 four matched IDs and left 13 other isolated gaps. No single policy met both
 goals.
 
+The [locked follow-up](../holdout/README.md) restores these 13 gaps on
+development footage and tests the same policy on seven unused videos.
+It fails the cross-camera comparison with OC-SORT.
+
 ## What counts as a repair?
 
 For the same annotated person, the merged tracker matched ID *k* at frame *t*.
