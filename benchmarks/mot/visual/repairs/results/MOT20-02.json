@@ -1,0 +1,829 @@
+{
+  "group": "MOT20-02",
+  "split": "train",
+  "exploratory": true,
+  "lookahead": 0,
+  "confirmation_sha256": "b29ed5c5638c6671e6a0d8fa06bcace58e388cd85b1e49911ac8e9c576966886",
+  "baseline": {
+    "MOT20-02": {
+      "HOTA": 43.938436584175115,
+      "DetA": 46.71602544988434,
+      "AssA": 41.4325806121337,
+      "MOTA": 52.108024970596226,
+      "IDF1": 49.67784430126414,
+      "IDSW": 517,
+      "FP": 475,
+      "FN": 73117,
+      "Frag": 2319,
+      "TP": 81625
+    },
+    "COMBINED_SEQ": {
+      "HOTA": 43.938436584175115,
+      "DetA": 46.71602544988434,
+      "AssA": 41.4325806121337,
+      "MOTA": 52.108024970596226,
+      "IDF1": 49.67784430126414,
+      "IDSW": 517,
+      "FP": 475,
+      "FN": 73117,
+      "Frag": 2319,
+      "TP": 81625
+    }
+  },
+  "ocsort": {
+    "MOT20-02": {
+      "HOTA": 43.63854648319675,
+      "DetA": 45.93618828986617,
+      "AssA": 41.5176455979499,
+      "MOTA": 49.60062555737938,
+      "IDF1": 48.32557079392931,
+      "IDSW": 496,
+      "FP": 268,
+      "FN": 77225,
+      "TP": 77517
+    },
+    "COMBINED_SEQ": {
+      "HOTA": 43.63854648319675,
+      "DetA": 45.93618828986617,
+      "AssA": 41.5176455979499,
+      "MOTA": 49.60062555737938,
+      "IDF1": 48.32557079392931,
+      "IDSW": 496,
+      "FP": 268,
+      "FN": 77225,
+      "TP": 77517
+    }
+  },
+  "scores": {
+    "edge": {
+      "MOT20-02": {
+        "HOTA": 43.99590117185597,
+        "DetA": 46.76922645997214,
+        "AssA": 41.49442402971633,
+        "MOTA": 52.108024970596226,
+        "IDF1": 49.67784430126414,
+        "IDSW": 517,
+        "FP": 475,
+        "FN": 73117,
+        "Frag": 2319,
+        "TP": 81625
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 43.99590117185597,
+        "DetA": 46.76922645997214,
+        "AssA": 41.49442402971633,
+        "MOTA": 52.108024970596226,
+        "IDF1": 49.67784430126414,
+        "IDSW": 517,
+        "FP": 475,
+        "FN": 73117,
+        "Frag": 2319,
+        "TP": 81625
+      }
+    },
+    "cautious": {
+      "MOT20-02": {
+        "HOTA": 43.99590117185597,
+        "DetA": 46.76922645997214,
+        "AssA": 41.49442402971633,
+        "MOTA": 52.108024970596226,
+        "IDF1": 49.67784430126414,
+        "IDSW": 517,
+        "FP": 475,
+        "FN": 73117,
+        "Frag": 2319,
+        "TP": 81625
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 43.99590117185597,
+        "DetA": 46.76922645997214,
+        "AssA": 41.49442402971633,
+        "MOTA": 52.108024970596226,
+        "IDF1": 49.67784430126414,
+        "IDSW": 517,
+        "FP": 475,
+        "FN": 73117,
+        "Frag": 2319,
+        "TP": 81625
+      }
+    },
+    "observed": {
+      "MOT20-02": {
+        "HOTA": 43.988576042925445,
+        "DetA": 46.760980377770686,
+        "AssA": 41.48704891492363,
+        "MOTA": 52.11965723591526,
+        "IDF1": 49.682039675368,
+        "IDSW": 517,
+        "FP": 456,
+        "FN": 73118,
+        "Frag": 2319,
+        "TP": 81624
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 43.988576042925445,
+        "DetA": 46.760980377770686,
+        "AssA": 41.48704891492363,
+        "MOTA": 52.11965723591526,
+        "IDF1": 49.682039675368,
+        "IDSW": 517,
+        "FP": 456,
+        "FN": 73118,
+        "Frag": 2319,
+        "TP": 81624
+      }
+    },
+    "locked_observed": {
+      "MOT20-02": {
+        "HOTA": 43.98302433665142,
+        "DetA": 46.75943992253604,
+        "AssA": 41.47794830834193,
+        "MOTA": 52.113194866293576,
+        "IDF1": 49.67952236587652,
+        "IDSW": 517,
+        "FP": 467,
+        "FN": 73117,
+        "Frag": 2319,
+        "TP": 81625
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 43.98302433665142,
+        "DetA": 46.75943992253604,
+        "AssA": 41.47794830834193,
+        "MOTA": 52.113194866293576,
+        "IDF1": 49.67952236587652,
+        "IDSW": 517,
+        "FP": 467,
+        "FN": 73117,
+        "Frag": 2319,
+        "TP": 81625
+      }
+    },
+    "locked": {
+      "MOT20-02": {
+        "HOTA": 44.32758296429778,
+        "DetA": 47.524956409894045,
+        "AssA": 41.45809241232504,
+        "MOTA": 53.10516860322343,
+        "IDF1": 50.01866524615055,
+        "IDSW": 513,
+        "FP": 490,
+        "FN": 71563,
+        "Frag": 1970,
+        "TP": 83179
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 44.32758296429778,
+        "DetA": 47.524956409894045,
+        "AssA": 41.45809241232504,
+        "MOTA": 53.10516860322343,
+        "IDF1": 50.01866524615055,
+        "IDSW": 513,
+        "FP": 490,
+        "FN": 71563,
+        "Frag": 1970,
+        "TP": 83179
+      }
+    },
+    "disputed_observed": {
+      "MOT20-02": {
+        "HOTA": 43.95490151378816,
+        "DetA": 46.719171830270355,
+        "AssA": 41.46064728379844,
+        "MOTA": 52.0854066769203,
+        "IDF1": 49.65061865649874,
+        "IDSW": 515,
+        "FP": 353,
+        "FN": 73276,
+        "Frag": 2315,
+        "TP": 81466
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 43.95490151378816,
+        "DetA": 46.719171830270355,
+        "AssA": 41.46064728379844,
+        "MOTA": 52.0854066769203,
+        "IDF1": 49.65061865649874,
+        "IDSW": 515,
+        "FP": 353,
+        "FN": 73276,
+        "Frag": 2315,
+        "TP": 81466
+      }
+    },
+    "disputed": {
+      "MOT20-02": {
+        "HOTA": 44.299842006215464,
+        "DetA": 47.484954096569595,
+        "AssA": 41.44110660182201,
+        "MOTA": 53.07738041385015,
+        "IDF1": 49.99034173462446,
+        "IDSW": 511,
+        "FP": 376,
+        "FN": 71722,
+        "Frag": 1967,
+        "TP": 83020
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 44.299842006215464,
+        "DetA": 47.484954096569595,
+        "AssA": 41.44110660182201,
+        "MOTA": 53.07738041385015,
+        "IDF1": 49.99034173462446,
+        "IDSW": 511,
+        "FP": 376,
+        "FN": 71722,
+        "Frag": 1967,
+        "TP": 83020
+      }
+    }
+  },
+  "failures": {
+    "edge": {
+      "vs_merged": [
+        "Pooled FP did not decrease"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ],
+      "preservation": []
+    },
+    "cautious": {
+      "vs_merged": [
+        "Pooled FP did not decrease"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ],
+      "preservation": []
+    },
+    "observed": {
+      "vs_merged": [
+        "MOT20-02 increased FN"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ],
+      "preservation": [
+        "lost = 1"
+      ]
+    },
+    "locked_observed": {
+      "vs_merged": [],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ],
+      "preservation": []
+    },
+    "locked": {
+      "vs_merged": [
+        "Pooled FP did not decrease"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ],
+      "preservation": [
+        "incomplete triplets",
+        "lost = 88",
+        "people_worse_IDSW = 2",
+        "people_worse_Frag = 2"
+      ],
+      "without_predictions": []
+    },
+    "disputed_observed": {
+      "vs_merged": [
+        "MOT20-02 increased FN",
+        "MOT20-02 lower IDF1",
+        "Pooled IDF1 fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ],
+      "preservation": [
+        "new_isolated = 1",
+        "lost = 159",
+        "people_worse_Frag = 2"
+      ]
+    },
+    "disputed": {
+      "vs_merged": [],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ],
+      "preservation": [
+        "incomplete triplets",
+        "new_isolated = 2",
+        "lost = 247",
+        "people_worse_IDSW = 2",
+        "people_worse_Frag = 2"
+      ],
+      "without_predictions": [
+        "MOT20-02 increased FN",
+        "MOT20-02 lower IDF1",
+        "Pooled IDF1 fell"
+      ]
+    }
+  },
+  "diagnosis": {
+    "MOT20-02": {
+      "cohort": 495,
+      "unanimous": 37,
+      "hog_only": 3,
+      "nano_only": 250,
+      "zoom_only": 205,
+      "two_veto_one_abstention": 0,
+      "no_veto": 0,
+      "age_at_least_ten": 456,
+      "risk_below_tenth": 487,
+      "appearance_support": 486
+    },
+    "COMBINED_SEQ": {
+      "cohort": 495,
+      "unanimous": 37,
+      "hog_only": 3,
+      "nano_only": 250,
+      "zoom_only": 205,
+      "two_veto_one_abstention": 0,
+      "no_veto": 0,
+      "age_at_least_ten": 456,
+      "risk_below_tenth": 487,
+      "appearance_support": 486
+    }
+  },
+  "paired": {
+    "grace": {
+      "MOT20-02": {
+        "gained": 95,
+        "lost": 2369,
+        "retained": 79256,
+        "people_with_any_loss": 201,
+        "same_id": 79256,
+        "changed_id": 0,
+        "people_worse_TP": 199,
+        "people_worse_Frag": 98,
+        "added_Frag": 479,
+        "removed_Frag": 326,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 74,
+        "removed_IDSW": 85,
+        "cohort": 495,
+        "restored_triplets": 495,
+        "broken_flanks": 0,
+        "missing_center": 0,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 0,
+        "isolated": 152,
+        "new_isolated": 152,
+        "new_isolated_from_matched": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 95,
+        "lost": 2369,
+        "retained": 79256,
+        "people_with_any_loss": 201,
+        "same_id": 79256,
+        "changed_id": 0,
+        "people_worse_TP": 199,
+        "people_worse_Frag": 98,
+        "added_Frag": 479,
+        "removed_Frag": 326,
+        "people_worse_IDSW": 1,
+        "added_IDSW": 74,
+        "removed_IDSW": 85,
+        "cohort": 495,
+        "restored_triplets": 495,
+        "broken_flanks": 0,
+        "missing_center": 0,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 0,
+        "isolated": 152,
+        "new_isolated": 152,
+        "new_isolated_from_matched": 0
+      }
+    },
+    "edge": {
+      "MOT20-02": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 81625,
+        "people_with_any_loss": 0,
+        "same_id": 81625,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "cohort": 495,
+        "restored_triplets": 495,
+        "broken_flanks": 0,
+        "missing_center": 0,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 0,
+        "isolated": 0,
+        "new_isolated": 0,
+        "new_isolated_from_matched": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 81625,
+        "people_with_any_loss": 0,
+        "same_id": 81625,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "cohort": 495,
+        "restored_triplets": 495,
+        "broken_flanks": 0,
+        "missing_center": 0,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 0,
+        "isolated": 0,
+        "new_isolated": 0,
+        "new_isolated_from_matched": 0
+      }
+    },
+    "cautious": {
+      "MOT20-02": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 81625,
+        "people_with_any_loss": 0,
+        "same_id": 81625,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "cohort": 495,
+        "restored_triplets": 495,
+        "broken_flanks": 0,
+        "missing_center": 0,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 0,
+        "isolated": 0,
+        "new_isolated": 0,
+        "new_isolated_from_matched": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 81625,
+        "people_with_any_loss": 0,
+        "same_id": 81625,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "cohort": 495,
+        "restored_triplets": 495,
+        "broken_flanks": 0,
+        "missing_center": 0,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 0,
+        "isolated": 0,
+        "new_isolated": 0,
+        "new_isolated_from_matched": 0
+      }
+    },
+    "observed": {
+      "MOT20-02": {
+        "gained": 0,
+        "lost": 1,
+        "retained": 81624,
+        "people_with_any_loss": 1,
+        "same_id": 81624,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "cohort": 495,
+        "restored_triplets": 495,
+        "broken_flanks": 0,
+        "missing_center": 0,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 0,
+        "isolated": 0,
+        "new_isolated": 0,
+        "new_isolated_from_matched": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 0,
+        "lost": 1,
+        "retained": 81624,
+        "people_with_any_loss": 1,
+        "same_id": 81624,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "cohort": 495,
+        "restored_triplets": 495,
+        "broken_flanks": 0,
+        "missing_center": 0,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 0,
+        "isolated": 0,
+        "new_isolated": 0,
+        "new_isolated_from_matched": 0
+      }
+    },
+    "locked_observed": {
+      "MOT20-02": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 81625,
+        "people_with_any_loss": 0,
+        "same_id": 81625,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "cohort": 495,
+        "restored_triplets": 495,
+        "broken_flanks": 0,
+        "missing_center": 0,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 0,
+        "isolated": 0,
+        "new_isolated": 0,
+        "new_isolated_from_matched": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 81625,
+        "people_with_any_loss": 0,
+        "same_id": 81625,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0,
+        "cohort": 495,
+        "restored_triplets": 495,
+        "broken_flanks": 0,
+        "missing_center": 0,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 0,
+        "isolated": 0,
+        "new_isolated": 0,
+        "new_isolated_from_matched": 0
+      }
+    },
+    "locked": {
+      "MOT20-02": {
+        "gained": 1642,
+        "lost": 88,
+        "retained": 81537,
+        "people_with_any_loss": 15,
+        "same_id": 81537,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 2,
+        "added_Frag": 10,
+        "removed_Frag": 359,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 12,
+        "removed_IDSW": 16,
+        "cohort": 495,
+        "restored_triplets": 494,
+        "broken_flanks": 0,
+        "missing_center": 1,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 1,
+        "isolated": 0,
+        "new_isolated": 0,
+        "new_isolated_from_matched": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 1642,
+        "lost": 88,
+        "retained": 81537,
+        "people_with_any_loss": 15,
+        "same_id": 81537,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 2,
+        "added_Frag": 10,
+        "removed_Frag": 359,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 12,
+        "removed_IDSW": 16,
+        "cohort": 495,
+        "restored_triplets": 494,
+        "broken_flanks": 0,
+        "missing_center": 1,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 1,
+        "isolated": 0,
+        "new_isolated": 0,
+        "new_isolated_from_matched": 0
+      }
+    },
+    "disputed_observed": {
+      "MOT20-02": {
+        "gained": 0,
+        "lost": 159,
+        "retained": 81466,
+        "people_with_any_loss": 27,
+        "same_id": 81466,
+        "changed_id": 0,
+        "people_worse_TP": 27,
+        "people_worse_Frag": 2,
+        "added_Frag": 8,
+        "removed_Frag": 12,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 2,
+        "cohort": 495,
+        "restored_triplets": 495,
+        "broken_flanks": 0,
+        "missing_center": 0,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 0,
+        "isolated": 1,
+        "new_isolated": 1,
+        "new_isolated_from_matched": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 0,
+        "lost": 159,
+        "retained": 81466,
+        "people_with_any_loss": 27,
+        "same_id": 81466,
+        "changed_id": 0,
+        "people_worse_TP": 27,
+        "people_worse_Frag": 2,
+        "added_Frag": 8,
+        "removed_Frag": 12,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 2,
+        "cohort": 495,
+        "restored_triplets": 495,
+        "broken_flanks": 0,
+        "missing_center": 0,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 0,
+        "isolated": 1,
+        "new_isolated": 1,
+        "new_isolated_from_matched": 0
+      }
+    },
+    "disputed": {
+      "MOT20-02": {
+        "gained": 1642,
+        "lost": 247,
+        "retained": 81378,
+        "people_with_any_loss": 39,
+        "same_id": 81378,
+        "changed_id": 0,
+        "people_worse_TP": 14,
+        "people_worse_Frag": 2,
+        "added_Frag": 18,
+        "removed_Frag": 370,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 12,
+        "removed_IDSW": 18,
+        "cohort": 495,
+        "restored_triplets": 494,
+        "broken_flanks": 0,
+        "missing_center": 1,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 1,
+        "isolated": 2,
+        "new_isolated": 2,
+        "new_isolated_from_matched": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 1642,
+        "lost": 247,
+        "retained": 81378,
+        "people_with_any_loss": 39,
+        "same_id": 81378,
+        "changed_id": 0,
+        "people_worse_TP": 14,
+        "people_worse_Frag": 2,
+        "added_Frag": 18,
+        "removed_Frag": 370,
+        "people_worse_IDSW": 2,
+        "added_IDSW": 12,
+        "removed_IDSW": 18,
+        "cohort": 495,
+        "restored_triplets": 494,
+        "broken_flanks": 0,
+        "missing_center": 1,
+        "wrong_center_id": 0,
+        "masked_missing_neighbor": 1,
+        "isolated": 2,
+        "new_isolated": 2,
+        "new_isolated_from_matched": 0
+      }
+    }
+  },
+  "sequences": {
+    "MOT20-02": {
+      "edge": {
+        "withheld": 0,
+        "adjusted": 5716,
+        "predicted": 0,
+        "output_sha256": "cd056b43fd8e0af1d6544b17e2a266838b71e9d90b893ea6e824d48eb09eab5b",
+        "prediction_TP": 0,
+        "prediction_FP": 0,
+        "prediction_ignored": 0
+      },
+      "cautious": {
+        "withheld": 0,
+        "adjusted": 5716,
+        "predicted": 0,
+        "output_sha256": "cd056b43fd8e0af1d6544b17e2a266838b71e9d90b893ea6e824d48eb09eab5b",
+        "prediction_TP": 0,
+        "prediction_FP": 0,
+        "prediction_ignored": 0
+      },
+      "observed": {
+        "withheld": 20,
+        "adjusted": 5886,
+        "predicted": 0,
+        "output_sha256": "eaa6755f4d9a9dfd3d798a2b00204340ffbfaaa40fea664416b1769cf5a098cd",
+        "prediction_TP": 0,
+        "prediction_FP": 0,
+        "prediction_ignored": 0
+      },
+      "locked_observed": {
+        "withheld": 8,
+        "adjusted": 5904,
+        "predicted": 0,
+        "output_sha256": "bdea651913ee0b235ee479470113c7408abbd5346895ec21966e9cdf2a6d5495",
+        "prediction_TP": 0,
+        "prediction_FP": 0,
+        "prediction_ignored": 0
+      },
+      "locked": {
+        "withheld": 8,
+        "adjusted": 5904,
+        "predicted": 1629,
+        "output_sha256": "a8e6b79831c9870dc12f1593a31db36c0da877c66595dfd90651ed851f179c72",
+        "prediction_TP": 1554,
+        "prediction_FP": 23,
+        "prediction_ignored": 52
+      },
+      "disputed_observed": {
+        "withheld": 281,
+        "adjusted": 5704,
+        "predicted": 0,
+        "output_sha256": "722baac57f5bb7452a96d9564557adaf340c1cac737c2d93d6469d2c32e1c600",
+        "prediction_TP": 0,
+        "prediction_FP": 0,
+        "prediction_ignored": 0
+      },
+      "disputed": {
+        "withheld": 281,
+        "adjusted": 5704,
+        "predicted": 1629,
+        "output_sha256": "e9b43d73094e0609831f5c46f50846ce6b39939f022e7958728504d9e88ee6e6",
+        "prediction_TP": 1554,
+        "prediction_FP": 23,
+        "prediction_ignored": 52
+      }
+    }
+  }
+}

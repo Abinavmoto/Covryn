@@ -8,6 +8,9 @@ merged Covryn and caused more interruptions on every video. The
 and their IDs on three videos, but removed only two FP. Both came from
 one scene.
 
+The [follow-up repair experiment](repairs/README.md) tests which disputed
+boxes can be corrected and audits all 355 isolated losses by person and ID.
+
 ## Experiment
 
 We used **8,527 original JPEGs** from seven Faster R-CNN streams in
