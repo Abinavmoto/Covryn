@@ -1,0 +1,96 @@
+{
+  "opencv": "4.11.0",
+  "sequences": {
+    "PP22-00000": {
+      "name": "PP22-00000",
+      "width": 1920,
+      "height": 1080,
+      "fps": 5,
+      "frames": 90,
+      "jpeg_sha256": "f49748c321e1fbfde6dbac2735f9093242360c16d663195c4eb54fdc59089c22",
+      "labels_sha256": "0d69f5bd58ef585582d99ea7ac7b6939753b28d80e436360be83fee15d3d9969",
+      "metadata_sha256": "a89065984ac898e88000e7333d2efa875ea3eca816ac8399ddad9850c4bc552e",
+      "source": "uid_vid_00000.mp4",
+      "video_sha256": "86c5c724cf5285999f8901d76763ca63bf79af447031dccfd11d69b6f2b026e9",
+      "annotation_sha256": "7d84292bd4efde3ff5dc80e3161eeccc0c8a30327bd06471d986534976be15cb"
+    },
+    "PP22-00001": {
+      "name": "PP22-00001",
+      "width": 1920,
+      "height": 1080,
+      "fps": 5,
+      "frames": 106,
+      "jpeg_sha256": "5053ebd8c87fd6828348987f038cdbe15cac5592ac6eba1ed7f9890a6c434eb9",
+      "labels_sha256": "3dd75538a3f7f42171d7f719ec7283e2dc06dfa7d713bb4c7bafed6e8cdbe94e",
+      "metadata_sha256": "88d63797425263a213ec527fd6e05ba0d4d3ba37c72cf09759475126a567390f",
+      "source": "uid_vid_00001.mp4",
+      "video_sha256": "b40f6a5863e02e010f5974e1cf3cf9d04644a7b4ab84f426b535cb2209396205",
+      "annotation_sha256": "07870be1a57132e6adf0d08ecb50e7c2268ae880f285c8321004f6e140ff3ddc"
+    },
+    "PP22-00002": {
+      "name": "PP22-00002",
+      "width": 1920,
+      "height": 1080,
+      "fps": 5,
+      "frames": 126,
+      "jpeg_sha256": "87b4e45c1d8675d2f4c21587cc66379c82d86ae4b70b95a6bd44597302d1f09b",
+      "labels_sha256": "5a4832b122b656183e1a77e248071901ef03c457a4e92985aae7835b609a13da",
+      "metadata_sha256": "49109c326560d349a434e2e5c4c5994b1112c53090b77b66c7fcf6406ce9e23b",
+      "source": "uid_vid_00002.mp4",
+      "video_sha256": "1f535e0a25bddecb35e32d71cfa06ff57b44f50e1dbc6bb0979d40c81c01386b",
+      "annotation_sha256": "9f45b572e60af4dcf053a18c35ce20199ea41475ff7c4e864bcae73a09562f57"
+    },
+    "PP22-00003": {
+      "name": "PP22-00003",
+      "width": 1920,
+      "height": 1080,
+      "fps": 5,
+      "frames": 96,
+      "jpeg_sha256": "c00ccc5ac8ca325e75c648636c0bb4bbce323a08d0d2077d181eec9c23aa6972",
+      "labels_sha256": "452bfa99cbdb62cfa1a625affc6420bd5f2c621ef0e17bc0665f697e0048b888",
+      "metadata_sha256": "e934e3cbb5fc1a03bd942c6e6f258b939b8b79ad30fc664be8bff166f9509726",
+      "source": "uid_vid_00003.mp4",
+      "video_sha256": "77827c3be8b4bd15d7f159d9ce522ca4d2b7bb142f354216abe5069406bd1abf",
+      "annotation_sha256": "fb6d57fc127bfa235152bf9a44829109e0ca9066321a3172dedbbb773602fc8a"
+    },
+    "PP22-00004": {
+      "name": "PP22-00004",
+      "width": 1920,
+      "height": 1080,
+      "fps": 5,
+      "frames": 79,
+      "jpeg_sha256": "2476edd16e79219edcc378908f74e6f0087cc15d0e8c47700df11d40179d77c9",
+      "labels_sha256": "9bcf16513032bb417f1f4f379c213f0e1e45c0a2e9cb2c0b8952913cf2dedf06",
+      "metadata_sha256": "5f51c6544781cf3b4dc617a8a76cfd5855065696dafb7f6e92aa2fc29f74e9f4",
+      "source": "uid_vid_00004.mp4",
+      "video_sha256": "06d6d7744d89f282c537c326d9ea1a0a3de74c092c31159fea9b7ccd0e105ff7",
+      "annotation_sha256": "d2f0ce760b4eeb8d268fc604542dd5ee9eed064a627971c493e6e1144cbc622f"
+    },
+    "PP22-00005": {
+      "name": "PP22-00005",
+      "width": 1920,
+      "height": 1080,
+      "fps": 5,
+      "frames": 166,
+      "jpeg_sha256": "66b2c1496dbffef6e79e290de6ddbafcf402bace387859b2b226343121dd0473",
+      "labels_sha256": "6bb3fff53e5de580c834d66de7b73ecf9e7a80877e4ac74b4aff0d87f0bf9c45",
+      "metadata_sha256": "27f2b89363a5d389b52baefbeb92f0fad12ad77022a2bc57228408e36413d250",
+      "source": "uid_vid_00005.mp4",
+      "video_sha256": "1368d6fdd2da5ba69ec54390722051498225507712d356c74c647d2488b3ff03",
+      "annotation_sha256": "abbbf541248d20a3249b5a214b6442cad96bdd5b817a67e6157c4bd9fac880bb"
+    },
+    "PP22-00006": {
+      "name": "PP22-00006",
+      "width": 1920,
+      "height": 1080,
+      "fps": 5,
+      "frames": 59,
+      "jpeg_sha256": "5cded947a3195744b57b9b2fa4e99c169e13c08c9b5c5aa285fd460a6a09d341",
+      "labels_sha256": "71235c6160e3800fc061b32a6ba27d30a5f475a66f343e217da91e523e01619d",
+      "metadata_sha256": "80f9215a1278c7bbf00159a1a418f977b801531b9f7ba5b72e706fc7d3c9dd6e",
+      "source": "uid_vid_00006.mp4",
+      "video_sha256": "38d86fb52a80be46e7e0b0d80f23c186afd3ef44e8b3fae9dccb50bffa379b70",
+      "annotation_sha256": "85e59c8fe1588ea9809c79a62a6af499c8d7bbd21483b6f7c7f3c3f7944b8155"
+    }
+  }
+}

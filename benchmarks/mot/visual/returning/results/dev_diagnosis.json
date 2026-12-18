@@ -1,0 +1,336 @@
+{
+  "group": "dev",
+  "post_hoc": true,
+  "false_positives": {
+    "ETH-Bahnhof": {
+      "merged": {
+        "no_overlap": 1979,
+        "low": 646,
+        "near_missed": 141,
+        "near_matched_only": 134,
+        "eligible": 67
+      },
+      "ocsort": {
+        "no_overlap": 1052,
+        "low": 227,
+        "near_missed": 59,
+        "near_matched_only": 16,
+        "eligible": 14
+      },
+      "combined": {
+        "no_overlap": 743,
+        "low": 190,
+        "near_missed": 33,
+        "near_matched_only": 10,
+        "eligible": 15
+      },
+      "source": {
+        "forecast": 10,
+        "first": 0,
+        "returning": 2,
+        "consecutive": 979
+      }
+    },
+    "ETH-Sunnyday": {
+      "merged": {
+        "no_overlap": 333,
+        "low": 122,
+        "near_missed": 28,
+        "near_matched_only": 38,
+        "eligible": 25
+      },
+      "ocsort": {
+        "no_overlap": 174,
+        "low": 33,
+        "near_missed": 20,
+        "near_matched_only": 1,
+        "eligible": 2
+      },
+      "combined": {
+        "no_overlap": 164,
+        "low": 32,
+        "near_missed": 12,
+        "near_matched_only": 5,
+        "eligible": 3
+      },
+      "source": {
+        "forecast": 4,
+        "first": 0,
+        "returning": 4,
+        "consecutive": 208
+      }
+    },
+    "KITTI-13": {
+      "merged": {
+        "no_overlap": 76,
+        "low": 20,
+        "near_missed": 42,
+        "near_matched_only": 3,
+        "eligible": 0
+      },
+      "ocsort": {
+        "no_overlap": 30,
+        "low": 10,
+        "near_missed": 9,
+        "near_matched_only": 1,
+        "eligible": 0
+      },
+      "combined": {
+        "no_overlap": 29,
+        "low": 9,
+        "near_missed": 17,
+        "near_matched_only": 1,
+        "eligible": 0
+      },
+      "source": {
+        "forecast": 3,
+        "first": 0,
+        "returning": 0,
+        "consecutive": 53
+      }
+    },
+    "KITTI-17": {
+      "merged": {
+        "no_overlap": 3,
+        "low": 3,
+        "near_missed": 31,
+        "near_matched_only": 1,
+        "eligible": 3
+      },
+      "ocsort": {
+        "no_overlap": 1,
+        "low": 1,
+        "near_missed": 12,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "combined": {
+        "no_overlap": 2,
+        "low": 0,
+        "near_missed": 15,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "source": {
+        "forecast": 0,
+        "first": 0,
+        "returning": 0,
+        "consecutive": 17
+      }
+    },
+    "PETS09-S2L1": {
+      "merged": {
+        "no_overlap": 986,
+        "low": 45,
+        "near_missed": 266,
+        "near_matched_only": 11,
+        "eligible": 7
+      },
+      "ocsort": {
+        "no_overlap": 511,
+        "low": 16,
+        "near_missed": 132,
+        "near_matched_only": 1,
+        "eligible": 1
+      },
+      "combined": {
+        "no_overlap": 239,
+        "low": 34,
+        "near_missed": 208,
+        "near_matched_only": 2,
+        "eligible": 2
+      },
+      "source": {
+        "forecast": 1,
+        "first": 0,
+        "returning": 0,
+        "consecutive": 484
+      }
+    },
+    "TUD-Campus": {
+      "merged": {
+        "no_overlap": 16,
+        "low": 5,
+        "near_missed": 6,
+        "near_matched_only": 1,
+        "eligible": 5
+      },
+      "ocsort": {
+        "no_overlap": 9,
+        "low": 2,
+        "near_missed": 11,
+        "near_matched_only": 0,
+        "eligible": 1
+      },
+      "combined": {
+        "no_overlap": 4,
+        "low": 2,
+        "near_missed": 6,
+        "near_matched_only": 0,
+        "eligible": 3
+      },
+      "source": {
+        "forecast": 0,
+        "first": 0,
+        "returning": 1,
+        "consecutive": 14
+      }
+    },
+    "TUD-Stadtmitte": {
+      "merged": {
+        "no_overlap": 15,
+        "low": 12,
+        "near_missed": 17,
+        "near_matched_only": 9,
+        "eligible": 2
+      },
+      "ocsort": {
+        "no_overlap": 9,
+        "low": 1,
+        "near_missed": 8,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "combined": {
+        "no_overlap": 3,
+        "low": 0,
+        "near_missed": 5,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "source": {
+        "forecast": 0,
+        "first": 0,
+        "returning": 0,
+        "consecutive": 8
+      }
+    },
+    "COMBINED_SEQ": {
+      "merged": {
+        "no_overlap": 3408,
+        "low": 853,
+        "near_missed": 531,
+        "near_matched_only": 197,
+        "eligible": 109
+      },
+      "ocsort": {
+        "no_overlap": 1786,
+        "low": 290,
+        "near_missed": 251,
+        "near_matched_only": 19,
+        "eligible": 18
+      },
+      "combined": {
+        "no_overlap": 1184,
+        "low": 267,
+        "near_missed": 296,
+        "near_matched_only": 18,
+        "eligible": 23
+      },
+      "source": {
+        "forecast": 18,
+        "first": 0,
+        "returning": 7,
+        "consecutive": 1763
+      }
+    }
+  },
+  "return_identity": {
+    "ETH-Bahnhof": {
+      "same": 2,
+      "different": 7,
+      "unknown": 5,
+      "false": 2,
+      "ignored": 0,
+      "withheld_same": 8,
+      "withheld_different": 10,
+      "withheld_unknown": 11,
+      "withheld_false": 73,
+      "withheld_ignored": 0
+    },
+    "ETH-Sunnyday": {
+      "same": 0,
+      "different": 0,
+      "unknown": 0,
+      "false": 4,
+      "ignored": 0,
+      "withheld_same": 0,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 9,
+      "withheld_ignored": 0
+    },
+    "KITTI-13": {
+      "same": 0,
+      "different": 0,
+      "unknown": 1,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 0,
+      "withheld_different": 2,
+      "withheld_unknown": 3,
+      "withheld_false": 7,
+      "withheld_ignored": 0
+    },
+    "KITTI-17": {
+      "same": 4,
+      "different": 0,
+      "unknown": 1,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 2,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 2,
+      "withheld_ignored": 0
+    },
+    "PETS09-S2L1": {
+      "same": 10,
+      "different": 0,
+      "unknown": 4,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 11,
+      "withheld_different": 1,
+      "withheld_unknown": 0,
+      "withheld_false": 12,
+      "withheld_ignored": 0
+    },
+    "TUD-Campus": {
+      "same": 2,
+      "different": 2,
+      "unknown": 0,
+      "false": 1,
+      "ignored": 0,
+      "withheld_same": 1,
+      "withheld_different": 0,
+      "withheld_unknown": 0,
+      "withheld_false": 0,
+      "withheld_ignored": 0
+    },
+    "TUD-Stadtmitte": {
+      "same": 2,
+      "different": 1,
+      "unknown": 1,
+      "false": 0,
+      "ignored": 0,
+      "withheld_same": 1,
+      "withheld_different": 1,
+      "withheld_unknown": 0,
+      "withheld_false": 2,
+      "withheld_ignored": 0
+    },
+    "COMBINED_SEQ": {
+      "same": 20,
+      "different": 10,
+      "unknown": 12,
+      "false": 7,
+      "ignored": 0,
+      "withheld_same": 23,
+      "withheld_different": 14,
+      "withheld_unknown": 14,
+      "withheld_false": 105,
+      "withheld_ignored": 0
+    }
+  }
+}

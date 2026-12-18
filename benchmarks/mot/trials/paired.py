@@ -28,6 +28,17 @@ def _retained(raw, data, t, benchmark):
     """
     keep = np.ones(len(raw["tracker_ids"][t]), dtype=bool)
     if len(keep) != len(data["tracker_ids"][t]):
+        if benchmark == "KITTI":
+            # TrackEval can remove both matched and unmatched rows. The
+            # remaining boxes preserve their source coordinates and order.
+            boxes = raw["tracker_dets"][t]
+            if len(np.unique(boxes, axis=0)) != len(boxes):
+                raise ValueError("Ambiguous KITTI source row")
+            retained = set(map(tuple, data["tracker_dets"][t]))
+            keep = np.array([tuple(b) in retained for b in boxes], dtype=bool)
+            if not np.array_equal(boxes[keep], data["tracker_dets"][t]):
+                raise ValueError("KITTI source alignment changed")
+            return keep
         scores = raw["similarity_scores"][t].copy()
         scores[scores < 0.5 - EPS] = 0
         g, p = linear_sum_assignment(-scores)
@@ -42,7 +53,6 @@ def _retained(raw, data, t, benchmark):
 def trace(root: Path, output: Path, name: str, method: str, benchmark: str) -> Trace:
     """Reconstruct one CLEAR assignment and verify against TrackEval itself."""
     from trackeval.datasets import MotChallenge2DBox
-    from trackeval.metrics import CLEAR
 
     if benchmark not in ("MOT15", "MOT17", "MOT20"):
         raise ValueError("Expected MOT15, MOT17 or MOT20")
@@ -53,6 +63,13 @@ def trace(root: Path, output: Path, name: str, method: str, benchmark: str) -> T
     })
     raw = ds.get_raw_seq_data(method, name)
     data = ds.get_preprocessed_seq_data(raw, "pedestrian")
+    return assignment(raw, data, benchmark, name, method)
+
+
+def assignment(raw, data, benchmark, name, method):
+    """Match the pinned CLEAR score using TrackEval's own preprocessed rows."""
+    from trackeval.metrics import CLEAR
+
     metric = CLEAR({"THRESHOLD": 0.5, "PRINT_CONFIG": False})
     expected = metric.eval_sequence(data)
     n = data["num_gt_dets"]
@@ -67,12 +84,18 @@ def trace(root: Path, output: Path, name: str, method: str, benchmark: str) -> T
     for t, (gt, pred) in enumerate(zip(data["gt_ids"], data["tracker_ids"])):
         index = slice(start, start + len(gt))
         start += len(gt)
-        people = raw["gt_extras"][t]["zero_marked"] != 0
-        # MOT15 column eight is a world coordinate, not a class label.
-        if benchmark != "MOT15":
-            people &= raw["gt_classes"][t] == 1
+        if benchmark == "KITTI":
+            # The native evaluator filters occlusion, truncation and DontCare.
+            # Its compact GT IDs are stable across methods. Use them only after
+            # confirming identical keys between both evaluations.
+            people = None
+        else:
+            people = raw["gt_extras"][t]["zero_marked"] != 0
+            # MOT15 column eight is a world coordinate, not a class label.
+            if benchmark != "MOT15":
+                people &= raw["gt_classes"][t] == 1
         keys[index, 0] = t + 1
-        keys[index, 1] = raw["gt_ids"][t][people]
+        keys[index, 1] = gt if people is None else raw["gt_ids"][t][people]
         keep = _retained(raw, data, t, benchmark)
         src = np.flatnonzero(keep)
         rows = status[offset:offset + len(keep)]
