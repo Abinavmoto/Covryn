@@ -20,6 +20,9 @@
   tracks compete for preselected candidates. Replay and counting record
   which settings were used. See the
   [MOT17 and MOT20 identity comparison](benchmarks/mot/IDENTITY.md).
+- Experimental `covryn-replay --refine` adds a second box for recorded
+  shared-motion or dense tracks using up to four later frames. Original
+  boxes and links stay available. See the [tests and limitations](benchmarks/mot/LOCALIZATION.md).
 - Experimental, opt-in RGB association in Rust, Python and the browser.
   A five-scene comparison shows when the extra evidence helps and when it
   misleads. Existing motion-only calls and detection records remain valid.

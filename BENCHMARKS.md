@@ -14,6 +14,15 @@ Each profile improved recall on every video relative to its Covryn baseline.
 OC-SORT recorded 463 and 4,541 switches respectively, with fewer false
 positives on both datasets. These are training-split results.
 
+### Box quality on recorded tracks
+
+The [four-frame replay experiment](benchmarks/mot/LOCALIZATION.md) holds
+every output frame and ID fixed. False positives fell from 1,718 to 1,656
+on MOT17 Faster R-CNN and from 4,542 to 4,259 on MOT20. All 11 primary
+videos gained matches. A separate detector check lost seven matches on
+MOT17-04-SDP. This experiment uses future observations and does not
+change live tracking or counting.
+
 ### Earlier video profiles
 
 The [opt-in video profile](benchmarks/mot/VIDEO.md) reached 48.20 HOTA,
