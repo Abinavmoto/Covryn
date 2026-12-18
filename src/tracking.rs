@@ -366,6 +366,14 @@ impl Track {
     }
 }
 
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum VideoPolicy {
+    ActiveFirst,
+    ObservationRecovery,
+    SharedMotion { fps: f64 },
+    Dense { frame_s: f64 },
+}
+
 /// A bounded tracker accepting strictly increasing timestamps in seconds.
 ///
 /// Every successful update returns all active tracks in ID order, including
@@ -376,7 +384,7 @@ pub struct MultiObjectTracker {
     config: TrackerConfig,
     two_stage: Option<TwoStageConfig>,
     overlap: Option<OverlapConfig>,
-    observation_recovery: bool,
+    video_policy: VideoPolicy,
     association_metric: AssociationMetric,
     tracks: Vec<Track>,
     last_timestamp_s: Option<f64>,
@@ -400,7 +408,7 @@ impl MultiObjectTracker {
             config,
             two_stage: None,
             overlap: None,
-            observation_recovery: false,
+            video_policy: VideoPolicy::ActiveFirst,
             association_metric,
             tracks: Vec::new(),
             last_timestamp_s: None,
@@ -449,6 +457,36 @@ impl MultiObjectTracker {
         Self::with_overlap(config, stage, OverlapConfig::default())
     }
 
+    /// Estimate a common image translation from scored detections.
+    ///
+    /// At least three confirmed tracks seen in the previous update must
+    /// match strong detections provisionally. The median center offset
+    /// shifts all predictions before the final assignment. Velocities are
+    /// relative to this shared motion. A group moving together can produce
+    /// the same signal as camera motion.
+    pub fn for_shared_motion_video(
+        width: u32,
+        height: u32,
+        fps: f64,
+    ) -> Result<Self, TrackingError> {
+        let (mut config, mut stage) = Self::video_config(width, height, fps)?;
+        // Calibrate residual motion per processed frame after removing the
+        // common translation. Convert back to seconds for irregular updates.
+        let r = config.measurement_variance;
+        config.initial_velocity_variance = r * fps.powi(2);
+        config.acceleration_spectral_density = 0.002 * r * fps.powi(3);
+        config.size_spectral_density = 0.5 * r * fps;
+        stage.new_track_threshold = stage.high_confidence_threshold;
+        stage.min_reactivation_iou = 0.15;
+        let overlap = OverlapConfig {
+            high_min_iou: stage.min_reactivation_iou,
+            ..OverlapConfig::default()
+        };
+        let mut tracker = Self::with_overlap(config, stage, overlap)?;
+        tracker.video_policy = VideoPolicy::SharedMotion { fps };
+        Ok(tracker)
+    }
+
     /// Track a stream of candidate boxes without using detector confidence.
     ///
     /// Use only when the caller has already selected the candidates or when
@@ -469,6 +507,38 @@ impl MultiObjectTracker {
                 ..OverlapConfig::default()
             },
         )
+    }
+
+    /// Jointly match active and retained IDs in crowded, equal-weight video.
+    ///
+    /// Use for preselected candidates with smooth motion and frequent brief
+    /// gaps. Scores remain metadata, even for births. A strong prediction may
+    /// reclaim an observation from a weaker active neighbor. Abrupt turns or
+    /// unrelated objects entering the same space can still cause ID switches.
+    pub fn for_dense_video(width: u32, height: u32, fps: f64) -> Result<Self, TrackingError> {
+        let (mut config, _) = Self::video_config(width, height, fps)?;
+        // Smooth velocity independently of short-term center jitter. Express
+        // noise in source units relative to the observation variance.
+        let r = config.measurement_variance;
+        config.initial_velocity_variance = 62.5 * r;
+        config.acceleration_spectral_density = 1.5625 * r;
+        config.size_spectral_density = 2.5 * r;
+        config.max_tracks = 512;
+        let stage = TwoStageConfig {
+            low_confidence_threshold: 0.0,
+            high_confidence_threshold: 0.0,
+            new_track_threshold: 0.0,
+            max_lost_age_s: config.max_age_s.max(2.5),
+            min_reactivation_iou: 0.1,
+        };
+        let overlap = OverlapConfig {
+            high_min_iou: stage.min_reactivation_iou,
+            low_min_iou: stage.min_reactivation_iou,
+            weight_by_confidence: false,
+        };
+        let mut tracker = Self::with_overlap(config, stage, overlap)?;
+        tracker.video_policy = VideoPolicy::Dense { frame_s: 1.0 / fps };
+        Ok(tracker)
     }
 
     fn video_config(
@@ -540,7 +610,15 @@ impl MultiObjectTracker {
                 "observation recovery requires overlap matching",
             ));
         }
-        self.observation_recovery = true;
+        if matches!(
+            self.video_policy,
+            VideoPolicy::Dense { .. } | VideoPolicy::SharedMotion { .. }
+        ) {
+            return Err(TrackingError::InvalidConfig(
+                "dense and shared-motion profiles cannot use observation recovery",
+            ));
+        }
+        self.video_policy = VideoPolicy::ObservationRecovery;
         Ok(self)
     }
 
@@ -660,7 +738,7 @@ impl MultiObjectTracker {
             config: self.config.clone(),
             two_stage: self.two_stage,
             overlap: self.overlap,
-            observation_recovery: self.observation_recovery,
+            video_policy: self.video_policy,
             association_metric: self.association_metric,
             tracks: self.tracks.clone(),
             last_timestamp_s: self.last_timestamp_s,
@@ -697,7 +775,8 @@ impl MultiObjectTracker {
         });
         if let Some(previous) = self.last_timestamp_s {
             if !self.tracks.is_empty() {
-                let (f, q) = process_model(timestamp_s - previous, &self.config)?;
+                let (f, q) =
+                    process_model(timestamp_s - previous, &self.config, self.video_policy)?;
                 for track in &mut self.tracks {
                     track.filter.set_process_model(f.clone(), q.clone())?;
                     track.filter.predict(None, None, 1.0)?;
@@ -707,7 +786,7 @@ impl MultiObjectTracker {
 
         let assignments = match self.two_stage {
             Some(stage) => associate_two_stage(
-                &self.tracks,
+                &mut self.tracks,
                 detections,
                 measurements,
                 colors,
@@ -716,7 +795,7 @@ impl MultiObjectTracker {
                 &stage,
                 self.association_metric,
                 self.overlap,
-                self.observation_recovery,
+                self.video_policy,
                 &mut diagnostics,
             )?,
             None => {
@@ -915,6 +994,7 @@ fn birth_filter(z: &DVector<f64>, config: &TrackerConfig) -> Result<KalmanFilter
 fn process_model(
     dt: f64,
     config: &TrackerConfig,
+    policy: VideoPolicy,
 ) -> Result<(DMatrix<f64>, DMatrix<f64>), TrackingError> {
     let mut f = DMatrix::identity(6, 6);
     f[(0, 1)] = dt;
@@ -925,6 +1005,18 @@ fn process_model(
         for col in 0..4 {
             q[(row, col)] = centers[(row, col)];
         }
+    }
+    // Independent random walks absorb center jitter without projecting
+    // it forward as velocity across the entire occlusion.
+    let center_noise = match policy {
+        VideoPolicy::Dense { .. } => 1.0,
+        VideoPolicy::SharedMotion { fps } => 0.1 * fps,
+        _ => 0.0,
+    };
+    if center_noise > 0.0 {
+        let jitter = center_noise * config.measurement_variance * dt;
+        q[(0, 0)] += jitter;
+        q[(2, 2)] += jitter;
     }
     q[(4, 4)] = config.size_spectral_density * dt;
     q[(5, 5)] = q[(4, 4)];
@@ -1072,17 +1164,60 @@ impl OverlapPass {
 
 /// Reuse each predicted measurement factor across the confidence passes.
 struct AssociationFrame<'a> {
-    tracks: &'a [Track],
+    tracks: &'a mut [Track],
     detections: &'a [Detection],
     measurements: &'a [DVector<f64>],
     config: &'a TrackerConfig,
     timestamp_s: f64,
     association_metric: AssociationMetric,
-    observation_recovery: bool,
+    video_policy: VideoPolicy,
     projections: Vec<Projection>,
 }
 
 impl AssociationFrame<'_> {
+    /// The first assignment only estimates displacement. No hit counters,
+    /// diagnostics, colors or detection links are committed from this pass.
+    fn shift_predictions(
+        &mut self,
+        active: &[usize],
+        provisional: &[Option<usize>],
+    ) -> Result<bool, TrackingError> {
+        let mut dx = Vec::new();
+        let mut dy = Vec::new();
+        for (&index, &assignment) in active.iter().zip(provisional) {
+            let Some(row) = assignment else { continue };
+            let track = &self.tracks[index];
+            if track.observed && track.hits >= self.config.min_hits {
+                let mean = &self.projections[index].mean;
+                dx.push(self.measurements[row][0] - mean[0]);
+                dy.push(self.measurements[row][1] - mean[1]);
+            }
+        }
+        if dx.len() < 3 {
+            return Ok(false);
+        }
+        fn median(mut values: Vec<f64>) -> f64 {
+            values.sort_unstable_by(f64::total_cmp);
+            let n = values.len();
+            values[(n - 1) / 2].midpoint(values[n / 2])
+        }
+        let (x, y) = (median(dx), median(dy));
+        if x == 0.0 && y == 0.0 {
+            return Ok(false);
+        }
+        for (track, projection) in self.tracks.iter_mut().zip(&mut self.projections) {
+            let mut state = track.filter.x().clone();
+            state[0] += x;
+            state[2] += y;
+            // Condition on this translation. Only the mean moves, so the
+            // innovation covariance factor remains valid for the next pass.
+            track.filter.reset(state, track.filter.p().clone())?;
+            projection.mean[0] += x;
+            projection.mean[1] += y;
+        }
+        Ok(true)
+    }
+
     fn subset(
         &self,
         track_indices: &[usize],
@@ -1102,10 +1237,22 @@ impl AssociationFrame<'_> {
         let unavailable = if overlap.is_some() { 2.0 } else { f64::NAN };
         let mut costs = vec![unavailable; rows * columns];
         for (row, &track_index) in track_indices.iter().enumerate() {
-            if overlap.is_some() {
-                costs[row * columns + count..(row + 1) * columns].fill(1.0);
-            }
             let track = &self.tracks[track_index];
+            let mut overlap = overlap;
+            if let Some(pass) = &mut overlap {
+                if let VideoPolicy::Dense { frame_s } = self.video_policy {
+                    // A private unmatched column avoids a large tie between
+                    // retained tracks that have no viable candidate.
+                    costs[row * columns + count + row] = 1.0;
+                    let gap_s = self.timestamp_s - track.last_seen_s - frame_s;
+                    pass.floor += 0.12 * (gap_s / 0.4).clamp(0.0, 1.0);
+                    if track.hits < self.config.min_hits {
+                        pass.floor += 0.1;
+                    }
+                } else {
+                    costs[row * columns + count..(row + 1) * columns].fill(1.0);
+                }
+            }
             let predicted_box = if min_reactivation_iou.is_some() || overlap.is_some() {
                 Some(tracked_object(track, self.timestamp_s, self.config)?.bbox)
             } else {
@@ -1118,7 +1265,7 @@ impl AssociationFrame<'_> {
                 }
                 let mut iou = predicted_box.map_or(0.0, |bbox| box_iou(bbox, detection.bbox));
                 if let Some(limit) = min_reactivation_iou {
-                    if self.observation_recovery
+                    if self.video_policy == VideoPolicy::ObservationRecovery
                         && iou < limit
                         // Compare the inclusive deadline directly. Subtracting
                         // timestamps such as 8.3 and 7.3 can round above 1.
@@ -1146,6 +1293,15 @@ impl AssociationFrame<'_> {
                 let distance = projection.distance(&self.measurements[detection_index])?;
                 if distance <= self.config.max_mahalanobis_squared {
                     costs[row * columns + col] = match overlap_cost {
+                        Some(cost) if matches!(self.video_policy, VideoPolicy::Dense { .. }) => {
+                            // Use the four-coordinate innovation to break close
+                            // overlap contests. Bound its effect to 0.05 IoU.
+                            let cost = cost + 0.05 * (distance / 12.0).min(1.0);
+                            if cost >= 1.0 {
+                                continue;
+                            }
+                            cost
+                        }
                         Some(cost) => cost,
                         None => projection.association_cost(distance)? + color,
                     };
@@ -1169,7 +1325,7 @@ impl AssociationFrame<'_> {
 
 #[allow(clippy::too_many_arguments)]
 fn associate_two_stage(
-    tracks: &[Track],
+    tracks: &mut [Track],
     detections: &[Detection],
     measurements: &[DVector<f64>],
     colors: Colors<'_>,
@@ -1178,7 +1334,7 @@ fn associate_two_stage(
     stage: &TwoStageConfig,
     association_metric: AssociationMetric,
     overlap: Option<OverlapConfig>,
-    observation_recovery: bool,
+    video_policy: VideoPolicy,
     diagnostics: &mut AssociationDiagnostics,
 ) -> Result<Vec<Option<usize>>, TrackingError> {
     let mut assignments = vec![None; tracks.len()];
@@ -1196,38 +1352,49 @@ fn associate_two_stage(
     if tracks.is_empty() || (high.is_empty() && low.is_empty()) {
         return Ok(assignments);
     }
-    let (active, lost): (Vec<_>, Vec<_>) = (0..tracks.len())
-        .partition(|&index| timestamp_s - tracks[index].last_seen_s <= config.max_age_s);
-    let frame = AssociationFrame {
-        tracks,
+    let mut frame = AssociationFrame {
         detections,
         measurements,
         config,
         timestamp_s,
         association_metric,
-        observation_recovery,
+        video_policy,
         projections: tracks
             .iter()
             .map(|track| Projection::new(&track.filter, association_metric))
             .collect::<Result<_, _>>()?,
+        tracks,
     };
 
-    // First confidence stage: protect active identities before offering
-    // remaining high-confidence detections to the retained lost pool.
     let high_overlap = overlap.map(|o| OverlapPass {
         floor: o.high_min_iou,
         weighted: o.weight_by_confidence,
     });
+    if matches!(video_policy, VideoPolicy::Dense { .. }) {
+        // All scores qualify. The shared overlap floor also enforces the
+        // reactivation gate, with an extra cost for stale predictions.
+        let all: Vec<_> = (0..frame.tracks.len()).collect();
+        let joint = frame.subset(&all, &high, None, high_overlap, colors)?;
+        diagnostics.high_confidence_matches = joint.iter().flatten().count();
+        return Ok(joint);
+    }
+
+    // First confidence stage: protect active identities before offering
+    // remaining high-confidence detections to the retained lost pool.
+    let (active, lost): (Vec<_>, Vec<_>) = (0..frame.tracks.len())
+        .partition(|&index| timestamp_s - frame.tracks[index].last_seen_s <= config.max_age_s);
     let low_overlap = overlap.map(|o| OverlapPass {
         floor: o.low_min_iou,
         weighted: false,
     });
     let mut used = vec![false; detections.len()];
-    for (&index, assignment) in
-        active
-            .iter()
-            .zip(frame.subset(&active, &high, None, high_overlap, colors)?)
+    let mut strong = frame.subset(&active, &high, None, high_overlap, colors)?;
+    if matches!(video_policy, VideoPolicy::SharedMotion { .. })
+        && frame.shift_predictions(&active, &strong)?
     {
+        strong = frame.subset(&active, &high, None, high_overlap, colors)?;
+    }
+    for (&index, assignment) in active.iter().zip(strong) {
         if let Some(detection) = assignment {
             assignments[index] = Some(detection);
             used[detection] = true;
@@ -1252,7 +1419,9 @@ fn associate_two_stage(
     // active track, but cannot confirm a tentative one or reactivate a lost ID.
     let remaining_active: Vec<_> = active
         .into_iter()
-        .filter(|&index| assignments[index].is_none() && tracks[index].hits >= config.min_hits)
+        .filter(|&index| {
+            assignments[index].is_none() && frame.tracks[index].hits >= config.min_hits
+        })
         .collect();
     for (&index, assignment) in remaining_active.iter().zip(frame.subset(
         &remaining_active,
@@ -1684,6 +1853,136 @@ mod tests {
     }
 
     #[test]
+    fn shared_motion_uses_only_confirmed_strong_matches_and_records_final_links_once() {
+        let mut tracker = MultiObjectTracker::for_shared_motion_video(416, 240, 10.0).unwrap();
+        assert!(tracker.clone().with_observation_recovery().is_err());
+        let anchors = [box_at(20.0), box_at(60.0), box_at(100.0), box_at(140.0)];
+        for t in [0.0, 0.1] {
+            tracker.update(t, &anchors).unwrap();
+        }
+        // Two strong matches plus one weak match cannot move the fourth
+        // prediction. The weak row can still maintain its own track.
+        let mut sparse = tracker.clone();
+        let tracks = sparse
+            .update(0.2, &[box_at(23.0), box_at(63.0), scored(103.0, 0.3)])
+            .unwrap();
+        assert_eq!(sparse.diagnostics().low_confidence_matches, 1);
+        assert_eq!(tracks[3].bbox, anchors[3].bbox);
+
+        // The median is +3 pixels despite one anchor moving left.
+        let tracks = tracker
+            .update(0.2, &[box_at(23.0), box_at(63.0), box_at(98.0)])
+            .unwrap();
+        assert_eq!(tracks[3].bbox, box_at(143.0).bbox);
+        assert!(!tracks[3].observed);
+        assert_eq!(tracks[0].velocity_x, 0.0);
+        assert_eq!(tracks[0].hits, 3);
+        assert_eq!(tracker.associations().len(), 3);
+        assert_eq!(tracker.diagnostics().high_confidence_matches, 3);
+    }
+
+    #[test]
+    fn shared_motion_can_rescue_a_small_box_and_roll_back_after_translation() {
+        let mut tracker = MultiObjectTracker::for_shared_motion_video(416, 240, 10.0).unwrap();
+        tracker.config.max_tracks = 5;
+        let scene = |dx| {
+            [
+                box_at(20.0 + dx),
+                box_at(60.0 + dx),
+                box_at(100.0 + dx),
+                box_at(140.0 + dx),
+                detection(180.0 + dx, 0.0, 2.0, 4.0, Some(1)),
+            ]
+        };
+        for t in [0.0, 0.1] {
+            tracker.update(t, &scene(0.0)).unwrap();
+        }
+        let before = tracker.clone();
+        let mut extra = scene(4.0).to_vec();
+        extra.push(box_at(300.0));
+        assert!(matches!(
+            tracker.update(0.2, &extra),
+            Err(TrackingError::CapacityExceeded { .. })
+        ));
+        assert_unchanged(&tracker, &before);
+        // Before compensation the small box has no overlap at all.
+        let tracks = tracker.update(0.2, &scene(4.0)).unwrap();
+        assert_eq!(tracks.len(), 5);
+        assert!(tracks.iter().all(|t| t.observed && t.hits == 3));
+        assert_eq!(tracker.associations()[4].track_id, 5);
+        assert_eq!(tracker.diagnostics().high_confidence_matches, 5);
+    }
+
+    #[test]
+    fn dense_joint_match_can_recover_an_id_before_an_active_neighbor_takes_it() {
+        let mut ordinary = MultiObjectTracker::for_unscored_video(416, 240, 10.0).unwrap();
+        let mut dense = MultiObjectTracker::for_dense_video(416, 240, 10.0).unwrap();
+        for tracker in [&mut ordinary, &mut dense] {
+            for t in [0.0, 0.1] {
+                tracker.update(t, &[box_at(10.0), box_at(14.0)]).unwrap();
+            }
+            tracker.update(0.2, &[box_at(14.0)]).unwrap();
+            tracker.update(0.3, &[scored(10.0, 0.0)]).unwrap();
+            assert_eq!(tracker.associations().len(), 1);
+            assert_eq!(tracker.diagnostics().high_confidence_matches, 1);
+        }
+        assert_eq!(ordinary.associations()[0].track_id, 2);
+        assert_eq!(dense.diagnostics().reactivated_track_ids, [1]);
+        assert_eq!(
+            dense.associations()[0].stage,
+            AssociationStage::Reactivation
+        );
+        assert_eq!(dense.associations()[0].track_id, 1);
+    }
+
+    #[test]
+    fn dense_prefers_recent_evidence_in_a_tie_and_preserves_class_and_age_limits() {
+        let mut tracker = MultiObjectTracker::for_dense_video(416, 240, 10.0).unwrap();
+        assert!(tracker.clone().with_observation_recovery().is_err());
+        for t in [0.0, 0.1] {
+            tracker.update(t, &[box_at(10.0), box_at(14.0)]).unwrap();
+        }
+        tracker.update(0.2, &[box_at(14.0)]).unwrap();
+        let mut tie = tracker.clone();
+        tie.update(0.3, &[box_at(12.0)]).unwrap();
+        assert_eq!(tie.associations()[0].track_id, 2);
+        assert_eq!(tie.diagnostics().lost_track_ids, [1]);
+
+        let mut mismatch = tracker.clone();
+        let other = Detection {
+            class_id: Some(2),
+            ..box_at(10.0)
+        };
+        mismatch.update(0.3, &[other]).unwrap();
+        assert_eq!(mismatch.associations()[0].stage, AssociationStage::Birth);
+        tracker.update(2.601, &[box_at(10.0)]).unwrap();
+        assert_eq!(tracker.diagnostics().expired_track_ids, [1]);
+        assert_ne!(tracker.associations()[0].track_id, 1);
+    }
+
+    #[test]
+    fn dense_handles_empty_frames_and_rolls_back_a_failed_assignment() {
+        let mut tracker = MultiObjectTracker::for_dense_video(416, 240, 25.0).unwrap();
+        tracker.config.max_tracks = 2;
+        for t in [0.0, 0.04] {
+            tracker.update(t, &[box_at(10.0), box_at(90.0)]).unwrap();
+        }
+        assert!(tracker.update(0.12, &[]).unwrap().is_empty());
+        let before = tracker.clone();
+        assert!(matches!(
+            tracker.update(0.16, &[box_at(10.0), box_at(50.0)]),
+            Err(TrackingError::CapacityExceeded { .. })
+        ));
+        assert_unchanged(&tracker, &before);
+        let returned = tracker.update(0.16, &[scored(10.0, 0.0)]).unwrap();
+        assert_eq!(returned[0].confidence, 0.0);
+        assert_eq!(tracker.diagnostics().reactivated_track_ids, [1]);
+        tracker.reset();
+        assert_eq!(tracker.video_policy, before.video_policy);
+        assert_eq!(tracker.update(0.0, &[box_at(50.0)]).unwrap()[0].id, 1);
+    }
+
+    #[test]
     fn video_weak_detections_cannot_refresh_an_unrelated_or_lost_track() {
         let mut tracker = MultiObjectTracker::for_video(416, 240, 30.0).unwrap();
         let strong = box_at(25.0);
@@ -1743,7 +2042,7 @@ mod tests {
         assert_eq!(actual.config, before.config);
         assert_eq!(actual.two_stage, before.two_stage);
         assert_eq!(actual.overlap, before.overlap);
-        assert_eq!(actual.observation_recovery, before.observation_recovery);
+        assert_eq!(actual.video_policy, before.video_policy);
         assert_eq!(actual.association_metric, before.association_metric);
         assert_eq!(actual.diagnostics, before.diagnostics);
         assert_eq!(actual.associations, before.associations);

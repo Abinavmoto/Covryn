@@ -8,6 +8,10 @@ been selected and the supplied numbers cannot rank them. Test
 `observation_recovery=True` separately if parts can stop behind a guard.
 Both options are off by default.
 
+For a follow-up on the same equal-weight inputs, see
+[dense tracking on MOT20](IDENTITY.md). That comparison retains these
+results as the baseline.
+
 ## MOT20 with binary detection scores
 
 The four training files in the [MOT20 archive](https://motchallenge.net/data/MOT20/)

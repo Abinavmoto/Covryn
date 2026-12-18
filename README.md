@@ -160,27 +160,30 @@ independent crossing labels, so accuracy remains unknown.
 
 ## How does it compare on real detections?
 
-We replayed the same 67,639 public Faster R-CNN detections from seven MOT17
-training videos through each tracker. The opt-in video profile cut ID
-switches from 925 to 581. **We used these videos to tune the profile.**
-The table shows local development results on pedestrians.
+We replayed identical detections through Covryn, ByteTrack and OC-SORT.
+Two opt-in Covryn profiles reduced total ID switches while matching more
+boxes on each of 11 training videos. **These are development results.**
+We used all seven MOT17 videos and three of the four MOT20 videos for tuning.
 
-| Tracker | HOTA ↑ | MOTA ↑ | IDF1 ↑ | ID switches ↓ |
-| --- | ---: | ---: | ---: | ---: |
-| Covryn 0.1.0 | 38.10 | 39.88 | 43.93 | 925 |
-| Covryn video profile (source) | 48.20 | 49.37 | 56.35 | 581 |
-| ByteTrack | 47.42 | 49.42 | 55.28 | 625 |
-| OC-SORT | 46.97 | 48.06 | 54.40 | 463 |
+| Input | Tracker | ID switches ↓ | Recall ↑ | IDF1 ↑ | HOTA ↑ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| MOT17 scored | Covryn video | 581 | 51.39% | 56.35 | 48.20 |
+| | Covryn shared motion | 442 | 51.69% | 58.24 | 49.72 |
+| | ByteTrack | 625 | 51.43% | 55.28 | 47.42 |
+| | OC-SORT | 463 | 49.25% | 54.40 | 46.97 |
+| MOT20 equal weight | Covryn unscored | 8,835 | 52.64% | 42.42 | 37.66 |
+| | Covryn dense | 3,658 | 52.82% | 53.72 | 44.28 |
+| | ByteTrack | 5,995 | 52.44% | 47.60 | 40.56 |
+| | OC-SORT | 4,541 | 47.11% | 47.96 | 40.61 |
 
-ByteTrack had slightly higher MOTA and OC-SORT had fewer switches than
-the video profile. See the [MOT17 method and failure cases](benchmarks/mot/VIDEO.md).
+OC-SORT produced fewer false positives on both datasets and fewer switches
+on five videos. See the [per-video results and reproduction steps](benchmarks/mot/IDENTITY.md).
+These pedestrian benchmarks cannot establish conveyor counting accuracy.
 
-**Check the detector scores first.** On four MOT20 training videos, treating
-every supplied box equally raised recall from 3.60% to 52.64%. ID switches
-per 1,000 matches also rose from 6.0 to 14.8. Ignoring fractional scores on
-the three MOT17 videos we checked hurt identity tracking. See
-[when to use each mode](benchmarks/mot/ROBUSTNESS.md).
-Conveyor counting accuracy still needs independently labelled line footage.
+For scored boxes with common image motion, try `shared_motion=True`.
+For crowded scenes with preselected boxes, try `unscored=True, dense=True`.
+The latter accepts even zero-score rows. [Check what the scores mean](benchmarks/mot/ROBUSTNESS.md)
+before using it.
 
 With a [source build](docs/INSTALLATION.md#build-from-source), try
 [`MultiObjectTracker.for_video(width=1920, height=1080, fps=30)`](docs/MULTI_OBJECT_TRACKING.md#video-profile-source-builds)

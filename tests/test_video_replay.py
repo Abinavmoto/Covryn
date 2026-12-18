@@ -29,6 +29,62 @@ def run_cli(main, args):
 
 
 class VideoReplayTests(unittest.TestCase):
+    def test_invalid_video_option_combinations(self):
+        from filterpy_rust import _core
+
+        video = dict(width=416, height=416, fps=10)
+        with self.assertRaises(TypeError):
+            MultiObjectTracker.for_video(**video, unscored=True, dense=1)
+        with self.assertRaises(TypeError):
+            MultiObjectTracker.for_video(**video, shared_motion=1)
+        for factory in (MultiObjectTracker.for_video, _core._MultiObjectTracker.for_video):
+            for options in ({}, dict(unscored=True, observation_recovery=True)):
+                with self.assertRaisesRegex(ValueError, "dense requires"):
+                    factory(**video, dense=True, **options)
+            for key in ("dense", "unscored", "observation_recovery"):
+                with self.assertRaisesRegex(ValueError, "shared_motion requires"):
+                    factory(**video, shared_motion=True, **{key: True})
+
+        fps = ["--video-fps", "10"]
+        for main in (replay.main, count.main):
+            for flags, reason in (
+                (["--dense"], "requires --video-fps"),
+                (["--dense", *fps], "requires --unscored"),
+                (["--dense", *fps, "--unscored", "--observation-recovery"],
+                 "cannot be combined with --observation-recovery"),
+                (["--shared-motion"], "requires --video-fps"),
+                (["--shared-motion", *fps, "--unscored"], "--shared-motion cannot"),
+                (["--shared-motion", *fps, "--observation-recovery"], "--shared-motion cannot"),
+                (["--shared-motion", *fps, "--unscored", "--dense"], "--shared-motion cannot"),
+            ):
+                err = io.StringIO()
+                with self.subTest(main=main, flags=flags), redirect_stderr(err):
+                    with self.assertRaises(SystemExit) as exc:
+                        main(["missing.jsonl", *flags])
+                    self.assertEqual(exc.exception.code, 2)
+                    self.assertIn(reason, err.getvalue())
+
+    def test_dense_cli_preserves_zero_scores_and_marks_events(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "rows.jsonl"
+            rows = list(crossing())
+            for row in rows:
+                row["detections"][0]["confidence"] = 0.0
+            path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+            args = [str(path), "--video-fps", "10", "--unscored"]
+            (ordinary,), _ = run_cli(count.main, args)
+            self.assertNotIn("dense", ordinary["rule"])
+            args.append("--dense")
+            frames, _ = run_cli(replay.main, args)
+            (event,), summary = run_cli(count.main, args)
+            self.assertEqual(len(frames), len(rows))
+            self.assertTrue(all(f["dense"] and f["unscored"] for f in frames))
+            self.assertTrue(all(f["tracks"][0]["confidence"] == 0.0 for f in frames))
+            self.assertTrue(event["rule"]["dense"] and event["rule"]["unscored"])
+            self.assertEqual(event["rule"], json.loads(summary)["rule"])
+            self.assertNotEqual(event["event_id"], ordinary["event_id"])
+            self.assertEqual(run_cli(count.main, args)[0], [event])
+
     def test_unscored_is_explicit_and_preserves_the_detector_score(self):
         for factory in (replay.make_tracker, replay.Session, count.DirectionalCounter):
             with self.assertRaisesRegex(ValueError, "requires --video-fps"):
@@ -159,6 +215,20 @@ class VideoReplayTests(unittest.TestCase):
             self.assertEqual(other["start"], event["start"])
             self.assertEqual(other["end"], event["end"])
             self.assertNotEqual(other["event_id"], event["event_id"])
+            self.assertNotIn("shared_motion", event["rule"])
+            shared = [*args, "--shared-motion"]
+            frames, _ = run_cli(replay.main, shared)
+            (adjusted,), summary = run_cli(count.main, shared)
+            self.assertTrue(all(f["shared_motion"] for f in frames))
+            self.assertEqual(adjusted["rule"], dict(event["rule"], shared_motion=True))
+            self.assertEqual(adjusted["rule"], json.loads(summary)["rule"])
+            self.assertNotEqual(adjusted["event_id"], event["event_id"])
+
+    def test_shared_motion_still_gates_weak_births(self):
+        row = next(crossing())
+        row["detections"][0]["confidence"] = 0.0
+        session = replay.Session(video_fps=10, shared_motion=True)
+        self.assertEqual(session.update(row)["associations"], [])
 
     def test_bad_frame_rates_fail_before_reading_input(self):
         for fps in (0, -1, float("inf"), float("nan")):

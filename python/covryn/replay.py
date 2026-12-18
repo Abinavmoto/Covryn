@@ -25,17 +25,26 @@ STAGES = dict(
 )
 
 
-def make_tracker(*, video_fps=None, unscored=False, observation_recovery=False):
-    for name, enabled in (("unscored", unscored), ("observation-recovery", observation_recovery)):
+def make_tracker(*, video_fps=None, unscored=False, observation_recovery=False, dense=False,
+                 shared_motion=False):
+    for name, enabled in (("unscored", unscored), ("observation-recovery", observation_recovery),
+                          ("dense", dense), ("shared-motion", shared_motion)):
         if not isinstance(enabled, bool):
             raise TypeError(f"{name} must be a bool")
         if enabled and video_fps is None:
             raise ValueError(f"--{name} requires --video-fps")
+    if shared_motion and (unscored or dense or observation_recovery):
+        raise ValueError("--shared-motion cannot be combined with --unscored, --dense "
+                         "or --observation-recovery")
+    if dense and not unscored:
+        raise ValueError("--dense requires --unscored")
+    if dense and observation_recovery:
+        raise ValueError("--dense cannot be combined with --observation-recovery")
     if video_fps is not None:
         # track() already scales the longer image dimension to SIZE.
         return MultiObjectTracker.for_video(
             width=SIZE, height=SIZE, fps=video_fps, unscored=unscored,
-            observation_recovery=observation_recovery,
+            observation_recovery=observation_recovery, dense=dense, shared_motion=shared_motion,
         )
     return MultiObjectTracker(**TRACKER, two_stage=TwoStageConfig(**STAGES))
 
@@ -56,6 +65,22 @@ def _add_video_option(parser):
         help="With --video-fps, also check a lost track's last observed location. "
              "A replacement object may inherit the old ID.",
     )
+    parser.add_argument(
+        "--dense", action="store_true",
+        help="Match active and lost tracks together in crowds. Requires --video-fps "
+             "and --unscored. Incompatible with --observation-recovery.",
+    )
+    parser.add_argument(
+        "--shared-motion", action="store_true",
+        help="Estimate a common frame displacement from provisional matches. "
+             "Use with --video-fps alone. Groups moving together can bias the estimate.",
+    )
+
+
+def _video_options(args):
+    return dict(video_fps=args.video_fps, unscored=args.unscored,
+                observation_recovery=args.observation_recovery, dense=args.dense,
+                shared_motion=args.shared_motion)
 
 
 def track(tracker, timestamp_s, detections, width, height):
@@ -77,17 +102,15 @@ def track(tracker, timestamp_s, detections, width, height):
 class Session:
     """Validate the envelope before updating. Publish associations only on success."""
 
-    def __init__(self, *, video_fps=None, unscored=False, observation_recovery=False):
-        self.tracker = make_tracker(
-            video_fps=video_fps, unscored=unscored, observation_recovery=observation_recovery,
-        )
+    def __init__(self, *, video_fps=None, unscored=False, observation_recovery=False, dense=False,
+                 shared_motion=False):
+        options = dict(unscored=unscored, observation_recovery=observation_recovery,
+                       dense=dense, shared_motion=shared_motion)
+        self.tracker = make_tracker(video_fps=video_fps, **options)
         self.provenance = {} if video_fps is None else dict(
             tracker_profile="video", video_fps=float(video_fps),
         )
-        if unscored:
-            self.provenance["unscored"] = True
-        if observation_recovery:
-            self.provenance["observation_recovery"] = True
+        self.provenance.update({name: True for name, enabled in options.items() if enabled})
         self.source = None
         self.last_time = -1.0
         self.last_id = -1
@@ -143,8 +166,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     frames = 0
     try:
-        session = Session(video_fps=args.video_fps, unscored=args.unscored,
-                          observation_recovery=args.observation_recovery)
+        session = Session(**_video_options(args))
         for row in read_records(args.input):
             print(json.dumps(session.update(row), allow_nan=False))
             frames += 1

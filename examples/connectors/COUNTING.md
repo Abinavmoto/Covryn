@@ -23,7 +23,7 @@ covryn-replay detections.jsonl --video-fps 10 > video-tracks.jsonl
 covryn-count detections.jsonl --video-fps 10 > video-events.jsonl
 ```
 
-Two optional flags work with `--video-fps` in both commands.
+Four optional flags work with `--video-fps` in both commands.
 
 - `--unscored` gives all supplied boxes equal weight. A zero can start a
   track. Use it only if every row is a candidate. The input schema still
@@ -31,11 +31,26 @@ Two optional flags work with `--video-fps` in both commands.
 - `--observation-recovery` checks the last observed location of a lost
   part if the motion prediction misses. A replacement at the same location
   may reuse an ID, so check missed and duplicate crossings on your own line.
+- `--dense` uses smoother motion estimates and matches active and lost IDs
+  together. It requires `--unscored` and excludes `--observation-recovery`.
+  A retained ID can compete with an active ID for the same detection.
+- `--shared-motion` estimates a common frame displacement from the median
+  of provisional matches. Use this option alone with `--video-fps` and
+  scored detections. A group of parts moving together on a belt can bias
+  the estimate even when the camera is stationary.
 
-An enabled flag adds `unscored: true` or `observation_recovery: true` to
-each replay frame and to each count's rule. Omitted flags leave earlier
-records and event IDs unchanged. See the
-[comparison and failure cases](../../benchmarks/mot/ROBUSTNESS.md).
+For a crowded recording where every supplied box is a candidate, try
+
+```sh
+covryn-replay detections.jsonl --video-fps 10 --unscored --dense > dense-tracks.jsonl
+covryn-count detections.jsonl --video-fps 10 --unscored --dense > dense-events.jsonl
+```
+
+Each replay frame and count rule records enabled options as `true` under
+`unscored`, `observation_recovery`, `dense` or `shared_motion`. Omitted
+flags leave earlier records and event IDs unchanged. See the
+[score and recovery tests](../../benchmarks/mot/ROBUSTNESS.md) and
+[identity comparisons](../../benchmarks/mot/IDENTITY.md).
 
 Both commands still use the original observation timestamps. The option
 changes the tracking settings and may change IDs. The replay and event

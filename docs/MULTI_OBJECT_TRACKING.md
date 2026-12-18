@@ -41,6 +41,34 @@ tentative ID cannot survive that gap. Retention also consumes tracker capacity.
 Fast movement, abrupt changes of direction or low frame rates can leave no
 overlap. Validate on your own recordings before using this profile for counts.
 
+### Shared motion in scored video
+
+Use `MultiObjectTracker.for_video(width=1920, height=1080, fps=30, shared_motion=True)`
+or Rust's `MultiObjectTracker::for_shared_motion_video(1920, 1080, 30.0)?`.
+For replay or counting pass `--video-fps 30 --shared-motion`. Use this
+option alone with meaningful confidence scores.
+
+When most boxes move together, a small target can lose all overlap with its
+prediction. Covryn first matches strong detections to active tracks. At
+least three confirmed tracks seen in the preceding update must match to
+estimate a shift. For each axis, take the median observed centre minus
+predicted centre. Apply the resulting translation to all predictions,
+including lost tracks. Only the final assignment updates measurements,
+hit counts, colours and the detection links returned by `associations()`.
+With insufficient evidence the shift is zero.
+
+The profile uses a high-pass and reactivation floor of 0.15 and allows a
+score of 0.50 to start a tentative ID. Confirmation still takes two hits.
+For measurement variance R and processed rate f, initial velocity variance
+is R × f², acceleration density is 0.002 × R × f³, size density is 0.5 × R × f
+and independent centre noise density is 0.1 × R × f. Updates use actual
+elapsed seconds.
+
+Velocities describe motion relative to the estimated shift. The filter
+treats that shift as given. A conveyor carrying several parts together
+can mimic camera movement. Rotation, zoom, depth and parallax need
+separate handling. See the [scored video results](../benchmarks/mot/IDENTITY.md).
+
 ### When scores are unusable
 
 Some detectors emit a preselected list of boxes with placeholder scores.
@@ -59,6 +87,48 @@ without scores can also omit `scores` (defaults to one per box).
 Keep the scored profile if zero means reject or padding. Passing raw detector
 proposals in unscored mode can produce false tracks and exhaust capacity.
 Covryn never selects a mode from the scores it happens to see in a frame.
+
+### Crowded scenes with frequent gaps
+
+If the boxes have already been selected and motion is fairly smooth, try
+joint assignment. Use the processed frame rate and source dimensions.
+
+```python
+from covryn import MultiObjectTracker
+
+tracker = MultiObjectTracker.for_video(
+    width=1920, height=1080, fps=25, unscored=True, dense=True,
+)
+```
+
+Rust callers use `MultiObjectTracker::for_dense_video(1920, 1080, 25.0)?`.
+Replay and counting accept `--video-fps 25 --unscored --dense`. This mode
+cannot be combined with observation recovery.
+
+An active neighbor can take the only box that fits a returning track.
+Dense mode gives active and retained tracks one shared assignment. The
+best prediction can recover its ID even when an active match is possible.
+Recent observations have a small advantage. This can also revive an old
+identity on a different object after a long gap.
+
+- Each pair must pass the class and motion gates. Start with predicted
+  IoU minus 0.10 and the usual optional colour cost. Subtract 0.10 for
+  tentative tracks, up to 0.12 for time since the first expected update
+  (linear over 0.4 seconds), and `0.05 × min(NIS / 12, 1)` for disagreement
+  in centre and size. Maximize total positive benefit.
+- At the 416-pixel reference size, measurement variance stays at 4.
+  Initial velocity variance is 250, acceleration density 6.25 and size
+  density 10. Independent centre random walks add variance 4 per second
+  on each axis so small position errors have less effect on velocity.
+  Multiply each by (longer image side / 416)².
+- Two observations still confirm an ID. Active age stays at 1.5 / fps
+  seconds. Retain confirmed tracks for up to the greater of 2.5 seconds
+  and the active age. The limits are 512 tracks including lost IDs and
+  256 detections per frame.
+
+See the [MOT20 results and failure cases](../benchmarks/mot/IDENTITY.md).
+Keep the scored profile for meaningful detector confidence. Test turns,
+stops and crossings before relying on this preset for counting.
 
 ### When motion can stop behind a guard
 

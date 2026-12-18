@@ -196,7 +196,8 @@ class MultiObjectTracker:
         self._max_detections = validated_max_detections
 
     @classmethod
-    def for_video(cls, *, width, height, fps, unscored=False, observation_recovery=False):
+    def for_video(cls, *, width, height, fps, unscored=False, observation_recovery=False,
+                  dense=False, shared_motion=False):
         """Track source-pixel boxes at a regular processed frame rate.
 
         Use actual source timestamps when calling update(). The video preset
@@ -211,11 +212,24 @@ class MultiObjectTracker:
         Set observation_recovery=True to also check the last observed box
         when a lost target could have stopped while hidden. Another object
         arriving at that location may inherit the lost ID.
+
+        Set dense=True with unscored=True for crowded scenes. This uses
+        smoother motion estimates and matches active and lost tracks
+        together. It cannot be combined with observation_recovery.
+
+        Set shared_motion=True for scored video to estimate a common frame
+        displacement from the median of provisional matches. A score of 0.5
+        can start a track. Velocities are relative to the estimated shift.
+        A group moving together can bias this estimate. Use this option alone.
         """
-        if not isinstance(unscored, bool):
-            raise TypeError("unscored must be a bool")
-        if not isinstance(observation_recovery, bool):
-            raise TypeError("observation_recovery must be a bool")
+        for name, enabled in (("unscored", unscored), ("observation_recovery", observation_recovery),
+                              ("dense", dense), ("shared_motion", shared_motion)):
+            if not isinstance(enabled, bool):
+                raise TypeError(f"{name} must be a bool")
+        if shared_motion and (unscored or dense or observation_recovery):
+            raise ValueError("shared_motion requires scored video without dense or observation_recovery")
+        if dense and (not unscored or observation_recovery):
+            raise ValueError("dense requires unscored=True and observation_recovery=False")
         if isinstance(fps, bool) or not isinstance(fps, Real):
             raise ValueError("fps must be a finite positive number")
         w, h = _dim(width, "width"), _dim(height, "height")
@@ -223,7 +237,7 @@ class MultiObjectTracker:
             raise ValueError("Video dimensions must fit unsigned 32-bit integers")
         instance = cls.__new__(cls)
         instance._native = _core._MultiObjectTracker.for_video(
-            w, h, float(fps), unscored, observation_recovery,
+            w, h, float(fps), unscored, observation_recovery, dense, shared_motion,
         )
         instance._max_detections = instance._native.max_detections
         return instance
