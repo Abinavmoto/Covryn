@@ -25,7 +25,7 @@ TRACKERS = ["covryn", "bytetrack", "ocsort", "ocsort_byte"]
 STAGE_CONFIG = dict(STAGES, high_confidence_threshold=0.5, new_track_threshold=0.5)
 
 
-def load_frames(path, length):
+def load_frames(path, length, *, margins=False):
     """Preserve file order within each frame, including ties in confidence."""
     groups = [[] for _ in range(length)]
     with path.open(newline="", encoding="utf-8") as source:
@@ -34,6 +34,10 @@ def load_frames(path, length):
                 raise ValueError(f"{path}:{line}: expected a MOT detection with optional -1 placeholders")
             frame = int(row[0])
             x, y, w, h, score = map(float, row[2:7])
+            if margins and np.isfinite(score):
+                # Monotone mapping for signed DPM margins. Zero maps to 0.5.
+                z = np.exp(-abs(score))
+                score = (1.0 if score >= 0 else z) / (1.0 + z)
             if not (1 <= frame <= length and w > 0 and h > 0 and 0 <= score <= 1
                     and np.isfinite([x, y, w, h]).all()):
                 raise ValueError(f"{path}:{line}: invalid detection")
