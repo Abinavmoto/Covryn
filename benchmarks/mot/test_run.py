@@ -1,0 +1,100 @@
+"""MOT17 conversion, tracker isolation and replay checks without dataset files."""
+
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+
+from .run import TRACKERS, build_tracker, covryn_tracker, load_frames, replay, write_frame
+from .setup_baselines import sources
+
+
+class ReplayTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.sequence = self.root / "synthetic"
+        (self.sequence / "det").mkdir(parents=True)
+        self.detections = self.sequence / "det/det.txt"
+
+    def test_one_based_coordinates_and_empty_frames(self):
+        self.detections.write_text("2,-1,10.5,1,9,8,0.5\n")
+        rows = list(load_frames(self.detections, 3))
+        self.assertEqual([x.shape for x in rows], [(0, 5), (1, 5), (0, 5)])
+        np.testing.assert_array_equal(rows[1], [[9.5, 0, 18.5, 8, 0.5]])
+        output = StringIO()
+        write_frame(output, 2, [[*rows[1][0, :4], 14]])
+        self.assertEqual(output.getvalue(), "2,14,10.500000,1.000000,9.000000,8.000000,1,-1,-1,-1\n")
+
+    def test_reject_invalid_inputs_and_output_ids(self):
+        for row in ["0,-1,1,1,2,2,1", "4,-1,1,1,2,2,1", "1,-1,1,1,0,2,1",
+                    "1,-1,1,nan,2,2,1", "1,-1,1,1,2,2,1.1", "1,-1,1,1,2,2"]:
+            self.detections.write_text(row)
+            with self.assertRaises(ValueError):
+                list(load_frames(self.detections, 3))
+        for identity in [0, -1, 1.5, 7]:
+            with self.assertRaises(ValueError):
+                write_frame(StringIO(), 1, [(0, 0, 1, 1, 7), (1, 1, 2, 2, identity)])
+
+    def test_all_trackers_receive_the_same_immutable_stream(self):
+        (self.sequence / "seqinfo.ini").write_text(
+            "[Sequence]\nname=synthetic\nseqLength=3\nframeRate=14\nimWidth=640\nimHeight=480\n"
+        )
+        (self.sequence / "gt").mkdir()
+        (self.sequence / "gt/gt.txt").write_text("Used only for the file hash.")
+        self.detections.write_text("3,-1,8,8,3,4,.05\n1,-1,7,1,5,4,.9\n1,-1,1,1,2,2,.1\n")
+        seen = {}
+
+        def record(name, fps, width, height):
+            self.assertEqual((fps, width, height), (14, 640, 480))
+            seen[name] = []
+
+            def update(rows):
+                self.assertFalse(rows.flags.writeable)
+                seen[name].append(rows.tolist())
+                return []
+
+            return update
+
+        with patch("benchmarks.mot.run.build_tracker", record), patch(
+            "benchmarks.mot.run.covryn_tracker", lambda *args: record("covryn", *args)
+        ):
+            result = replay(self.sequence, self.root / "output")
+        self.assertEqual(result["detections"], 3)
+        expected = [[[6, 0, 11, 4, .9], [0, 0, 2, 2, .1]], [], [[7, 7, 10, 11, .05]]]
+        self.assertEqual(seen, {name: expected for name in TRACKERS})
+
+    def test_covryn_emits_observed_confirmed_boxes_in_source_pixels(self):
+        update = covryn_tracker(30, 1920, 1080)
+        box = np.array([[64., 20., 110., 70., .95]])
+        self.assertEqual(update(box).shape, (0, 5))
+        np.testing.assert_allclose(update(box), [[64, 20, 110, 70, 1]])
+        self.assertEqual(update(np.empty((0, 5))).shape, (0, 5))
+        np.testing.assert_allclose(update(box), [[64, 20, 110, 70, 1]])
+
+    def test_cache_rejects_corrupt_sources_before_import(self):
+        path = self.root / "bytetrack"
+        path.mkdir()
+        (path / "LICENSE").write_text("wrong version")
+        with patch.dict("os.environ", COVRYN_MOT_BASELINES=str(self.root)):
+            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                sources("bytetrack")
+
+    def test_pinned_baselines_do_not_share_ids_or_mutate_inputs(self):
+        try:
+            sources("bytetrack")
+            sources("ocsort")
+        except FileNotFoundError as error:
+            self.skipTest(str(error))
+        for name in TRACKERS[1:]:
+            first, second = (build_tracker(name, 30, 640, 480) for _ in range(2))
+            high = np.array([[200., 35., 315., 185., .96]])
+            high.flags.writeable = False
+            empty = np.empty((0, 5))
+            for tracker in [first, second]:
+                np.testing.assert_allclose(tracker(high), [[200, 35, 315, 185, 1]])
+                self.assertEqual(tracker(empty).shape, (0, 5))

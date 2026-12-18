@@ -47,9 +47,10 @@ Synthetic demonstrations verify controlled behavior. They do not replace held-ou
    [tracking tasks](CONTRIBUTOR_TRACKING_TASKS.md). Preserve exact detections
    and independent event/identity labels. Keep whole recordings out of
    parameter tuning and turn failures into small numerical reproducers.
-2. Add standard detection import/export and an external TrackEval runner. Compare
-   Covryn, ByteTrack and OC-SORT on identical frozen detections and disclose
-   frame-time adaptations. Report identity, coverage and event errors separately.
+2. Use the [MOT17 comparison](../benchmarks/mot/README.md) to investigate
+   false positives and ID changes on sequences 10 and 13. Preserve the
+   baseline settings and detector hashes. Validate proposed fixes on separate
+   recordings and measure counting errors independently of trajectory scores.
 3. Experiment with observation-history direction and gap recovery for crossings
    and nonlinear motion. Include reversals, stationary targets and noisy boxes.
    The current likelihood metric cannot add a crossing cue when all candidate

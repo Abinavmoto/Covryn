@@ -6,6 +6,22 @@ their timing ratios must not be combined.
 
 ## Object detection and tracking
 
+The [MOT17 comparison](benchmarks/mot/README.md) replays the same 67,639
+public Faster R-CNN detections through each tracker. It covers all seven
+training sequences. ByteTrack led on HOTA, MOTA and IDF1. Standard OC-SORT
+had the fewest switches.
+
+| Tracker | HOTA ↑ | MOTA ↑ | IDF1 ↑ | ID switches ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| Covryn 0.1.0 | 38.10 | 39.88 | 43.93 | 925 |
+| ByteTrack | 47.42 | 49.42 | 55.28 | 625 |
+| OC-SORT | 46.97 | 48.06 | 54.40 | 463 |
+| OC-SORT with BYTE enabled | 47.31 | 48.28 | 54.61 | 491 |
+
+These are local TrackEval scores for pedestrians. The [full results](benchmarks/mot/results.json)
+include each sequence, tracker settings and hashes. Conveyor event accuracy
+requires independently labelled crossings.
+
 The [CPU detector comparison](benchmarks/detection/README.md) includes
 32 labeled COCO validation images, two detectors, two runtimes and a 120-frame
 video timing run per detector. The [synthetic continuity check](benchmarks/detection/occlusion.md)

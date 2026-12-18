@@ -293,19 +293,11 @@ physical identity through merges/splits.
 The first demonstration needs only local input and event output. Evaluate
 RTSP, MQTT or PLC integration separately once replay and counting are reliable.
 
-An optional later evaluation can use public MOT training annotations and
-provided detections; it need not download images or run a new detector. No
-benchmark download is required for the counter demo. See [Datasets](DATASETS.md)
-for existing MOT17 conventions and terms. Keep tuning/evaluation recordings
-separate and retain official ignore/visibility rules.
-
-[TrackEval](https://github.com/JonathonLuiten/TrackEval) provides standard HOTA
-and identity metrics for a separate evaluation environment. A pinned
-[ByteTrack](https://arxiv.org/abs/2110.06864) or
-[OC-SORT](https://arxiv.org/abs/2203.14360) baseline can consume the same frozen
-detections. Record versions/configuration and disclose how frame-based
-baselines handle timestamp gaps. These are follow-on comparisons, not claims
-that standard metrics or competitive results already exist for this demo.
+The [MOT17 comparison](../benchmarks/mot/README.md) runs Covryn, ByteTrack
+and OC-SORT with the same public detections and scores the outputs with
+TrackEval. Use its pinned versions and record any changes to thresholds or
+timestamp handling. See [Datasets](DATASETS.md) for terms. The counter demo
+runs independently. It needs separate ground truth for crossing events.
 
 Each PR should contain setup instructions, a small input/output example,
 meaningful regressions, source/model/data provenance and limits. Keep detector,
