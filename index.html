@@ -255,7 +255,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 12px/1.5 var(--font)}
     <p class="note">First 120 frames of OpenCV’s vtest.avi. Separate CPU runs exclude video decoding and rendering. This clip measures speed only. Your browser timing appears below the image.</p>
   </section>
   <details><summary>How to test and export</summary>
-    <p>Open a photo or a short video. Switch models to rerun the same file. Video runs at playback speed and skips frames while the detector is busy. Stop freezes the latest result and releases the camera. IDs restart for each new run.</p>
+    <p>Open a photo or a short video. Switch models to rerun the same file. Video runs at playback speed. The tracker waits for a new video frame and may skip frames while the detector is busy. Stop freezes the latest result and releases the camera. IDs restart for each new run.</p>
     <p>The confidence slider only changes visible boxes. Export includes all processed detections from 10% confidence, in source pixels, plus video associations. A new track requires 35% and two observations confirm it. Export is limited to 600 processed frames per session.</p>
     <p>Use only public material on shared previews. Webcam testing is enabled on Covryn’s own Pages domain, localhost and downloaded copies. The app fetches ONNX Runtime Web and the selected model over the network.</p>
   </details>
@@ -972,6 +972,63 @@ function associate(tracker, rows, time, w, h) {
   return rows.map((_,i) => ({detection_index:i, track_id:out[i*8+6] || null, confirmed:Boolean(out[i*8+7])}));
 }
 
+// Wait for a presented frame, not just a tick of the playback clock.
+// Only one request can be pending. Inference remains serial and can skip frames.
+function frameReader(player) {
+  const native = typeof player.requestVideoFrameCallback === 'function';
+  if (!native && typeof player.getVideoPlaybackQuality !== 'function') {
+    throw Error('This browser cannot identify video frames. Try an updated browser or the Python connector.');
+  }
+  let lastTime = -1, lastCount = 0, cancelled = false, wake;
+  function next() {
+    if (cancelled || player.ended || player.error) return Promise.resolve(null);
+    return new Promise(resolve => {
+      let id;
+      function finish(time) {
+        if (native) player.cancelVideoFrameCallback(id);
+        else cancelAnimationFrame(id);
+        player.removeEventListener('ended', onEnded);
+        player.removeEventListener('error', end);
+        wake = undefined;
+        resolve(time);
+      }
+      const end = () => finish(null);
+      function onEnded() {
+        // A single-frame file can end before its first compositor callback.
+        // Its only decoded frame is still available at the start of the clip.
+        if (lastTime < 0 && player.readyState >= 2 &&
+            player.getVideoPlaybackQuality?.().totalVideoFrames === 1) {
+          finish(player.seekable?.length ? player.seekable.start(0) : 0);
+        } else end();
+      }
+      function request() {
+        id = native ? player.requestVideoFrameCallback(presented) : requestAnimationFrame(poll);
+      }
+      function presented(_, metadata) {
+        const time = metadata.mediaTime;
+        if (Number.isFinite(time) && time > lastTime) {
+          lastTime = time;
+          finish(time);
+        } else request();
+      }
+      function poll() {
+        // Older browsers can signal progress via the displayed-frame count.
+        const quality = player.getVideoPlaybackQuality();
+        const count = quality.totalVideoFrames - quality.droppedVideoFrames;
+        if (count > lastCount && player.readyState >= 2) {
+          lastCount = count;
+          presented(0, {mediaTime: player.currentTime});
+        } else request();
+      }
+      wake = end;
+      player.addEventListener('ended', onEnded);
+      player.addEventListener('error', end);
+      request();
+    });
+  }
+  return {next, cancel() {cancelled = true; wake?.();}};
+}
+
 const $ = id => document.getElementById(id);
 const canvas = $('output'), ctx = canvas.getContext('2d');
 const frame = document.createElement('canvas');
@@ -983,7 +1040,7 @@ const models = new Map();
 const palette = ['#2C66DD','#333D47','#1E52BB','#556576','#424242','#616161'];
 const percent = value => Math.round(value*100) + '%';
 const fixed = x => x.toFixed(1);
-let generation = 0, video, current, fileUrl, historyRows = [], latest;
+let generation = 0, video, reader, current, fileUrl, historyRows = [], latest;
 const trusted = ['abinavmoto.github.io','localhost','127.0.0.1','[::1]'].includes(location.hostname)
   || location.protocol === 'file:';
 
@@ -996,6 +1053,8 @@ function message(text) {
   $('notice').hidden = !text;
 }
 function closeMedia() {
+  reader?.cancel();
+  reader = null;
   if (video) {
     video.pause();
     video.srcObject?.getTracks().forEach(t => t.stop());
@@ -1115,6 +1174,7 @@ async function run(source) {
     const [detector, tracker] = await Promise.all([models.get(key), trackerPromise]);
     if (token !== generation) return;
     tracker.reset();
+    let pending;
     if (motion) {
       $('stop').hidden = false;
       $('camera').hidden = true;
@@ -1126,6 +1186,9 @@ async function run(source) {
         if (token !== generation) { stream.getTracks().forEach(t=>t.stop()); return; }
         video.srcObject = stream;
       } else video.src = url;
+      // Subscribe before playback, including clips with only one frame.
+      reader = frameReader(video);
+      pending = reader.next();
       await video.play();
       if (token !== generation) return;
     }
@@ -1135,35 +1198,32 @@ async function run(source) {
     $('dimensions').textContent = w+' × '+h;
     frame.width = incoming.width = w;
     frame.height = incoming.height = h;
-    let previous = -1;
     while (token === generation) {
+      const time = motion ? await pending : 0;
+      if (token !== generation) return;
       if (motion && video.error) throw Error('Video decode failed. Try an MP4 file.');
-      if (motion && video.ended) { stop('Video complete'); break; }
-      const time = motion ? video.currentTime : 0;
-      if (time > previous) {
-        capture.drawImage(motion ? video : image, 0,0,w,h);
-        const start = performance.now();
-        const prep = preprocess(incoming, key === 'yolo');
-        const outputs = await detector.run({[detector.inputNames[0]]:prep.tensor});
-        if (token !== generation) return;
-        const detections = decode(outputs,prep,key === 'yolo');
-        const mid = performance.now();
-        const associations = motion ? associate(tracker,detections,time,w,h) : undefined;
-        const end = performance.now();
-        frame.getContext('2d').drawImage(incoming, 0, 0);
-        previous = time;
-        latest = {schema_version:'covryn.detection-frame.v1',stream_id:'browser',session_id:sessionId,
-          frame_id:historyRows.length,timestamp_s:time,frame_size:[w,h],detector:data.models[key].name,
-          detections,associations};
-        historyRows.push(JSON.stringify(latest));
-        $('timer').textContent = fixed(mid-start)+' ms detect' + (motion ? ' · '+fixed(end-mid)+' ms track' : '');
-        render();
-        $('save').disabled = false;
-        status(motion ? 'Tracking · frame '+historyRows.length : 'Detector ready',true);
-        if (!motion) break;
-        if (historyRows.length >= 600) {stop('600 frames · export ready');break;}
-      }
-      await new Promise(requestAnimationFrame);
+      if (time === null) { stop('Video complete'); break; }
+      capture.drawImage(motion ? video : image, 0,0,w,h);
+      const start = performance.now();
+      const prep = preprocess(incoming, key === 'yolo');
+      const outputs = await detector.run({[detector.inputNames[0]]:prep.tensor});
+      if (token !== generation) return;
+      const detections = decode(outputs,prep,key === 'yolo');
+      const mid = performance.now();
+      const associations = motion ? associate(tracker,detections,time,w,h) : undefined;
+      const end = performance.now();
+      frame.getContext('2d').drawImage(incoming, 0, 0);
+      latest = {schema_version:'covryn.detection-frame.v1',stream_id:'browser',session_id:sessionId,
+        frame_id:historyRows.length,timestamp_s:time,frame_size:[w,h],detector:data.models[key].name,
+        detections,associations};
+      historyRows.push(JSON.stringify(latest));
+      $('timer').textContent = fixed(mid-start)+' ms detect' + (motion ? ' · '+fixed(end-mid)+' ms track' : '');
+      render();
+      $('save').disabled = false;
+      status(motion ? 'Tracking · frame '+historyRows.length : 'Detector ready',true);
+      if (!motion) break;
+      if (historyRows.length >= 600) {stop('600 frames · export ready');break;}
+      pending = reader.next();
     }
   } catch (error) {
     if (token !== generation) return;
