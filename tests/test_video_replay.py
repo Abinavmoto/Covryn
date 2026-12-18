@@ -29,6 +29,71 @@ def run_cli(main, args):
 
 
 class VideoReplayTests(unittest.TestCase):
+    def test_unscored_is_explicit_and_preserves_the_detector_score(self):
+        for factory in (replay.make_tracker, replay.Session, count.DirectionalCounter):
+            with self.assertRaisesRegex(ValueError, "requires --video-fps"):
+                factory(unscored=True)
+        with self.assertRaises(TypeError):
+            MultiObjectTracker.for_video(width=416, height=416, fps=10, unscored="no")
+        rows = list(crossing())
+        for row in rows:
+            row["detections"][0]["confidence"] = 0.0
+        self.assertFalse(replay.Session(video_fps=10).update(rows[0])["tracks"])
+        session = replay.Session(video_fps=10, unscored=True)
+        output = session.update(rows[0])
+        self.assertTrue(output["unscored"])
+        self.assertEqual(output["tracks"][0]["confidence"], 0.0)
+        self.assertEqual(output["associations"][0]["detection_index"], 0)
+        rows[1]["detections"][0]["confidence"] = -1.0
+        with self.assertRaises(ValueError):
+            session.update(rows[1])
+        rows[1]["detections"][0]["confidence"] = 0.0
+        self.assertTrue(session.update(rows[1])["tracks"][0]["confirmed"])
+
+    def test_unscored_cli_count_is_reproducible_and_has_a_distinct_id(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "rows.jsonl"
+            rows = list(crossing())
+            path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+            args = [str(path), "--video-fps", "10"]
+            (scored,), _ = run_cli(count.main, args)
+            self.assertNotIn("unscored", scored["rule"])
+            args.append("--unscored")
+            (equal,), summary = run_cli(count.main, args)
+            self.assertEqual(equal["rule"], json.loads(summary)["rule"])
+            self.assertTrue(equal["rule"]["unscored"])
+            self.assertEqual(equal["start"], scored["start"])
+            self.assertNotEqual(equal["event_id"], scored["event_id"])
+            for row in rows:
+                row["detections"][0]["confidence"] = 0.0
+            path.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+            self.assertEqual(run_cli(count.main, args)[0], [equal])
+            self.assertEqual(run_cli(count.main, args[:-1])[0], [])
+            frames, _ = run_cli(replay.main, args)
+            self.assertTrue(all(r["unscored"] for r in frames))
+            self.assertTrue(all(r["tracks"][0]["confidence"] == 0.0 for r in frames))
+
+    def test_recovery_options_are_recorded_only_when_enabled(self):
+        with self.assertRaisesRegex(ValueError, "requires --video-fps"):
+            replay.Session(observation_recovery=True)
+        with self.assertRaises(TypeError):
+            MultiObjectTracker.for_video(width=416, height=416, fps=10, observation_recovery=1)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "rows.jsonl"
+            path.write_text("".join(json.dumps(r) + "\n" for r in crossing()), encoding="utf-8")
+            ids = set()
+            for extra in ([], ["--unscored"]):
+                args = [str(path), "--video-fps", "10", *extra]
+                (old,), _ = run_cli(count.main, args)
+                self.assertNotIn("observation_recovery", old["rule"])
+                args.append("--observation-recovery")
+                (new,), _ = run_cli(count.main, args)
+                frames, _ = run_cli(replay.main, args)
+                self.assertTrue(all(r["observation_recovery"] for r in frames))
+                self.assertTrue(new["rule"]["observation_recovery"])
+                ids.update([old["event_id"], new["event_id"]])
+            self.assertEqual(len(ids), 4)
+
     def test_video_profile_on_conveyor_controls(self):
         from benchmarks.detection import occlusion
 

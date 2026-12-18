@@ -9,6 +9,7 @@ from unittest.mock import patch
 import numpy as np
 
 from .run import TRACKERS, build_tracker, covryn_tracker, load_frames, replay, write_frame
+from .robustness import factory
 from .setup_baselines import sources
 
 
@@ -47,6 +48,21 @@ class ReplayTests(unittest.TestCase):
         for identity in [0, -1, 1.5, 7]:
             with self.assertRaises(ValueError):
                 write_frame(StringIO(), 1, [(0, 0, 1, 1, 7), (1, 1, 2, 2, identity)])
+
+    def test_equal_weight_uses_every_box_without_rewriting_source_rows(self):
+        raw = np.array([[11., 12., 21., 42., 0.], [60., 30., 70., 50., 1.]])
+        raw.flags.writeable = False
+        for name in ("bytetrack", "ocsort"):
+            with patch("benchmarks.mot.robustness.build_tracker", return_value=lambda x: x):
+                copied = factory(name, 25, 640, 480)(raw)
+                np.testing.assert_array_equal(copied[:, :4], raw[:, :4])
+                np.testing.assert_array_equal(copied[:, 4], [1., 1.])
+                self.assertFalse(np.shares_memory(raw, copied))
+        for name, count in (("video", 1), ("unscored", 2)):
+            update = factory(name, 25, 640, 480)
+            self.assertEqual(len(update(raw)), 0)
+            self.assertEqual(len(update(raw)), count)
+        np.testing.assert_array_equal(raw[:, 4], [0., 1.])
 
     def test_all_trackers_receive_the_same_immutable_stream(self):
         (self.sequence / "seqinfo.ini").write_text(

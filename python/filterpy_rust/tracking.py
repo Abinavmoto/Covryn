@@ -196,21 +196,35 @@ class MultiObjectTracker:
         self._max_detections = validated_max_detections
 
     @classmethod
-    def for_video(cls, *, width, height, fps):
-        """Track scored source-pixel boxes at a regular processed frame rate.
+    def for_video(cls, *, width, height, fps, unscored=False, observation_recovery=False):
+        """Track source-pixel boxes at a regular processed frame rate.
 
         Use actual source timestamps when calling update(). The video preset
         assumes successive observations overlap the predicted box. FPS sets
-        the active time window. Confidence scores of at least 0.6 can start
-        tracks, and two observations are required for confirmation.
+        the active time window. Two observations are required for confirmation.
+        By default only scores of at least 0.6 can start tracks.
+
+        Set unscored=True only for preselected boxes or unusable scores.
+        Every row, including a zero score, may then start a track. Scores are
+        validated and retained as metadata but have no effect on matching.
+
+        Set observation_recovery=True to also check the last observed box
+        when a lost target could have stopped while hidden. Another object
+        arriving at that location may inherit the lost ID.
         """
+        if not isinstance(unscored, bool):
+            raise TypeError("unscored must be a bool")
+        if not isinstance(observation_recovery, bool):
+            raise TypeError("observation_recovery must be a bool")
         if isinstance(fps, bool) or not isinstance(fps, Real):
             raise ValueError("fps must be a finite positive number")
         w, h = _dim(width, "width"), _dim(height, "height")
         if max(w, h) > 2**32 - 1:
             raise ValueError("Video dimensions must fit unsigned 32-bit integers")
         instance = cls.__new__(cls)
-        instance._native = _core._MultiObjectTracker.for_video(w, h, float(fps))
+        instance._native = _core._MultiObjectTracker.for_video(
+            w, h, float(fps), unscored, observation_recovery,
+        )
         instance._max_detections = instance._native.max_detections
         return instance
 

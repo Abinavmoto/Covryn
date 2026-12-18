@@ -134,6 +134,10 @@ below 1. The low false positive and switch counts reflect this limited
 coverage. Check the distribution of confidence scores before applying
 these cutoffs to a new detector.
 
+The [follow-up experiment](ROBUSTNESS.md) gives all supplied boxes equal
+weight on these four videos. It also checks what happens if we ignore
+fractional scores on MOT17 or use the last observed location after a gap.
+
 The synthetic [conveyor controls](../detection/occlusion.md) still produce
 0 switches across the two short gaps, 1 after expiry and 2 when the boxes
 cross. A physical part counter needs independent labels for missed and

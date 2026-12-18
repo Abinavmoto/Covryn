@@ -173,7 +173,13 @@ The table shows local development results on pedestrians.
 | OC-SORT | 46.97 | 48.06 | 54.40 | 463 |
 
 ByteTrack had slightly higher MOTA and OC-SORT had fewer switches than
-the video profile. See the [method, failure cases and separate MOT20 check](benchmarks/mot/VIDEO.md).
+the video profile. See the [MOT17 method and failure cases](benchmarks/mot/VIDEO.md).
+
+**Check the detector scores first.** On four MOT20 training videos, treating
+every supplied box equally raised recall from 3.60% to 52.64%. ID switches
+per 1,000 matches also rose from 6.0 to 14.8. Ignoring fractional scores on
+the three MOT17 videos we checked hurt identity tracking. See
+[when to use each mode](benchmarks/mot/ROBUSTNESS.md).
 Conveyor counting accuracy still needs independently labelled line footage.
 
 With a [source build](docs/INSTALLATION.md#build-from-source), try

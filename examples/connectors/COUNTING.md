@@ -23,6 +23,20 @@ covryn-replay detections.jsonl --video-fps 10 > video-tracks.jsonl
 covryn-count detections.jsonl --video-fps 10 > video-events.jsonl
 ```
 
+Two optional flags work with `--video-fps` in both commands.
+
+- `--unscored` gives all supplied boxes equal weight. A zero can start a
+  track. Use it only if every row is a candidate. The input schema still
+  requires a confidence value and the original value remains visible.
+- `--observation-recovery` checks the last observed location of a lost
+  part if the motion prediction misses. A replacement at the same location
+  may reuse an ID, so check missed and duplicate crossings on your own line.
+
+An enabled flag adds `unscored: true` or `observation_recovery: true` to
+each replay frame and to each count's rule. Omitted flags leave earlier
+records and event IDs unchanged. See the
+[comparison and failure cases](../../benchmarks/mot/ROBUSTNESS.md).
+
 Both commands still use the original observation timestamps. The option
 changes the tracking settings and may change IDs. The replay and event
 rule record `tracker_profile` and `video_fps`. Those fields affect event

@@ -44,6 +44,8 @@ class EvaluationTests(unittest.TestCase):
             "IDSW": 0, "FP": 0, "FN": 0,
         })
         changed = scores["changed"]["pair"]
+        counted = evaluate(self.gt, self.tracks, ["pair"], ["changed"], include_tp=True)
+        self.assertEqual(counted["changed"]["COMBINED_SEQ"], dict(changed, TP=2))
         self.assertEqual(changed["IDSW"], 1)
         self.assertEqual(changed["MOTA"], 50)
         self.assertEqual(changed["IDF1"], 50)

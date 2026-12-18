@@ -11,7 +11,10 @@ The [opt-in video profile](benchmarks/mot/VIDEO.md) reached 48.20 HOTA,
 videos. These videos informed the settings. The report includes intermediate
 configurations, alternate detector inputs and a separate check on all four MOT20
 training videos. With the supplied binary scores, the profile matched only
-3.60% of evaluated MOT20 boxes at the CLEAR threshold.
+3.60% of evaluated MOT20 boxes at the CLEAR threshold. Giving each box equal
+weight raised recall to 52.64% and HOTA from 10.69 to 37.66. False positives
+and switches increased. The [score and recovery experiments](benchmarks/mot/ROBUSTNESS.md)
+include both the gains and the costs of each option.
 
 ### Original v0.1.0 comparison
 

@@ -18,14 +18,15 @@ class DirectionalCounter:
     """Track by source time. Count each local ID at most once per direction."""
 
     def __init__(self, *, line_x=0.5, band=0.01, max_event_gap_s=0.5, class_id=None,
-                 video_fps=None):
+                 video_fps=None, unscored=False, observation_recovery=False):
         if not 0 < line_x < 1 or not 0 <= band < min(line_x, 1 - line_x):
             raise ValueError("Line and band edges must lie strictly inside the frame")
         if not math.isfinite(max_event_gap_s) or max_event_gap_s <= 0:
             raise ValueError("max_event_gap_s must be finite and positive")
         if class_id is not None and (type(class_id) is not int or not 0 <= class_id < 2**32):
             raise ValueError("class_id must be an unsigned 32-bit integer")
-        self.session = Session(video_fps=video_fps)
+        self.session = Session(video_fps=video_fps, unscored=unscored,
+                               observation_recovery=observation_recovery)
         self.rule = dict(line_x=line_x, band=band, max_event_gap_s=max_event_gap_s,
                          class_id=class_id, **self.session.provenance)
         self.previous = {}
@@ -112,7 +113,8 @@ def main(argv=None):
     try:
         counter = DirectionalCounter(line_x=args.line_x, band=args.band,
                                      max_event_gap_s=args.max_event_gap_s, class_id=args.class_id,
-                                     video_fps=args.video_fps)
+                                     video_fps=args.video_fps, unscored=args.unscored,
+                                     observation_recovery=args.observation_recovery)
         for row in demo() if args.demo else read_records(args.input):
             for event in counter.update(row):
                 print(json.dumps(event, allow_nan=False))

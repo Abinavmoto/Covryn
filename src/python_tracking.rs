@@ -132,9 +132,27 @@ impl PyMultiObjectTracker {
     }
 
     #[staticmethod]
-    fn for_video(width: u32, height: u32, fps: f64) -> PyResult<Self> {
-        let inner = MultiObjectTracker::for_video(width, height, fps)
-            .map_err(|error| PyValueError::new_err(error.to_string()))?;
+    #[pyo3(signature = (width, height, fps, unscored=false, observation_recovery=false))]
+    fn for_video(
+        width: u32,
+        height: u32,
+        fps: f64,
+        unscored: bool,
+        observation_recovery: bool,
+    ) -> PyResult<Self> {
+        let inner = if unscored {
+            MultiObjectTracker::for_unscored_video(width, height, fps)
+        } else {
+            MultiObjectTracker::for_video(width, height, fps)
+        }
+        .map_err(|error| PyValueError::new_err(error.to_string()))?;
+        let inner = if observation_recovery {
+            inner
+                .with_observation_recovery()
+                .map_err(|error| PyValueError::new_err(error.to_string()))?
+        } else {
+            inner
+        };
         Ok(Self {
             max_detections: inner.max_detections(),
             inner,

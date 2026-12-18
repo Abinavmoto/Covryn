@@ -41,6 +41,43 @@ tentative ID cannot survive that gap. Retention also consumes tracker capacity.
 Fast movement, abrupt changes of direction or low frame rates can leave no
 overlap. Validate on your own recordings before using this profile for counts.
 
+### When scores are unusable
+
+Some detectors emit a preselected list of boxes with placeholder scores.
+Inspect the detector contract and score distribution before choosing a policy.
+If every row is a real candidate, you can use
+`MultiObjectTracker.for_video(width=1920, height=1080, fps=25, unscored=True)`
+or Rust's `MultiObjectTracker::for_unscored_video(1920, 1080, 25.0)?`.
+
+All rows enter the first pass. Birth and reactivation allow a score of zero.
+Overlap is independent of confidence. Class, motion, overlap and optional
+colour checks still apply, and confirmation takes two hits. Original scores
+remain validated in [0, 1] and visible on the track. A `high_confidence` association
+identifies the pass even when the stored score is zero. Python callers
+without scores can also omit `scores` (defaults to one per box).
+
+Keep the scored profile if zero means reject or padding. Passing raw detector
+proposals in unscored mode can produce false tracks and exhaust capacity.
+Covryn never selects a mode from the scores it happens to see in a frame.
+
+### When motion can stop behind a guard
+
+Set `observation_recovery=True` on the Python video factory or call
+`.with_observation_recovery()?` on a Rust overlap tracker. This option is
+independent of score handling. It only affects confirmed, lost tracks.
+Active tracks still get first choice.
+
+If predicted IoU fails the reactivation floor within one second of the last
+sighting, compare the detection with the last **observed** box. For IoU of
+at least 0.60, try half that IoU in the usual reactivation and assignment
+checks. The motion gate, class rules and expiry deadline stay in effect.
+This can recover a part that stopped or turned while hidden. A different
+part appearing in the same location can inherit its ID. For a directional
+counter this can suppress a legitimate second count.
+
+See the [equal-weight comparison and recovery controls](../benchmarks/mot/ROBUSTNESS.md)
+before enabling either option.
+
 ### Overlap assignment
 
 For custom tuning, pass `overlap=OverlapConfig()` together with
@@ -185,7 +222,7 @@ The confidence policy uses two score buckets, with an active-before-lost cascade
 
 1. Expire tentative tracks whose observation age exceeds `max_age_s` and confirmed tracks whose observation age exceeds `max_lost_age_s`. Predict the retained tracks to the current source timestamp. Retained confirmed tracks whose observation age exceeds `max_age_s` are lost.
 2. Match detections with `score >= high_confidence_threshold` against active tracks, including tentative tracks.
-3. Match remaining high-confidence detections against retained lost tracks. These pairs must also meet the predicted-box intersection-over-union (IoU) threshold. An accepted match restores the original ID to active output.
+3. Match remaining high-confidence detections against retained lost tracks. By default these pairs must also meet the predicted-box intersection-over-union (IoU) threshold. [Optional observation recovery](#when-motion-can-stop-behind-a-guard) can also use the last observed box. An accepted match restores the original ID to active output.
 4. Match detections with `low_confidence_threshold <= score < high_confidence_threshold` against still-unmatched **confirmed active tracks**. These observations can maintain an established track through a confidence dip. They cannot confirm tentative tracks or reactivate lost tracks.
 5. Create tracks only for unmatched detections with `score >= new_track_threshold`. Ignore smaller scores for birth. Scores below the low threshold participate in no association pass.
 
