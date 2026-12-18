@@ -15,7 +15,11 @@
 - Optional equal weighting for preselected boxes and last-observation
   recovery for stops during occlusion. Replay and counting record both
   settings. See the [MOT20 comparison and recovery tests](benchmarks/mot/ROBUSTNESS.md).
-
+- Two optional video profiles. Shared motion estimates a common image
+  translation from scored boxes. Dense matching lets active and retained
+  tracks compete for preselected candidates. Replay and counting record
+  which settings were used. See the
+  [MOT17 and MOT20 identity comparison](benchmarks/mot/IDENTITY.md).
 - Experimental, opt-in RGB association in Rust, Python and the browser.
   A five-scene comparison shows when the extra evidence helps and when it
   misleads. Existing motion-only calls and detection records remain valid.

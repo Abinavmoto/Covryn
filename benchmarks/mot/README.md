@@ -4,6 +4,8 @@ This page records the **v0.1.0 baseline**. See the [video profile
 experiment](VIDEO.md) for the follow-up on the same inputs and the
 separate MOT20 check. The [score and occlusion experiments](ROBUSTNESS.md)
 compare equal weighting on MOT20 and test recovery after a hidden stop.
+The [dense video comparison](IDENTITY.md) measures ID switches and recall
+when active and recently lost tracks compete for the same detection.
 
 **ByteTrack had the best overall tracking scores. OC-SORT switched identities
 least often.** Covryn 0.1.0 trailed both across the four headline measures.

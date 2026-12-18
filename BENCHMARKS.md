@@ -6,6 +6,16 @@ their timing ratios must not be combined.
 
 ## Object detection and tracking
 
+The [identity comparison](benchmarks/mot/IDENTITY.md) uses the same source
+detections and TrackEval settings as the earlier video experiments.
+Shared motion reduced ID switches from 581 to 442 on scored MOT17, and
+dense tracking reduced them from 8,835 to 3,658 on equal-weight MOT20.
+Each profile improved recall on every video relative to its Covryn baseline.
+OC-SORT recorded 463 and 4,541 switches respectively, with fewer false
+positives on both datasets. These are training-split results.
+
+### Earlier video profiles
+
 The [opt-in video profile](benchmarks/mot/VIDEO.md) reached 48.20 HOTA,
 49.37 MOTA and 56.35 IDF1 with 581 ID switches on the same seven MOT17
 videos. These videos informed the settings. The report includes intermediate

@@ -1,0 +1,106 @@
+{
+  "dataset": "MOT17 train / SDP public detections",
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "packages": {
+    "covryn": "0.1.0",
+    "trackeval": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "baseline": {
+    "file": "video_results.json",
+    "sha256": "a6bd824bf657e03213aea27303ae41496bcd4bcd39d1b789e45db9dc408c87ac",
+    "group": "alternate_detector",
+    "trackers": [
+      "video",
+      "ocsort"
+    ]
+  },
+  "for_video": {
+    "shared_motion": true
+  },
+  "sequences": {
+    "MOT17-05-SDP": {
+      "frames": 837,
+      "fps": 14,
+      "detections": 4767,
+      "detector_sha256": "56a8a252bae716726a7ea5189284f413ca878417926ca0f0787bc9cf7e16e921",
+      "metadata_sha256": "8bbcb68df2e6d7d391db3e30e382855688102cc22bc2ce4f9e231081168545ad",
+      "labels_sha256": "ed74c54176b21b38cb690eda79a4755cf16e4c4a9ca2f019b0ba8904636174f5",
+      "output_sha256": {
+        "shared_motion": "49bd3b7c9698b05c4451a65bd1a4a3357eb43aa53a281c1b9e6444456ffdd6df"
+      }
+    },
+    "MOT17-09-SDP": {
+      "frames": 525,
+      "fps": 30,
+      "detections": 3607,
+      "detector_sha256": "15450580012941bde594c68d37d95211b985f6b298c867e2847e27973f064a78",
+      "metadata_sha256": "439c4e3f764fa6fdf1171f238602ba6b32dc7a71a5cf8d17603d91e896a34fa8",
+      "labels_sha256": "592f0d5b519c03b35bb1578c33d726460f63abb91ea0c515f87e8d6d76be001d",
+      "output_sha256": {
+        "shared_motion": "bba80a427ad482c921b826935283b495b600b25c9b62869e5388ce1f5dd8b2d3"
+      }
+    },
+    "MOT17-11-SDP": {
+      "frames": 900,
+      "fps": 30,
+      "detections": 7509,
+      "detector_sha256": "15bc0d64ecb4f1084f1ac8b237069cbf10643e1dafdbdd2d15a94cc8de2c735d",
+      "metadata_sha256": "b6487e5ae527741884ae30d3dd470c406f5b4aa8ed35381085941c421a43784b",
+      "labels_sha256": "4952d6e4efc705c90688e434fd138a55ada2c0d5f576ba3847ee102fc18aff93",
+      "output_sha256": {
+        "shared_motion": "d2587e2ab1cac0fbeeac1d6be27960fb0daa341a426908bf3e3421a7f0641c7a"
+      }
+    }
+  },
+  "scores": {
+    "shared_motion": {
+      "MOT17-05-SDP": {
+        "HOTA": 52.991433394929835,
+        "DetA": 51.04268325945455,
+        "AssA": 55.529498911760044,
+        "MOTA": 59.15859476651728,
+        "IDF1": 67.97742902486334,
+        "IDSW": 85,
+        "FP": 124,
+        "FN": 2616,
+        "TP": 4301
+      },
+      "MOT17-09-SDP": {
+        "HOTA": 49.92482407876698,
+        "DetA": 54.460847998195206,
+        "AssA": 45.876680282658114,
+        "MOTA": 63.43661971830986,
+        "IDF1": 61.17888496180595,
+        "IDSW": 30,
+        "FP": 19,
+        "FN": 1898,
+        "TP": 3427
+      },
+      "MOT17-11-SDP": {
+        "HOTA": 59.93018147886575,
+        "DetA": 61.72339064026758,
+        "AssA": 58.35423510483775,
+        "MOTA": 69.89190334887664,
+        "IDF1": 68.70053766688817,
+        "IDSW": 48,
+        "FP": 237,
+        "FN": 2556,
+        "TP": 6880
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 55.44508026497938,
+        "DetA": 56.51946076838698,
+        "AssA": 54.61700570628465,
+        "MOTA": 64.88144662791771,
+        "IDF1": 66.67757595592647,
+        "IDSW": 163,
+        "FP": 380,
+        "FN": 7070,
+        "TP": 14608
+      }
+    }
+  }
+}

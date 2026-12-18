@@ -132,15 +132,33 @@ impl PyMultiObjectTracker {
     }
 
     #[staticmethod]
-    #[pyo3(signature = (width, height, fps, unscored=false, observation_recovery=false))]
+    #[pyo3(signature = (
+        width, height, fps, unscored=false, observation_recovery=false, dense=false, shared_motion=false
+    ))]
     fn for_video(
         width: u32,
         height: u32,
         fps: f64,
         unscored: bool,
         observation_recovery: bool,
+        dense: bool,
+        shared_motion: bool,
     ) -> PyResult<Self> {
-        let inner = if unscored {
+        let inner = if shared_motion {
+            if unscored || dense || observation_recovery {
+                return Err(PyValueError::new_err(
+                    "shared_motion requires scored video without dense or observation_recovery",
+                ));
+            }
+            MultiObjectTracker::for_shared_motion_video(width, height, fps)
+        } else if dense {
+            if !unscored || observation_recovery {
+                return Err(PyValueError::new_err(
+                    "dense requires unscored=True and observation_recovery=False",
+                ));
+            }
+            MultiObjectTracker::for_dense_video(width, height, fps)
+        } else if unscored {
             MultiObjectTracker::for_unscored_video(width, height, fps)
         } else {
             MultiObjectTracker::for_video(width, height, fps)
