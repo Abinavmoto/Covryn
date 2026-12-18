@@ -74,3 +74,25 @@ This command rechecks the locked predictions, reconstructs the CLEAR
 matches at each end of missed and extra crossings, and checks which
 detections the two source trackers shared. It has no effect on tracking,
 the event matching criteria or the decision to adopt the candidate.
+
+## Compare existing open source projects
+
+The [follow-ups](REFERENCES.md) use previously scored videos. Install
+the original verified ByteTrack files as well as OC-SORT, using the
+[benchmark dependencies](../../requirements.txt). From the same shell
+used above, run these commands in a copy of the benchmark environment.
+The optional Supervision install does not change Covryn's dependencies.
+
+```sh
+python -m "$m.controls" --workers 2
+cmp "$o/controls/results.json" "$d/results/controls.json"
+python -m "$m.confirm_events" > "$o/confirm_events.json"
+cmp "$o/confirm_events.json" "$d/results/confirm_events.json"
+python -m "$m.time_support"
+python -m pip install --only-binary=:all: -r "$d/requirements-linezone.txt"
+python -m "$m.reuse" --workers 2
+cmp "$o/reuse/results.json" "$d/results/reuse.json"
+python -m "$m.linezone" > "$o/linezone.json"
+cmp "$o/linezone.json" "$d/results/linezone.json"
+python -m unittest discover -s "$d" -t .
+```
