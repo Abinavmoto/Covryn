@@ -55,13 +55,13 @@ Avoid sensitive footage and keep the Python CLI available for offline use.
   detections down to 0.10 and up to 256 boxes per frame. Original pixel
   coordinates use left, top, right, bottom. Video records include associations
   by detection index. A null ID means no track claimed the row. Use
-  `python -m examples.connectors.replay covryn-yolo.jsonl` to replay the
+  `python -m covryn.replay covryn-yolo.jsonl` to replay the
   detections with the same tracking settings. Exports use processed frame
   numbers starting at zero. These may differ from the original video frame
   numbers. Save before switching sources.
 - The [directional counter](../examples/connectors/COUNTING.md) can replay a
-  video or webcam export after you install Covryn. Run
-  `python -m examples.connectors.count covryn-yolo.jsonl --class-id 41 > events.jsonl`
+  video or webcam export after you [install Covryn](../docs/INSTALLATION.md). Run
+  `python -m covryn.count covryn-yolo.jsonl --class-id 41 > events.jsonl`
   for cups. The default rule uses a vertical line halfway across the image.
   Each event records the two observations that bracket a possible crossing.
   The guide includes a public video comparison and its limitations.
