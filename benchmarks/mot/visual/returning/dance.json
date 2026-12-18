@@ -1,0 +1,54 @@
+{
+  "sequences": {
+    "dancetrack0043": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 183,
+      "fps": 20,
+      "jpeg_sha256": "c157056d3ee4c2344b4d8a610b9aef9650bd03672b15fc481e37660fcbc511d5",
+      "metadata_sha256": "faf3924a4dc7838a896e9f4ae364080c60bc96b25699c3702ea7a98d51ca417f",
+      "labels_sha256": "bbbc5a7da20df53b630041e9f3d6fb7273630251639518e1f8a87eaeaa36e9fc",
+      "digits": 8
+    },
+    "dancetrack0026": {
+      "width": 1280,
+      "height": 720,
+      "frames": 302,
+      "fps": 20,
+      "jpeg_sha256": "bc253a27d4cd26022c087dc7b507efec9bc836ed5a189da6103f43a0321356bd",
+      "metadata_sha256": "4026f9365a5eb9502f917b6e6f2528a7c23af3ccd2fa6585c84a289f7551b976",
+      "labels_sha256": "cd8aaa7953ad174c7bf874b05488210408e4905637d4282f7a08d0933da6e836",
+      "digits": 8
+    },
+    "dancetrack0018": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 503,
+      "fps": 20,
+      "jpeg_sha256": "39a442439c35642e1f981a6970575557c1ce5e726b61b991243ee63960636c05",
+      "metadata_sha256": "86f66967af6de59c337aea43c6f7d3a512cbd65985569866e6968a72acda584a",
+      "labels_sha256": "40afe0df566f65fcd1e1630eb0a8322e0af7049397e3635c8ad090256a774637",
+      "digits": 8
+    },
+    "dancetrack0094": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 603,
+      "fps": 20,
+      "jpeg_sha256": "ca1f68a649ae331aab6588a4391979ba7911de7da7306253d9d18c42f8da3acb",
+      "metadata_sha256": "1f7fe6d7d65efdb87f48ae85aa6a060c45781864e5d19b64d7df65530f39b98a",
+      "labels_sha256": "6ce8a8e56860d094dd8c1fa9735019a38c2b7218355ae2003a1423c9fa6587d2",
+      "digits": 8
+    },
+    "dancetrack0065": {
+      "width": 1920,
+      "height": 1080,
+      "frames": 702,
+      "fps": 20,
+      "jpeg_sha256": "4f7503c66d26eb17b90d1c97730d9eb778834464ad2bc0023e40efe959a80243",
+      "metadata_sha256": "668f302213c1e51eb8ee620dd7180a78a61cb74871916f174f12ca22eee4dc38",
+      "labels_sha256": "8ef8182cd5a68b7fcf639e48e8c34031fd3de7fdd44a0dca8b9ee610370bd918",
+      "digits": 8
+    }
+  }
+}

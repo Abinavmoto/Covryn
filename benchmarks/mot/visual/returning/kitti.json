@@ -1,0 +1,49 @@
+{
+  "sequences": {
+    "0019": {
+      "width": 1238,
+      "height": 374,
+      "fps": 10,
+      "frames": 1059,
+      "extension": "png",
+      "jpeg_sha256": "79637d25d6361da185d24223e2f6f1ebadf2a0266984fa55c3ed3e07ee092ccd",
+      "labels_sha256": "721ac76b2353f019003c91d5de1b17ba87da966ce52437709af02fa6750ff125"
+    },
+    "0016": {
+      "width": 1224,
+      "height": 370,
+      "fps": 10,
+      "frames": 209,
+      "extension": "png",
+      "jpeg_sha256": "094a450a3df0d3169d4af36b7b6a41339adf6ba5a714ae765e30c946ed15381b",
+      "labels_sha256": "28ea0edb2f582bb9b6de436d33103ae65f8c6a7b44142d72b08385ee3ea78c75"
+    },
+    "0015": {
+      "width": 1224,
+      "height": 370,
+      "fps": 10,
+      "frames": 376,
+      "extension": "png",
+      "jpeg_sha256": "1e47dc304f52cec2bcae15c2e96188d7defbfaadc2408a8bed88ce603f4ffec5",
+      "labels_sha256": "54787b567aa27c390c345b51e1b408ce0b07ec321b26496ee66a8cf05c2fa40c"
+    },
+    "0011": {
+      "width": 1242,
+      "height": 375,
+      "fps": 10,
+      "frames": 373,
+      "extension": "png",
+      "jpeg_sha256": "3c401d25670799981d87eb761d45f3461c97931d482bea702edf055cf404900f",
+      "labels_sha256": "0e230c252827d4b3b10032cd131b462c9f05ed493c06171d3e3aa78ad62eaf5e"
+    },
+    "0002": {
+      "width": 1242,
+      "height": 375,
+      "fps": 10,
+      "frames": 233,
+      "extension": "png",
+      "jpeg_sha256": "ddbc1e3ad30fbcc55c778ea060b5b3a746e8666a91fe7ace2850d60f0c69ba62",
+      "labels_sha256": "ba5e11b8a27de653adba8d0641dc0abcb8e3e4d854eb391699748a568e1fe24d"
+    }
+  }
+}
