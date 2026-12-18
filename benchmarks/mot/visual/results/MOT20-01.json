@@ -1,0 +1,619 @@
+{
+  "split": "train",
+  "lookahead": 0,
+  "query_interval": 5,
+  "packages": {
+    "opencv": "4.11.0",
+    "numpy": "2.3.5",
+    "covryn": "0.1.0",
+    "trackeval": "1.3.0",
+    "onnxruntime": "1.23.2",
+    "scipy": "1.16.3"
+  },
+  "weights_sha256": {
+    "zoom": "c789161ed43c8269fcd4e67c67eeeb4e80c622da2eb296a20bc6007bd18a0b7d",
+    "nano": "4b82da9944b88577175ee23a459dce2e26e6e4be573def65b1055dc2d9720186",
+    "hog": "cb2198952eaa5bc7e43d950b9f2aa1966528063c7295c7262133e7fa0d3d564c"
+  },
+  "source_sha256": {
+    "extract.py": "a2a7fc555d69c0b990787c21d91a3f16dbcfe7b60915f4497842549ec9a8943f",
+    "compare.py": "aae5bcac7a7c5153c5bc2e82b6f3a38381a355a673f13bb48fcc8b0049e7112c",
+    "continuity.py": "fed8f003e508dd1137074ad88ecdfdcc33714783c8641275e11a11a927e4804b",
+    "ink.py": "693cbb569650f4c5554c3f3b01b95278126d2c2367c098aedf22678524c1b0fb",
+    "semantic.py": "7b02f2166eac67d23b4383c211154ef77f1bddb012485519f7c596df990e38c0",
+    "zoom.py": "77617225fde08be117305258e16a15052f90d197e6dec1b342e3ccde49375f27",
+    "policy.py": "53eda9c91384cc924ad88fa8a0d33340c20621a998a05dd4bb45b9761c29ba62"
+  },
+  "ocsort_commit": "8462e7e729a93ccd3bd995c0a79a890336cb3a0b",
+  "sequences": {
+    "MOT20-01": {
+      "jpeg_sha256": "e391048df4b12ff68b0938099114d3c42cf9456b122d2e16214f12bb031d7afd",
+      "features_sha256": {
+        "zoom": "f730278f9814b0000e40ae7b7abcc8c53fabc89fb6a03222742bc68825d18044",
+        "other": "acccedb692bbba6f50fea8c0420bf604a8f92c958d8fdeac9d25169a6a8ef7e6"
+      },
+      "frames": 429,
+      "width": 1920,
+      "height": 1080,
+      "fps": 25,
+      "rows": 12516,
+      "queries": 2503,
+      "removed": {
+        "streak": 641,
+        "continuity": 0,
+        "ink": 0,
+        "hog": 1981,
+        "nanodet": 408,
+        "zoom": 212,
+        "consensus": 123,
+        "probation": 18,
+        "guarded": 0,
+        "refine": 0,
+        "combined": 0
+      },
+      "adjusted": {
+        "streak": 0,
+        "continuity": 0,
+        "ink": 0,
+        "hog": 0,
+        "nanodet": 0,
+        "zoom": 0,
+        "consensus": 0,
+        "probation": 0,
+        "guarded": 0,
+        "refine": 1503,
+        "combined": 1503
+      },
+      "output_sha256": {
+        "streak": "9713454a9e5841a3f397b35d3bdef032ce1706aa05e25f3e497c7d3dc9c85e7f",
+        "continuity": "5d377e438e2e190f594b8e411791bdb3a54d1d69f166e75f580639b77c79566a",
+        "ink": "5d377e438e2e190f594b8e411791bdb3a54d1d69f166e75f580639b77c79566a",
+        "hog": "6575f2b31e687feb7f06dbab6bf54acb550c486f6465ac03930f606fa33c1237",
+        "nanodet": "ad5e7c5a9151bc9468f67776bce1a12bcaae547232c14501d25d08dc87940467",
+        "zoom": "7d913f1ef048ccc58771c0d31b3b5f96572c8f762e98a992d00f569ca954607a",
+        "consensus": "242c366d82e81e9d7771ebce0ad726e6ff52c937b6516e6348a37c1f9eb5f711",
+        "probation": "4207c15d5aa8d3cf8cd9c70381e99b3494612fee1db7b6f751ad7bf401880d61",
+        "guarded": "5d377e438e2e190f594b8e411791bdb3a54d1d69f166e75f580639b77c79566a",
+        "refine": "0f9a5b35709f28f7d9b977119ca71e195401bd3de32aa8c63c3fca8731db875e",
+        "combined": "0f9a5b35709f28f7d9b977119ca71e195401bd3de32aa8c63c3fca8731db875e"
+      }
+    }
+  },
+  "baseline": {
+    "MOT20-01": {
+      "HOTA": 50.85602544373282,
+      "DetA": 49.96241486402169,
+      "AssA": 51.9121434548639,
+      "MOTA": 56.17010568696528,
+      "IDF1": 58.41653865847414,
+      "IDSW": 83,
+      "FP": 67,
+      "FN": 8559,
+      "Frag": 346,
+      "TP": 11311
+    },
+    "COMBINED_SEQ": {
+      "HOTA": 50.85602544373282,
+      "DetA": 49.96241486402169,
+      "AssA": 51.9121434548639,
+      "MOTA": 56.17010568696528,
+      "IDF1": 58.41653865847414,
+      "IDSW": 83,
+      "FP": 67,
+      "FN": 8559,
+      "Frag": 346,
+      "TP": 11311
+    }
+  },
+  "ocsort": {
+    "MOT20-01": {
+      "HOTA": 50.6422769729132,
+      "DetA": 48.94403782430515,
+      "AssA": 52.486095444907576,
+      "MOTA": 53.37191746351283,
+      "IDF1": 57.20720720720721,
+      "IDSW": 77,
+      "FP": 42,
+      "FN": 9146,
+      "TP": 10724
+    },
+    "COMBINED_SEQ": {
+      "HOTA": 50.6422769729132,
+      "DetA": 48.94403782430515,
+      "AssA": 52.486095444907576,
+      "MOTA": 53.37191746351283,
+      "IDF1": 57.20720720720721,
+      "IDSW": 77,
+      "FP": 42,
+      "FN": 9146,
+      "TP": 10724
+    }
+  },
+  "scores": {
+    "streak": {
+      "MOT20-01": {
+        "HOTA": 49.65339281528257,
+        "DetA": 47.60159069488146,
+        "AssA": 51.91232695082654,
+        "MOTA": 53.19577252138903,
+        "IDF1": 57.04395532623604,
+        "IDSW": 74,
+        "FP": 54,
+        "FN": 9172,
+        "Frag": 212,
+        "TP": 10698
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 49.65339281528257,
+        "DetA": 47.60159069488146,
+        "AssA": 51.91232695082654,
+        "MOTA": 53.19577252138903,
+        "IDF1": 57.04395532623604,
+        "IDSW": 74,
+        "FP": 54,
+        "FN": 9172,
+        "Frag": 212,
+        "TP": 10698
+      }
+    },
+    "continuity": {
+      "MOT20-01": {
+        "HOTA": 50.85602544373282,
+        "DetA": 49.96241486402169,
+        "AssA": 51.9121434548639,
+        "MOTA": 56.17010568696528,
+        "IDF1": 58.41653865847414,
+        "IDSW": 83,
+        "FP": 67,
+        "FN": 8559,
+        "Frag": 346,
+        "TP": 11311
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 50.85602544373282,
+        "DetA": 49.96241486402169,
+        "AssA": 51.9121434548639,
+        "MOTA": 56.17010568696528,
+        "IDF1": 58.41653865847414,
+        "IDSW": 83,
+        "FP": 67,
+        "FN": 8559,
+        "Frag": 346,
+        "TP": 11311
+      }
+    },
+    "ink": {
+      "MOT20-01": {
+        "HOTA": 50.85602544373282,
+        "DetA": 49.96241486402169,
+        "AssA": 51.9121434548639,
+        "MOTA": 56.17010568696528,
+        "IDF1": 58.41653865847414,
+        "IDSW": 83,
+        "FP": 67,
+        "FN": 8559,
+        "Frag": 346,
+        "TP": 11311
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 50.85602544373282,
+        "DetA": 49.96241486402169,
+        "AssA": 51.9121434548639,
+        "MOTA": 56.17010568696528,
+        "IDF1": 58.41653865847414,
+        "IDSW": 83,
+        "FP": 67,
+        "FN": 8559,
+        "Frag": 346,
+        "TP": 11311
+      }
+    },
+    "hog": {
+      "MOT20-01": {
+        "HOTA": 46.98111183975128,
+        "DetA": 43.41337118082505,
+        "AssA": 50.918168790591245,
+        "MOTA": 47.795671867136384,
+        "IDF1": 54.60103943748089,
+        "IDSW": 64,
+        "FP": 4,
+        "FN": 10305,
+        "Frag": 366,
+        "TP": 9565
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 46.98111183975128,
+        "DetA": 43.41337118082505,
+        "AssA": 50.918168790591245,
+        "MOTA": 47.795671867136384,
+        "IDF1": 54.60103943748089,
+        "IDSW": 64,
+        "FP": 4,
+        "FN": 10305,
+        "Frag": 366,
+        "TP": 9565
+      }
+    },
+    "nanodet": {
+      "MOT20-01": {
+        "HOTA": 49.50424614614427,
+        "DetA": 48.575887802086534,
+        "AssA": 50.59560377041561,
+        "MOTA": 54.54957221942627,
+        "IDF1": 57.47536307053942,
+        "IDSW": 81,
+        "FP": 29,
+        "FN": 8921,
+        "Frag": 426,
+        "TP": 10949
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 49.50424614614427,
+        "DetA": 48.575887802086534,
+        "AssA": 50.59560377041561,
+        "MOTA": 54.54957221942627,
+        "IDF1": 57.47536307053942,
+        "IDSW": 81,
+        "FP": 29,
+        "FN": 8921,
+        "Frag": 426,
+        "TP": 10949
+      }
+    },
+    "zoom": {
+      "MOT20-01": {
+        "HOTA": 50.35726513623074,
+        "DetA": 49.176954039192395,
+        "AssA": 51.70850962545755,
+        "MOTA": 55.2038248616004,
+        "IDF1": 57.889311255718056,
+        "IDSW": 83,
+        "FP": 60,
+        "FN": 8758,
+        "Frag": 422,
+        "TP": 11112
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 50.35726513623074,
+        "DetA": 49.176954039192395,
+        "AssA": 51.70850962545755,
+        "MOTA": 55.2038248616004,
+        "IDF1": 57.889311255718056,
+        "IDSW": 83,
+        "FP": 60,
+        "FN": 8758,
+        "Frag": 422,
+        "TP": 11112
+      }
+    },
+    "consensus": {
+      "MOT20-01": {
+        "HOTA": 50.518671738759735,
+        "DetA": 49.50400830478707,
+        "AssA": 51.69970458655253,
+        "MOTA": 55.63160543532965,
+        "IDF1": 58.123172808172974,
+        "IDSW": 83,
+        "FP": 60,
+        "FN": 8673,
+        "Frag": 391,
+        "TP": 11197
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 50.518671738759735,
+        "DetA": 49.50400830478707,
+        "AssA": 51.69970458655253,
+        "MOTA": 55.63160543532965,
+        "IDF1": 58.123172808172974,
+        "IDSW": 83,
+        "FP": 60,
+        "FN": 8673,
+        "Frag": 391,
+        "TP": 11197
+      }
+    },
+    "probation": {
+      "MOT20-01": {
+        "HOTA": 50.81794040810639,
+        "DetA": 49.903534219302195,
+        "AssA": 51.89499061767261,
+        "MOTA": 56.10971313537997,
+        "IDF1": 58.411783541466534,
+        "IDSW": 83,
+        "FP": 64,
+        "FN": 8574,
+        "Frag": 348,
+        "TP": 11296
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 50.81794040810639,
+        "DetA": 49.903534219302195,
+        "AssA": 51.89499061767261,
+        "MOTA": 56.10971313537997,
+        "IDF1": 58.411783541466534,
+        "IDSW": 83,
+        "FP": 64,
+        "FN": 8574,
+        "Frag": 348,
+        "TP": 11296
+      }
+    },
+    "guarded": {
+      "MOT20-01": {
+        "HOTA": 50.85602544373282,
+        "DetA": 49.96241486402169,
+        "AssA": 51.9121434548639,
+        "MOTA": 56.17010568696528,
+        "IDF1": 58.41653865847414,
+        "IDSW": 83,
+        "FP": 67,
+        "FN": 8559,
+        "Frag": 346,
+        "TP": 11311
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 50.85602544373282,
+        "DetA": 49.96241486402169,
+        "AssA": 51.9121434548639,
+        "MOTA": 56.17010568696528,
+        "IDF1": 58.41653865847414,
+        "IDSW": 83,
+        "FP": 67,
+        "FN": 8559,
+        "Frag": 346,
+        "TP": 11311
+      }
+    },
+    "refine": {
+      "MOT20-01": {
+        "HOTA": 50.85071624238918,
+        "DetA": 49.951209770221126,
+        "AssA": 51.91641765341913,
+        "MOTA": 56.16004026170106,
+        "IDF1": 58.42854856777085,
+        "IDSW": 88,
+        "FP": 64,
+        "FN": 8559,
+        "Frag": 354,
+        "TP": 11311
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 50.85071624238918,
+        "DetA": 49.951209770221126,
+        "AssA": 51.91641765341913,
+        "MOTA": 56.16004026170106,
+        "IDF1": 58.42854856777085,
+        "IDSW": 88,
+        "FP": 64,
+        "FN": 8559,
+        "Frag": 354,
+        "TP": 11311
+      }
+    },
+    "combined": {
+      "MOT20-01": {
+        "HOTA": 50.85071624238918,
+        "DetA": 49.951209770221126,
+        "AssA": 51.91641765341913,
+        "MOTA": 56.16004026170106,
+        "IDF1": 58.42854856777085,
+        "IDSW": 88,
+        "FP": 64,
+        "FN": 8559,
+        "Frag": 354,
+        "TP": 11311
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 50.85071624238918,
+        "DetA": 49.951209770221126,
+        "AssA": 51.91641765341913,
+        "MOTA": 56.16004026170106,
+        "IDF1": 58.42854856777085,
+        "IDSW": 88,
+        "FP": 64,
+        "FN": 8559,
+        "Frag": 354,
+        "TP": 11311
+      }
+    }
+  },
+  "paired": {
+    "guarded": {
+      "MOT20-01": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 11311,
+        "people_with_any_loss": 0,
+        "same_id": 11311,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0
+      },
+      "COMBINED_SEQ": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 11311,
+        "people_with_any_loss": 0,
+        "same_id": 11311,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0
+      }
+    },
+    "combined": {
+      "MOT20-01": {
+        "gained": 50,
+        "lost": 50,
+        "retained": 11261,
+        "people_with_any_loss": 18,
+        "same_id": 11261,
+        "changed_id": 0,
+        "people_worse_TP": 14,
+        "people_worse_Frag": 13,
+        "added_Frag": 27,
+        "removed_Frag": 19,
+        "people_worse_IDSW": 5,
+        "added_IDSW": 21,
+        "removed_IDSW": 16
+      },
+      "COMBINED_SEQ": {
+        "gained": 50,
+        "lost": 50,
+        "retained": 11261,
+        "people_with_any_loss": 18,
+        "same_id": 11261,
+        "changed_id": 0,
+        "people_worse_TP": 14,
+        "people_worse_Frag": 13,
+        "added_Frag": 27,
+        "removed_Frag": 19,
+        "people_worse_IDSW": 5,
+        "added_IDSW": 21,
+        "removed_IDSW": 16
+      }
+    }
+  },
+  "failures": {
+    "streak": {
+      "vs_merged": [
+        "MOT20-01 increased FN",
+        "MOT20-01 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Lower recall than ocsort",
+        "Lower IDF1 than ocsort",
+        "Lower HOTA than ocsort"
+      ]
+    },
+    "continuity": {
+      "vs_merged": [
+        "Pooled FP did not decrease"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ]
+    },
+    "ink": {
+      "vs_merged": [
+        "Pooled FP did not decrease"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ]
+    },
+    "hog": {
+      "vs_merged": [
+        "MOT20-01 increased FN",
+        "MOT20-01 increased Frag",
+        "MOT20-01 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Lower recall than ocsort",
+        "Lower IDF1 than ocsort",
+        "Lower HOTA than ocsort"
+      ]
+    },
+    "nanodet": {
+      "vs_merged": [
+        "MOT20-01 increased FN",
+        "MOT20-01 increased Frag",
+        "MOT20-01 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on IDSW",
+        "Lower HOTA than ocsort"
+      ]
+    },
+    "zoom": {
+      "vs_merged": [
+        "MOT20-01 increased FN",
+        "MOT20-01 increased Frag",
+        "MOT20-01 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW",
+        "Lower HOTA than ocsort"
+      ]
+    },
+    "consensus": {
+      "vs_merged": [
+        "MOT20-01 increased FN",
+        "MOT20-01 increased Frag",
+        "MOT20-01 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW",
+        "Lower HOTA than ocsort"
+      ]
+    },
+    "probation": {
+      "vs_merged": [
+        "MOT20-01 increased FN",
+        "MOT20-01 increased Frag",
+        "MOT20-01 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ]
+    },
+    "guarded": {
+      "vs_merged": [
+        "Pooled FP did not decrease"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ]
+    },
+    "refine": {
+      "vs_merged": [
+        "MOT20-01 increased IDSW",
+        "MOT20-01 increased Frag",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ]
+    },
+    "combined": {
+      "vs_merged": [
+        "MOT20-01 increased IDSW",
+        "MOT20-01 increased Frag",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ]
+    }
+  }
+}

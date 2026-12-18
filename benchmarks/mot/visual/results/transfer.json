@@ -1,0 +1,323 @@
+{
+  "train": [
+    "MOT17-02-FRCNN",
+    "MOT17-04-FRCNN",
+    "MOT17-10-FRCNN",
+    "MOT17-13-FRCNN"
+  ],
+  "held_out": [
+    "MOT17-05-FRCNN",
+    "MOT17-09-FRCNN",
+    "MOT17-11-FRCNN"
+  ],
+  "rules": {
+    "risk": {
+      "limit": 0.9626910396821198,
+      "above": 1
+    },
+    "risk_visual": {
+      "limit": 0.9517844281880373,
+      "above": 1
+    }
+  },
+  "sequences": {
+    "MOT17-05-FRCNN": {
+      "risk": {
+        "removed": 0,
+        "output_sha256": "5b1fe71366dbb187a85404802089045f07c604a612156a5e0c50edf669f34fba"
+      },
+      "risk_visual": {
+        "removed": 0,
+        "output_sha256": "5b1fe71366dbb187a85404802089045f07c604a612156a5e0c50edf669f34fba"
+      }
+    },
+    "MOT17-09-FRCNN": {
+      "risk": {
+        "removed": 0,
+        "output_sha256": "e1cf9666e9a0fb2f1344821f97c657dba4d84f4f351d13e4b690b1cd2c140a9b"
+      },
+      "risk_visual": {
+        "removed": 0,
+        "output_sha256": "e1cf9666e9a0fb2f1344821f97c657dba4d84f4f351d13e4b690b1cd2c140a9b"
+      }
+    },
+    "MOT17-11-FRCNN": {
+      "risk": {
+        "removed": 0,
+        "output_sha256": "30f1f2afe52ddfa43a937c431f63b43d46c7d7ecaf9df4373c5a25d4828bfb4b"
+      },
+      "risk_visual": {
+        "removed": 2,
+        "output_sha256": "b50805f2122c69b33b82bbc0ddea5c1daeb58e576887c35b3e5d6d669cdbd50d"
+      }
+    }
+  },
+  "merged": {
+    "MOT17-05-FRCNN": {
+      "HOTA": 46.45428024218325,
+      "DetA": 40.63726812483214,
+      "AssA": 53.17036752156669,
+      "MOTA": 48.30128668497904,
+      "IDF1": 59.73951350316031,
+      "IDSW": 34,
+      "FP": 75,
+      "FN": 3467,
+      "Frag": 71,
+      "TP": 3450
+    },
+    "MOT17-09-FRCNN": {
+      "HOTA": 49.92362120160159,
+      "DetA": 49.88474327632762,
+      "AssA": 49.9750328340612,
+      "MOTA": 54.629107981220656,
+      "IDF1": 61.90073662601135,
+      "IDSW": 17,
+      "FP": 15,
+      "FN": 2384,
+      "Frag": 37,
+      "TP": 2941
+    },
+    "MOT17-11-FRCNN": {
+      "HOTA": 55.40927494052978,
+      "DetA": 53.366372249117866,
+      "AssA": 57.5737730384947,
+      "MOTA": 56.90970750317932,
+      "IDF1": 61.200740544829415,
+      "IDSW": 30,
+      "FP": 144,
+      "FN": 3892,
+      "Frag": 54,
+      "TP": 5544
+    },
+    "COMBINED_SEQ": {
+      "HOTA": 51.47335602333513,
+      "DetA": 48.304135757045955,
+      "AssA": 54.94421112455058,
+      "MOTA": 53.602730879232396,
+      "IDF1": 60.92120424262121,
+      "IDSW": 81,
+      "FP": 234,
+      "FN": 9743,
+      "Frag": 162,
+      "TP": 11935
+    }
+  },
+  "visual_vs_original": {
+    "MOT17-05-FRCNN": {
+      "gained": 0,
+      "lost": 0,
+      "retained": 3450,
+      "people_with_any_loss": 0,
+      "same_id": 3450,
+      "changed_id": 0,
+      "people_worse_TP": 0,
+      "people_worse_Frag": 0,
+      "added_Frag": 0,
+      "removed_Frag": 0,
+      "people_worse_IDSW": 0,
+      "added_IDSW": 0,
+      "removed_IDSW": 0
+    },
+    "MOT17-09-FRCNN": {
+      "gained": 0,
+      "lost": 0,
+      "retained": 2941,
+      "people_with_any_loss": 0,
+      "same_id": 2941,
+      "changed_id": 0,
+      "people_worse_TP": 0,
+      "people_worse_Frag": 0,
+      "added_Frag": 0,
+      "removed_Frag": 0,
+      "people_worse_IDSW": 0,
+      "added_IDSW": 0,
+      "removed_IDSW": 0
+    },
+    "MOT17-11-FRCNN": {
+      "gained": 0,
+      "lost": 0,
+      "retained": 5544,
+      "people_with_any_loss": 0,
+      "same_id": 5544,
+      "changed_id": 0,
+      "people_worse_TP": 0,
+      "people_worse_Frag": 0,
+      "added_Frag": 0,
+      "removed_Frag": 0,
+      "people_worse_IDSW": 0,
+      "added_IDSW": 0,
+      "removed_IDSW": 0
+    }
+  },
+  "ocsort": {
+    "MOT17-05-FRCNN": {
+      "HOTA": 41.63873299449817,
+      "DetA": 37.21004017101598,
+      "AssA": 46.653510397455555,
+      "MOTA": 43.60271794130403,
+      "IDF1": 52.73017138302113,
+      "IDSW": 27,
+      "FP": 38,
+      "FN": 3836,
+      "Frag": 57,
+      "TP": 3081
+    },
+    "MOT17-09-FRCNN": {
+      "HOTA": 45.7488287400498,
+      "DetA": 48.656415259491105,
+      "AssA": 43.022150801530266,
+      "MOTA": 52.16901408450704,
+      "IDF1": 53.76767055931162,
+      "IDSW": 18,
+      "FP": 7,
+      "FN": 2522,
+      "Frag": 34,
+      "TP": 2803
+    },
+    "MOT17-11-FRCNN": {
+      "HOTA": 51.232098543382996,
+      "DetA": 51.40727392913034,
+      "AssA": 51.08700238428527,
+      "MOTA": 54.91733785502332,
+      "IDF1": 57.27984873041599,
+      "IDSW": 34,
+      "FP": 78,
+      "FN": 4142,
+      "Frag": 49,
+      "TP": 5294
+    },
+    "COMBINED_SEQ": {
+      "HOTA": 47.07329613433558,
+      "DetA": 46.091167690058896,
+      "AssA": 48.12960377758545,
+      "MOTA": 50.63197711966049,
+      "IDF1": 55.02895782164408,
+      "IDSW": 79,
+      "FP": 123,
+      "FN": 10500,
+      "Frag": 140,
+      "TP": 11178
+    }
+  },
+  "scores": {
+    "risk": {
+      "MOT17-05-FRCNN": {
+        "HOTA": 46.45428024218325,
+        "DetA": 40.63726812483214,
+        "AssA": 53.17036752156669,
+        "MOTA": 48.30128668497904,
+        "IDF1": 59.73951350316031,
+        "IDSW": 34,
+        "FP": 75,
+        "FN": 3467,
+        "Frag": 71,
+        "TP": 3450
+      },
+      "MOT17-09-FRCNN": {
+        "HOTA": 49.92362120160159,
+        "DetA": 49.88474327632762,
+        "AssA": 49.9750328340612,
+        "MOTA": 54.629107981220656,
+        "IDF1": 61.90073662601135,
+        "IDSW": 17,
+        "FP": 15,
+        "FN": 2384,
+        "Frag": 37,
+        "TP": 2941
+      },
+      "MOT17-11-FRCNN": {
+        "HOTA": 55.40927494052978,
+        "DetA": 53.366372249117866,
+        "AssA": 57.5737730384947,
+        "MOTA": 56.90970750317932,
+        "IDF1": 61.200740544829415,
+        "IDSW": 30,
+        "FP": 144,
+        "FN": 3892,
+        "Frag": 54,
+        "TP": 5544
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 51.47335602333513,
+        "DetA": 48.304135757045955,
+        "AssA": 54.94421112455058,
+        "MOTA": 53.602730879232396,
+        "IDF1": 60.92120424262121,
+        "IDSW": 81,
+        "FP": 234,
+        "FN": 9743,
+        "Frag": 162,
+        "TP": 11935
+      }
+    },
+    "risk_visual": {
+      "MOT17-05-FRCNN": {
+        "HOTA": 46.45428024218325,
+        "DetA": 40.63726812483214,
+        "AssA": 53.17036752156669,
+        "MOTA": 48.30128668497904,
+        "IDF1": 59.73951350316031,
+        "IDSW": 34,
+        "FP": 75,
+        "FN": 3467,
+        "Frag": 71,
+        "TP": 3450
+      },
+      "MOT17-09-FRCNN": {
+        "HOTA": 49.92362120160159,
+        "DetA": 49.88474327632762,
+        "AssA": 49.9750328340612,
+        "MOTA": 54.629107981220656,
+        "IDF1": 61.90073662601135,
+        "IDSW": 17,
+        "FP": 15,
+        "FN": 2384,
+        "Frag": 37,
+        "TP": 2941
+      },
+      "MOT17-11-FRCNN": {
+        "HOTA": 55.41395296032741,
+        "DetA": 53.372053764579164,
+        "AssA": 57.57725425830713,
+        "MOTA": 56.93090292496821,
+        "IDF1": 61.20883481021029,
+        "IDSW": 30,
+        "FP": 142,
+        "FN": 3892,
+        "Frag": 54,
+        "TP": 5544
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 51.47522654440305,
+        "DetA": 48.30619384605709,
+        "AssA": 54.94579737264193,
+        "MOTA": 53.61195682258511,
+        "IDF1": 60.9248042546905,
+        "IDSW": 81,
+        "FP": 232,
+        "FN": 9743,
+        "Frag": 162,
+        "TP": 11935
+      }
+    }
+  },
+  "failures": {
+    "risk": {
+      "vs_merged": [
+        "Pooled FP did not decrease"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ]
+    },
+    "risk_visual": {
+      "vs_merged": [],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP",
+        "Did not beat ocsort on IDSW"
+      ]
+    }
+  },
+  "calibration_sha256": "3c2035b50eec7e4e00287a568486730639de0b586b98ec7f7901b70cb691b8f5"
+}
