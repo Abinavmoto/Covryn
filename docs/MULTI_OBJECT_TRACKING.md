@@ -4,9 +4,73 @@
 
 The tracking component requires no neural runtime, model weights, video decoder, OpenCV or assignment-library dependency. Python uses the package's existing NumPy dependency. Native Rust users enable the optional `tracking` Cargo feature; it is disabled by default for the core crate. Standard Python wheels include it. The optional Gaussian-likelihood metric changes the ranking of gated pairs; the default metric remains normalized innovation squared (NIS).
 
+## Video profile (source builds)
+
+Use this opt-in profile with a scored detector running at a fairly regular
+cadence. It expects the predicted and observed boxes to overlap. The v0.1.0
+release predates the profile. [Build from source](INSTALLATION.md#build-from-source)
+to try it.
+
+```python
+from covryn import MultiObjectTracker
+
+tracker = MultiObjectTracker.for_video(width=1920, height=1080, fps=30)
+tracker.update(0.0, [[240, 100, 320, 260]], scores=[0.93])
+tracks = tracker.update(1/30, [[245, 100, 325, 260]], scores=[0.88])
+print([(t.id, t.confirmed, t.observed) for t in tracks])  # [(1, True, True)]
+```
+
+In Rust use `MultiObjectTracker::for_video(1920, 1080, 30.0)?`. Pass boxes in
+source pixels and the actual timestamp of every update. Use the expected rate
+of **processed** frames. If a 30 fps camera produces detections at 10 fps, use
+10. Setting this too high can retire tentative IDs before confirmation.
+Keep dimensions fixed for the stream. The camera can still move in ways the
+constant-velocity model cannot predict.
+
+| Setting | Video profile |
+| --- | --- |
+| Association | Class and NIS gates, then overlap assignment |
+| Detection scores | High ≥ 0.50, low ≥ 0.10 and < 0.50, birth ≥ 0.60 |
+| Confirmation and lifetime | Two hits, active for 1.5 / fps seconds, confirmed IDs retained until max(1.5 seconds, active duration) since last sighting |
+| Reactivation | High score, predicted IoU ≥ 0.20, and positive high-pass benefit |
+| Reference noise | Measurement variance 4, initial velocity variance 40,000, acceleration density 900, size density 100 |
+| Scale and capacity | Multiply those four values by (longer image side / 416)². NIS gate 400. Capacity 256 tracks and 256 detections |
+
+The first match after a dropped frame may require reactivation. An active
+tentative ID cannot survive that gap. Retention also consumes tracker capacity.
+Fast movement, abrupt changes of direction or low frame rates can leave no
+overlap. Validate on your own recordings before using this profile for counts.
+
+### Overlap assignment
+
+For custom tuning, pass `overlap=OverlapConfig()` together with
+`two_stage=TwoStageConfig(...)` to the Python constructor. Rust callers use
+`MultiObjectTracker::with_overlap(config, stage, overlap)`. This selects only
+the matching rule. Use the factory above to also set the video noise,
+thresholds and lifetime. The Gaussian likelihood ranking option is incompatible
+with overlap mode. In Rust `overlap_config()` identifies this mode, while
+`association_metric()` reports the Mahalanobis metric used for gating.
+
+For each eligible prediction and detection pair compute a benefit.
+
+- High confidence and reactivation use `IoU × score − high_min_iou` by
+  default. Set `weight_by_confidence=False` to omit the score multiplier.
+  The default floor is 0.20. When both RGB samples are present, subtract
+  the normalized colour penalty described below.
+- Low confidence uses `IoU − low_min_iou` with a default floor of 0.50.
+  These matches can maintain confirmed active tracks only.
+
+A pair needs strictly positive benefit. The assignment maximizes total
+benefit separately in each pass. An unmatched track contributes zero.
+This lets one strong match win over two marginal ones. Ordinary NIS and
+Gaussian likelihood modes continue to maximize eligible match count first.
+
+See the [MOT17 video comparison](../benchmarks/mot/VIDEO.md) for the
+development split, validation and failure cases.
+
 ## Native Rust usage
 
-Enable `features = ["tracking"]` on the `covryn` dependency. The public types are in `covryn::tracking`: `MultiObjectTracker`, `TrackerConfig`, `TwoStageConfig`, `AssociationMetric`, `AssociationDiagnostics`, `DetectionAssociation`, `AssociationStage`, `Detection`, `BoundingBox` and `TrackedObject`.
+Enable `features = ["tracking"]` on the `covryn` dependency. The public types are in `covryn::tracking`: `MultiObjectTracker`, `TrackerConfig`, `TwoStageConfig`, `OverlapConfig`, `AssociationMetric`, `AssociationDiagnostics`, `DetectionAssociation`, `AssociationStage`, `Detection`, `BoundingBox` and `TrackedObject`.
 
 The [native example](../examples/multi_object_tracking.rs) shows unordered detections, confirmation and a short occlusion:
 
@@ -117,7 +181,7 @@ tracker = MultiObjectTracker(
 )
 ```
 
-The confidence policy uses two score buckets, with an active-before-lost cascade in the high-confidence bucket. All passes use the same class compatibility and motion gate as the default tracker. Global assignment maximizes valid match count and then minimizes the selected association cost within each pass.
+The confidence policy uses two score buckets, with an active-before-lost cascade in the high-confidence bucket. All passes use the same class compatibility and motion gate as the default tracker. Without overlap mode, global assignment maximizes valid match count and then minimizes the selected association cost within each pass.
 
 1. Expire tentative tracks whose observation age exceeds `max_age_s` and confirmed tracks whose observation age exceeds `max_lost_age_s`. Predict the retained tracks to the current source timestamp. Retained confirmed tracks whose observation age exceeds `max_age_s` are lost.
 2. Match detections with `score >= high_confidence_threshold` against active tracks, including tentative tracks.
@@ -146,7 +210,7 @@ Active tracks have priority even when a lost track would have a smaller innovati
 
 Active and lost tracks share `max_tracks`. Retention therefore trades storage and association work for an opportunity to recover an ID. If a new birth would exceed that shared capacity, the whole frame fails; the tracker does not silently evict retained tracks. Set the retention horizon and capacity for the expected stream, and handle a capacity error explicitly.
 
-Motion, class and IoU checks constrain recovery; they do not establish identity. Longer gaps, abrupt motion, camera movement and similar objects can invalidate prediction. `min_reactivation_iou=0` removes the overlap requirement but retains class and innovation gating. Tune recovery on separate evaluation data rather than increasing the window to mask ID errors.
+Motion, class and IoU checks constrain recovery; they do not establish identity. Longer gaps, abrupt motion, camera movement and similar objects can invalidate prediction. `min_reactivation_iou=0` removes the extra lost-track gate. Class and innovation gates and any enabled overlap floors still apply. Tune recovery on separate evaluation data rather than increasing the window to mask ID errors.
 
 ## Optional RGB observations
 
@@ -169,11 +233,13 @@ In Rust use `update_with_appearance(timestamp_s, detections, colors)` with
 Validation and failed updates preserve the previous color estimates along
 with the rest of the tracker state.
 
-For pairs passing all existing gates, add
+With NIS or Gaussian likelihood ranking, for pairs passing all gates, add
 `4 × min(1, sum((sample - estimate)²) / 255²)` to the ranking cost.
 The sum is over RGB channels. This bounded heuristic cannot reopen a rejected
 edge or change the maximum number of eligible matches within a pass.
-It does not affect prediction, correction, or measurement variance.
+In overlap mode the high pass instead subtracts one quarter of this cost
+from the overlap benefit. Colour disagreement can then prevent a match.
+Colour does not change the process model or measurement variance.
 The first available color initializes the estimate. Subsequent observations
 move each channel 20% of the way toward the sample. In two-stage mode weak
 matches neither use nor update color. Ordinary updates, predictions and

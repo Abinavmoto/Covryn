@@ -6,6 +6,13 @@ their timing ratios must not be combined.
 
 ## Object detection and tracking
 
+The [opt-in video profile](benchmarks/mot/VIDEO.md) reached 48.20 HOTA,
+49.37 MOTA and 56.35 IDF1 with 581 ID switches on the same seven MOT17
+videos. These videos informed the settings. The report includes intermediate
+configurations, alternate detector inputs and a separate check on MOT20-01.
+
+### Original v0.1.0 comparison
+
 The [MOT17 comparison](benchmarks/mot/README.md) replays the same 67,639
 public Faster R-CNN detections through each tracker. It covers all seven
 training sequences. ByteTrack led on HOTA, MOTA and IDF1. Standard OC-SORT

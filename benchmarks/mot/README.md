@@ -1,5 +1,9 @@
 # Covryn, ByteTrack and OC-SORT on the same detections
 
+This page records the **v0.1.0 baseline**. See the [video profile
+experiment](VIDEO.md) for the follow-up on the same inputs and the
+separate MOT20-01 check.
+
 **ByteTrack had the best overall tracking scores. OC-SORT switched identities
 least often.** Covryn 0.1.0 trailed both across the four headline measures.
 We replayed 67,639 public Faster R-CNN detections from all 5,316 frames of

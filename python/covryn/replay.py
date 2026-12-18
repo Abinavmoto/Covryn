@@ -25,8 +25,19 @@ STAGES = dict(
 )
 
 
-def make_tracker():
+def make_tracker(*, video_fps=None):
+    if video_fps is not None:
+        # track() already scales the longer image dimension to SIZE.
+        return MultiObjectTracker.for_video(width=SIZE, height=SIZE, fps=video_fps)
     return MultiObjectTracker(**TRACKER, two_stage=TwoStageConfig(**STAGES))
+
+
+def _add_video_option(parser):
+    parser.add_argument(
+        "--video-fps", type=float, metavar="FPS",
+        help="Use the video tracker at the expected processed frame rate. "
+             "Motion still uses the recorded timestamps.",
+    )
 
 
 def track(tracker, timestamp_s, detections, width, height):
@@ -48,8 +59,11 @@ def track(tracker, timestamp_s, detections, width, height):
 class Session:
     """Validate the envelope before updating. Publish associations only on success."""
 
-    def __init__(self):
-        self.tracker = make_tracker()
+    def __init__(self, *, video_fps=None):
+        self.tracker = make_tracker(video_fps=video_fps)
+        self.provenance = {} if video_fps is None else dict(
+            tracker_profile="video", video_fps=float(video_fps),
+        )
         self.source = None
         self.last_time = -1.0
         self.last_id = -1
@@ -94,16 +108,18 @@ class Session:
             stream_id=stream, session_id=session, frame_id=index,
             timestamp_s=frame.timestamp_s, frame_size=size, tracks=states,
             associations=[asdict(link) for link in links],
+            **self.provenance,
         )
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="One detection JSONL file")
+    _add_video_option(parser)
     args = parser.parse_args(argv)
-    session = Session()
     frames = 0
     try:
+        session = Session(video_fps=args.video_fps)
         for row in read_records(args.input):
             print(json.dumps(session.update(row), allow_nan=False))
             frames += 1

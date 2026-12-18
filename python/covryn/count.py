@@ -11,21 +11,23 @@ from pathlib import Path
 import sys
 
 from ._frames import read_records
-from .replay import SCHEMA, Session
+from .replay import SCHEMA, Session, _add_video_option
 
 
 class DirectionalCounter:
     """Track by source time. Count each local ID at most once per direction."""
 
-    def __init__(self, *, line_x=0.5, band=0.01, max_event_gap_s=0.5, class_id=None):
+    def __init__(self, *, line_x=0.5, band=0.01, max_event_gap_s=0.5, class_id=None,
+                 video_fps=None):
         if not 0 < line_x < 1 or not 0 <= band < min(line_x, 1 - line_x):
             raise ValueError("Line and band edges must lie strictly inside the frame")
         if not math.isfinite(max_event_gap_s) or max_event_gap_s <= 0:
             raise ValueError("max_event_gap_s must be finite and positive")
         if class_id is not None and (type(class_id) is not int or not 0 <= class_id < 2**32):
             raise ValueError("class_id must be an unsigned 32-bit integer")
-        self.session = Session()
-        self.rule = dict(line_x=line_x, band=band, max_event_gap_s=max_event_gap_s, class_id=class_id)
+        self.session = Session(video_fps=video_fps)
+        self.rule = dict(line_x=line_x, band=band, max_event_gap_s=max_event_gap_s,
+                         class_id=class_id, **self.session.provenance)
         self.previous = {}
         self.counted = set()
         self.totals = {"left_to_right": 0, "right_to_left": 0}
@@ -104,11 +106,13 @@ def main(argv=None):
     parser.add_argument("--band", type=float, default=0.01, help="Half-width as a width fraction")
     parser.add_argument("--max-event-gap-s", type=float, default=0.5)
     parser.add_argument("--class-id", type=int, help="Only count detections with this class")
+    _add_video_option(parser)
     args = parser.parse_args(argv)
     frames = 0
     try:
         counter = DirectionalCounter(line_x=args.line_x, band=args.band,
-                                     max_event_gap_s=args.max_event_gap_s, class_id=args.class_id)
+                                     max_event_gap_s=args.max_event_gap_s, class_id=args.class_id,
+                                     video_fps=args.video_fps)
         for row in demo() if args.demo else read_records(args.input):
             for event in counter.update(row):
                 print(json.dumps(event, allow_nan=False))

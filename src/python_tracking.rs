@@ -1,7 +1,7 @@
 //! Optional tracking bindings; detector and video dependencies stay external.
 use crate::tracking::{
-    AssociationMetric, AssociationStage, BoundingBox, Detection, MultiObjectTracker, TrackedObject,
-    TrackerConfig, TwoStageConfig,
+    AssociationMetric, AssociationStage, BoundingBox, Detection, MultiObjectTracker, OverlapConfig,
+    TrackedObject, TrackerConfig, TwoStageConfig,
 };
 use numpy::PyReadonlyArray2;
 use pyo3::exceptions::PyValueError;
@@ -56,7 +56,7 @@ impl PyMultiObjectTracker {
         min_hits=2, max_mahalanobis_squared=16.0,
         acceleration_spectral_density=25.0, size_spectral_density=4.0,
         measurement_variance=4.0, initial_velocity_variance=100.0, two_stage=None,
-        association_metric="mahalanobis"))]
+        association_metric="mahalanobis", overlap=None))]
     #[allow(clippy::too_many_arguments)]
     fn new(
         max_tracks: usize,
@@ -70,6 +70,7 @@ impl PyMultiObjectTracker {
         initial_velocity_variance: f64,
         two_stage: Option<(f64, f64, f64, f64, f64)>,
         association_metric: &str,
+        overlap: Option<(f64, f64, bool)>,
     ) -> PyResult<Self> {
         let metric = match association_metric {
             "mahalanobis" => AssociationMetric::Mahalanobis,
@@ -91,19 +92,35 @@ impl PyMultiObjectTracker {
             measurement_variance,
             initial_velocity_variance,
         };
-        let inner = match two_stage {
-            None => MultiObjectTracker::with_association_metric(config, metric),
-            Some((low, high, new_track, max_lost_age_s, min_reactivation_iou)) => {
-                MultiObjectTracker::with_two_stage_and_association_metric(
+        let stages = two_stage.map(
+            |(low, high, new_track, max_lost_age_s, min_reactivation_iou)| TwoStageConfig {
+                low_confidence_threshold: low,
+                high_confidence_threshold: high,
+                new_track_threshold: new_track,
+                max_lost_age_s,
+                min_reactivation_iou,
+            },
+        );
+        let inner = match (stages, overlap) {
+            (None, None) => MultiObjectTracker::with_association_metric(config, metric),
+            (Some(stages), None) => {
+                MultiObjectTracker::with_two_stage_and_association_metric(config, stages, metric)
+            }
+            (None, Some(_)) => return Err(PyValueError::new_err("overlap requires two_stage")),
+            (Some(stages), Some((high_min_iou, low_min_iou, weight_by_confidence))) => {
+                if !matches!(metric, AssociationMetric::Mahalanobis) {
+                    return Err(PyValueError::new_err(
+                        "overlap requires association_metric='mahalanobis'",
+                    ));
+                }
+                MultiObjectTracker::with_overlap(
                     config,
-                    TwoStageConfig {
-                        low_confidence_threshold: low,
-                        high_confidence_threshold: high,
-                        new_track_threshold: new_track,
-                        max_lost_age_s,
-                        min_reactivation_iou,
+                    stages,
+                    OverlapConfig {
+                        high_min_iou,
+                        low_min_iou,
+                        weight_by_confidence,
                     },
-                    metric,
                 )
             }
         }
@@ -112,6 +129,21 @@ impl PyMultiObjectTracker {
             inner,
             max_detections,
         })
+    }
+
+    #[staticmethod]
+    fn for_video(width: u32, height: u32, fps: f64) -> PyResult<Self> {
+        let inner = MultiObjectTracker::for_video(width, height, fps)
+            .map_err(|error| PyValueError::new_err(error.to_string()))?;
+        Ok(Self {
+            max_detections: inner.max_detections(),
+            inner,
+        })
+    }
+
+    #[getter]
+    fn max_detections(&self) -> usize {
+        self.max_detections
     }
 
     #[pyo3(signature = (timestamp_s, boxes, scores, class_ids, appearance_rgb=None))]

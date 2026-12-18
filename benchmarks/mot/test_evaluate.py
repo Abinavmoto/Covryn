@@ -60,7 +60,9 @@ class EvaluationTests(unittest.TestCase):
             "long", 2, "1,1,10,10,10,10,1,1,1\n2,1,10,10,10,10,1,1,1\n",
             {"test": "1,1,10,10,10,10,1,-1,-1,-1\n2,1,10,10,10,10,1,-1,-1,-1\n"},
         )
-        scores = evaluate(self.gt, self.tracks, ["short", "long"], ["test"])["test"]
+        scores = evaluate(self.gt, self.tracks, ["short", "long"], ["test"],
+                          subsets={"long_only": ["long"]})["test"]
+        self.assertEqual(scores["long_only"], scores["long"])
         self.assertEqual(scores["short"]["MOTA"], -100)
         pooled = scores["COMBINED_SEQ"]
         self.assertEqual((pooled["FP"], pooled["FN"], pooled["IDSW"]), (1, 1, 0))

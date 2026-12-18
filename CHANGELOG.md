@@ -8,6 +8,11 @@
 
 ### Added
 
+- Opt-in video tracking in Rust and Python with resolution-scaled noise,
+  frame-rate-aware retention and confidence-weighted overlap assignment.
+  Replay and counting accept `--video-fps`. Existing defaults are unchanged.
+  See the [MOT17 comparison](benchmarks/mot/VIDEO.md).
+
 - Experimental, opt-in RGB association in Rust, Python and the browser.
   A five-scene comparison shows when the extra evidence helps and when it
   misleads. Existing motion-only calls and detection records remain valid.
