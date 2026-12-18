@@ -20,6 +20,13 @@ alive. It measures interruptions separately from ID switches and includes
 two detector transfer checks. The experimental policies remain outside
 the library.
 
+The [zero-lookahead trials](benchmarks/mot/trials/README.md) compare
+risk scoring, adaptive motion and image boundary constraints. Combining
+them reduced false positives on all 11 primary videos, but increased
+interruptions and missed the OC-SORT target. A [synthetic conveyor
+experiment](benchmarks/mot/trials/ENCODER.md) tests sensor timing and
+belt motion separately.
+
 ### Earlier video profiles
 
 The [opt-in video profile](benchmarks/mot/VIDEO.md) reached 48.20 HOTA,

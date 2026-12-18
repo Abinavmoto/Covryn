@@ -1,0 +1,395 @@
+{
+  "MOT17-02-FRCNN": {
+    "features": [
+      "scored",
+      "score_strength",
+      "recent_strength",
+      "first",
+      "gap",
+      "run_length",
+      "previous_disagreement",
+      "innovation",
+      "recent_innovation",
+      "size_innovation",
+      "relative_height",
+      "shape_deviation",
+      "edge",
+      "edge_shape_deviation",
+      "neighbour_overlap"
+    ],
+    "intercept": -5.362682922084295,
+    "coefficients": [
+      3.800557784004373,
+      -3.06532858736784,
+      -1.0749916050226531,
+      0.7817976270325869,
+      0.10040935566724846,
+      -1.5782746424144463,
+      0.6616683223137511,
+      3.874052721273942,
+      6.165261356623681,
+      -0.20624537239672414,
+      -2.1017861534368025,
+      1.2276784048743423,
+      0.13400446556207904,
+      1.21582929452375,
+      0.15647774295549882
+    ],
+    "calibration": [
+      -0.3739156844003084,
+      0.8491498214713994
+    ],
+    "training": [
+      "MOT17-04-FRCNN",
+      "MOT17-10-FRCNN",
+      "MOT17-13-FRCNN",
+      "MOT20-01",
+      "MOT20-02",
+      "MOT20-03"
+    ]
+  },
+  "MOT17-04-FRCNN": {
+    "features": [
+      "scored",
+      "score_strength",
+      "recent_strength",
+      "first",
+      "gap",
+      "run_length",
+      "previous_disagreement",
+      "innovation",
+      "recent_innovation",
+      "size_innovation",
+      "relative_height",
+      "shape_deviation",
+      "edge",
+      "edge_shape_deviation",
+      "neighbour_overlap"
+    ],
+    "intercept": -5.308657846699582,
+    "coefficients": [
+      3.727582218991501,
+      -3.072514042681506,
+      -0.7649976437919483,
+      0.7418817008497192,
+      0.11215485008342217,
+      -1.6024508863492095,
+      0.628979014473942,
+      3.7722929278963058,
+      5.903172664271807,
+      -0.34993604094430625,
+      -1.7997244596730109,
+      1.5611792276208523,
+      0.3238169114983957,
+      0.7689035791236576,
+      0.2078655565374647
+    ],
+    "calibration": [
+      -0.4330101305061132,
+      0.842350801199555
+    ],
+    "training": [
+      "MOT17-02-FRCNN",
+      "MOT17-10-FRCNN",
+      "MOT17-13-FRCNN",
+      "MOT20-01",
+      "MOT20-02",
+      "MOT20-03"
+    ]
+  },
+  "MOT17-10-FRCNN": {
+    "features": [
+      "scored",
+      "score_strength",
+      "recent_strength",
+      "first",
+      "gap",
+      "run_length",
+      "previous_disagreement",
+      "innovation",
+      "recent_innovation",
+      "size_innovation",
+      "relative_height",
+      "shape_deviation",
+      "edge",
+      "edge_shape_deviation",
+      "neighbour_overlap"
+    ],
+    "intercept": -5.254931560948082,
+    "coefficients": [
+      3.538064591224196,
+      -2.8411686706447776,
+      -1.2363131644085705,
+      0.755814365444401,
+      0.04315324867781756,
+      -1.5342841195788806,
+      0.8404531465623576,
+      3.5342848076738274,
+      5.849781140675565,
+      -0.4262100617580465,
+      -1.848522844912915,
+      1.333185101937457,
+      0.18583497927038392,
+      0.9598682278097139,
+      0.18848049410537338
+    ],
+    "calibration": [
+      -0.5962593956141515,
+      0.7852130258556808
+    ],
+    "training": [
+      "MOT17-02-FRCNN",
+      "MOT17-04-FRCNN",
+      "MOT17-13-FRCNN",
+      "MOT20-01",
+      "MOT20-02",
+      "MOT20-03"
+    ]
+  },
+  "MOT17-13-FRCNN": {
+    "features": [
+      "scored",
+      "score_strength",
+      "recent_strength",
+      "first",
+      "gap",
+      "run_length",
+      "previous_disagreement",
+      "innovation",
+      "recent_innovation",
+      "size_innovation",
+      "relative_height",
+      "shape_deviation",
+      "edge",
+      "edge_shape_deviation",
+      "neighbour_overlap"
+    ],
+    "intercept": -5.3206280197044356,
+    "coefficients": [
+      3.2235990992424832,
+      -2.832192151927654,
+      -0.8420486941189746,
+      0.9361433568788738,
+      -0.051031287201250844,
+      -1.6119843094797979,
+      1.0538719205752427,
+      3.3666998022096406,
+      5.985589918887864,
+      -0.13722870124107947,
+      -2.1337774174568684,
+      1.0884501228356953,
+      0.1146089322194743,
+      1.2230524799003533,
+      0.04070732695557294
+    ],
+    "calibration": [
+      -0.48601173872867687,
+      0.8248655595452394
+    ],
+    "training": [
+      "MOT17-02-FRCNN",
+      "MOT17-04-FRCNN",
+      "MOT17-10-FRCNN",
+      "MOT20-01",
+      "MOT20-02",
+      "MOT20-03"
+    ]
+  },
+  "MOT20-01": {
+    "features": [
+      "scored",
+      "score_strength",
+      "recent_strength",
+      "first",
+      "gap",
+      "run_length",
+      "previous_disagreement",
+      "innovation",
+      "recent_innovation",
+      "size_innovation",
+      "relative_height",
+      "shape_deviation",
+      "edge",
+      "edge_shape_deviation",
+      "neighbour_overlap"
+    ],
+    "intercept": -5.279485739748539,
+    "coefficients": [
+      3.6821272485734724,
+      -3.0439036579784573,
+      -1.0324872481545135,
+      0.7401300657063149,
+      -0.017734345037094222,
+      -1.6054635122428353,
+      0.7458117026412375,
+      3.6284863992856753,
+      6.1208392071781415,
+      -0.2674487427887935,
+      -1.8903281260197196,
+      1.371878967772919,
+      0.17356192302469972,
+      1.0246538900359445,
+      0.3130154183769577
+    ],
+    "calibration": [
+      -0.4048738542669185,
+      0.8405370560532918
+    ],
+    "training": [
+      "MOT17-02-FRCNN",
+      "MOT17-04-FRCNN",
+      "MOT17-10-FRCNN",
+      "MOT17-13-FRCNN",
+      "MOT20-02",
+      "MOT20-03"
+    ]
+  },
+  "MOT20-02": {
+    "features": [
+      "scored",
+      "score_strength",
+      "recent_strength",
+      "first",
+      "gap",
+      "run_length",
+      "previous_disagreement",
+      "innovation",
+      "recent_innovation",
+      "size_innovation",
+      "relative_height",
+      "shape_deviation",
+      "edge",
+      "edge_shape_deviation",
+      "neighbour_overlap"
+    ],
+    "intercept": -5.043691608209394,
+    "coefficients": [
+      3.7442159658003336,
+      -3.3120184365591263,
+      -0.9521853531866021,
+      0.6787947004589107,
+      -0.2496185866840763,
+      -1.8027782897008147,
+      0.8494526929058063,
+      3.471952332151759,
+      6.373229980676311,
+      -0.7069588657496744,
+      -2.048311054453924,
+      0.9987142774377837,
+      -0.07792412548201891,
+      1.7509938471678383,
+      0.50040870196905
+    ],
+    "calibration": [
+      -0.16567728463319378,
+      0.8880171933664026
+    ],
+    "training": [
+      "MOT17-02-FRCNN",
+      "MOT17-04-FRCNN",
+      "MOT17-10-FRCNN",
+      "MOT17-13-FRCNN",
+      "MOT20-01",
+      "MOT20-03"
+    ]
+  },
+  "MOT20-03": {
+    "features": [
+      "scored",
+      "score_strength",
+      "recent_strength",
+      "first",
+      "gap",
+      "run_length",
+      "previous_disagreement",
+      "innovation",
+      "recent_innovation",
+      "size_innovation",
+      "relative_height",
+      "shape_deviation",
+      "edge",
+      "edge_shape_deviation",
+      "neighbour_overlap"
+    ],
+    "intercept": -6.631597952389685,
+    "coefficients": [
+      5.654122277564472,
+      -3.210651055047513,
+      -2.535935773468798,
+      0.6858389800307968,
+      -0.08034251527845039,
+      -1.4444786528025926,
+      0.9209403866213176,
+      3.9169261079761912,
+      6.272166349665983,
+      4.999233605144027,
+      -1.254518513007676,
+      3.0254901354286394,
+      0.5656622173071256,
+      0.5392916935285924,
+      -0.517884391880169
+    ],
+    "calibration": [
+      0.10645723990338436,
+      1.0436533521487124
+    ],
+    "training": [
+      "MOT17-02-FRCNN",
+      "MOT17-04-FRCNN",
+      "MOT17-10-FRCNN",
+      "MOT17-13-FRCNN",
+      "MOT20-01",
+      "MOT20-02"
+    ]
+  },
+  "full": {
+    "features": [
+      "scored",
+      "score_strength",
+      "recent_strength",
+      "first",
+      "gap",
+      "run_length",
+      "previous_disagreement",
+      "innovation",
+      "recent_innovation",
+      "size_innovation",
+      "relative_height",
+      "shape_deviation",
+      "edge",
+      "edge_shape_deviation",
+      "neighbour_overlap"
+    ],
+    "intercept": -5.2867984205622625,
+    "coefficients": [
+      3.6899856313324966,
+      -3.0288243171968667,
+      -1.047253048396553,
+      0.7389343809985992,
+      0.012515039851588685,
+      -1.6006394333656262,
+      0.7494348744749849,
+      3.659252913635776,
+      6.00468397769922,
+      -0.25603355260486527,
+      -1.8914946954462841,
+      1.4027956914069832,
+      0.20768317011193144,
+      0.9756072731142625,
+      0.16537213236541268
+    ],
+    "calibration": [
+      -0.4246091855155921,
+      0.8374996319174605
+    ],
+    "training": [
+      "MOT17-02-FRCNN",
+      "MOT17-04-FRCNN",
+      "MOT17-10-FRCNN",
+      "MOT17-13-FRCNN",
+      "MOT20-01",
+      "MOT20-02",
+      "MOT20-03"
+    ]
+  }
+}

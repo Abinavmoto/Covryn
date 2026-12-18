@@ -1,0 +1,933 @@
+{
+  "group": "sdp",
+  "split": "train",
+  "lookahead": 0,
+  "external_sensors": false,
+  "packages": {
+    "covryn": "0.1.0",
+    "trackeval": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "archive_sha256": "620cef4394f45f6bd7e717b714bd3633b8cd438da17a205daaa8b63ae54f1717",
+  "source_sha256": {
+    "streams.py": "194a4a30824498940c06ed6dbe7917fbc26bd35eed80fc3422259d7ead04f38d",
+    "forecast.py": "b2d1d307b06d83e71f6684ba73cd66573e46bcbe040bedfa2df1f50ce27b5c69",
+    "risk.py": "f645e07c42c5173186b939e4d260ceacb1a5ad58244e790ffb2a97602dae9bf6",
+    "perspective.py": "609d5ff5f966d60405746ceb57418f1f9877fb4c29efb07fa0353fdc0a900082",
+    "adaptive.py": "024de92dd47aa6b2ca906dd1a227f104a118593ebd09582fb9b7291b01f3efc5",
+    "train_risk.py": "a9ebb9f5d075ea179bb4b96539adcab64d943573a2f9948cac205f44e53cc812",
+    "labels.py": "d4c93d0ef56c0ebd4f1579a21154f4fccd054d3bd2dfa435bb8be3b4b9a3bed2",
+    "paired.py": "07ffe83eb724e350f799be56af460aebd270ad406d436da1f0cce7670dfb38ab",
+    "assessment.py": "505898104ee15e1206ba08088d75a4271c6cfd3682f885c1641231eac00de7d9",
+    "results/risk_models.json": "d3705ec9a513ae5f12abe834aea6f73e2767abba639561551554d7624b78c248"
+  },
+  "baseline": {
+    "HOTA": 55.762601200357,
+    "DetA": 55.46015967172845,
+    "AssA": 56.26110936547914,
+    "MOTA": 64.28666838829176,
+    "IDF1": 66.58430999894415,
+    "IDSW": 695,
+    "FP": 2118,
+    "FN": 37292,
+    "Frag": 2083,
+    "TP": 75005
+  },
+  "observed": {
+    "HOTA": 55.54047414473081,
+    "DetA": 55.329705063437004,
+    "AssA": 55.92346538778915,
+    "MOTA": 64.31872623489497,
+    "IDF1": 66.5885420790642,
+    "IDSW": 700,
+    "FP": 2108,
+    "FN": 37261,
+    "Frag": 2094,
+    "TP": 75036
+  },
+  "ocsort": {
+    "HOTA": 50.45283473133699,
+    "DetA": 51.07193538222122,
+    "AssA": 49.97478280056386,
+    "MOTA": 60.184154518820634,
+    "IDF1": 61.35432073834332,
+    "IDSW": 819,
+    "FP": 1260,
+    "FN": 42633,
+    "Frag": 1838,
+    "TP": 69664
+  },
+  "ocsort_commit": "8462e7e729a93ccd3bd995c0a79a890336cb3a0b",
+  "sequences": {
+    "MOT17-02-SDP": {
+      "fold": "MOT17-02-FRCNN",
+      "original_sha256": "a56acfc73f5be1384180d8a7b704240907eaf78baec66f8a1271f632aef112b0",
+      "features_sha256": "b1ef1dc54e1a9d593cfb886a722298918b3d9c4eb2ae3cc4e847e79c2d3eb9ba",
+      "risk_sha256": "84280a6412a5d00243f8997c6fd8cb12dbbec05e5411cf4457bfe8128422ad66",
+      "modified_rows": {
+        "reject": 4,
+        "adaptive": 1724,
+        "projection": 0,
+        "joint": 297
+      },
+      "trajectories": {
+        "reject": "b4ba5116a1d9148ea277dafcaea4bb75aa4ef3e8201e1256759437551ebff2c3",
+        "adaptive": "08414cdc96998c3cec0148c734af366c00587ef6bb3e6e75e0f9ed846ea8d7fc",
+        "projection": "a56acfc73f5be1384180d8a7b704240907eaf78baec66f8a1271f632aef112b0",
+        "joint": "398d1d76a630ca91ecb78d90b438ec305321b4083a73c3f5b2e637a66fbc0a36"
+      }
+    },
+    "MOT17-04-SDP": {
+      "fold": "MOT17-04-FRCNN",
+      "original_sha256": "df7fcdffe28112c153c34961f5eeebb462eed079eae12546f8968975f5fb63c7",
+      "features_sha256": "f0daab6bfd0618f31bc566501963ff45c5daf45bb9b4d4882449ab2b91bf0505",
+      "risk_sha256": "2e2c8f8e81fdd67d959857ed0219bb1d0e9719f4a5df0d9ec6704d25b257daf5",
+      "modified_rows": {
+        "reject": 0,
+        "adaptive": 11799,
+        "projection": 67,
+        "joint": 1889
+      },
+      "trajectories": {
+        "reject": "df7fcdffe28112c153c34961f5eeebb462eed079eae12546f8968975f5fb63c7",
+        "adaptive": "d06bf8d48b0e03d376ed29e326501c1a0c6063eed53786e29d3f7bc1aea331bd",
+        "projection": "765e0ddef9692f33b45ad983dc723c7fdbee06b311c7d9d0f10162e8b218b8a7",
+        "joint": "7c89861a88757e84647dc236d6ca19a18c44ac80ed209faa68923cfb851fdbea"
+      }
+    },
+    "MOT17-05-SDP": {
+      "fold": "full",
+      "original_sha256": "49bd3b7c9698b05c4451a65bd1a4a3357eb43aa53a281c1b9e6444456ffdd6df",
+      "features_sha256": "da676507c4f07587ddd5a8b5c8f87a267da19708774aee045bc8e1c7fba5a8d5",
+      "risk_sha256": "7460384e87cb07b647164596d385f28010bdcaa65eb95f8571e7bef96f671cbf",
+      "modified_rows": {
+        "reject": 4,
+        "adaptive": 508,
+        "projection": 4,
+        "joint": 175
+      },
+      "trajectories": {
+        "reject": "d8b4728697db4dd2b453a76c46185b5da85c886f5142632337703efbe0f5158d",
+        "adaptive": "8231e45efc875e226a66f1474cc495e6db10f2dd28ea111b82207dc4835de39b",
+        "projection": "8b53615dc12144ecb315a2593392ad1217ebdc16de3330d0ba606b99ee66d212",
+        "joint": "51719200327d83c6f6b9a2402bffe836d19c9b6957f429df92cee1ad6ba7ba6c"
+      }
+    },
+    "MOT17-09-SDP": {
+      "fold": "full",
+      "original_sha256": "bba80a427ad482c921b826935283b495b600b25c9b62869e5388ce1f5dd8b2d3",
+      "features_sha256": "37bcde39766d3ce2c0ed21a881d1d72c0c5e3ab8aac4d30aee40d404cfe4f142",
+      "risk_sha256": "692b9720f16e7f4b65ec580b47c3c8ddf3643f22ff5a9f7d163b2eca7d16e486",
+      "modified_rows": {
+        "reject": 0,
+        "adaptive": 850,
+        "projection": 0,
+        "joint": 66
+      },
+      "trajectories": {
+        "reject": "bba80a427ad482c921b826935283b495b600b25c9b62869e5388ce1f5dd8b2d3",
+        "adaptive": "0a37648bb5d8dc7d5733d7068d420d543ecbedb0012626bf7d918fbc49bade79",
+        "projection": "bba80a427ad482c921b826935283b495b600b25c9b62869e5388ce1f5dd8b2d3",
+        "joint": "412f47f5fc3e154fd07192e6d80f07788ad5f8136bd23c46de7c72cc89bfa898"
+      }
+    },
+    "MOT17-10-SDP": {
+      "fold": "MOT17-10-FRCNN",
+      "original_sha256": "aa286effc6fb92c059d0113438b5b052d97889e2661d9e959349ec7fd0f7a2e0",
+      "features_sha256": "22b5cd476bbcc0c8fe7a09a5119c4ac48ca02ef495da21d6d57980a3540ccdab",
+      "risk_sha256": "aff907656046614b846c242888cfd259a6c1e39e380181dd66871f73d726fb05",
+      "modified_rows": {
+        "reject": 2,
+        "adaptive": 3520,
+        "projection": 3,
+        "joint": 863
+      },
+      "trajectories": {
+        "reject": "e71655cff36c617f92d2387ddd9fffc82edae99c7cf7fdced36cedd34fb79037",
+        "adaptive": "a479bb225836819be80309a6d29801bcfc4a949f25c16686263f131d42a0cffd",
+        "projection": "526346b223afa67d6511eafc8625d1fcf6d60e549a98c4f8abdcbe9221b9f858",
+        "joint": "fd6f301e00d52afab5e0659fd7a343db6fa54cd2effbd1626db222ad768f3128"
+      }
+    },
+    "MOT17-11-SDP": {
+      "fold": "full",
+      "original_sha256": "d2587e2ab1cac0fbeeac1d6be27960fb0daa341a426908bf3e3421a7f0641c7a",
+      "features_sha256": "9c7e04bb5651e26df5e1e58d6b1e53fa17bed8b420338c94c00dc63914ed7c31",
+      "risk_sha256": "a9f0057d826253ae65f9a1288cf071cfb71e74b7da052a5a31aa40c8df665a3b",
+      "modified_rows": {
+        "reject": 9,
+        "adaptive": 1528,
+        "projection": 0,
+        "joint": 371
+      },
+      "trajectories": {
+        "reject": "ddcf857e74ee0982183ea2b8b7e9ee3985fb7345f581be07f168c7b207ab5e3c",
+        "adaptive": "42602d6870f54c7e468f9f802c4130ce5958a433534dd25ca6545b215f3ac408",
+        "projection": "d2587e2ab1cac0fbeeac1d6be27960fb0daa341a426908bf3e3421a7f0641c7a",
+        "joint": "db416d73e71366eb5f0d0dd0075b38fd6fa46e3b722433b6e99c633f4b9d1283"
+      }
+    },
+    "MOT17-13-SDP": {
+      "fold": "MOT17-13-FRCNN",
+      "original_sha256": "5577f8533cefa3171cfcb5f5946215948797613e249380e0a67d0542ec29d026",
+      "features_sha256": "836001d74823d3fdb2bf464995ea9b2bb22c47297c94c8725c3a8c5d1a872f5b",
+      "risk_sha256": "748d413786a6089aeb58606c050158bccea2f77a5aec941d249dca87972153f5",
+      "modified_rows": {
+        "reject": 1,
+        "adaptive": 3031,
+        "projection": 5,
+        "joint": 934
+      },
+      "trajectories": {
+        "reject": "e9c84eea12a2f239f6627dd11d229a295c85ae274ebb20746c76fe4a59abea17",
+        "adaptive": "ea24cb50b7d26b80b231305019967d73800b0a7af7faf2fd1a46db1a11f8f751",
+        "projection": "736a248cb6bdc88574a7127764b5659601dab7e5d1ec21676c0bde26155afbff",
+        "joint": "f5684e642dd99083cc3d4fb069fd41cb7747848078e999e79bc8ddeb6cc829b7"
+      }
+    }
+  },
+  "scores": {
+    "reject": {
+      "MOT17-02-SDP": {
+        "HOTA": 34.99657154658535,
+        "DetA": 37.560118226872994,
+        "AssA": 32.79430883929562,
+        "MOTA": 43.1031699047414,
+        "IDF1": 44.89766658303165,
+        "IDSW": 177,
+        "FP": 566,
+        "FN": 9829,
+        "Frag": 558,
+        "TP": 8752
+      },
+      "MOT17-04-SDP": {
+        "HOTA": 64.37846656661331,
+        "DetA": 65.04399425290828,
+        "AssA": 63.77998307499653,
+        "MOTA": 74.6430599070589,
+        "IDF1": 76.16819626897006,
+        "IDSW": 98,
+        "FP": 101,
+        "FN": 11860,
+        "Frag": 559,
+        "TP": 35697
+      },
+      "MOT17-05-SDP": {
+        "HOTA": 52.9970163943042,
+        "DetA": 51.0343897997306,
+        "AssA": 55.55015515672531,
+        "MOTA": 59.15859476651728,
+        "IDF1": 67.9837713882519,
+        "IDSW": 85,
+        "FP": 122,
+        "FN": 2618,
+        "Frag": 209,
+        "TP": 4299
+      },
+      "MOT17-09-SDP": {
+        "HOTA": 49.92482407876698,
+        "DetA": 54.460847998195206,
+        "AssA": 45.876680282658114,
+        "MOTA": 63.43661971830986,
+        "IDF1": 61.17888496180595,
+        "IDSW": 30,
+        "FP": 19,
+        "FN": 1898,
+        "Frag": 112,
+        "TP": 3427
+      },
+      "MOT17-10-SDP": {
+        "HOTA": 52.39348176741093,
+        "DetA": 57.28627236432388,
+        "AssA": 48.14194377334491,
+        "MOTA": 68.41654334449724,
+        "IDF1": 64.67086989109828,
+        "IDSW": 162,
+        "FP": 448,
+        "FN": 3445,
+        "Frag": 303,
+        "TP": 9394
+      },
+      "MOT17-11-SDP": {
+        "HOTA": 59.94059511618852,
+        "DetA": 61.73681860957597,
+        "AssA": 58.361150852777854,
+        "MOTA": 69.92369648155999,
+        "IDF1": 68.7137330754352,
+        "IDSW": 48,
+        "FP": 231,
+        "FN": 2559,
+        "Frag": 173,
+        "TP": 6877
+      },
+      "MOT17-13-SDP": {
+        "HOTA": 49.62343616356077,
+        "DetA": 43.12440659426161,
+        "AssA": 57.33549335489657,
+        "MOTA": 50.171791788352515,
+        "IDF1": 58.42015734637466,
+        "IDSW": 95,
+        "FP": 617,
+        "FN": 5089,
+        "Frag": 169,
+        "TP": 6553
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 55.76403043196558,
+        "DetA": 55.46036042132674,
+        "AssA": 56.263616353087286,
+        "MOTA": 64.29379235420359,
+        "IDF1": 66.5871172122492,
+        "IDSW": 695,
+        "FP": 2104,
+        "FN": 37298,
+        "Frag": 2083,
+        "TP": 74999
+      }
+    },
+    "adaptive": {
+      "MOT17-02-SDP": {
+        "HOTA": 34.99337378049897,
+        "DetA": 37.56076916140649,
+        "AssA": 32.785173566355446,
+        "MOTA": 43.08164253807653,
+        "IDF1": 44.89123033365588,
+        "IDSW": 177,
+        "FP": 570,
+        "FN": 9829,
+        "Frag": 558,
+        "TP": 8752
+      },
+      "MOT17-04-SDP": {
+        "HOTA": 64.31324592929717,
+        "DetA": 65.00189047448784,
+        "AssA": 63.68956397290616,
+        "MOTA": 74.6514708665391,
+        "IDF1": 76.16454132127305,
+        "IDSW": 98,
+        "FP": 101,
+        "FN": 11856,
+        "Frag": 563,
+        "TP": 35701
+      },
+      "MOT17-05-SDP": {
+        "HOTA": 53.026947679528824,
+        "DetA": 51.08811073651523,
+        "AssA": 55.54670140293335,
+        "MOTA": 59.15859476651728,
+        "IDF1": 67.97742902486334,
+        "IDSW": 85,
+        "FP": 124,
+        "FN": 2616,
+        "Frag": 208,
+        "TP": 4301
+      },
+      "MOT17-09-SDP": {
+        "HOTA": 49.95498655301615,
+        "DetA": 54.49470877877255,
+        "AssA": 45.903907651387186,
+        "MOTA": 63.43661971830986,
+        "IDF1": 61.17888496180595,
+        "IDSW": 30,
+        "FP": 19,
+        "FN": 1898,
+        "Frag": 112,
+        "TP": 3427
+      },
+      "MOT17-10-SDP": {
+        "HOTA": 52.40478443086298,
+        "DetA": 57.307550613251976,
+        "AssA": 48.142341266583834,
+        "MOTA": 68.4321208816886,
+        "IDF1": 64.69161927434642,
+        "IDSW": 162,
+        "FP": 448,
+        "FN": 3443,
+        "Frag": 301,
+        "TP": 9396
+      },
+      "MOT17-11-SDP": {
+        "HOTA": 59.93566904792126,
+        "DetA": 61.73772582943201,
+        "AssA": 58.344284297369356,
+        "MOTA": 69.91309877066554,
+        "IDF1": 68.71262006886968,
+        "IDSW": 48,
+        "FP": 236,
+        "FN": 2555,
+        "Frag": 173,
+        "TP": 6881
+      },
+      "MOT17-13-SDP": {
+        "HOTA": 49.72540424376765,
+        "DetA": 43.227931282329926,
+        "AssA": 57.43335355466598,
+        "MOTA": 50.249098093111144,
+        "IDF1": 58.427682985169824,
+        "IDSW": 95,
+        "FP": 613,
+        "FN": 5084,
+        "Frag": 168,
+        "TP": 6558
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 55.74402158003624,
+        "DetA": 55.464702841355226,
+        "AssA": 56.21230632027494,
+        "MOTA": 64.30269731159336,
+        "IDF1": 66.58712729115635,
+        "IDSW": 695,
+        "FP": 2111,
+        "FN": 37281,
+        "Frag": 2083,
+        "TP": 75016
+      }
+    },
+    "projection": {
+      "MOT17-02-SDP": {
+        "HOTA": 34.995322727193155,
+        "DetA": 37.560259706537174,
+        "AssA": 32.79225149645421,
+        "MOTA": 43.08164253807653,
+        "IDF1": 44.89123033365588,
+        "IDSW": 177,
+        "FP": 570,
+        "FN": 9829,
+        "Frag": 558,
+        "TP": 8752
+      },
+      "MOT17-04-SDP": {
+        "HOTA": 64.35755330581799,
+        "DetA": 65.02744415742848,
+        "AssA": 63.75460193560855,
+        "MOTA": 74.63254620770866,
+        "IDF1": 76.1630557355023,
+        "IDSW": 98,
+        "FP": 105,
+        "FN": 11861,
+        "Frag": 560,
+        "TP": 35696
+      },
+      "MOT17-05-SDP": {
+        "HOTA": 52.995573927748616,
+        "DetA": 51.04636402945373,
+        "AssA": 55.534006613339635,
+        "MOTA": 59.15859476651728,
+        "IDF1": 67.97742902486334,
+        "IDSW": 85,
+        "FP": 124,
+        "FN": 2616,
+        "Frag": 209,
+        "TP": 4301
+      },
+      "MOT17-09-SDP": {
+        "HOTA": 49.92482407876698,
+        "DetA": 54.460847998195206,
+        "AssA": 45.876680282658114,
+        "MOTA": 63.43661971830986,
+        "IDF1": 61.17888496180595,
+        "IDSW": 30,
+        "FP": 19,
+        "FN": 1898,
+        "Frag": 112,
+        "TP": 3427
+      },
+      "MOT17-10-SDP": {
+        "HOTA": 52.39604187617777,
+        "DetA": 57.28732691584525,
+        "AssA": 48.14562121014916,
+        "MOTA": 68.40096580730587,
+        "IDF1": 64.66516774677072,
+        "IDSW": 162,
+        "FP": 450,
+        "FN": 3445,
+        "Frag": 303,
+        "TP": 9394
+      },
+      "MOT17-11-SDP": {
+        "HOTA": 59.93018147886575,
+        "DetA": 61.72339064026758,
+        "AssA": 58.35423510483775,
+        "MOTA": 69.89190334887664,
+        "IDF1": 68.70053766688817,
+        "IDSW": 48,
+        "FP": 237,
+        "FN": 2556,
+        "Frag": 173,
+        "TP": 6880
+      },
+      "MOT17-13-SDP": {
+        "HOTA": 49.6308126315117,
+        "DetA": 43.13095506625276,
+        "AssA": 57.34451298321452,
+        "MOTA": 50.180381377770146,
+        "IDF1": 58.43831393185563,
+        "IDSW": 95,
+        "FP": 617,
+        "FN": 5088,
+        "Frag": 169,
+        "TP": 6554
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 55.75394500692026,
+        "DetA": 55.45452602246384,
+        "AssA": 56.24889756190225,
+        "MOTA": 64.28221590959687,
+        "IDF1": 66.58325546528141,
+        "IDSW": 695,
+        "FP": 2122,
+        "FN": 37293,
+        "Frag": 2084,
+        "TP": 75004
+      }
+    },
+    "joint": {
+      "MOT17-02-SDP": {
+        "HOTA": 34.99897119357078,
+        "DetA": 37.561042204776385,
+        "AssA": 32.798131238541366,
+        "MOTA": 43.08164253807653,
+        "IDF1": 44.89123033365588,
+        "IDSW": 177,
+        "FP": 570,
+        "FN": 9829,
+        "Frag": 558,
+        "TP": 8752
+      },
+      "MOT17-04-SDP": {
+        "HOTA": 64.37159715291735,
+        "DetA": 65.03723527639976,
+        "AssA": 63.773430497460005,
+        "MOTA": 74.6346489475787,
+        "IDF1": 76.16396943268113,
+        "IDSW": 98,
+        "FP": 104,
+        "FN": 11861,
+        "Frag": 561,
+        "TP": 35696
+      },
+      "MOT17-05-SDP": {
+        "HOTA": 53.01476044935248,
+        "DetA": 51.06927865175951,
+        "AssA": 55.54520999791117,
+        "MOTA": 59.15859476651728,
+        "IDF1": 67.97742902486334,
+        "IDSW": 85,
+        "FP": 124,
+        "FN": 2616,
+        "Frag": 208,
+        "TP": 4301
+      },
+      "MOT17-09-SDP": {
+        "HOTA": 49.93043649906046,
+        "DetA": 54.46788749427173,
+        "AssA": 45.88138984532685,
+        "MOTA": 63.43661971830986,
+        "IDF1": 61.17888496180595,
+        "IDSW": 30,
+        "FP": 19,
+        "FN": 1898,
+        "Frag": 112,
+        "TP": 3427
+      },
+      "MOT17-10-SDP": {
+        "HOTA": 52.40480506902345,
+        "DetA": 57.30575605544699,
+        "AssA": 48.144521122834284,
+        "MOTA": 68.4321208816886,
+        "IDF1": 64.69161927434642,
+        "IDSW": 162,
+        "FP": 448,
+        "FN": 3443,
+        "Frag": 302,
+        "TP": 9396
+      },
+      "MOT17-11-SDP": {
+        "HOTA": 59.93867500316112,
+        "DetA": 61.72766683344183,
+        "AssA": 58.36648381939479,
+        "MOTA": 69.91309877066554,
+        "IDF1": 68.71262006886968,
+        "IDSW": 48,
+        "FP": 236,
+        "FN": 2555,
+        "Frag": 173,
+        "TP": 6881
+      },
+      "MOT17-13-SDP": {
+        "HOTA": 49.67674684403603,
+        "DetA": 43.19302410482327,
+        "AssA": 57.36285384516665,
+        "MOTA": 50.249098093111144,
+        "IDF1": 58.41705203848403,
+        "IDSW": 95,
+        "FP": 613,
+        "FN": 5084,
+        "Frag": 168,
+        "TP": 6558
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 55.768632586692,
+        "DetA": 55.47042088390991,
+        "AssA": 56.2623467561121,
+        "MOTA": 64.29557334568155,
+        "IDF1": 66.58571865992334,
+        "IDSW": 695,
+        "FP": 2114,
+        "FN": 37286,
+        "Frag": 2082,
+        "TP": 75011
+      }
+    }
+  },
+  "joint_vs_original": {
+    "MOT17-02-SDP": {
+      "paired": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 8752,
+        "people_with_any_loss": 0,
+        "same_id": 8752,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0
+      },
+      "review": {
+        "n_rows": 11114,
+        "reviewed": 556,
+        "review_fp": 228,
+        "original_fp": 570
+      },
+      "joint_counts": {
+        "TP": 8752,
+        "FP": 570,
+        "FN": 9829,
+        "IDSW": 177,
+        "Frag": 558
+      }
+    },
+    "MOT17-04-SDP": {
+      "paired": {
+        "gained": 2,
+        "lost": 3,
+        "retained": 35694,
+        "people_with_any_loss": 3,
+        "same_id": 35694,
+        "changed_id": 0,
+        "people_worse_TP": 3,
+        "people_worse_Frag": 2,
+        "added_Frag": 3,
+        "removed_Frag": 1,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 1
+      },
+      "review": {
+        "n_rows": 36815,
+        "reviewed": 1841,
+        "review_fp": 91,
+        "original_fp": 101
+      },
+      "joint_counts": {
+        "TP": 35696,
+        "FP": 104,
+        "FN": 11861,
+        "IDSW": 98,
+        "Frag": 561
+      }
+    },
+    "MOT17-05-SDP": {
+      "paired": {
+        "gained": 1,
+        "lost": 1,
+        "retained": 4300,
+        "people_with_any_loss": 1,
+        "same_id": 4300,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 1,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0
+      },
+      "review": {
+        "n_rows": 4463,
+        "reviewed": 224,
+        "review_fp": 60,
+        "original_fp": 124
+      },
+      "joint_counts": {
+        "TP": 4301,
+        "FP": 124,
+        "FN": 2616,
+        "IDSW": 85,
+        "Frag": 208
+      }
+    },
+    "MOT17-09-SDP": {
+      "paired": {
+        "gained": 0,
+        "lost": 0,
+        "retained": 3427,
+        "people_with_any_loss": 0,
+        "same_id": 3427,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0
+      },
+      "review": {
+        "n_rows": 3520,
+        "reviewed": 176,
+        "review_fp": 11,
+        "original_fp": 19
+      },
+      "joint_counts": {
+        "TP": 3427,
+        "FP": 19,
+        "FN": 1898,
+        "IDSW": 30,
+        "Frag": 112
+      }
+    },
+    "MOT17-10-SDP": {
+      "paired": {
+        "gained": 5,
+        "lost": 3,
+        "retained": 9391,
+        "people_with_any_loss": 3,
+        "same_id": 9391,
+        "changed_id": 0,
+        "people_worse_TP": 1,
+        "people_worse_Frag": 1,
+        "added_Frag": 4,
+        "removed_Frag": 5,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 1,
+        "removed_IDSW": 1
+      },
+      "review": {
+        "n_rows": 9962,
+        "reviewed": 499,
+        "review_fp": 207,
+        "original_fp": 450
+      },
+      "joint_counts": {
+        "TP": 9396,
+        "FP": 448,
+        "FN": 3443,
+        "IDSW": 162,
+        "Frag": 302
+      }
+    },
+    "MOT17-11-SDP": {
+      "paired": {
+        "gained": 1,
+        "lost": 0,
+        "retained": 6880,
+        "people_with_any_loss": 0,
+        "same_id": 6880,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0
+      },
+      "review": {
+        "n_rows": 7265,
+        "reviewed": 364,
+        "review_fp": 111,
+        "original_fp": 237
+      },
+      "joint_counts": {
+        "TP": 6881,
+        "FP": 236,
+        "FN": 2555,
+        "IDSW": 48,
+        "Frag": 173
+      }
+    },
+    "MOT17-13-SDP": {
+      "paired": {
+        "gained": 9,
+        "lost": 5,
+        "retained": 6549,
+        "people_with_any_loss": 2,
+        "same_id": 6549,
+        "changed_id": 0,
+        "people_worse_TP": 2,
+        "people_worse_Frag": 3,
+        "added_Frag": 3,
+        "removed_Frag": 4,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0
+      },
+      "review": {
+        "n_rows": 7171,
+        "reviewed": 359,
+        "review_fp": 174,
+        "original_fp": 617
+      },
+      "joint_counts": {
+        "TP": 6558,
+        "FP": 613,
+        "FN": 5084,
+        "IDSW": 95,
+        "Frag": 168
+      }
+    },
+    "COMBINED_SEQ": {
+      "paired": {
+        "gained": 18,
+        "lost": 12,
+        "retained": 74993,
+        "people_with_any_loss": 9,
+        "same_id": 74993,
+        "changed_id": 0,
+        "people_worse_TP": 6,
+        "people_worse_Frag": 6,
+        "added_Frag": 10,
+        "removed_Frag": 11,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 2,
+        "removed_IDSW": 2
+      },
+      "review": {
+        "n_rows": 80310,
+        "reviewed": 4019,
+        "review_fp": 882,
+        "original_fp": 2118
+      },
+      "joint_counts": {
+        "TP": 75011,
+        "FP": 2114,
+        "FN": 37286,
+        "IDSW": 695,
+        "Frag": 2082
+      }
+    }
+  },
+  "failures": {
+    "reject": {
+      "vs_original": [
+        "MOT17-05-SDP increased FN",
+        "MOT17-11-SDP increased FN",
+        "MOT17-13-SDP increased FN",
+        "MOT17-13-SDP lower IDF1"
+      ],
+      "vs_observed": [
+        "MOT17-02-SDP increased FN",
+        "MOT17-02-SDP lower IDF1",
+        "MOT17-04-SDP increased FN",
+        "MOT17-05-SDP increased FN",
+        "MOT17-05-SDP increased Frag",
+        "MOT17-05-SDP lower IDF1",
+        "MOT17-10-SDP increased FN",
+        "MOT17-10-SDP increased Frag",
+        "MOT17-10-SDP lower IDF1",
+        "MOT17-11-SDP increased FN",
+        "MOT17-11-SDP lower IDF1",
+        "MOT17-13-SDP increased FN",
+        "Pooled IDF1 fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP"
+      ]
+    },
+    "adaptive": {
+      "vs_original": [
+        "MOT17-04-SDP increased Frag",
+        "MOT17-04-SDP lower IDF1",
+        "Pooled HOTA fell"
+      ],
+      "vs_observed": [
+        "MOT17-02-SDP increased FN",
+        "MOT17-02-SDP lower IDF1",
+        "MOT17-04-SDP increased FN",
+        "MOT17-05-SDP increased FN",
+        "MOT17-05-SDP increased Frag",
+        "MOT17-05-SDP lower IDF1",
+        "MOT17-10-SDP increased FN",
+        "MOT17-10-SDP lower IDF1",
+        "MOT17-11-SDP increased FN",
+        "MOT17-11-SDP lower IDF1",
+        "Pooled FP did not decrease",
+        "Pooled IDF1 fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP"
+      ]
+    },
+    "projection": {
+      "vs_original": [
+        "MOT17-04-SDP increased FN",
+        "MOT17-04-SDP increased Frag",
+        "MOT17-04-SDP lower IDF1",
+        "Pooled FP did not decrease",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_observed": [
+        "MOT17-02-SDP increased FN",
+        "MOT17-02-SDP lower IDF1",
+        "MOT17-04-SDP increased FN",
+        "MOT17-05-SDP increased FN",
+        "MOT17-05-SDP increased Frag",
+        "MOT17-05-SDP lower IDF1",
+        "MOT17-10-SDP increased FN",
+        "MOT17-10-SDP increased Frag",
+        "MOT17-10-SDP lower IDF1",
+        "MOT17-11-SDP increased FN",
+        "MOT17-11-SDP lower IDF1",
+        "MOT17-13-SDP increased FN",
+        "Pooled FP did not decrease",
+        "Pooled IDF1 fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP"
+      ]
+    },
+    "joint": {
+      "vs_original": [
+        "MOT17-04-SDP increased FN",
+        "MOT17-04-SDP increased Frag",
+        "MOT17-04-SDP lower IDF1",
+        "MOT17-13-SDP lower IDF1"
+      ],
+      "vs_observed": [
+        "MOT17-02-SDP increased FN",
+        "MOT17-02-SDP lower IDF1",
+        "MOT17-04-SDP increased FN",
+        "MOT17-05-SDP increased FN",
+        "MOT17-05-SDP increased Frag",
+        "MOT17-05-SDP lower IDF1",
+        "MOT17-10-SDP increased FN",
+        "MOT17-10-SDP increased Frag",
+        "MOT17-10-SDP lower IDF1",
+        "MOT17-11-SDP increased FN",
+        "MOT17-11-SDP lower IDF1",
+        "Pooled FP did not decrease",
+        "Pooled IDF1 fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP"
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+scenario,tracker,mode,grace_frames,same,changed,missed
+nominal,covryn,camera,0,187,0,2
+nominal,covryn,camera,2,187,1,1
+nominal,covryn,encoder,0,187,0,2
+nominal,covryn,encoder,2,187,1,1
+nominal,ocsort,camera,0,0,0,189
+nominal,ocsort,camera,2,122,7,60
+nominal,ocsort,encoder,0,0,0,189
+nominal,ocsort,encoder,2,153,1,35
+slip,covryn,camera,0,176,0,10
+slip,covryn,camera,2,176,9,1
+slip,covryn,encoder,0,176,0,10
+slip,covryn,encoder,2,176,9,1
+slip,ocsort,camera,0,0,0,186
+slip,ocsort,camera,2,115,8,63
+slip,ocsort,encoder,0,0,0,186
+slip,ocsort,encoder,2,143,0,43

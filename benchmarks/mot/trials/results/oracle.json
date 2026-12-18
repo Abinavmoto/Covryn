@@ -1,0 +1,114 @@
+{
+  "frcnn": {
+    "MOT17-02-FRCNN": {
+      "TP": 6285,
+      "FP": 136,
+      "never_hit": 22,
+      "after_last": 32,
+      "before_first": 31,
+      "between_hits": 51,
+      "endpoint_fp": 13,
+      "blend_fp": 13,
+      "min_tp_score": 0.106,
+      "removable_fp": 0
+    },
+    "MOT17-04-FRCNN": {
+      "TP": 25803,
+      "FP": 19,
+      "never_hit": 0,
+      "after_last": 5,
+      "before_first": 9,
+      "between_hits": 5,
+      "endpoint_fp": 4,
+      "blend_fp": 4,
+      "min_tp_score": 0.101,
+      "removable_fp": 0
+    },
+    "MOT17-10-FRCNN": {
+      "TP": 7488,
+      "FP": 637,
+      "never_hit": 45,
+      "after_last": 96,
+      "before_first": 156,
+      "between_hits": 340,
+      "endpoint_fp": 116,
+      "blend_fp": 116,
+      "min_tp_score": 0.1,
+      "removable_fp": 0
+    },
+    "MOT17-13-FRCNN": {
+      "TP": 6538,
+      "FP": 692,
+      "never_hit": 61,
+      "after_last": 168,
+      "before_first": 225,
+      "between_hits": 238,
+      "endpoint_fp": 107,
+      "blend_fp": 108,
+      "min_tp_score": 0.101,
+      "removable_fp": 1
+    },
+    "COMBINED_SEQ": {
+      "TP": 46114,
+      "FP": 1484,
+      "never_hit": 128,
+      "after_last": 301,
+      "before_first": 421,
+      "between_hits": 634,
+      "endpoint_fp": 240,
+      "blend_fp": 241,
+      "min_tp_score": 0.1,
+      "removable_fp": 0
+    }
+  },
+  "dense": {
+    "MOT20-01": {
+      "TP": 11311,
+      "FP": 67,
+      "never_hit": 5,
+      "after_last": 33,
+      "before_first": 6,
+      "between_hits": 23,
+      "endpoint_fp": 13,
+      "blend_fp": 13,
+      "min_tp_score": 0.0,
+      "removable_fp": 0
+    },
+    "MOT20-02": {
+      "TP": 81625,
+      "FP": 475,
+      "never_hit": 20,
+      "after_last": 303,
+      "before_first": 32,
+      "between_hits": 120,
+      "endpoint_fp": 119,
+      "blend_fp": 119,
+      "min_tp_score": 0.0,
+      "removable_fp": 0
+    },
+    "MOT20-03": {
+      "TP": 165137,
+      "FP": 2111,
+      "never_hit": 89,
+      "after_last": 430,
+      "before_first": 475,
+      "between_hits": 1117,
+      "endpoint_fp": 641,
+      "blend_fp": 652,
+      "min_tp_score": 0.0,
+      "removable_fp": 0
+    },
+    "COMBINED_SEQ": {
+      "TP": 258073,
+      "FP": 2653,
+      "never_hit": 114,
+      "after_last": 766,
+      "before_first": 513,
+      "between_hits": 1260,
+      "endpoint_fp": 773,
+      "blend_fp": 784,
+      "min_tp_score": 0.0,
+      "removable_fp": 0
+    }
+  }
+}
