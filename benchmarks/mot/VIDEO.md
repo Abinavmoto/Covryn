@@ -103,27 +103,37 @@ and detections per frame. The final factory scales variances to the longer
 side of the image and accepts source pixels directly. The
 input detections and timestamps are the same for every tracker.
 
-## Separate check on MOT20-01
+## Separate check on all four MOT20 training videos
 
-We froze the video settings before scoring this 429-frame, 25 fps training
-sequence. We used [MOT20](https://motchallenge.net/data/MOT20/) preprocessing
-in TrackEval. The public detections have binary scores. Both Covryn
-configurations receive all 12,610 rows and ignore the 8,243 zero-score rows.
-The remaining 4,367 rows score 1. This limits recall and leaves the weak
-matching pass untested here.
+We froze the video settings before scoring MOT20-01 and then extended
+the check to the other three videos without changing the settings.
+We used [MOT20](https://motchallenge.net/data/MOT20/) preprocessing
+in TrackEval. These 8,931 frames at 25 fps have a different input problem.
+The labels archive we used contains only 0 and 1 in the detection score
+column. Both profiles receive 661,143 rows. They ignore all 613,447
+zero-score rows, leaving 47,696 candidates. The weak matching pass
+receives no candidates.
 
 | Tracker | HOTA ↑ | MOTA ↑ | IDF1 ↑ | ID switches ↓ | False positives ↓ | Misses ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Covryn 0.1.0 | 22.51 | 14.30 | 20.32 | 97 | 496 | 16,435 |
-| **Video, gate 400** | 31.47 | 19.17 | 30.15 | 20 | 0 | 16,040 |
+| Covryn 0.1.0 | 7.67 | 2.75 | 3.82 | 938 | 4,932 | 1,097,593 |
+| **Video, gate 400** | 10.69 | 3.58 | 5.66 | 246 | 4 | 1,093,764 |
 
-The new profile reduced ID switches from 97 to 20 while recovering 395
-more pedestrian boxes. TrackEval counted zero false positives after its
-preprocessing. Coverage remains low, with 16,040 missed boxes. In
-particular, the tracker cannot recover an entire trajectory when its
-detector never provides a high-confidence observation.
+| MOT20 | Eligible rows / total | Frames with no eligible rows | HOTA, original → video | ID switches, original → video | Video misses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 01 | 4,367 / 12,610 | 0 | 22.51 → 31.47 | 97 → 20 | 16,040 |
+| 02 | 37,515 / 89,837 | 0 | 18.47 → 26.18 | 706 → 180 | 121,825 |
+| 03 | 2,044 / 177,347 | 1,162 | 1.36 → 2.17 | 61 → 16 | 312,198 |
+| 05 | 3,770 / 381,349 | 1,259 | 1.58 → 1.73 | 74 → 30 | 643,701 |
 
-One crowded pedestrian sequence cannot establish general performance.
+**Both profiles miss most pedestrians.** The video profile matched
+40,850 of 1,134,614 evaluated boxes (3.60% recall at the CLEAR threshold).
+It recovered 3,829 more boxes and switched IDs less often, but 2,421 frames have
+no eligible observations. On 03 and 05 even the improved IDF1 stays
+below 1. The low false positive and switch counts reflect this limited
+coverage. Check the distribution of confidence scores before applying
+these cutoffs to a new detector.
+
 The synthetic [conveyor controls](../detection/occlusion.md) still produce
 0 switches across the two short gaps, 1 after expiry and 2 when the boxes
 cross. A physical part counter needs independent labels for missed and
@@ -156,7 +166,7 @@ curl -fL https://motchallenge.net/data/MOT20Labels.zip -o data/MOT20Labels.zip
 echo '0aa79322e91583369f42f17c4d79a0b145380d8732487bba59272048dc82b2b9  data/MOT17Labels.zip' | sha256sum --check -
 echo '95decf629c332f80ace18024bf876996e6be89908ec593f05cda000270d6d9ad  data/MOT20Labels.zip' | sha256sum --check -
 unzip -q data/MOT17Labels.zip 'train/MOT17-??-FRCNN/*' 'train/MOT17-05-SDP/*' 'train/MOT17-09-SDP/*' 'train/MOT17-11-SDP/*' -d data/MOT17
-unzip -q data/MOT20Labels.zip 'MOT20Labels/train/MOT20-01/*' -d data
+unzip -q data/MOT20Labels.zip 'MOT20Labels/train/MOT20-??/*' -d data
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 python -m benchmarks.mot.video
 diff -u benchmarks/mot/video_results.json benchmark-output/video/video_results.json

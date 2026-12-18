@@ -20,6 +20,7 @@ SPLITS = {
     "development": [s for s in SEQUENCES if s not in CHECK],
     "diagnostic": CHECK,
     "alternate_detector": [s.replace("FRCNN", "SDP") for s in CHECK],
+    "mot20": [f"MOT20-{n:02d}" for n in (1, 2, 3, 5)],
 }
 
 
@@ -70,17 +71,19 @@ def main():
             key = label if group == "COMBINED_SEQ" else group
             combined[key] = {k: v[group] for k, v in results.items()}
 
-    # One fresh sequence from a different benchmark. Keep its original
-    # binary scores and evaluate the two Covryn profiles independently.
-    scene = "MOT20-01"
+    # Keep MOT20's binary scores intact. Evaluate the two Covryn
+    # profiles under the MOT20 preprocessing rules, separately from MOT17.
     profiles = ["covryn", "video"]
-    sequences[scene] = replay(args.mot20 / scene, args.output, trackers=profiles, factory=factory)
-    crowd = evaluate(args.mot20, args.output, [scene], profiles, benchmark="MOT20")
-    scores[scene] = {k: v[scene] for k, v in crowd.items()}
-    print(scene, scores[scene])
+    for scene in SPLITS["mot20"]:
+        print(f"Replaying {scene}", flush=True)
+        sequences[scene] = replay(args.mot20 / scene, args.output, trackers=profiles, factory=factory)
+    crowd = evaluate(args.mot20, args.output, SPLITS["mot20"], profiles, benchmark="MOT20")
+    for scene in SPLITS["mot20"]:
+        scores[scene] = {k: v[scene] for k, v in crowd.items()}
+    combined["mot20"] = {k: v["COMBINED_SEQ"] for k, v in crowd.items()}
     packages = ("covryn", "trackeval", "numpy", "scipy", "lap", "cython-bbox", "filterpy")
     report = dict(
-        dataset="MOT17 train and MOT20-01 train", profile="MultiObjectTracker.for_video (source build)",
+        dataset="MOT17 train and MOT20 train", profile="MultiObjectTracker.for_video (source build)",
         python=platform.python_version(), platform=f"{platform.system()} {platform.machine()}",
         packages={p: version(p) for p in packages}, commits=COMMITS,
         splits=SPLITS, combined=combined, sequences=sequences, scores=scores,

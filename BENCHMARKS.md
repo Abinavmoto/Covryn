@@ -9,7 +9,9 @@ their timing ratios must not be combined.
 The [opt-in video profile](benchmarks/mot/VIDEO.md) reached 48.20 HOTA,
 49.37 MOTA and 56.35 IDF1 with 581 ID switches on the same seven MOT17
 videos. These videos informed the settings. The report includes intermediate
-configurations, alternate detector inputs and a separate check on MOT20-01.
+configurations, alternate detector inputs and a separate check on all four MOT20
+training videos. With the supplied binary scores, the profile matched only
+3.60% of evaluated MOT20 boxes at the CLEAR threshold.
 
 ### Original v0.1.0 comparison
 
