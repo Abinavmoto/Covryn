@@ -1,0 +1,630 @@
+{
+  "group": "dense",
+  "split": "train",
+  "lookahead": 0,
+  "external_sensors": false,
+  "packages": {
+    "covryn": "0.1.0",
+    "trackeval": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "archive_sha256": "0ad16d339eb950a7a2fe07bf8decfc77f51df19fc6a2dabf7dc4fccca62dd40e",
+  "source_sha256": {
+    "streams.py": "194a4a30824498940c06ed6dbe7917fbc26bd35eed80fc3422259d7ead04f38d",
+    "forecast.py": "b2d1d307b06d83e71f6684ba73cd66573e46bcbe040bedfa2df1f50ce27b5c69",
+    "risk.py": "f645e07c42c5173186b939e4d260ceacb1a5ad58244e790ffb2a97602dae9bf6",
+    "perspective.py": "609d5ff5f966d60405746ceb57418f1f9877fb4c29efb07fa0353fdc0a900082",
+    "adaptive.py": "024de92dd47aa6b2ca906dd1a227f104a118593ebd09582fb9b7291b01f3efc5",
+    "train_risk.py": "a9ebb9f5d075ea179bb4b96539adcab64d943573a2f9948cac205f44e53cc812",
+    "labels.py": "d4c93d0ef56c0ebd4f1579a21154f4fccd054d3bd2dfa435bb8be3b4b9a3bed2",
+    "paired.py": "07ffe83eb724e350f799be56af460aebd270ad406d436da1f0cce7670dfb38ab",
+    "assessment.py": "505898104ee15e1206ba08088d75a4271c6cfd3682f885c1641231eac00de7d9",
+    "results/risk_models.json": "d3705ec9a513ae5f12abe834aea6f73e2767abba639561551554d7624b78c248"
+  },
+  "baseline": {
+    "HOTA": 44.2824752821436,
+    "DetA": 45.04598907645489,
+    "AssA": 43.671139312177374,
+    "MOTA": 52.102212734903674,
+    "IDF1": 53.723091258919254,
+    "IDSW": 3658,
+    "FP": 4542,
+    "FN": 535255,
+    "Frag": 37764,
+    "TP": 599359
+  },
+  "observed": {
+    "HOTA": 44.3692660250564,
+    "DetA": 45.137414425721765,
+    "AssA": 43.74845277596632,
+    "MOTA": 52.152802627148965,
+    "IDF1": 53.747941331618335,
+    "IDSW": 3658,
+    "FP": 4188,
+    "FN": 535035,
+    "Frag": 37773,
+    "TP": 599579
+  },
+  "ocsort": {
+    "HOTA": 40.61474890928797,
+    "DetA": 41.1868865483988,
+    "AssA": 40.16733196804593,
+    "MOTA": 46.49977877939106,
+    "IDF1": 47.96350801627183,
+    "IDSW": 4541,
+    "FP": 2426,
+    "FN": 600054,
+    "TP": 534560
+  },
+  "ocsort_commit": "8462e7e729a93ccd3bd995c0a79a890336cb3a0b",
+  "sequences": {
+    "MOT20-01": {
+      "fold": "MOT20-01",
+      "original_sha256": "5d377e438e2e190f594b8e411791bdb3a54d1d69f166e75f580639b77c79566a",
+      "features_sha256": "3338778464c78ddf3b86c4fb49bb1a98351be97181b8998f2325a16389ef8d23",
+      "risk_sha256": "e21cfd35b31269668192338b4ca43c0bc464017b162e53fef978ddd94cfb71a1",
+      "modified_rows": {
+        "reject": 0,
+        "adaptive": 1430,
+        "projection": 580,
+        "joint": 324
+      },
+      "trajectories": {
+        "reject": "5d377e438e2e190f594b8e411791bdb3a54d1d69f166e75f580639b77c79566a",
+        "adaptive": "d8a047fb3efc036a4efd92b2575b074d8398455a2bf6292a94c61385bdb9e607",
+        "projection": "b53ae4728e72967e7864ea913f7e975e639b5e21bbcfbf5cca8fa026822b4cd4",
+        "joint": "fd49c15eed638c7dc2f9a0ceaeba2b1bbb6a9ebfab05c999341834a27c0d49ee"
+      }
+    },
+    "MOT20-02": {
+      "fold": "MOT20-02",
+      "original_sha256": "7b4713265802b80709168c762a611eee6df47177fa9deb2016a20638c006b439",
+      "features_sha256": "80025405e894a6db8b5696392c792ca2db206a6a6ed581bcab49e45c2890cf6a",
+      "risk_sha256": "befdc2772866bbf01d78514a3e57572575b0bbb5f40eb9ccd3812ba773525793",
+      "modified_rows": {
+        "reject": 0,
+        "adaptive": 10585,
+        "projection": 5904,
+        "joint": 2218
+      },
+      "trajectories": {
+        "reject": "7b4713265802b80709168c762a611eee6df47177fa9deb2016a20638c006b439",
+        "adaptive": "21e3d2afe628e3528d13058a4f96719f90df9698b268a8cb7b04b19b7b946588",
+        "projection": "58c4a15d9e376d04b302257761b553dadd59e8c2d190b6055e2e32f16a6f23d4",
+        "joint": "7201c3b75102fa1b32780dcf42e152c513cd1b4ddfd6cf67f1378fb510627d82"
+      }
+    },
+    "MOT20-03": {
+      "fold": "MOT20-03",
+      "original_sha256": "951fc5d38d1620362c3a99051f2b7aecafee2e78a2fd7d4461a56b9c1557970f",
+      "features_sha256": "05f67d2d52654b975a7f4ac68e097c18cbbc46bad7cdae87e0e5397014ef704e",
+      "risk_sha256": "ea9d5d0e48466943706b19f61ed80456f7ecaddbf53826192706371079e26927",
+      "modified_rows": {
+        "reject": 145,
+        "adaptive": 20049,
+        "projection": 7400,
+        "joint": 6869
+      },
+      "trajectories": {
+        "reject": "e6d8173b3fc465449a0c242c25bfe738e3bd8c95d098cb261853ec0d13795eb2",
+        "adaptive": "dcdfbd41933afb9e5d090c9bee26606b73de47f5afd8621768ff2806aa43949c",
+        "projection": "78b73db9fed85dbee1b23cad0b8a662d3018e203237f7f631b66ceca48fd74f3",
+        "joint": "7f78509051d07592024dc104e0f7541dbe0f5500596ed221a825496f71b63f85"
+      }
+    },
+    "MOT20-05": {
+      "fold": "full",
+      "original_sha256": "68b4b98dcf3dd41f251c55bb5923403f2c45b38a1fc35063532ec6144028a801",
+      "features_sha256": "f2f27d771069e0604ce780fe4fe248d704f1a0256f499965ce52e1098f7bbef6",
+      "risk_sha256": "f732c18c001af45ffb42b8ec3f4f80c22470cb4df2033b242069f5a643be7f9d",
+      "modified_rows": {
+        "reject": 1,
+        "adaptive": 14803,
+        "projection": 20299,
+        "joint": 12780
+      },
+      "trajectories": {
+        "reject": "df5f9be0c24c429f85eb297f8e4241b179230a396b8f4f31930e171fc7de18fd",
+        "adaptive": "d4b4ca87a203c4b449b52922931bc08250f41b378f3d7d56da8970119fc33fe7",
+        "projection": "afc5f22a4f1c0c9998718e3d146cf1aa43a56d9887de812a4fc75ea6b3b527d4",
+        "joint": "6a9b239d34a16dc507ef5543a9f1136fbbdc0e9e3be564539eaa1be34264d0ad"
+      }
+    }
+  },
+  "scores": {
+    "reject": {
+      "MOT20-01": {
+        "HOTA": 50.85602544373282,
+        "DetA": 49.96241486402169,
+        "AssA": 51.9121434548639,
+        "MOTA": 56.17010568696528,
+        "IDF1": 58.41653865847414,
+        "IDSW": 83,
+        "FP": 67,
+        "FN": 8559,
+        "Frag": 346,
+        "TP": 11311
+      },
+      "MOT20-02": {
+        "HOTA": 43.938436584175115,
+        "DetA": 46.71602544988434,
+        "AssA": 41.4325806121337,
+        "MOTA": 52.108024970596226,
+        "IDF1": 49.67784430126414,
+        "IDSW": 517,
+        "FP": 475,
+        "FN": 73117,
+        "Frag": 2319,
+        "TP": 81625
+      },
+      "MOT20-03": {
+        "HOTA": 45.48818508740941,
+        "DetA": 44.11083794282309,
+        "AssA": 47.021266336043865,
+        "MOTA": 51.62852533651302,
+        "IDF1": 58.62871572361319,
+        "IDSW": 1082,
+        "FP": 2042,
+        "FN": 148597,
+        "Frag": 12212,
+        "TP": 165061
+      },
+      "MOT20-05": {
+        "HOTA": 43.419546072060925,
+        "DetA": 44.983585373925436,
+        "AssA": 41.982145000643165,
+        "MOTA": 52.20470832869184,
+        "IDF1": 52.15448329388652,
+        "IDSW": 1976,
+        "FP": 1888,
+        "FN": 305058,
+        "Frag": 22912,
+        "TP": 341286
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 44.27996577113019,
+        "DetA": 45.04261384238151,
+        "AssA": 43.66939223358759,
+        "MOTA": 52.101683920699024,
+        "IDF1": 53.72012501373414,
+        "IDSW": 3658,
+        "FP": 4472,
+        "FN": 535331,
+        "Frag": 37789,
+        "TP": 599283
+      }
+    },
+    "adaptive": {
+      "MOT20-01": {
+        "HOTA": 50.9621646663854,
+        "DetA": 50.06285345311148,
+        "AssA": 52.02124283100578,
+        "MOTA": 56.17010568696528,
+        "IDF1": 58.41013824884793,
+        "IDSW": 83,
+        "FP": 67,
+        "FN": 8559,
+        "Frag": 346,
+        "TP": 11311
+      },
+      "MOT20-02": {
+        "HOTA": 44.006988384128086,
+        "DetA": 46.778623296026986,
+        "AssA": 41.50993506146599,
+        "MOTA": 52.113841103255744,
+        "IDF1": 49.682701198684356,
+        "IDSW": 517,
+        "FP": 471,
+        "FN": 73112,
+        "Frag": 2321,
+        "TP": 81630
+      },
+      "MOT20-03": {
+        "HOTA": 45.52027999343128,
+        "DetA": 44.14422411469863,
+        "AssA": 47.0527708525527,
+        "MOTA": 51.63043824802811,
+        "IDF1": 58.63728896735141,
+        "IDSW": 1082,
+        "FP": 2113,
+        "FN": 148520,
+        "Frag": 12190,
+        "TP": 165138
+      },
+      "MOT20-05": {
+        "HOTA": 43.43001335047821,
+        "DetA": 44.99393038992851,
+        "AssA": 41.992772899719114,
+        "MOTA": 52.204863045065785,
+        "IDF1": 52.155441178997066,
+        "IDSW": 1976,
+        "FP": 1888,
+        "FN": 305057,
+        "Frag": 22912,
+        "TP": 341287
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 44.30916414910836,
+        "DetA": 45.06716490444768,
+        "AssA": 43.706884356469914,
+        "MOTA": 52.10309409191144,
+        "IDF1": 53.72400301636048,
+        "IDSW": 3658,
+        "FP": 4539,
+        "FN": 535248,
+        "Frag": 37769,
+        "TP": 599366
+      }
+    },
+    "projection": {
+      "MOT20-01": {
+        "HOTA": 50.879693095743875,
+        "DetA": 49.98394685101235,
+        "AssA": 51.93733961365442,
+        "MOTA": 56.200301962757926,
+        "IDF1": 58.43573988735279,
+        "IDSW": 83,
+        "FP": 64,
+        "FN": 8556,
+        "Frag": 346,
+        "TP": 11314
+      },
+      "MOT20-02": {
+        "HOTA": 43.98130112649342,
+        "DetA": 46.75708307954141,
+        "AssA": 41.47678460125876,
+        "MOTA": 52.108024970596226,
+        "IDF1": 49.67784430126414,
+        "IDSW": 517,
+        "FP": 475,
+        "FN": 73117,
+        "Frag": 2319,
+        "TP": 81625
+      },
+      "MOT20-03": {
+        "HOTA": 45.57442357197326,
+        "DetA": 44.20775671950183,
+        "AssA": 47.093231814527016,
+        "MOTA": 51.66742120398651,
+        "IDF1": 58.657567118524945,
+        "IDSW": 1082,
+        "FP": 2052,
+        "FN": 148465,
+        "Frag": 12186,
+        "TP": 165193
+      },
+      "MOT20-05": {
+        "HOTA": 43.527641543773875,
+        "DetA": 45.09717680514173,
+        "AssA": 42.08381727036016,
+        "MOTA": 52.264274132660006,
+        "IDF1": 52.186215915223364,
+        "IDSW": 1979,
+        "FP": 1694,
+        "FN": 304864,
+        "Frag": 22924,
+        "TP": 341480
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 44.37045990284027,
+        "DetA": 45.14053286987689,
+        "AssA": 43.74901812758706,
+        "MOTA": 52.14689753519699,
+        "IDF1": 53.74691330684706,
+        "IDSW": 3661,
+        "FP": 4285,
+        "FN": 535002,
+        "Frag": 37775,
+        "TP": 599612
+      }
+    },
+    "joint": {
+      "MOT20-01": {
+        "HOTA": 50.90977091855892,
+        "DetA": 50.010364147732375,
+        "AssA": 51.97091820885086,
+        "MOTA": 56.200301962757926,
+        "IDF1": 58.43573988735279,
+        "IDSW": 83,
+        "FP": 64,
+        "FN": 8556,
+        "Frag": 346,
+        "TP": 11314
+      },
+      "MOT20-02": {
+        "HOTA": 43.970424488616786,
+        "DetA": 46.75364935473625,
+        "AssA": 41.45914869205038,
+        "MOTA": 52.113194866293576,
+        "IDF1": 49.67699985644438,
+        "IDSW": 517,
+        "FP": 471,
+        "FN": 73113,
+        "Frag": 2321,
+        "TP": 81629
+      },
+      "MOT20-03": {
+        "HOTA": 45.560089983664966,
+        "DetA": 44.19523395990795,
+        "AssA": 47.07674566649162,
+        "MOTA": 51.66805884115821,
+        "IDF1": 58.65607552427194,
+        "IDSW": 1082,
+        "FP": 2052,
+        "FN": 148463,
+        "Frag": 12189,
+        "TP": 165195
+      },
+      "MOT20-05": {
+        "HOTA": 43.500997386654525,
+        "DetA": 45.07441972075317,
+        "AssA": 42.05250705579391,
+        "MOTA": 52.264274132660006,
+        "IDF1": 52.18459896636545,
+        "IDSW": 1979,
+        "FP": 1694,
+        "FN": 304864,
+        "Frag": 22924,
+        "TP": 341480
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 44.350649819342,
+        "DetA": 45.123998254032685,
+        "AssA": 43.72570665013814,
+        "MOTA": 52.147778892204755,
+        "IDF1": 53.745470985836754,
+        "IDSW": 3661,
+        "FP": 4281,
+        "FN": 534996,
+        "Frag": 37780,
+        "TP": 599618
+      }
+    }
+  },
+  "joint_vs_original": {
+    "MOT20-01": {
+      "paired": {
+        "gained": 3,
+        "lost": 0,
+        "retained": 11311,
+        "people_with_any_loss": 0,
+        "same_id": 11311,
+        "changed_id": 0,
+        "people_worse_TP": 0,
+        "people_worse_Frag": 0,
+        "added_Frag": 0,
+        "removed_Frag": 0,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 0,
+        "removed_IDSW": 0
+      },
+      "review": {
+        "n_rows": 12516,
+        "reviewed": 626,
+        "review_fp": 53,
+        "original_fp": 67
+      },
+      "joint_counts": {
+        "TP": 11314,
+        "FP": 64,
+        "FN": 8556,
+        "IDSW": 83,
+        "Frag": 346
+      }
+    },
+    "MOT20-02": {
+      "paired": {
+        "gained": 8,
+        "lost": 4,
+        "retained": 81621,
+        "people_with_any_loss": 4,
+        "same_id": 81621,
+        "changed_id": 0,
+        "people_worse_TP": 4,
+        "people_worse_Frag": 3,
+        "added_Frag": 6,
+        "removed_Frag": 4,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 3,
+        "removed_IDSW": 3
+      },
+      "review": {
+        "n_rows": 89300,
+        "reviewed": 4465,
+        "review_fp": 375,
+        "original_fp": 475
+      },
+      "joint_counts": {
+        "TP": 81629,
+        "FP": 471,
+        "FN": 73113,
+        "IDSW": 517,
+        "Frag": 2321
+      }
+    },
+    "MOT20-03": {
+      "paired": {
+        "gained": 91,
+        "lost": 33,
+        "retained": 165104,
+        "people_with_any_loss": 16,
+        "same_id": 165103,
+        "changed_id": 1,
+        "people_worse_TP": 14,
+        "people_worse_Frag": 8,
+        "added_Frag": 26,
+        "removed_Frag": 24,
+        "people_worse_IDSW": 0,
+        "added_IDSW": 9,
+        "removed_IDSW": 9
+      },
+      "review": {
+        "n_rows": 176013,
+        "reviewed": 8801,
+        "review_fp": 1012,
+        "original_fp": 2111
+      },
+      "joint_counts": {
+        "TP": 165195,
+        "FP": 2052,
+        "FN": 148463,
+        "IDSW": 1082,
+        "Frag": 12189
+      }
+    },
+    "MOT20-05": {
+      "paired": {
+        "gained": 252,
+        "lost": 58,
+        "retained": 341228,
+        "people_with_any_loss": 29,
+        "same_id": 341227,
+        "changed_id": 1,
+        "people_worse_TP": 22,
+        "people_worse_Frag": 29,
+        "added_Frag": 57,
+        "removed_Frag": 45,
+        "people_worse_IDSW": 5,
+        "added_IDSW": 19,
+        "removed_IDSW": 16
+      },
+      "review": {
+        "n_rows": 378790,
+        "reviewed": 18940,
+        "review_fp": 1557,
+        "original_fp": 1889
+      },
+      "joint_counts": {
+        "TP": 341480,
+        "FP": 1694,
+        "FN": 304864,
+        "IDSW": 1979,
+        "Frag": 22924
+      }
+    },
+    "COMBINED_SEQ": {
+      "paired": {
+        "gained": 354,
+        "lost": 95,
+        "retained": 599264,
+        "people_with_any_loss": 49,
+        "same_id": 599262,
+        "changed_id": 2,
+        "people_worse_TP": 40,
+        "people_worse_Frag": 40,
+        "added_Frag": 89,
+        "removed_Frag": 73,
+        "people_worse_IDSW": 5,
+        "added_IDSW": 31,
+        "removed_IDSW": 28
+      },
+      "review": {
+        "n_rows": 656619,
+        "reviewed": 32832,
+        "review_fp": 2997,
+        "original_fp": 4542
+      },
+      "joint_counts": {
+        "TP": 599618,
+        "FP": 4281,
+        "FN": 534996,
+        "IDSW": 3661,
+        "Frag": 37780
+      }
+    }
+  },
+  "failures": {
+    "reject": {
+      "vs_original": [
+        "MOT20-03 increased FN",
+        "MOT20-03 increased Frag",
+        "MOT20-03 lower IDF1",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_observed": [
+        "MOT20-01 increased FN",
+        "MOT20-01 lower IDF1",
+        "MOT20-02 lower IDF1",
+        "MOT20-03 increased FN",
+        "MOT20-03 increased Frag",
+        "MOT20-03 lower IDF1",
+        "MOT20-05 increased FN",
+        "MOT20-05 lower IDF1",
+        "Pooled FP did not decrease",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP"
+      ]
+    },
+    "adaptive": {
+      "vs_original": [
+        "MOT20-01 lower IDF1",
+        "MOT20-02 increased Frag",
+        "MOT20-03 increased Frag",
+        "MOT20-03 lower IDF1"
+      ],
+      "vs_observed": [
+        "MOT20-01 increased FN",
+        "MOT20-01 lower IDF1",
+        "MOT20-02 increased Frag",
+        "MOT20-03 increased FN",
+        "MOT20-03 lower IDF1",
+        "MOT20-05 increased FN",
+        "MOT20-05 lower IDF1",
+        "Pooled FP did not decrease",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP"
+      ]
+    },
+    "projection": {
+      "vs_original": [
+        "MOT20-05 increased IDSW",
+        "MOT20-05 increased Frag"
+      ],
+      "vs_observed": [
+        "MOT20-01 increased FN",
+        "MOT20-02 lower IDF1",
+        "MOT20-03 lower IDF1",
+        "MOT20-05 increased IDSW",
+        "MOT20-05 increased Frag",
+        "MOT20-05 lower IDF1",
+        "Pooled FP did not decrease",
+        "Pooled IDF1 fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP"
+      ]
+    },
+    "joint": {
+      "vs_original": [
+        "MOT20-02 increased Frag",
+        "MOT20-02 lower IDF1",
+        "MOT20-03 increased Frag",
+        "MOT20-05 increased IDSW",
+        "MOT20-05 increased Frag"
+      ],
+      "vs_observed": [
+        "MOT20-01 increased FN",
+        "MOT20-02 increased Frag",
+        "MOT20-02 lower IDF1",
+        "MOT20-03 lower IDF1",
+        "MOT20-05 increased IDSW",
+        "MOT20-05 increased Frag",
+        "MOT20-05 lower IDF1",
+        "Pooled FP did not decrease",
+        "Pooled IDF1 fell",
+        "Pooled HOTA fell"
+      ],
+      "vs_ocsort": [
+        "Did not beat ocsort on FP"
+      ]
+    }
+  }
+}

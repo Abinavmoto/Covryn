@@ -1,0 +1,643 @@
+{
+  "frcnn": {
+    "5": {
+      "MOT17-02-FRCNN": {
+        "reviewed": 379,
+        "fp": 51,
+        "tp": 262,
+        "ignored": 66,
+        "random_expected_fp": 6.388954101454099
+      },
+      "MOT17-04-FRCNN": {
+        "reviewed": 1394,
+        "fp": 16,
+        "tp": 1285,
+        "ignored": 93,
+        "random_expected_fp": 0.8805714577907426
+      },
+      "MOT17-05-FRCNN": {
+        "reviewed": 176,
+        "fp": 13,
+        "tp": 162,
+        "ignored": 1,
+        "random_expected_fp": 4.269047619047619
+      },
+      "MOT17-09-FRCNN": {
+        "reviewed": 147,
+        "fp": 3,
+        "tp": 144,
+        "ignored": 0,
+        "random_expected_fp": 0.7773809523809523
+      },
+      "MOT17-10-FRCNN": {
+        "reviewed": 438,
+        "fp": 179,
+        "tp": 243,
+        "ignored": 16,
+        "random_expected_fp": 31.1398071699542
+      },
+      "MOT17-11-FRCNN": {
+        "reviewed": 284,
+        "fp": 26,
+        "tp": 258,
+        "ignored": 0,
+        "random_expected_fp": 6.793106893106891
+      },
+      "MOT17-13-FRCNN": {
+        "reviewed": 361,
+        "fp": 171,
+        "tp": 190,
+        "ignored": 0,
+        "random_expected_fp": 35.208146081158915
+      },
+      "COMBINED_SEQ": {
+        "reviewed": 3179,
+        "fp": 459,
+        "tp": 2544,
+        "ignored": 176,
+        "random_expected_fp": 85.45701427489342
+      }
+    },
+    "10": {
+      "MOT17-02-FRCNN": {
+        "reviewed": 758,
+        "fp": 99,
+        "tp": 525,
+        "ignored": 134,
+        "random_expected_fp": 13.564817127317124
+      },
+      "MOT17-04-FRCNN": {
+        "reviewed": 2788,
+        "fp": 19,
+        "tp": 2384,
+        "ignored": 385,
+        "random_expected_fp": 1.8195648685726011
+      },
+      "MOT17-05-FRCNN": {
+        "reviewed": 352,
+        "fp": 21,
+        "tp": 329,
+        "ignored": 2,
+        "random_expected_fp": 7.616666666666669
+      },
+      "MOT17-09-FRCNN": {
+        "reviewed": 295,
+        "fp": 5,
+        "tp": 290,
+        "ignored": 0,
+        "random_expected_fp": 1.269047619047619
+      },
+      "MOT17-10-FRCNN": {
+        "reviewed": 876,
+        "fp": 355,
+        "tp": 495,
+        "ignored": 26,
+        "random_expected_fp": 63.96514131293556
+      },
+      "MOT17-11-FRCNN": {
+        "reviewed": 568,
+        "fp": 56,
+        "tp": 512,
+        "ignored": 0,
+        "random_expected_fp": 14.43808691308691
+      },
+      "MOT17-13-FRCNN": {
+        "reviewed": 723,
+        "fp": 312,
+        "tp": 411,
+        "ignored": 0,
+        "random_expected_fp": 69.0923515243527
+      },
+      "COMBINED_SEQ": {
+        "reviewed": 6360,
+        "fp": 867,
+        "tp": 4946,
+        "ignored": 547,
+        "random_expected_fp": 171.76567603197918
+      }
+    },
+    "20": {
+      "MOT17-02-FRCNN": {
+        "reviewed": 1517,
+        "fp": 129,
+        "tp": 1064,
+        "ignored": 324,
+        "random_expected_fp": 27.1525738150738
+      },
+      "MOT17-04-FRCNN": {
+        "reviewed": 5577,
+        "fp": 19,
+        "tp": 4208,
+        "ignored": 1350,
+        "random_expected_fp": 3.7152749713528532
+      },
+      "MOT17-05-FRCNN": {
+        "reviewed": 705,
+        "fp": 39,
+        "tp": 663,
+        "ignored": 3,
+        "random_expected_fp": 15.349999999999994
+      },
+      "MOT17-09-FRCNN": {
+        "reviewed": 591,
+        "fp": 12,
+        "tp": 579,
+        "ignored": 0,
+        "random_expected_fp": 2.9559523809523807
+      },
+      "MOT17-10-FRCNN": {
+        "reviewed": 1752,
+        "fp": 532,
+        "tp": 1122,
+        "ignored": 98,
+        "random_expected_fp": 127.03827259341976
+      },
+      "MOT17-11-FRCNN": {
+        "reviewed": 1137,
+        "fp": 101,
+        "tp": 1036,
+        "ignored": 0,
+        "random_expected_fp": 28.816422466422456
+      },
+      "MOT17-13-FRCNN": {
+        "reviewed": 1446,
+        "fp": 505,
+        "tp": 941,
+        "ignored": 0,
+        "random_expected_fp": 138.12783245549272
+      },
+      "COMBINED_SEQ": {
+        "reviewed": 12725,
+        "fp": 1337,
+        "tp": 9613,
+        "ignored": 1775,
+        "random_expected_fp": 343.156328682714
+      }
+    }
+  },
+  "dense": {
+    "5": {
+      "MOT20-01": {
+        "reviewed": 625,
+        "fp": 39,
+        "tp": 573,
+        "ignored": 13,
+        "random_expected_fp": 3.4225161783678595
+      },
+      "MOT20-02": {
+        "reviewed": 4465,
+        "fp": 343,
+        "tp": 4005,
+        "ignored": 117,
+        "random_expected_fp": 23.86590927886233
+      },
+      "MOT20-03": {
+        "reviewed": 8800,
+        "fp": 933,
+        "tp": 7599,
+        "ignored": 268,
+        "random_expected_fp": 105.30814944406616
+      },
+      "MOT20-05": {
+        "reviewed": 18939,
+        "fp": 1504,
+        "tp": 16736,
+        "ignored": 699,
+        "random_expected_fp": 94.51393664189347
+      },
+      "COMBINED_SEQ": {
+        "reviewed": 32829,
+        "fp": 2819,
+        "tp": 28913,
+        "ignored": 1097,
+        "random_expected_fp": 227.1105115431898
+      }
+    },
+    "10": {
+      "MOT20-01": {
+        "reviewed": 1251,
+        "fp": 56,
+        "tp": 1150,
+        "ignored": 45,
+        "random_expected_fp": 6.7814391904549245
+      },
+      "MOT20-02": {
+        "reviewed": 8930,
+        "fp": 401,
+        "tp": 8193,
+        "ignored": 336,
+        "random_expected_fp": 47.69996135514714
+      },
+      "MOT20-03": {
+        "reviewed": 17601,
+        "fp": 1382,
+        "tp": 15688,
+        "ignored": 531,
+        "random_expected_fp": 211.1679346134985
+      },
+      "MOT20-05": {
+        "reviewed": 37879,
+        "fp": 1701,
+        "tp": 34569,
+        "ignored": 1609,
+        "random_expected_fp": 189.003607018784
+      },
+      "COMBINED_SEQ": {
+        "reviewed": 65661,
+        "fp": 3540,
+        "tp": 59600,
+        "ignored": 2521,
+        "random_expected_fp": 454.65294217788454
+      }
+    },
+    "20": {
+      "MOT20-01": {
+        "reviewed": 2503,
+        "fp": 64,
+        "tp": 2264,
+        "ignored": 175,
+        "random_expected_fp": 13.423152699494056
+      },
+      "MOT20-02": {
+        "reviewed": 17860,
+        "fp": 433,
+        "tp": 16063,
+        "ignored": 1364,
+        "random_expected_fp": 95.28784981784483
+      },
+      "MOT20-03": {
+        "reviewed": 35202,
+        "fp": 1849,
+        "tp": 32404,
+        "ignored": 949,
+        "random_expected_fp": 422.20876966280105
+      },
+      "MOT20-05": {
+        "reviewed": 75758,
+        "fp": 1831,
+        "tp": 69949,
+        "ignored": 3978,
+        "random_expected_fp": 377.9585627417685
+      },
+      "COMBINED_SEQ": {
+        "reviewed": 131323,
+        "fp": 4177,
+        "tp": 120680,
+        "ignored": 6466,
+        "random_expected_fp": 908.8783349219084
+      }
+    }
+  },
+  "sdp": {
+    "5": {
+      "MOT17-02-SDP": {
+        "reviewed": 555,
+        "fp": 154,
+        "tp": 313,
+        "ignored": 88,
+        "random_expected_fp": 28.59466670012807
+      },
+      "MOT17-04-SDP": {
+        "reviewed": 1840,
+        "fp": 87,
+        "tp": 1699,
+        "ignored": 54,
+        "random_expected_fp": 5.032201287773033
+      },
+      "MOT17-05-SDP": {
+        "reviewed": 223,
+        "fp": 25,
+        "tp": 191,
+        "ignored": 7,
+        "random_expected_fp": 6.122438672438674
+      },
+      "MOT17-09-SDP": {
+        "reviewed": 176,
+        "fp": 4,
+        "tp": 144,
+        "ignored": 28,
+        "random_expected_fp": 0.8928571428571428
+      },
+      "MOT17-10-SDP": {
+        "reviewed": 498,
+        "fp": 148,
+        "tp": 315,
+        "ignored": 35,
+        "random_expected_fp": 22.805801201199298
+      },
+      "MOT17-11-SDP": {
+        "reviewed": 363,
+        "fp": 46,
+        "tp": 295,
+        "ignored": 22,
+        "random_expected_fp": 11.668553960659214
+      },
+      "MOT17-13-SDP": {
+        "reviewed": 358,
+        "fp": 121,
+        "tp": 237,
+        "ignored": 0,
+        "random_expected_fp": 30.16067650966761
+      },
+      "COMBINED_SEQ": {
+        "reviewed": 4013,
+        "fp": 585,
+        "tp": 3194,
+        "ignored": 234,
+        "random_expected_fp": 105.27719547472304
+      }
+    },
+    "10": {
+      "MOT17-02-SDP": {
+        "reviewed": 1111,
+        "fp": 267,
+        "tp": 646,
+        "ignored": 198,
+        "random_expected_fp": 57.07858641956301
+      },
+      "MOT17-04-SDP": {
+        "reviewed": 3681,
+        "fp": 99,
+        "tp": 3435,
+        "ignored": 147,
+        "random_expected_fp": 10.089347541131385
+      },
+      "MOT17-05-SDP": {
+        "reviewed": 446,
+        "fp": 48,
+        "tp": 386,
+        "ignored": 12,
+        "random_expected_fp": 13.037049062049054
+      },
+      "MOT17-09-SDP": {
+        "reviewed": 352,
+        "fp": 8,
+        "tp": 290,
+        "ignored": 54,
+        "random_expected_fp": 1.8607142857142858
+      },
+      "MOT17-10-SDP": {
+        "reviewed": 996,
+        "fp": 244,
+        "tp": 686,
+        "ignored": 66,
+        "random_expected_fp": 45.79175024172675
+      },
+      "MOT17-11-SDP": {
+        "reviewed": 726,
+        "fp": 90,
+        "tp": 584,
+        "ignored": 52,
+        "random_expected_fp": 23.81503438082385
+      },
+      "MOT17-13-SDP": {
+        "reviewed": 717,
+        "fp": 213,
+        "tp": 504,
+        "ignored": 0,
+        "random_expected_fp": 61.89829065880357
+      },
+      "COMBINED_SEQ": {
+        "reviewed": 8029,
+        "fp": 969,
+        "tp": 6531,
+        "ignored": 529,
+        "random_expected_fp": 213.5707725898119
+      }
+    },
+    "20": {
+      "MOT17-02-SDP": {
+        "reviewed": 2222,
+        "fp": 417,
+        "tp": 1385,
+        "ignored": 420,
+        "random_expected_fp": 113.89985598393028
+      },
+      "MOT17-04-SDP": {
+        "reviewed": 7363,
+        "fp": 101,
+        "tp": 6758,
+        "ignored": 504,
+        "random_expected_fp": 20.315376330331667
+      },
+      "MOT17-05-SDP": {
+        "reviewed": 892,
+        "fp": 82,
+        "tp": 788,
+        "ignored": 22,
+        "random_expected_fp": 25.246500721500716
+      },
+      "MOT17-09-SDP": {
+        "reviewed": 704,
+        "fp": 15,
+        "tp": 616,
+        "ignored": 73,
+        "random_expected_fp": 3.6896825396825395
+      },
+      "MOT17-10-SDP": {
+        "reviewed": 1992,
+        "fp": 321,
+        "tp": 1567,
+        "ignored": 104,
+        "random_expected_fp": 89.94400446904312
+      },
+      "MOT17-11-SDP": {
+        "reviewed": 1453,
+        "fp": 141,
+        "tp": 1232,
+        "ignored": 80,
+        "random_expected_fp": 47.39107632133952
+      },
+      "MOT17-13-SDP": {
+        "reviewed": 1434,
+        "fp": 343,
+        "tp": 1091,
+        "ignored": 0,
+        "random_expected_fp": 122.81583681009931
+      },
+      "COMBINED_SEQ": {
+        "reviewed": 16060,
+        "fp": 1420,
+        "tp": 13437,
+        "ignored": 1203,
+        "random_expected_fp": 423.3023331759272
+      }
+    }
+  },
+  "dpm": {
+    "5": {
+      "MOT17-02-DPM": {
+        "reviewed": 234,
+        "fp": 25,
+        "tp": 183,
+        "ignored": 26,
+        "random_expected_fp": 38.983799533799555
+      },
+      "MOT17-04-DPM": {
+        "reviewed": 1303,
+        "fp": 332,
+        "tp": 894,
+        "ignored": 77,
+        "random_expected_fp": 223.99696729362373
+      },
+      "MOT17-05-DPM": {
+        "reviewed": 144,
+        "fp": 32,
+        "tp": 112,
+        "ignored": 0,
+        "random_expected_fp": 19.7892857142857
+      },
+      "MOT17-09-DPM": {
+        "reviewed": 214,
+        "fp": 32,
+        "tp": 118,
+        "ignored": 64,
+        "random_expected_fp": 31.829176379176356
+      },
+      "MOT17-10-DPM": {
+        "reviewed": 283,
+        "fp": 51,
+        "tp": 230,
+        "ignored": 2,
+        "random_expected_fp": 39.066580641580614
+      },
+      "MOT17-11-DPM": {
+        "reviewed": 298,
+        "fp": 81,
+        "tp": 194,
+        "ignored": 23,
+        "random_expected_fp": 40.85555555555558
+      },
+      "MOT17-13-DPM": {
+        "reviewed": 122,
+        "fp": 8,
+        "tp": 111,
+        "ignored": 3,
+        "random_expected_fp": 12.479545454545454
+      },
+      "COMBINED_SEQ": {
+        "reviewed": 2598,
+        "fp": 561,
+        "tp": 1842,
+        "ignored": 195,
+        "random_expected_fp": 407.00091057256697
+      }
+    },
+    "10": {
+      "MOT17-02-DPM": {
+        "reviewed": 469,
+        "fp": 50,
+        "tp": 372,
+        "ignored": 47,
+        "random_expected_fp": 78.64317626817652
+      },
+      "MOT17-04-DPM": {
+        "reviewed": 2606,
+        "fp": 686,
+        "tp": 1715,
+        "ignored": 205,
+        "random_expected_fp": 447.24762969670576
+      },
+      "MOT17-05-DPM": {
+        "reviewed": 289,
+        "fp": 65,
+        "tp": 224,
+        "ignored": 0,
+        "random_expected_fp": 38.15793650793652
+      },
+      "MOT17-09-DPM": {
+        "reviewed": 429,
+        "fp": 74,
+        "tp": 229,
+        "ignored": 126,
+        "random_expected_fp": 62.20661005661015
+      },
+      "MOT17-10-DPM": {
+        "reviewed": 567,
+        "fp": 93,
+        "tp": 471,
+        "ignored": 3,
+        "random_expected_fp": 77.62948440448447
+      },
+      "MOT17-11-DPM": {
+        "reviewed": 596,
+        "fp": 163,
+        "tp": 387,
+        "ignored": 46,
+        "random_expected_fp": 81.52460317460321
+      },
+      "MOT17-13-DPM": {
+        "reviewed": 245,
+        "fp": 19,
+        "tp": 220,
+        "ignored": 6,
+        "random_expected_fp": 23.77337662337661
+      },
+      "COMBINED_SEQ": {
+        "reviewed": 5201,
+        "fp": 1150,
+        "tp": 3618,
+        "ignored": 433,
+        "random_expected_fp": 809.1828167318932
+      }
+    },
+    "20": {
+      "MOT17-02-DPM": {
+        "reviewed": 939,
+        "fp": 119,
+        "tp": 727,
+        "ignored": 93,
+        "random_expected_fp": 157.67800810300835
+      },
+      "MOT17-04-DPM": {
+        "reviewed": 5212,
+        "fp": 1213,
+        "tp": 3492,
+        "ignored": 507,
+        "random_expected_fp": 894.4803666779943
+      },
+      "MOT17-05-DPM": {
+        "reviewed": 578,
+        "fp": 130,
+        "tp": 448,
+        "ignored": 0,
+        "random_expected_fp": 75.13531746031751
+      },
+      "MOT17-09-DPM": {
+        "reviewed": 859,
+        "fp": 152,
+        "tp": 467,
+        "ignored": 240,
+        "random_expected_fp": 123.77983405483435
+      },
+      "MOT17-10-DPM": {
+        "reviewed": 1135,
+        "fp": 225,
+        "tp": 900,
+        "ignored": 10,
+        "random_expected_fp": 155.6959609834612
+      },
+      "MOT17-11-DPM": {
+        "reviewed": 1193,
+        "fp": 314,
+        "tp": 799,
+        "ignored": 80,
+        "random_expected_fp": 162.2337301587302
+      },
+      "MOT17-13-DPM": {
+        "reviewed": 490,
+        "fp": 38,
+        "tp": 442,
+        "ignored": 10,
+        "random_expected_fp": 45.83358585858589
+      },
+      "COMBINED_SEQ": {
+        "reviewed": 10406,
+        "fp": 2191,
+        "tp": 7275,
+        "ignored": 940,
+        "random_expected_fp": 1614.8368032969317
+      }
+    }
+  }
+}
