@@ -26,13 +26,13 @@ def features(cache, visual, name, record):
     return width, height, fps, length, rows, risk, z, other
 
 
-def emit(out, name, features):
+def emit(out, name, features, *, factory=Repair, methods=METHODS):
     width, height, fps, length, rows, risk, z, other = features
-    engine = Repair(width, height, fps, scored=group(name) == "frcnn")
-    paths = {k: out / k / "data" / (name + ".txt") for k in METHODS}
-    counters = {k: dict(withheld=0, adjusted=0, predicted=0) for k in METHODS}
-    positions = {k: [] for k in METHODS}
-    written = dict.fromkeys(METHODS, 0)
+    engine = factory(width, height, fps, scored=group(name) == "frcnn")
+    paths = {k: out / k / "data" / (name + ".txt") for k in methods}
+    counters = {k: dict(withheld=0, adjusted=0, predicted=0) for k in methods}
+    positions = {k: [] for k in methods}
+    written = dict.fromkeys(methods, 0)
     with ExitStack() as stack:
         files = {}
         for k, path in paths.items():
@@ -42,6 +42,8 @@ def emit(out, name, features):
         for t, current in enumerate(frames(rows, length), 1):
             sl = slice(start, start + len(current))
             result = engine.update(current, risk[sl], z[sl], other[sl])
+            if result.keys() != paths.keys():
+                raise ValueError("Incomplete policy comparison")
             for key, report in result.items():
                 keep, pred = report.keep, report.predictions
                 boxes, ids = report.boxes[keep], current[keep, 1]

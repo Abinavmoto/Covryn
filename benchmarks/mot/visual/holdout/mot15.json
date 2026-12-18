@@ -1,0 +1,92 @@
+{
+  "source": "https://motchallenge.net/data/2DMOT2015.zip",
+  "bytes": 1313257228,
+  "index_sha256": "11af5a750af14df26446446b2c1b87859cedd16ced45f21845f64264ed7cf1a9",
+  "metadata": "https://motchallenge.net/data/MOT15/",
+  "sequences": {
+    "ETH-Bahnhof": {
+      "name": "ETH-Bahnhof",
+      "fps": 14,
+      "frames": 1000,
+      "width": 640,
+      "height": 480,
+      "jpeg_sha256": "3fcb813549953db2a3dfd482766694d70b8130324ecb8cfed864ac5e6e57686f",
+      "metadata_sha256": "316b5d5e7b8dc4c26f3fdcc169cd43de9198e0458e411ad426e0a5ca6bcd5fe3",
+      "detector_sha256": "452419e663e199e607555a712a49199413d8b3fff97a48ffd8324e8197bb4308",
+      "labels_sha256": "4ee87de7e4cca09dd54755fb3ce5127ae18a5be360eabd7585e55e1face3cd00",
+      "arrays_sha256": "4e4e502654a93b2fa49c53a984dadeeb9b9678148cf7a37b8238b2e23d6e441e"
+    },
+    "ETH-Sunnyday": {
+      "name": "ETH-Sunnyday",
+      "fps": 14,
+      "frames": 354,
+      "width": 640,
+      "height": 480,
+      "jpeg_sha256": "3466c41de112633d3d5d82dbf835a3850f4843ef5bf2508e8e331ef8f5a4d102",
+      "metadata_sha256": "23eee8e2faac1a7acdaf9ddd22e191cd608d0f9710741d37883cd7486e46b729",
+      "detector_sha256": "9744602a0d783378a1f754d200dd8e49cbb255f232ba54a7833311374fccc796",
+      "labels_sha256": "8512238ab123a7ac06a004c90bd3ff7f7099c5644b3ac0fcdf757711fca23a40",
+      "arrays_sha256": "ab3f0eb7ef3c9cbacf66f755a48ccd3fddbaac336730e625a125a6a24712ddd5"
+    },
+    "KITTI-13": {
+      "name": "KITTI-13",
+      "fps": 10,
+      "frames": 340,
+      "width": 1242,
+      "height": 375,
+      "jpeg_sha256": "45a0d98cc63c234567aa006496c89f75d72e86e633bac222a30cf54352c06834",
+      "metadata_sha256": "0f77e08cc11c63db14c89ed00a1afff44a6e51999d38d050045da096907289d1",
+      "detector_sha256": "9eb1d64cbbde219d0fab4f0459d6977c3620c8aa52dfe65233a4aa7ab9448c66",
+      "labels_sha256": "2b823d733c19671b9c3acde880f5b3e4e2f65e7561c29e080605f2d7c3789868",
+      "arrays_sha256": "e4ce29d9da1589e68f0bceba515fac2e0ad13413ceecfda662b2c7c8af2c2ad2"
+    },
+    "KITTI-17": {
+      "name": "KITTI-17",
+      "fps": 10,
+      "frames": 145,
+      "width": 1224,
+      "height": 370,
+      "jpeg_sha256": "af1c6c50a22552a12bcf0e28ab0f4362fee29969705a219bbfff47aa38ba1e19",
+      "metadata_sha256": "a219c9c8e599f88ea9a6c4edfa8d3e82e30589ed31013b44528d48a1ab408290",
+      "detector_sha256": "a1d1fbea8773ef5099d80b95647681f6072fc8489b48068df0350cc43eefb619",
+      "labels_sha256": "2ce74cd1b86b43efc71705ab8962223197e7abf0307bd230527f0cb3f3d5fef3",
+      "arrays_sha256": "5c1f3d80a456dbd92558cb385e7ca541ceaadef2f523e1765444f8faa5902d6d"
+    },
+    "PETS09-S2L1": {
+      "name": "PETS09-S2L1",
+      "fps": 7,
+      "frames": 795,
+      "width": 768,
+      "height": 576,
+      "jpeg_sha256": "2a8cab6869ca3987013b34de9dcbae3eaf16bcbd15e66da1bb4855cc30411ca0",
+      "metadata_sha256": "a621b42fb051d6362b190895fa03caf665801cce96506591bd9a19a685389a35",
+      "detector_sha256": "eee9b9e8c04510a8d64789a1374e8c55b3a5fec387f326cc77cddbf16e0c3114",
+      "labels_sha256": "9759f51a2429b17e1f4dfdd76cf9731ca02097069298914b51d35bb9045baf1d",
+      "arrays_sha256": "49e56a74db1b406adb16cc7dfa47741c4615c41cc4466b2ac23840fdfb90fa37"
+    },
+    "TUD-Campus": {
+      "name": "TUD-Campus",
+      "fps": 25,
+      "frames": 71,
+      "width": 640,
+      "height": 480,
+      "jpeg_sha256": "911c545084eca0b5c7866e810dfc5afaaa79509d7b5ded83d5c1e96c1f058947",
+      "metadata_sha256": "46d0d99e644a79f956d6401373b7623c14fa77221623e9d85c56496120a20cd5",
+      "detector_sha256": "81ef10edc4431d6afe1c2412f773bc9e29bf79e1decad5f86b803776d5dd8f03",
+      "labels_sha256": "6ea5c56dffa72db2d286bf3c4593465583bfe43e9ecaa110001ccce2c4d10e39",
+      "arrays_sha256": "5a6ba0df03caca5712c1d78c483f6dbf8335e93a8e26ce2bebba13ac5ece58eb"
+    },
+    "TUD-Stadtmitte": {
+      "name": "TUD-Stadtmitte",
+      "fps": 25,
+      "frames": 179,
+      "width": 640,
+      "height": 480,
+      "jpeg_sha256": "fe4463f09f8f3122c18e440062031db3e46cd7d2048e49632a9cf99b93dacc62",
+      "metadata_sha256": "7faa0884cd5bb3b9ca42aebaf571296666b61ca5c0213cb733c6243861a06731",
+      "detector_sha256": "aaf3c261675fc1d38bb8bdc077affe6746807d17931293818dd46b689fbe23f9",
+      "labels_sha256": "009b3ef8df68c963fd8104350083fd6bc9798b6b435858b99dbd1385cfbde873",
+      "arrays_sha256": "4afacfd47cd6305b82cad841089d231e5d1d1f8ea315697a0a35da4d23214acb"
+    }
+  }
+}
