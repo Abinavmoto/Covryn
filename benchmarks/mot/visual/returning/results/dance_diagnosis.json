@@ -1,0 +1,180 @@
+{
+  "group": "dance",
+  "post_hoc": true,
+  "false_positives": {
+    "dancetrack0043": {
+      "merged": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 57,
+        "near_matched_only": 3,
+        "eligible": 9
+      },
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 18,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "combined": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 31,
+        "near_matched_only": 3,
+        "eligible": 7
+      },
+      "source": {
+        "forecast": 1,
+        "first": 0,
+        "returning": 4,
+        "consecutive": 36
+      }
+    },
+    "dancetrack0026": {
+      "merged": {
+        "no_overlap": 4,
+        "low": 35,
+        "near_missed": 30,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 1,
+        "near_missed": 3,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "combined": {
+        "no_overlap": 0,
+        "low": 3,
+        "near_missed": 11,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "source": {
+        "forecast": 5,
+        "first": 0,
+        "returning": 1,
+        "consecutive": 8
+      }
+    },
+    "dancetrack0018": {
+      "merged": {
+        "no_overlap": 0,
+        "low": 42,
+        "near_missed": 122,
+        "near_matched_only": 166,
+        "eligible": 112
+      },
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 17,
+        "near_missed": 97,
+        "near_matched_only": 38,
+        "eligible": 37
+      },
+      "combined": {
+        "no_overlap": 0,
+        "low": 27,
+        "near_missed": 71,
+        "near_matched_only": 95,
+        "eligible": 84
+      },
+      "source": {
+        "forecast": 12,
+        "first": 0,
+        "returning": 25,
+        "consecutive": 240
+      }
+    },
+    "dancetrack0094": {
+      "merged": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 98,
+        "near_matched_only": 0,
+        "eligible": 8
+      },
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 18,
+        "near_matched_only": 0,
+        "eligible": 0
+      },
+      "combined": {
+        "no_overlap": 0,
+        "low": 0,
+        "near_missed": 45,
+        "near_matched_only": 0,
+        "eligible": 3
+      },
+      "source": {
+        "forecast": 11,
+        "first": 0,
+        "returning": 1,
+        "consecutive": 36
+      }
+    },
+    "dancetrack0065": {
+      "merged": {
+        "no_overlap": 14,
+        "low": 7,
+        "near_missed": 272,
+        "near_matched_only": 42,
+        "eligible": 44
+      },
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 4,
+        "near_missed": 157,
+        "near_matched_only": 4,
+        "eligible": 2
+      },
+      "combined": {
+        "no_overlap": 0,
+        "low": 7,
+        "near_missed": 209,
+        "near_matched_only": 22,
+        "eligible": 18
+      },
+      "source": {
+        "forecast": 24,
+        "first": 0,
+        "returning": 14,
+        "consecutive": 218
+      }
+    },
+    "COMBINED_SEQ": {
+      "merged": {
+        "no_overlap": 18,
+        "low": 84,
+        "near_missed": 579,
+        "near_matched_only": 211,
+        "eligible": 173
+      },
+      "ocsort": {
+        "no_overlap": 0,
+        "low": 22,
+        "near_missed": 293,
+        "near_matched_only": 42,
+        "eligible": 39
+      },
+      "combined": {
+        "no_overlap": 0,
+        "low": 37,
+        "near_missed": 367,
+        "near_matched_only": 120,
+        "eligible": 112
+      },
+      "source": {
+        "forecast": 53,
+        "first": 0,
+        "returning": 45,
+        "consecutive": 538
+      }
+    }
+  }
+}
