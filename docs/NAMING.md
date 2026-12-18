@@ -1,106 +1,60 @@
-# Covryn naming and compatibility
+# Migrating to Covryn
 
-**Covryn** is the project name and preferred Python namespace. The project was
-previously called **FliterRs**. The transition adds an import namespace while
-preserving existing integrations. The canonical repository is
-[`Abinavmoto/Covryn`](https://github.com/Abinavmoto/Covryn). The repository rename
-is complete; existing branches, pull requests and history are retained.
+Covryn began as FliterRs, a Rust implementation of part of the FilterPy
+API. The [repository](https://github.com/Abinavmoto/Covryn), Python
+distribution, Rust package and Rust library now share the name `covryn`.
 
-## Package identities
-
-| Interface | Name or location | Compatibility |
+| Interface | Previous | Current |
 | --- | --- | --- |
-| Project name | Covryn | Used in current documentation and package descriptions |
-| Preferred Python import | `covryn` | Included in the same wheel as the existing namespace |
-| Existing Python import | `filterpy_rust` | Supported with the same public classes and functions |
-| Python distribution | `filterpy-rust` | Unchanged in wheel filenames and package metadata |
-| Native Python extension | `filterpy_rust._core` | Unchanged |
-| Cargo package | `filterpy-rust-core` | Unchanged |
-| Rust library name | `filterpy_rust_core` | Unchanged; consumers can select a dependency alias |
-| GitHub repository | [`Abinavmoto/Covryn`](https://github.com/Abinavmoto/Covryn) | Renamed from `Abinavmoto/FliterRs`; history and pull requests retained |
+| Python distribution | `filterpy-rust` | `covryn` |
+| Python import | `filterpy_rust` | `covryn` or `filterpy_rust` |
+| Native Python module | `filterpy_rust._core` | Unchanged |
+| Cargo package | `filterpy-rust-core` | `covryn` |
+| Rust library | `filterpy_rust_core` | `covryn` |
 
-The project is distributed through source builds and CI wheels. This change does
-not publish a package to PyPI or crates.io. Follow the [installation guide](INSTALLATION.md)
-to install the current build.
+## Python
 
-## Python imports
+Start in a fresh virtual environment or uninstall the previous distribution
+**before** installing the new one. Pip treats the two distribution names as
+separate projects even though they own overlapping files. If both are
+installed already, uninstall both and reinstall Covryn.
 
-New code can use the preferred namespace:
-
-```python
-from covryn import StreamingKalmanFilter, MultiObjectTracker, ScalarSensorFilter
-from covryn.common import Q_continuous_white_noise
-from covryn.tracking import TwoStageConfig
+```sh
+python -m pip uninstall filterpy-rust
 ```
 
-Existing imports continue to work. The namespaces expose the same objects:
+Follow the [installation guide](INSTALLATION.md) and update requirements,
+wheel filename patterns and `importlib.metadata.version("covryn")` lookups.
+The separate upstream `filterpy` package can stay installed.
 
 ```python
 import covryn
 import filterpy_rust
 
-assert covryn.StreamingKalmanFilter is filterpy_rust.StreamingKalmanFilter
+assert covryn.KalmanFilter is filterpy_rust.KalmanFilter
+assert covryn.MultiObjectTracker is filterpy_rust.MultiObjectTracker
 assert covryn.__version__ == filterpy_rust.__version__
-assert covryn.__all__ == filterpy_rust.__all__
 ```
 
-The `common`, `kalman`, `streaming`, `tracking` and `sensor` submodules are available
-under both namespaces. Classes and functions retain their original defining
-module paths; the alias does not create wrapper classes or change type identity.
-Existing imports receive no deprecation warning in this release.
+Both namespaces ship together. The `common`, `kalman`, `streaming`,
+`tracking` and `sensor` modules share the original classes, functions
+and pickle paths. Existing checkout commands under `examples.connectors`
+delegate to the installed counting and replay modules.
 
-The wheel installer checks both namespaces outside the checkout, including their
-versions, public exports, submodules and object identities:
+## Rust
 
-```bash
-python scripts/install_built_wheel.py --dist-dir dist
-```
-
-## Rust dependency alias
-
-Use Cargo's
-[`package` dependency alias](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#renaming-dependencies-in-cargotoml)
-to adopt the project name in a consumer without changing the upstream package:
+Replace the old dependency with `covryn` and use `covryn::KalmanFilter`.
+If your manifest already has an alias named `covryn`, remove the old
+`package = "filterpy-rust-core"` field. To keep source imports such as
+`use filterpy_rust_core::KalmanFilter;`, use a Cargo alias instead.
 
 ```toml
 [dependencies]
-covryn = { package = "filterpy-rust-core", git = "https://github.com/Abinavmoto/Covryn.git" }
-nalgebra = "=0.34.1"
+filterpy_rust_core = { package = "covryn", git = "https://github.com/Abinavmoto/Covryn.git", features = ["tracking"] }
 ```
 
-This makes the library available as `covryn` in that consumer:
+## Historical records
 
-```rust
-use covryn::KalmanFilter;
-```
-
-Add `features = ["tracking"]` to the dependency to enable native multi-object
-tracking. Existing `filterpy-rust-core` dependency declarations and
-`use filterpy_rust_core::...` imports remain valid. Examples inside this repository
-continue to use the library's declared name.
-
-## Existing clones and automation
-
-Update an existing checkout's remote to use the canonical repository URL:
-
-```bash
-git remote set-url origin https://github.com/Abinavmoto/Covryn.git
-```
-
-Repository links, badges and source dependency examples use this address.
-Existing Python requirements, wheel filenames and native crate names remain
-unchanged. Installing this project still installs the `filterpy-rust`
-distribution; the preferred import name does not imply a separate `covryn`
-package on a public registry.
-
-## Historical records and replay compatibility
-
-Historical benchmark records retain their original names, versions, source paths
-and measured values. Some development records include an earlier working
-namespace; they describe that measured build rather than the current package.
-The rename does not turn historical timings into measurements of a new build.
-
-Existing replay identifiers also remain stable. In particular, the scalar
-recovery example retains the `fliterrs-scalar-recovery-example-v1` format and
-the `filterpy_rust_version` metadata key. Consumers can adopt the Covryn imports
-without changing parsers for those existing outputs.
+Recorded results retain their original names and versions. Existing replay
+identifiers, including `fliterrs-scalar-recovery-example-v1` and the
+`filterpy_rust_version` metadata key, stay unchanged.

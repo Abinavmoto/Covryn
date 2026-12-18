@@ -2,7 +2,7 @@
 
 Run with no arguments for seeded synthetic measurements, or supply --input-csv.
 See docs/TRACKING.md for the CSV schema, model, and evaluation assumptions.
-Only NumPy and the installed filterpy-rust package are required.
+Only NumPy and the installed covryn package are required.
 """
 
 from __future__ import annotations

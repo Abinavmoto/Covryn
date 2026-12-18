@@ -12,7 +12,7 @@
 
 [Documentation](docs/README.md) · [API reference](docs/API.md) · [Benchmarks](BENCHMARKS.md) · [Examples](examples) · [Naming and compatibility](docs/NAMING.md)
 
-Covryn, formerly FliterRs, implements linear Kalman filtering and Rauch–Tung–Striebel smoothing for dense `f64` systems. It provides a persistent streaming API, an optional detector-independent object tracker, and a NumPy interface with a documented subset of [FilterPy 1.4.5](https://pypi.org/project/filterpy/1.4.5/) semantics.
+Covryn implements linear Kalman filtering and Rauch–Tung–Striebel smoothing for dense `f64` systems. It provides a persistent streaming API, an optional detector-independent object tracker, and a NumPy interface with a documented subset of [FilterPy 1.4.5](https://pypi.org/project/filterpy/1.4.5/) semantics.
 
 Use it to estimate trajectories, process timestamped sensor readings, or associate bounding boxes from an existing detector. The batch API processes complete measurement sequences in Rust. The project is alpha software; current development changes are listed in the [changelog](CHANGELOG.md).
 
@@ -44,7 +44,7 @@ GitHub. The [interactive replay](https://abinavmoto.github.io/Covryn/replay.html
 lets you inspect a known ID swap without a camera.
 
 **Count a crossing.** With Covryn installed, run
-`python -m examples.connectors.count --demo` from the repository root.
+`python -m covryn.count --demo` from any directory.
 A synthetic cup crosses the line once in each direction. The
 [directional counting guide](examples/connectors/COUNTING.md) shows how
 to replay a browser export and inspect both observations behind each event.
@@ -75,35 +75,42 @@ The screenshot shows model predictions. A single bus can receive overlapping box
 
 ### Python
 
-Prebuilt **CPython 3.12** wheels are available from successful [CI runs](https://github.com/Abinavmoto/Covryn/actions/workflows/ci.yml) for Linux x86-64, Windows x86-64 and macOS Apple Silicon. See [Installation](docs/INSTALLATION.md) for platform requirements and download instructions.
+Use a fresh environment with standard CPython 3.10 or newer. For a
+**compiler-free install**, download the matching wheel from
+[GitHub Releases](https://github.com/Abinavmoto/Covryn/releases) if available,
+or use the [verified CI artifacts](https://github.com/Abinavmoto/Covryn/actions/workflows/ci.yml)
+for an unreleased commit. Replace the path below with the extracted wheel.
 
-To build from source, install Rust and the platform's native build tools, then run in a Python virtual environment:
-
-```bash
-git clone https://github.com/Abinavmoto/Covryn.git
-cd Covryn
-python -m pip install .
+```sh
+python -m pip install /path/to/covryn-wheel.whl
+python -m covryn.count --demo
 ```
 
-Import the library as `covryn`. The existing `filterpy_rust` namespace remains supported and exposes the same classes and functions. Both namespaces are included in the `filterpy-rust` distribution; no second installation is needed.
+Expect one crossing in each direction. Replay a [browser export](https://abinavmoto.github.io/Covryn/)
+with `covryn-replay detections.jsonl`. The wheel includes both commands,
+the tracker and the `filterpy_rust` compatibility namespace. NumPy is the
+only runtime dependency.
 
-The Python runtime requires NumPy. FilterPy is a test dependency. Distribution currently uses source builds and CI wheels; this project has no PyPI or crates.io release. See [Naming and compatibility](docs/NAMING.md) for the package identifiers retained during the transition.
+The `cp310-abi3` wheels target Linux x86-64 and ARM64, Windows x86-64 and
+Apple Silicon. See [Installation](docs/INSTALLATION.md) for platform details.
+To build from a checkout with Rust 1.87+ and a native linker, run
+`python -m pip install .`. For an older `filterpy-rust` installation,
+[read the migration steps first](docs/NAMING.md#python).
 
 ### Rust
 
-Add the Git dependency to `Cargo.toml`:
+Add the Git dependency to `Cargo.toml` for an unreleased build.
 
 ```toml
 [dependencies]
-covryn = { package = "filterpy-rust-core", git = "https://github.com/Abinavmoto/Covryn.git" }
+covryn = { git = "https://github.com/Abinavmoto/Covryn.git", features = ["tracking"] }
 nalgebra = "=0.34.1"
 ```
 
-This dependency alias enables `use covryn::KalmanFilter;`. The Cargo package remains `filterpy-rust-core`, so existing dependency declarations and `filterpy_rust_core` imports continue to work. The repository is `Abinavmoto/Covryn`.
-
-The crate declares Rust **1.87** as its minimum version and has no default features. See the [Rust API guide](docs/API.md#native-rust) and [tracking example](examples/tracking.rs).
-
-Enable `features = ["tracking"]` on the Git dependency to use the native multi-object tracker. This feature adds no dependencies. Standard Python wheels include tracking. The library does not require detector weights, a video decoder, a GPU runtime or an industrial protocol client.
+Use `covryn::KalmanFilter` or `covryn::tracking::MultiObjectTracker`.
+The native crate requires Rust 1.87+ and has no default features. Omit
+`features = ["tracking"]` for estimation only. Tracking adds no dependencies.
+See the [Rust API](docs/API.md#native-rust) and [migration guide](docs/NAMING.md#rust).
 
 ## Object tracking from detections
 
@@ -143,7 +150,7 @@ stale-track failure, controls and limits; it is not a real-camera accuracy resul
 
 Use `tracker.associations()` to join original detection rows to their assigned
 track IDs, including births and reactivations. This avoids matching the detector
-boxes to the filtered output a second time. The [counter](examples/connectors/count.py)
+boxes to the filtered output a second time. The [counter](python/covryn/count.py)
 uses these exact associations to produce directional events. See the
 [contributor guide](docs/CONTRIBUTOR_TRACKING_TASKS.md) for the stream
 contract, labeling protocol and proposed dwell-time extension.
@@ -246,7 +253,7 @@ Native single-stage tracking median update times were **0.078 ms for 16 tracks, 
 
 ## Compatibility
 
-The preferred Python namespace is `covryn`; `filterpy_rust` and its public submodules remain supported with identical class and function objects. Distribution and Cargo identifiers remain unchanged; [Naming and compatibility](docs/NAMING.md) documents the mapping.
+The preferred Python namespace is `covryn`; `filterpy_rust` and its public submodules remain supported with identical class and function objects. The Python distribution and Cargo crate are both named `covryn`. See [Naming and compatibility](docs/NAMING.md) for migration steps.
 
 The documented subset is based on FilterPy **1.4.5**; CI also checks it against **2.0.0**, using numerical tolerances. This does not imply support for every feature in either release. Published performance comparisons retain their stated reference version. Batch models are fixed; Python incremental calls accept per-call matrix overrides. RTS smoothing requires a fixed, uncontrolled model with `alpha=1`.
 

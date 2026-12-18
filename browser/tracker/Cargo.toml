@@ -10,7 +10,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-covryn = { package = "filterpy-rust-core", path = "../..", features = ["tracking"] }
+covryn = { path = "../..", features = ["tracking"] }
 
 [profile.release]
 opt-level = "s"

@@ -136,10 +136,10 @@ RTS returns smoothed states, smoothed covariances, smoother gains and predicted 
 
 ## Native Rust
 
-The crate re-exports `KalmanFilter`, `BatchResult`, `SmootherResult`, `FilterError`, `Innovation`, `UpdateStatus`, `UpdateOutcome`, `rts_smoother`, `q_discrete_white_noise` and `q_continuous_white_noise` at its root. Native filtering does not require Python. The optional `tracking` feature exposes tracker types in `filterpy_rust_core::tracking`.
+The crate re-exports `KalmanFilter`, `BatchResult`, `SmootherResult`, `FilterError`, `Innovation`, `UpdateStatus`, `UpdateOutcome`, `rts_smoother`, `q_discrete_white_noise` and `q_continuous_white_noise` at its root. Native filtering does not require Python. The optional `tracking` feature exposes tracker types in `covryn::tracking`.
 
 ```rust
-use filterpy_rust_core::{q_discrete_white_noise, KalmanFilter};
+use covryn::{q_discrete_white_noise, KalmanFilter};
 use nalgebra::{DMatrix, DVector};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {

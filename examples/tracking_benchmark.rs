@@ -8,9 +8,7 @@
 //! and correctness checks are outside the timed update call. Linux RSS/HWM
 //! describe the whole process, and HWM includes all earlier cases in this run.
 
-use filterpy_rust_core::tracking::{
-    BoundingBox, Detection, MultiObjectTracker, TrackedObject, TrackerConfig,
-};
+use covryn::tracking::{BoundingBox, Detection, MultiObjectTracker, TrackedObject, TrackerConfig};
 use std::env;
 use std::fs;
 use std::process;

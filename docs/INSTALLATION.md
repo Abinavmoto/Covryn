@@ -1,108 +1,130 @@
-# Installation
+# Installing Covryn
 
-Covryn provides the Python imports `covryn` and `filterpy_rust` from the
-same `filterpy-rust` distribution. Both expose the same classes and functions.
-The Rust package remains `filterpy-rust-core` (library `filterpy_rust_core`), and
-applications may use `covryn` as their Cargo dependency alias. These retained
-package names preserve existing integrations; see [Naming](NAMING.md).
-Version 0.1.0 is available as source and GitHub Actions wheel artifacts.
+Choose a prebuilt wheel for a Python installation without Rust. For a build
+that has no published release yet, use its CI wheel or install from source.
+If you installed the older `filterpy-rust` distribution, read the
+[migration guide](NAMING.md) before upgrading.
 
 ## Python wheels
 
-Prebuilt wheels require **64-bit CPython 3.12**. A Rust compiler is not needed to install a wheel.
+Use a fresh virtual environment. Run the commands for your system, then use
+`python` in the activated environment for the rest of this guide.
 
-| GitHub Actions artifact | Platform |
-| --- | --- |
-| `wheel-cp312-Linux-X64` | Linux x86-64 with glibc 2.28 or newer |
-| `wheel-cp312-Windows-X64` | Windows x86-64 |
-| `wheel-cp312-macOS-ARM64` | macOS on Apple Silicon |
-
-Linux wheels target glibc rather than musl/Alpine. The macOS wheel is for ARM64; Intel Macs require a source build. The wheel filename records the exact interpreter, ABI and platform tags.
-
-1. Sign in to GitHub and open the [verify workflow](https://github.com/Abinavmoto/Covryn/actions/workflows/ci.yml).
-2. Select a successful run for the branch and commit you want to install. Development features are available only from that branch's artifacts until merged.
-3. Download the matching artifact from the run summary and extract its ZIP archive.
-4. Install the extracted `.whl` file using the interpreter for your virtual environment. NumPy is installed as a dependency.
-
-### Linux and macOS
+**Linux or macOS**
 
 ```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install /path/to/extracted-wheel.whl
-.venv/bin/python -c "import covryn; print(covryn.__version__)"
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-### Windows PowerShell
+**Windows PowerShell**
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install 'C:\path\to\extracted-wheel.whl'
-.\.venv\Scripts\python.exe -c "import covryn; print(covryn.__version__)"
+.\.venv\Scripts\Activate.ps1
 ```
 
-Replace the example wheel path with the actual extracted filename. Pass the wheel itself to pip, not the artifact ZIP.
+Get the wheel for your operating system and CPU from
+[GitHub Releases](https://github.com/Abinavmoto/Covryn/releases) when the
+version is published. Public release downloads require no GitHub sign-in.
+For unreleased builds, open the [verify workflow](https://github.com/Abinavmoto/Covryn/actions/workflows/ci.yml),
+choose a successful run for your commit, sign in and extract the matching
+artifact ZIP. CI keeps these wheels for 90 days.
 
-Artifacts are retained for **90 days**. Maintainers can use **Run workflow** to generate new artifacts. GitHub documents the download requirements in [Downloading workflow artifacts](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts).
+| CI artifact | Platform |
+| --- | --- |
+| `wheel-cp310-abi3-Linux-X64` | Linux x86-64, glibc 2.28+ |
+| `wheel-cp310-abi3-Linux-ARM64` | Linux aarch64, glibc 2.28+ |
+| `wheel-cp310-abi3-Windows-X64` | Windows x86-64 |
+| `wheel-cp310-abi3-macOS-ARM64` | macOS Apple Silicon |
 
-## Python source installation
+The `cp310-abi3` tag uses CPython's stable ABI, starting at Python 3.10.
+CI exercises the Linux x86-64 wheel on standard CPython 3.10–3.14 and
+the other wheels on 3.12. Use a regular GIL-enabled interpreter. Linux ARM64
+CI covers installation on a hosted runner. Jetson device performance and
+camera integration require separate testing. Alpine, Intel macOS and other
+platforms without a matching wheel require a source build.
 
-Source builds require Rust 1.87 or newer and a native linker/toolchain for the target platform. Package metadata accepts Python 3.10 and newer; the CI matrix currently verifies CPython 3.12.
+Install the downloaded file using its actual path. Pip installs NumPy.
+FilterPy, OpenCV, detector weights and a GPU are unnecessary for this demo.
+
+```sh
+python -m pip install /path/to/covryn-wheel.whl
+python -c "import covryn; print(covryn.__version__)"
+python -m covryn.count --demo
+```
+
+For a release already on PyPI, replace the first line with
+`python -m pip install --only-binary=:all: covryn`. That option prevents
+an unexpected local compilation. Check that the release belongs to
+[Abinavmoto/Covryn](https://github.com/Abinavmoto/Covryn) before installing.
+
+### Check counting and replay
+
+The demo prints two JSON events and a summary of one crossing in each
+direction. From any directory, replay a JSONL export from the
+[browser demo](https://abinavmoto.github.io/Covryn/) using the same environment.
+
+```sh
+covryn-replay detections.jsonl > tracks.jsonl
+covryn-count detections.jsonl > events.jsonl
+```
+
+The equivalent module commands are `python -m covryn.replay` and
+`python -m covryn.count`. Both commands read the original detections.
+See [counting rules](../examples/connectors/COUNTING.md) for the file
+format, evidence window and limitations. Running a detector on video
+requires the [optional connector dependencies](../examples/connectors/README.md).
+
+## Build from source
+
+Use Rust 1.87 or newer, the platform's native linker, Git and Python 3.10+
+with an activated virtual environment. Select the branch or tag you want
+before installing.
 
 ```bash
 git clone https://github.com/Abinavmoto/Covryn.git
 cd Covryn
+python -m pip install .
+python -m covryn.count --demo
 ```
 
-Create a virtual environment and install the package:
-
-| Platform | Commands |
-| --- | --- |
-| Linux/macOS | `python3.12 -m venv .venv`, then `.venv/bin/python -m pip install .` |
-| Windows | `py -3.12 -m venv .venv`, then `.\.venv\Scripts\python.exe -m pip install .` |
-
-FilterPy is a test dependency, not a runtime dependency. To run the Python suite, use the environment's Python executable in place of `python` below:
+To build distributable files, start with a clean `dist/` directory.
 
 ```bash
-python -m pip install ".[test]"
-python -m unittest discover -s tests -v
-python examples/tracking_demo.py
-```
-
-### Build a wheel locally
-
-```bash
-python -m pip install "maturin>=1.8,<2"
+python -m pip install maturin==1.16.0
 maturin build --release --locked --out dist
+maturin sdist --out dist
+python scripts/install_built_wheel.py --dist-dir dist
 ```
 
-Run these commands with the virtual environment activated. The wheel is written to `dist/`. A local Linux build inherits its build environment's compatibility requirements; the CI workflow uses a manylinux 2.28 container for portable Linux wheels.
+The verification script reinstalls the wheel and checks both namespaces,
+the native extension, a numerical update and both CLIs outside the checkout.
+Use a disposable virtual environment. A local Linux build inherits your
+build host's glibc requirements. CI uses manylinux 2.28 containers.
+See [contributor setup](../CONTRIBUTING.md) for the numerical test suite.
 
 ## Native Rust
 
-The native library builds without Python:
-
-```bash
-cargo test --locked --no-default-features
-cargo run --locked --release --example tracking
-```
-
-The default feature set is empty. Optional multi-object tracking reuses the existing numerical dependency and adds no detector, neural runtime, video or protocol dependency:
-
-```bash
-cargo test --locked --no-default-features --features tracking
-cargo run --locked --release --features tracking --example multi_object_tracking
-```
-
-Python source builds and standard wheels enable `tracking` automatically. The native crate uses dynamic matrices and heap allocations; a small dependency set does not establish `no_std`, microcontroller, allocation-free or hard real-time support.
-
-For a local checkout dependency, add the following to your application's `Cargo.toml` and adjust the path:
+For a checkout dependency, point your application's `Cargo.toml` at the
+repository. Remove `features = ["tracking"]` for estimation only.
 
 ```toml
 [dependencies]
-filterpy-rust-core = { path = "../Covryn" }
+covryn = { path = "../Covryn", features = ["tracking"] }
 nalgebra = "=0.34.1"
 ```
 
-Add `features = ["tracking"]` to the `filterpy-rust-core` dependency when using its `tracking` module.
+The default feature set is empty. Native tracking adds no dependencies.
+The crate uses the standard library and heap allocation. It provides no hard
+real-time guarantees. Python wheels enable tracking automatically.
 
-See the [API guide](API.md) for Python and Rust usage, and [Compatibility](COMPATIBILITY.md) for supported behavior.
+```bash
+cargo test --locked --no-default-features
+cargo test --locked --features tracking
+cargo run --locked --release --example tracking
+cargo run --locked --release --features tracking --example multi_object_tracking
+```
+
+See the [API guide](API.md#native-rust), [compatibility notes](COMPATIBILITY.md)
+and [release instructions](RELEASING.md).

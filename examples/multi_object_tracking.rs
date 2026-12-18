@@ -1,5 +1,5 @@
 //! Run: cargo run --locked --release --features tracking --example multi_object_tracking
-use filterpy_rust_core::tracking::{BoundingBox, Detection, MultiObjectTracker, TrackerConfig};
+use covryn::tracking::{BoundingBox, Detection, MultiObjectTracker, TrackerConfig};
 
 fn detection(left: f64) -> Detection {
     Detection {

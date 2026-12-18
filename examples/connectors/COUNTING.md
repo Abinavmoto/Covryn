@@ -1,11 +1,11 @@
 # Count objects crossing a line
 
-From the repository root, with [Covryn installed](../../README.md#installation),
+From any directory, with [Covryn installed](../../README.md#installation),
 try one synthetic cup moving right, pausing, then returning. This example
 needs no model, camera, OpenCV or network.
 
 ```sh
-python -m examples.connectors.count --demo
+python -m covryn.count --demo
 ```
 
 The fixture has 13 frames at 10 fps. Both events use track 1. The expected
@@ -19,10 +19,10 @@ Use a single [connector](README.md) or browser detection export. For the
 included COCO class map, cup is 41. Omit the class filter to count all classes.
 
 ```sh
-python -m examples.connectors.count detections.jsonl --class-id 41 > events.jsonl
+python -m covryn.count detections.jsonl --class-id 41 > events.jsonl
 ```
 
-Use the original detection rows. [Session](replay.py) checks the stream,
+Use the original detection rows. [Session](../../python/covryn/replay.py) checks the stream,
 session, frame dimensions, contiguous frame IDs starting at zero and increasing
 source times. It runs the tracker again, ignoring any saved associations.
 A failed command can leave partial output. Discard it and check the input.
@@ -56,7 +56,7 @@ input file, its manifest and the source revision to reproduce the run.
 
 ## Reproduce the public video example
 
-Use the [detector benchmark protocol](../../benchmarks/detection/README.md)
+From the repository root, use the [detector benchmark protocol](../../benchmarks/detection/README.md)
 and fresh output directories. The following POSIX shell commands use
 OpenCV's [vtest.avi](https://github.com/opencv/opencv/blob/master/samples/data/vtest.avi),
 frames 0–119 at 10 fps. The expected file SHA-256 is
@@ -73,7 +73,7 @@ do
   python -m examples.connectors.detect --download-model --detector "$detector" \
     --video data/vtest.avi --max-frames 120 --output-dir "$run" \
     --source-note "OpenCV vtest.avi, first 120 frames, local comparison"
-  python -m examples.connectors.count "$run/detections.jsonl" --class-id 0 > "$run/events.jsonl"
+  python -m covryn.count "$run/detections.jsonl" --class-id 0 > "$run/events.jsonl"
 done
 ```
 

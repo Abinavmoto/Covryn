@@ -6,7 +6,7 @@ The tracking component requires no neural runtime, model weights, video decoder,
 
 ## Native Rust usage
 
-Enable `features = ["tracking"]` on the `filterpy-rust-core` dependency. The public types are in `filterpy_rust_core::tracking`: `MultiObjectTracker`, `TrackerConfig`, `TwoStageConfig`, `AssociationMetric`, `AssociationDiagnostics`, `DetectionAssociation`, `AssociationStage`, `Detection`, `BoundingBox` and `TrackedObject`.
+Enable `features = ["tracking"]` on the `covryn` dependency. The public types are in `covryn::tracking`: `MultiObjectTracker`, `TrackerConfig`, `TwoStageConfig`, `AssociationMetric`, `AssociationDiagnostics`, `DetectionAssociation`, `AssociationStage`, `Detection`, `BoundingBox` and `TrackedObject`.
 
 The [native example](../examples/multi_object_tracking.rs) shows unordered detections, confirmation and a short occlusion:
 
@@ -17,7 +17,7 @@ cargo run --locked --release --features tracking --example multi_object_tracking
 `MultiObjectTracker::update(timestamp_s, &detections)` returns a `Result<Vec<TrackedObject>, TrackingError>`. Handle capacity and numerical errors explicitly; a failed frame leaves the preceding tracker state, lost pool and diagnostics intact. `MultiObjectTracker::new(config)` retains the original single-stage behavior. Use the separate constructor to enable confidence-based association without changing existing `TrackerConfig` struct literals:
 
 ```rust
-use filterpy_rust_core::tracking::{MultiObjectTracker, TrackerConfig, TwoStageConfig};
+use covryn::tracking::{MultiObjectTracker, TrackerConfig, TwoStageConfig};
 
 let mut tracker = MultiObjectTracker::with_two_stage(
     TrackerConfig { max_age_s: 0.4, ..TrackerConfig::default() },

@@ -183,7 +183,7 @@ def main():
         "environment": {
             "python": platform.python_version(), "platform": platform.platform(), "cpu": cpu,
             "numpy": version("numpy"), "scipy": version("scipy"),
-            "filterpy": version("filterpy"), "filterpy_rust": version("filterpy-rust"),
+            "filterpy": version("filterpy"), "filterpy_rust": version("covryn"),
             "opencv": None if cv2 is None else cv2.__version__,
             "cpu_affinity": sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None,
             "thread_environment": {k: os.environ.get(k) for k in

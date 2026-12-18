@@ -43,7 +43,7 @@ recall and differ from full-dataset model evaluations.
 The first 120 frames of [OpenCV vtest.avi](https://github.com/opencv/opencv/blob/master/samples/data/vtest.avi)
 span 0–11.9 seconds at 768 × 576. Covryn uses source timestamps, a 0.35
 high score and birth threshold, two hits to confirm, and the
-[same tracker configuration](../../examples/connectors/replay.py) for both
+[same tracker configuration](../../python/covryn/replay.py) for both
 models. All surviving candidates enter tracking. Neither run hit capacity.
 Both produced confirmed observations on 119 frames. ID assignment includes
 births. This footage has no reference IDs here, so these counts cannot

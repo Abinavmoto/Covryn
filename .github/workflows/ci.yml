@@ -1,5 +1,13 @@
 name: verify
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      draft_release:
+        description: Attach verified packages to a draft release for the selected v* tag
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -7,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
         python: ["3.12"]
     runs-on: ${{ matrix.os }}
     steps:
@@ -31,6 +39,11 @@ jobs:
           manylinux: ${{ runner.os == 'Linux' && '2_28' || 'off' }}
       - name: Install and smoke-test the built wheel
         run: python scripts/install_built_wheel.py --dist-dir dist
+      - name: Check stable ABI and optional connector tests on Linux x64
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          python -m pip install abi3audit -r examples/connectors/requirements.txt
+          abi3audit --strict --summary dist/*.whl
       - name: Install independent numerical reference
         run: python -m pip install filterpy==1.4.5
       - name: Test installed wheel against FilterPy 1.4.5
@@ -66,8 +79,80 @@ jobs:
       - name: Upload verified wheel
         uses: actions/upload-artifact@v7
         with:
-          name: wheel-cp312-${{ runner.os }}-${{ runner.arch }}
+          name: wheel-cp310-abi3-${{ runner.os }}-${{ runner.arch }}
           path: dist/*.whl
           if-no-files-found: error
           retention-days: 90
 
+  sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.87.0"
+          targets: wasm32-unknown-unknown
+      - name: Verify native package and browser dependency at the MSRV
+        run: |
+          cargo check --locked --manifest-path browser/tracker/Cargo.toml --target wasm32-unknown-unknown
+          cargo package --locked
+      - name: Rebuild and install from the source archive
+        run: |
+          python -m pip install maturin==1.16.0 twine
+          maturin sdist --out dist
+          python -m twine check --strict dist/*.tar.gz
+          python -m pip wheel --no-deps --wheel-dir rebuilt dist/*.tar.gz
+          python scripts/install_built_wheel.py --dist-dir rebuilt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: python-sdist
+          path: dist/*.tar.gz
+          if-no-files-found: error
+
+  python-versions:
+    needs: verify
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.11", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: wheel-cp310-abi3-Linux-X64
+          path: dist
+      - run: python scripts/install_built_wheel.py --dist-dir dist
+
+  draft-release:
+    if: github.event_name == 'workflow_dispatch' && inputs.draft_release && startsWith(github.ref, 'refs/tags/v')
+    needs: [sources, python-versions]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Check release set and stage a GitHub draft
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          version="${GITHUB_REF_NAME#v}"
+          wheels=("covryn-${version}-cp310-abi3-"*.whl)
+          source="covryn-${version}.tar.gz"
+          test "${#wheels[@]}" -eq 4
+          test -f "$source"
+          sha256sum "${wheels[@]}" "$source" > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --generate-notes \
+            "${wheels[@]}" "$source" SHA256SUMS

@@ -3,12 +3,12 @@ requires = ["maturin>=1.8,<2"]
 build-backend = "maturin"
 
 [project]
-name = "filterpy-rust"
-version = "0.1.0"
+name = "covryn"
+dynamic = ["version"]
 description = "Covryn: streaming state estimation and object tracking in Rust and Python"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]
-readme = "README.md"
+readme = "docs/PACKAGE.md"
 license = { file = "LICENSE" }
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -22,13 +22,20 @@ Repository = "https://github.com/Abinavmoto/Covryn"
 Documentation = "https://github.com/Abinavmoto/Covryn/blob/main/README.md"
 Issues = "https://github.com/Abinavmoto/Covryn/issues"
 
+[project.scripts]
+covryn-count = "covryn.count:main"
+covryn-replay = "covryn.replay:main"
+
 [project.optional-dependencies]
 test = ["filterpy==1.4.5"]
 
 [tool.maturin]
-features = ["extension-module", "tracking"]
+features = ["extension-module", "tracking", "pyo3/abi3-py310"]
 python-source = "python"
 python-packages = ["filterpy_rust", "covryn"]
 module-name = "filterpy_rust._core"
-include = ["LICENSE", "THIRD_PARTY_NOTICES.md", "upstream.lock.json"]
+include = [
+  "LICENSE", "THIRD_PARTY_NOTICES.md", "upstream.lock.json",
+  { path = "python/**/*.py", format = "sdist" },
+]
 

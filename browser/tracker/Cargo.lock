@@ -24,17 +24,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797"
 
 [[package]]
-name = "covryn-web"
-version = "0.1.0"
-dependencies = [
- "filterpy-rust-core",
-]
-
-[[package]]
-name = "filterpy-rust-core"
+name = "covryn"
 version = "0.1.0"
 dependencies = [
  "nalgebra",
+]
+
+[[package]]
+name = "covryn-web"
+version = "0.1.0"
+dependencies = [
+ "covryn",
 ]
 
 [[package]]

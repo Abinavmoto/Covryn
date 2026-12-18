@@ -17,7 +17,7 @@ claimed without a clean physical reference.
 
 ## Run the example
 
-From a checkout with `filterpy-rust` installed:
+From a checkout with `covryn` installed:
 
 ```sh
 python examples/iiot_sensor_stream.py

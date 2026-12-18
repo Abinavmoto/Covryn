@@ -23,9 +23,11 @@
   explicit birth/update/recovery stages and transactional snapshot semantics.
 - Synthetic association-policy comparisons and a contributor guide for detector
   adapters, replay evaluation and industrial counting/dwell applications.
-- Covryn project/repository naming and an additive `covryn` Python namespace;
-  existing `filterpy_rust` imports, Python distribution and Cargo dependency
-  names remain compatible.
+- Python distribution and Rust crate renamed to `covryn`. Existing
+  `filterpy_rust` imports and pickle paths still work. Update previous pip
+  requirements and Cargo manifests using the [migration guide](docs/NAMING.md).
+- Installable `covryn-count` and `covryn-replay` commands, stable-ABI Python
+  wheels including Linux ARM64, and a verified Python source archive.
 - Stack-backed numerical paths for common small state/measurement dimensions,
   reusable native measurement storage and lightweight correction/innovation
   summaries that preserve Cholesky solves and Joseph covariance updates.

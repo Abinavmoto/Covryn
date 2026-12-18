@@ -343,7 +343,7 @@ def _file_sha256(path: Path) -> str | None:
 def provenance() -> dict:
     root = Path(__file__).resolve().parents[1]
     try:
-        distribution_version = metadata.version("filterpy-rust")
+        distribution_version = metadata.version("covryn")
     except metadata.PackageNotFoundError:
         distribution_version = None
     wrapper = Path(inspect.getfile(MultiObjectTracker))
@@ -351,7 +351,7 @@ def provenance() -> dict:
     native_path = getattr(native, "__file__", None)
     return {
         "python_version": platform.python_version(),
-        "distribution": "filterpy-rust",
+        "distribution": "covryn",
         "distribution_version": distribution_version,
         "installed_wrapper_sha256": _file_sha256(wrapper),
         "installed_native_sha256": (

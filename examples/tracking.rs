@@ -1,4 +1,4 @@
-use filterpy_rust_core::{q_discrete_white_noise, KalmanFilter};
+use covryn::{q_discrete_white_noise, KalmanFilter};
 use nalgebra::{DMatrix, DVector};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
