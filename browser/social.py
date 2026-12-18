@@ -11,8 +11,8 @@ IMAGE = Path(__file__).parent / "identity" / "social-preview.png"
 ALT = "Synthetic conveyor replay. Covryn keeps ID 1 across gaps of 3 and 8 missed detections at 10 fps."
 PAGES = {
     "index.html": (
-        "Covryn · Tracking a carton through a blind spot",
-        "Follow a carton behind a conveyor guard in a synthetic replay. Inspect the track IDs or try the detector on your own video.",
+        "Is it still the same carton? · Covryn",
+        "A conveyor guard hides a carton. Watch when Covryn keeps its ID and when it loses it in this 30-second simulation. Then try your own video.",
     ),
     "replay.html": (
         "Does the carton keep its ID? · Covryn replay",

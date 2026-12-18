@@ -5,36 +5,49 @@
   </picture>
 </h1>
 
-**Auditable 2D object tracking for fixed cameras, in Rust and Python.**
+**Covryn is an open-source tracker for fixed cameras, written in Rust with Python bindings.**
 
-Feed Covryn timestamped boxes from your detector. It assigns local track IDs
-and records which detection went to which track. If a conveyor count looks
-wrong, you can replay the detections and inspect the two observations behind
-each crossing.
+A carton disappears behind a conveyor guard. When it comes back, does it
+keep the same number? If a count looks wrong, Covryn lets you replay the
+detections and see the two observations that triggered each count.
 
-[**Watch the 30-second conveyor replay**](https://abinavmoto.github.io/Covryn/replay.html) · [Install](#installation) · [Try your video](https://abinavmoto.github.io/Covryn/#demo) · [Documentation](docs/README.md) · [Whitepaper](https://abinavmoto.github.io/Covryn/whitepaper.html)
+[**Watch the 30-second demo**](https://abinavmoto.github.io/Covryn/) · [Step through the replay](https://abinavmoto.github.io/Covryn/replay.html) · [Install](#installation) · [Try your video](https://abinavmoto.github.io/Covryn/#demo) · [Research results](docs/TRACKING_RESULTS.md) · [Docs](docs/README.md)
 
 [![Synthetic conveyor replay comparing Covryn and a previous-frame overlap tracker when a carton disappears](browser/replay/conveyor.gif)](https://abinavmoto.github.io/Covryn/replay.html)
 
-**Will the carton keep its ID behind a guard?** In this synthetic replay at
-10 fps, Covryn kept the ID after 3 and 8 missed detections. After 16 misses
-it assigned a new ID. When two cartons crossed, both trackers swapped IDs
-even though the detector found every box. [Inspect the inputs and results](benchmarks/detection/occlusion.md).
+**What happens in the simulation?** At 10 frames per second, Covryn kept
+the same ID through gaps of 3 and 8 frames. After 16 misses it gave the
+carton a new ID. When two cartons crossed, it swapped their IDs even with
+every box visible. [See the test inputs](benchmarks/detection/occlusion.md).
 
-**Scope** · Alpha software. Positions are in image pixels. IDs belong to one
-camera session and can switch. Covryn provides no camera-motion compensation,
+**Where it fits.** Your detector supplies boxes. Covryn links them across
+frames, even when the detector briefly loses sight of an object. Positions
+are in pixels and IDs belong to a single camera session. This alpha has no
 3D robot pose, cross-camera identification or hard real-time guarantees.
-Sensor filters use linear models. EKF and UKF fusion are outside the
-[current scope](docs/ROADMAP.md).
+Use it to investigate counts and tracking errors. Keep safety decisions
+outside the tracker. [Read the limits](docs/ROADMAP.md).
 
 ## Installation
 
 ### Python
 
-Use a [fresh environment](docs/INSTALLATION.md) with standard CPython 3.10+.
-The [v0.1.0 release](https://github.com/Abinavmoto/Covryn/releases/tag/v0.1.0)
-includes the tracker, replay and counting commands. Pip installs NumPy.
-The demo runs without Rust, a camera, a model or a GPU.
+Start in a [fresh environment](docs/INSTALLATION.md) with standard CPython
+3.10 or newer. These commands install NumPy, select the matching
+[v0.1.0 GitHub download](https://github.com/Abinavmoto/Covryn/releases/tag/v0.1.0)
+and run a small counting example. No Rust compiler, camera or GPU needed.
+
+```sh
+python -m pip install --only-binary=:all: "numpy>=1.24"
+python -m pip install --no-index --only-binary=:all: --find-links https://github.com/Abinavmoto/Covryn/releases/expanded_assets/v0.1.0 covryn==0.1.0
+python -m covryn.count --demo
+```
+
+Supported downloads cover Linux x86-64 and ARM64 with glibc 2.28+,
+Windows x86-64 and Apple Silicon. If pip cannot find a match, use the
+direct link for your platform or [build from source](docs/INSTALLATION.md#build-from-source).
+
+<details>
+<summary>Direct downloads by platform</summary>
 
 **Linux x86-64** (glibc 2.28+)
 
@@ -42,9 +55,6 @@ The demo runs without Rust, a camera, a model or a GPU.
 python -m pip install https://github.com/Abinavmoto/Covryn/releases/download/v0.1.0/covryn-0.1.0-cp310-abi3-manylinux_2_28_x86_64.whl
 python -m covryn.count --demo
 ```
-
-<details>
-<summary>Linux ARM64, Windows x86-64 and Apple Silicon</summary>
 
 **Linux ARM64** (glibc 2.28+)
 
@@ -158,38 +168,20 @@ Only two matched on direction and both supporting detections. The clip lacks
 independent crossing labels, so accuracy remains unknown.
 [Inspect the event differences](benchmarks/detection/appearance.md) · [Try the colour experiment](https://abinavmoto.github.io/Covryn/crossing.html)
 
-## How does it compare on real detections?
+## How well does it track?
 
-We replayed identical detections through Covryn, ByteTrack and OC-SORT.
-Two opt-in Covryn profiles reduced total ID switches while matching more
-boxes on each of 11 training videos. **These are development results.**
-We used all seven MOT17 videos and three of the four MOT20 videos for tuning.
+The version matters. The three comparisons below answer different questions.
 
-| Input | Tracker | ID switches ↓ | Recall ↑ | IDF1 ↑ | HOTA ↑ |
-| --- | --- | ---: | ---: | ---: | ---: |
-| MOT17 scored | Covryn video | 581 | 51.39% | 56.35 | 48.20 |
-| | Covryn shared motion | 442 | 51.69% | 58.24 | 49.72 |
-| | ByteTrack | 625 | 51.43% | 55.28 | 47.42 |
-| | OC-SORT | 463 | 49.25% | 54.40 | 46.97 |
-| MOT20 equal weight | Covryn unscored | 8,835 | 52.64% | 42.42 | 37.66 |
-| | Covryn dense | 3,658 | 52.82% | 53.72 | 44.28 |
-| | ByteTrack | 5,995 | 52.44% | 47.60 | 40.56 |
-| | OC-SORT | 4,541 | 47.11% | 47.96 | 40.61 |
+| Version | What we measured |
+| --- | --- |
+| [v0.1.0 download](benchmarks/mot/README.md) | On seven MOT17 training videos, the released tracker changed IDs 925 times. ByteTrack had 625 changes and OC-SORT had 463 on the same detections. |
+| [Current source](benchmarks/mot/IDENTITY.md) | An optional setting that estimates common movement reduced ID changes to 442 on those videos. We tuned on them. OC-SORT still had fewer false positives. |
+| [Research on 14 other videos](docs/TRACKING_RESULTS.md) | An experimental tracker produced fewer false positives than OC-SORT on the pedestrian and sports samples, and 80 more on the dance sample. It missed more people than our current source tracker on every video. It stays experimental. |
 
-OC-SORT produced fewer false positives on both datasets and fewer switches
-on five videos. See the [per-video results and reproduction steps](benchmarks/mot/IDENTITY.md).
-These pedestrian benchmarks cannot establish conveyor counting accuracy.
-
-For scored boxes with common image motion, try `shared_motion=True`.
-For crowded scenes with preselected boxes, try `unscored=True, dense=True`.
-The latter accepts even zero-score rows. [Check what the scores mean](benchmarks/mot/ROBUSTNESS.md)
-before using it.
-
-With a [source build](docs/INSTALLATION.md#build-from-source), try
-[`MultiObjectTracker.for_video(width=1920, height=1080, fps=30)`](docs/MULTI_OBJECT_TRACKING.md#video-profile-source-builds)
-or pass `--video-fps 10` to replay or count for a 10 fps detection stream.
-Use the rate at which you process frames. The v0.1.0 wheels and browser
-demo use the original profile.
+The browser and v0.1.0 downloads use the original tracker settings. The
+[optional video settings](docs/MULTI_OBJECT_TRACKING.md#video-profile-source-builds)
+require a source build. The research version also examines image crops.
+None of these people-tracking scores measures conveyor counting accuracy.
 
 ## More ways to use Covryn
 
@@ -210,4 +202,4 @@ Found a missed count or an ID switch? [Open an issue](https://github.com/Abinavm
 with a minimal detection trace, the first affected frame, expected and actual
 IDs, version and settings. Remove confidential data before sharing.
 
-[Contributor setup](CONTRIBUTING.md) · [Tracking tasks](docs/CONTRIBUTOR_TRACKING_TASKS.md) · [Verification](verification/README.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Whitepaper](https://abinavmoto.github.io/Covryn/whitepaper.html) · [Contributor setup](CONTRIBUTING.md) · [Tracking tasks](docs/CONTRIBUTOR_TRACKING_TASKS.md) · [Verification](verification/README.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

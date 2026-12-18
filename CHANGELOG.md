@@ -2,10 +2,6 @@
 
 ## Unreleased
 
-### Fixed
-
-- Reject overlapping streaming buffers even when independent NumPy memoryview owners expose the same storage, and validate native measurement layout before constructing Rust views.
-
 ### Added
 
 - Opt-in video tracking in Rust and Python with resolution-scaled noise,
@@ -20,6 +16,18 @@
   tracks compete for preselected candidates. Replay and counting record
   which settings were used. See the
   [MOT17 and MOT20 identity comparison](benchmarks/mot/IDENTITY.md).
+- A [plain-language comparison](docs/TRACKING_RESULTS.md) separates published
+  features from the experimental tracker. The website opens on the conveyor
+  replay and includes a preview image for shared links.
+
+## [0.1.0](https://github.com/Abinavmoto/Covryn/releases/tag/v0.1.0)
+
+### Fixed
+
+- Reject overlapping streaming buffers even when independent NumPy memoryview owners expose the same storage, and validate native measurement layout before constructing Rust views.
+
+### Added
+
 - Experimental, opt-in RGB association in Rust, Python and the browser.
   A five-scene comparison shows when the extra evidence helps and when it
   misleads. Existing motion-only calls and detection records remain valid.
@@ -73,10 +81,6 @@
   class-compatible global assignment, confirmation, bounded capacity and expiry.
 - Synthetic detection and industrial sensor examples, reproducible replay
   formats, streaming and tracking benchmarks, and contribution guidance.
-
-## 0.1.0
-
 - Linear Kalman prediction/update, fixed-model batch filtering and RTS smoothing.
 - Native Rust API and a documented FilterPy 1.4.5-compatible NumPy subset.
 - Discrete white-noise covariance helper and reproducible batch benchmarks.
-- Verified CPython 3.12 CI wheels for Linux, macOS and Windows.

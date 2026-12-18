@@ -40,6 +40,15 @@ An independent holdout and deployment measurements remain evaluation gates.
 
 Synthetic demonstrations verify controlled behavior. They do not replace held-out recordings, hardware measurements or application validation.
 
+## What we learned from 14 videos
+
+[The research tracker](TRACKING_RESULTS.md) missed more people than
+the current source version on every video. Moving boxes alone cannot
+close that gap. The next experiment should measure two decisions separately.
+Which boxes should we keep after a gap? Where should each box sit when two
+people overlap? Check the same people frame by frame, then test the frozen
+changes on new recordings before changing the defaults.
+
 ## Next work
 
 1. Evaluate the [directional counter](../examples/connectors/COUNTING.md) on
