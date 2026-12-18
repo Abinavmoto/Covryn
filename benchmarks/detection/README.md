@@ -6,6 +6,10 @@ more variable latency. Test your target footage before picking a model.
 See the [connector guide](../../examples/connectors/README.md) for a webcam
 demo, annotated frames and detector-free replay.
 
+[Compare motion with optional color](appearance.md) on five synthetic scenes
+and the same 120 public video frames. The original measurements below use
+the default motion-only tracker.
+
 ## Labeled images
 
 | Detector and runtime | AP | AP50 | Precision / recall at 0.35 | Detection p50 / p95 (ms) |

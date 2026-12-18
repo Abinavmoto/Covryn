@@ -69,6 +69,22 @@ Avoid sensitive footage and keep the Python CLI available for offline use.
   covers browser preprocessing through suppression, then the tracker bridge.
   Screen rendering, file reading and model load are separate.
 
+## Compare motion and color
+
+Open [the crossing experiment](https://abinavmoto.github.io/Covryn/crossing.html).
+This self-contained page renders the synthetic input pixels, measures visible
+colors and runs both assignments through the compiled Rust tracker. Scrub to
+frame 10 or switch between the five scenes. A and B identify the objects for
+scoring. The tracker sees only unlabeled detection rows and optional samples.
+
+In the playground, **Use color on video** enables the same sampling for camera
+and video input. Changing it starts a new session and clears the current
+export. Exported detections include `appearance_rgb`, which the Python connector
+can replay. Saving a trace may reveal colors in the scene. The display
+threshold has no effect on sampling. For comparison on exactly the same
+frames, replay one trace twice, removing only that field for the control.
+Two browser playbacks may process different frames.
+
 ## The missing box test
 
 After building the site, open `dist/site/replay.html` in a browser. The file

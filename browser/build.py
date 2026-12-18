@@ -13,6 +13,8 @@ import numpy as np
 
 from browser.replay import build as replay
 from browser.paper import build as whitepaper
+from benchmarks.detection.appearance import SCENES, render
+from benchmarks.detection.occlusion import crossing
 from examples.connectors.nanodet import CLASSES, MODEL_URL, MODEL_SHA256
 from examples.connectors.yolox import YOLOX_SHA, YOLOX_URL
 
@@ -72,6 +74,21 @@ def stylesheet():
     return css.replace("/* fonts */", replay.font_faces())
 
 
+def build_crossing(dist, wasm, logo, favicon):
+    # Embed only the test inputs. Both assignments run locally in WebAssembly.
+    scenes = {scene: [render(scene, frame, [x for _, x in visible])[1]
+                      for frame, visible in enumerate(crossing())] for scene in SCENES}
+    template = (SOURCE / "crossing.html").read_text(encoding="utf-8")
+    template = template.replace("/*CSS*/", stylesheet()).replace("__WASM__", wasm)
+    template = template.replace("__COVRYN_LOCKUP__", logo).replace("__FAVICON__", favicon)
+    template = template.replace("__SCENES__", json.dumps(scenes, separators=(",", ":")))
+    notes = [HERE / "tracker/NOTICES.txt", replay.FONTS / "Lato-OFL.txt"]
+    template = template.replace("__NOTICES__", html.escape("\n".join(p.read_text(encoding="utf-8") for p in notes)))
+    for name in ["tracking", "crossing"]:
+        template = template.replace("/*" + name.upper() + "*/", (SOURCE / (name+".js")).read_text(encoding="utf-8"))
+    (dist / "crossing.html").write_text(template, encoding="utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--photos", type=Path, default=Path("data/demo"))
@@ -102,9 +119,11 @@ def main():
     page = page.replace("/*CSS*/", stylesheet())
     logo = (replay.IDENTITY / "covryn-lockup-light.svg").read_text(encoding="utf-8")
     page = page.replace("__COVRYN_LOCKUP__", logo)
-    page = page.replace("__FAVICON__", replay.uri(replay.IDENTITY / "favicon.svg", "image/svg+xml"))
-    for marker, filename in [("/*DETECTOR*/", "detector.js"), ("/*FRAMES*/", "frames.js"), ("/*APP*/", "app.js")]:
-        page = page.replace(marker, (SOURCE / filename).read_text(encoding="utf-8"))
+    favicon = replay.uri(replay.IDENTITY / "favicon.svg", "image/svg+xml")
+    page = page.replace("__FAVICON__", favicon)
+    for name in ["detector", "tracking", "frames", "app"]:
+        page = page.replace("/*" + name.upper() + "*/", (SOURCE / (name+".js")).read_text(encoding="utf-8"))
+    build_crossing(dist, data["wasm"], logo, favicon)
     replay.build(dist / "replay.html")
     whitepaper.build(dist)
     page = page.replace("__LICENSES__", html.escape(notice))

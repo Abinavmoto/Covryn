@@ -148,6 +148,43 @@ Active and lost tracks share `max_tracks`. Retention therefore trades storage an
 
 Motion, class and IoU checks constrain recovery; they do not establish identity. Longer gaps, abrupt motion, camera movement and similar objects can invalidate prediction. `min_reactivation_iou=0` removes the overlap requirement but retains class and innovation gating. Tune recovery on separate evaluation data rather than increasing the window to mask ID errors.
 
+## Optional RGB observations
+
+Motion remains the default. To use color with either association metric,
+supply one RGB byte triple or `None` per input row, in the original box order.
+
+```python
+from covryn import MultiObjectTracker
+
+tracker = MultiObjectTracker()
+boxes = [[0, 0, 10, 10], [2, 0, 12, 10]]
+tracker.update(0, boxes, appearance_rgb=[[44, 102, 221], [250, 252, 255]])
+tracker.update(0.1, boxes, appearance_rgb=[[250, 252, 255], [44, 102, 221]])
+print([(a.detection_index, a.track_id) for a in tracker.associations()])
+# [(0, 2), (1, 1)]
+```
+
+In Rust use `update_with_appearance(timestamp_s, detections, colors)` with
+`colors: &[Option<[u8; 3]>]`. The original `Detection` type is unchanged.
+Validation and failed updates preserve the previous color estimates along
+with the rest of the tracker state.
+
+For pairs passing all existing gates, add
+`4 × min(1, sum((sample - estimate)²) / 255²)` to the ranking cost.
+The sum is over RGB channels. This bounded heuristic cannot reopen a rejected
+edge or change the maximum number of eligible matches within a pass.
+It does not affect prediction, correction, or measurement variance.
+The first available color initializes the estimate. Subsequent observations
+move each channel 20% of the way toward the sample. In two-stage mode weak
+matches neither use nor update color. Ordinary updates, predictions and
+missing samples leave stored estimates alone. Reset or expiry removes them.
+
+A pair with either color missing gets zero extra cost. This can favor a
+missing sample over a conflicting one. Background, occlusion, illumination
+and abrupt appearance changes can mislead matching. Choose motion alone
+where color is unreliable. The constants above are experimental heuristics.
+See [the controls and timings](../benchmarks/detection/appearance.md).
+
 ## Association diagnostics
 
 ### Choosing the association metric

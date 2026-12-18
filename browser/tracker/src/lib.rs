@@ -61,12 +61,34 @@ pub extern "C" fn reset() {
 /// On failure no frame is committed and output columns must be ignored.
 #[no_mangle]
 pub extern "C" fn update(timestamp_s: f64, count: usize) -> i32 {
+    update_frame(timestamp_s, count, false)
+}
+
+/// Same ABI as update, except input column 6 holds packed 0xRRGGBB or -1.
+/// Rewrite this column before every call. Output still holds the assigned ID.
+#[no_mangle]
+pub extern "C" fn update_with_appearance(timestamp_s: f64, count: usize) -> i32 {
+    update_frame(timestamp_s, count, true)
+}
+
+fn update_frame(timestamp_s: f64, count: usize, use_color: bool) -> i32 {
     if count > CAPACITY {
         return -1;
     }
     ROWS.with_borrow_mut(|rows| {
         let mut detections = Vec::with_capacity(count);
-        for &[x_min, y_min, x_max, y_max, confidence, label, _, _] in &rows[..count] {
+        let mut colors = Vec::new();
+        for &[x_min, y_min, x_max, y_max, confidence, label, rgb, _] in &rows[..count] {
+            if use_color {
+                colors.push(if rgb == -1.0 {
+                    None
+                } else if (0.0..=16777215.0).contains(&rgb) && rgb.fract() == 0.0 {
+                    let [_, r, g, b] = (rgb as u32).to_be_bytes();
+                    Some([r, g, b])
+                } else {
+                    return -2;
+                });
+            }
             let class_id = if label == -1.0 {
                 None
             } else if (0.0..=u32::MAX as f64).contains(&label) && label.fract() == 0.0 {
@@ -86,7 +108,12 @@ pub extern "C" fn update(timestamp_s: f64, count: usize) -> i32 {
             });
         }
         TRACKER.with_borrow_mut(|tracker| {
-            let tracks = match tracker.update(timestamp_s, &detections) {
+            let result = if use_color {
+                tracker.update_with_appearance(timestamp_s, &detections, &colors)
+            } else {
+                tracker.update(timestamp_s, &detections)
+            };
+            let tracks = match result {
                 Ok(tracks) => tracks,
                 Err(TrackingError::CapacityExceeded { .. }) => return -1,
                 Err(TrackingError::InvalidInput(_)) => return -2,

@@ -84,11 +84,7 @@ function render() {
     const top = options.find(t => t >= 0 && t+height <= h && !labels.some(
       l => left < l[2] && left+width > l[0] && t < l[3] && t+height > l[1]));
     if (top !== undefined) {
-      labels.push([left,top,left+width,top+height]);
-      ctx.fillStyle = color;
-      ctx.fillRect(left,top,width,height);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText(title,left+6*scale,top+17*scale);
+      labels.push([left,top,left+width,top+height,color,title]);
     }
     const li = document.createElement('li');
     li.style.setProperty('--color',color);
@@ -98,6 +94,13 @@ function render() {
     li.querySelector('small').textContent = score;
     list.append(li);
   });
+  // Finish every box before drawing text so overlapping edges cannot obscure IDs.
+  for (const [left,top,right,bottom,color,title] of labels) {
+    ctx.fillStyle = color;
+    ctx.fillRect(left,top,right-left,bottom-top);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(title,left+6*scale,top+17*scale);
+  }
   $('count').textContent = total;
   $('ids').textContent = associations ? tracked + ' IDs · * tentative' : colors.size + ' classes';
   $('objects').replaceChildren(list);
@@ -124,6 +127,7 @@ async function run(source) {
   if (source.index !== undefined) $('credit').append(credit(source));
   message('');
   const key = $('detector').value;
+  const useColor = $('use-color').checked;
   status('Loading ' + data.models[key].name);
   const sessionId = crypto.randomUUID();
   try {
@@ -179,6 +183,9 @@ async function run(source) {
       if (token !== generation) return;
       const detections = decode(outputs,prep,key === 'yolo');
       const mid = performance.now();
+      if (motion && useColor && detections.length) {
+        sampleColors(capture.getImageData(0,0,w,h), detections);
+      }
       const associations = motion ? associate(tracker,detections,time,w,h) : undefined;
       const end = performance.now();
       frame.getContext('2d').drawImage(incoming, 0, 0);
@@ -324,6 +331,10 @@ if (window.ResizeObserver) new ResizeObserver(() => {
   if (latest && !video) render();
 }).observe($('screen'));
 $('threshold').oninput = render;
+$('use-color').checked = new URLSearchParams(location.search).get('color') === '1';
+$('use-color').onchange = () => {
+  if (current?.camera || current?.file?.type.startsWith('video/')) run(current);
+};
 $('detector').onchange = () => run(current || data.samples[0]);
 $('open').onclick = () => $('file').click();
 $('file').onchange = e => {

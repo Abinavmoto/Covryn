@@ -16,6 +16,7 @@ from uuid import uuid4
 import cv2
 import numpy as np
 
+from .appearance import sample_colors
 from .nanodet import CLASSES, MEAN, MODEL_SHA256, MODEL_URL, STD, NanoDet, download_model
 from .replay import SCHEMA, SIZE, STAGES, TRACKER, Session
 from .yolox import YOLOX_SHA, YOLOX_URL, YoloXNano
@@ -129,6 +130,9 @@ def run(args):
         tracker_scale="416 / max(width, height)", frames=0, deliberate_drops=0,
         max_processing_ms=0.0, capacity_drops=0, stop="interrupted",
     )
+    if args.appearance:
+        info["appearance"] = dict(field="appearance_rgb", method="median_rgb_9x9_v1",
+                                  min_extent_px=10, min_visible=9, occluder_confidence=0.35)
     root = args.output_dir
     root.mkdir(parents=True, exist_ok=False)
     raw, results = root / "detections.jsonl", root / "tracks.jsonl"
@@ -139,6 +143,9 @@ def run(args):
             for i, (timestamp, image) in enumerate(inputs):
                 started = monotonic()
                 rows = detector.detect(image, stats=info)
+                if args.appearance:
+                    for row, rgb in zip(rows, sample_colors(image, rows)):
+                        row["appearance_rgb"] = rgb
                 record = dict(
                     schema_version=SCHEMA, stream_id=info["stream_id"],
                     session_id=info["session_id"], frame_id=i, timestamp_s=timestamp,
@@ -185,6 +192,8 @@ def main(argv=None):
     parser.add_argument("--source-note", help="record origin, date and usage rights")
     parser.add_argument("--output-dir", type=Path, required=True, help="a new directory")
     parser.add_argument("--annotate", action="store_true", help="write JPEGs alongside JSONL")
+    parser.add_argument("--appearance", action="store_true",
+                        help="use and save median RGB cues for tracking visibly distinct objects")
     args = parser.parse_args(argv)
     if args.detector == "yolox" and args.backend != "onnxruntime":
         parser.error("YOLOX-Nano requires --backend onnxruntime")

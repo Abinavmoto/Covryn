@@ -31,6 +31,11 @@ JSONL for replay. The browser runs detection and the Rust tracker locally.
 No signup, API key or GPU server is required. Python video and inference
 dependencies are optional.
 
+**[Can color prevent an ID swap?](https://abinavmoto.github.io/Covryn/crossing.html)**
+Compare motion with optional color samples on the same boxes. Jump to
+frame 10, then try **Swapped colors** to see the opposite result.
+[Measurements and limitations](benchmarks/detection/appearance.md).
+
 **The two-cup challenge.** Wait until both cups have confirmed IDs in the
 webcam view, then slide them past each other. Did either ID change? Stop
 and export a trace. [Report the first affected frame](https://github.com/Abinavmoto/Covryn/issues/new)

@@ -32,11 +32,15 @@ def make_tracker():
 def track(tracker, timestamp_s, detections, width, height):
     """Update in reference pixels. Keep mapping indices in source row order."""
     scale = SIZE / max(width, height)
+    options = {}
+    if any("appearance_rgb" in row for row in detections):
+        options["appearance_rgb"] = [row.get("appearance_rgb") for row in detections]
     tracks = tracker.update(
         timestamp_s,
         [[coord * scale for coord in row["bbox"]] for row in detections],
         scores=[row["confidence"] for row in detections],
         class_ids=[row["class_id"] for row in detections],
+        **options,
     )
     return tracks, tracker.associations()
 

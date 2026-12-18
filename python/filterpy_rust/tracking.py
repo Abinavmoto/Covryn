@@ -104,8 +104,9 @@ class MultiObjectTracker:
     Output includes tentative and
     predicted tracks so the application can choose its display/event policy.
 
-    Class-compatible, innovation-gated global assignment uses no appearance
-    features. Crossings, prolonged occlusions and camera motion may change IDs.
+    Class-compatible, innovation-gated global assignment uses motion by default.
+    Optional RGB cues can help distinguish objects in a crossing. Similar colors,
+    prolonged occlusions and camera motion may still change IDs.
     ``max_tracks`` and ``max_detections`` bound work and state; exceeding a limit
     raises ValueError without committing any part of that frame.
 
@@ -166,12 +167,16 @@ class MultiObjectTracker:
                 f"detections capacity {self._max_detections} exceeded by requested count {count}"
             )
 
-    def update(self, timestamp_s, boxes, *, scores=None, class_ids=None):
+    def update(self, timestamp_s, boxes, *, scores=None, class_ids=None, appearance_rgb=None):
         """Process one frame atomically; return tracks ordered by local ID.
 
         All active tracks are returned, including unobserved predictions and
         tentative tracks. Explicitly inspect the ``observed`` and ``confirmed``
         fields when emitting downstream events.
+
+        Optionally supply one RGB triple of integers in [0, 255] or None per
+        box. Missing colors leave the running estimate unchanged. Two-stage
+        low-confidence matches neither use nor update the estimate.
         """
         # Reject ordinary oversized lists/arrays before conversion, copying, or
         # allocating default metadata. Array-like objects can report a different
@@ -214,8 +219,28 @@ class MultiObjectTracker:
             if isinstance(value, (bool, np.bool_)) or not 0 <= ident <= 2**32-1:
                 raise ValueError("class_ids must be unsigned 32-bit integers or None")
             normalized.append(ident)
+        colors = None
+        if appearance_rgb is not None:
+            count = _sized_length(appearance_rgb)
+            if count is not None and count != n:
+                raise ValueError("appearance_rgb must have length N")
+            colors = list(islice(appearance_rgb, n + 1))
+            if len(colors) != n:
+                raise ValueError("appearance_rgb must have length N")
+            for i, rgb in enumerate(colors):
+                if rgb is None:
+                    continue
+                if not isinstance(rgb, (list, tuple, np.ndarray)) or _sized_length(rgb) != 3:
+                    raise ValueError("appearance_rgb entries must be RGB triples or None")
+                channels = list(islice(rgb, 4))
+                if len(channels) != 3 or any(
+                    isinstance(x, (bool, np.bool_)) or not isinstance(x, (int, np.integer))
+                    or not 0 <= x <= 255 for x in channels
+                ):
+                    raise ValueError("appearance_rgb channels must be integers in [0, 255]")
+                colors[i] = [int(x) for x in channels]
         rows = self._native.update(float(timestamp_s), np.ascontiguousarray(values),
-                                   confidences.tolist(), normalized)
+                                   confidences.tolist(), normalized, colors)
         return [TrackedObject(*row) for row in rows]
 
     def reset(self):
