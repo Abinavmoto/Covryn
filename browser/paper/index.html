@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FAFCFF">
+<title>What is Covryn? From sensor readings to object tracking</title>
+<meta name="description" content="Why I built Covryn, an open-source Rust and Python library for estimating sensor values and following objects across video frames. Explore three tracking tests.">
+<meta property="og:title" content="What is Covryn?">
+<meta property="og:description" content="One carton disappears behind a guard. When it returns, is it still the same carton? Explore the tracking tests and the story behind Covryn.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://abinavmoto.github.io/Covryn/poster.jpg">
+<meta property="og:image:alt" content="One carton goes behind a guard and then returns. Does it keep the same ID?">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://abinavmoto.github.io/Covryn/whitepaper.html">
+<link rel="icon" href="__FAVICON__">
+<style>/*FONTS*/
+/*PAPER_CSS*/</style>
+</head>
+<body>
+<a class="skip" href="#start">Skip to article</a>
+<header class="mast"><nav aria-label="Top bar"><a class="logo" href="./" aria-label="Covryn home">__LOGO__</a><span class="selection">Whitepaper</span><span class="fill"></span>
+<button class="tool" type="button" aria-label="Search" title="Search" aria-controls="search" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z"/></svg></button>
+<button class="tool" type="button" aria-label="Notifications" title="Notifications" aria-controls="notifications" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18l-2-3V10a7 7 0 0 0-14 0v4Z M10 20q2 3 4 0M12 3V1"/></svg></button>
+<button class="tool" type="button" aria-label="Settings" title="Settings" aria-controls="settings" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4m4 0h10M3 18h9m4 0h5M3 12h12m4 0h2M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM19 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM16 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></svg></button>
+<a class="tool profile" aria-label="Abinav’s profile on GitHub" title="Abinav on GitHub" href="https://github.com/Abinavmoto"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 0 1 16 0"/></svg></a></nav>
+<div class="popover" id="search" hidden>
+<label for="query">Find a section</label><input type="search" id="query" placeholder="Search the whitepaper" autocomplete="off" aria-controls="results">
+<div id="results"></div>
+</div>
+<div class="popover" id="notifications" hidden><h3>Project updates</h3><p>New in the public alpha</p><a href="__COUNT__">Directional counting example</a><a href="https://github.com/Abinavmoto/Covryn/pull/6">Detector connectors and browser demo</a></div>
+<div class="popover" id="settings" hidden><h3>Video settings</h3><p>Playback speed</p><div class="speeds"><button type="button" aria-pressed="false">0.5×</button><button type="button" aria-pressed="true">1×</button><button type="button" aria-pressed="false">1.5×</button></div></div>
+</header>
+<nav class="rail" aria-label="Reading shortcuts">
+<a href="#start" aria-label="Overview" title="Overview"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11 12 3l10 8m-17-2v12h5v-7h4v7h5V9"/></svg></a>
+<a href="#story" aria-label="Why I built it" title="Why I built it"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg></a>
+<a href="#method" aria-label="How it works" title="How it works"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V3h4m10 0h4v4m0 10v4h-4m-10 0H3v-4M8 12l4-5 4 5-4 5z"/></svg></a>
+<a href="#tests" aria-label="Tracking tests" title="Tracking tests"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 17v-6m5 6V6m5 11V9"/></svg></a>
+<a href="#uses" aria-label="Applications" title="Applications"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></a>
+<a href="#try" aria-label="Try it" title="Try it"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M10 9l5 3-5 3z"/></svg></a>
+</nav><main id="start">
+<article>
+<div class="sheet">
+<div class="print-bar"><span>__LIGHT__</span> WHITEPAPER 01 &nbsp; / &nbsp; DECEMBER 2026 &nbsp; / &nbsp; 1 OF 3</div>
+<div class="opening">
+<div class="bound intro">
+<div>
+<div class="eyebrow">Whitepaper 01 &nbsp; / &nbsp; Public alpha</div>
+<h1>What is Covryn<span>?</span></h1>
+<p class="lede">Covryn is an open-source Rust and Python library for tracking objects and estimating changing sensor values. Is that the same carton I saw a moment ago? How much can I trust this pressure reading? Covryn uses earlier observations to help answer both questions.</p>
+<div class="byline">By Abinav &nbsp; · &nbsp; 18 December 2026</div>
+<div class="actions hero"><a class="demo" href="./">Try the demo</a><button id="print" type="button" hidden>Print / PDF</button></div>
+</div>
+<figure class="movie">
+<video id="film" playsinline controls preload="metadata" aria-label="How Covryn tracks a missing box" poster="poster.jpg">
+<source src="Covryn-Tracking.mp4" type="video/mp4">
+<track kind="captions" srclang="en" label="English" src="captions.vtt">
+</video>
+<figcaption><span>Video presentation &nbsp; · &nbsp; 00:30</span><a href="Covryn-Tracking.mp4" download>Download MP4</a></figcaption>
+</figure><div class="art">__CONVEYOR__</div>
+</div>
+</div>
+<nav class="contents bound" aria-label="In this paper">
+<a href="#story"><b>01</b> Why I built it</a>
+<a href="#method"><b>02</b> How it works</a>
+<a href="#tests"><b>03</b> Tracking tests</a>
+<a href="#uses"><b>04</b> Applications</a>
+<a href="#try"><b>05</b> Try it</a>
+</nav>
+<div class="reading">
+<section id="story" class="chapter">
+<div class="kicker">01 &nbsp; / &nbsp; Origin</div>
+<h2>Why I built Covryn</h2>
+<p class="voice">I work in industrial automation. When I look at a production count, I want to know what made it go up by one.</p>
+<p>Imagine a carton moving along a conveyor. It disappears behind a guard and comes back into view. A camera sees a carton twice. If the software counts each new ID as an arrival, one carton can end up as two in the shift report.</p>
+<p>I came to this problem through sensors. A pressure reading jumps, the next one is late, and I still have to decide how much I trust the value on the screen. I started with a Kalman filter in Rust that I could use from Python. It let me combine what I expected to happen with what the instrument actually measured.</p>
+<p>Video brought me back to the same question, with one extra complication. Before I can update my estimate of where the carton is, I have to decide <em>which carton I’m looking at.</em></p>
+<p>That’s why I’m building Covryn in the open. If the count changes, I want to be able to replay the exact frame, see the decision and give someone else enough information to challenge it.</p>
+</section>
+<section id="method" class="chapter">
+<div class="kicker">02 &nbsp; / &nbsp; Method</div>
+<h2>From a box to a track</h2>
+<p>A detector draws a box around an object in one image. A tracker decides which earlier object, if any, that box belongs to. Covryn accepts boxes from different detectors. The browser demo lets you choose between YOLOX-Nano and NanoDet.</p>
+<ol class="steps">
+<li><h3>Predict</h3><p>Use the last position, speed and elapsed time to estimate where the object could be. Allow for uncertainty.</p></li>
+<li><h3>Match</h3><p>Rule out implausible motion and conflicting classes. Assign each detection to at most one track.</p></li>
+<li><h3>Update</h3><p>Use the matched box to correct the estimate. Keep the ID available for a short gap, then retire it.</p></li>
+</ol>
+<p class="minor">The core runs in Rust. Python exposes the filters and tracker. The browser runs the Rust tracker through WebAssembly. Each ID belongs to one session and can change if the match is wrong.</p>
+</section>
+</div>
+</div>
+<div class="sheet">
+<div class="print-bar"><span>__LIGHT__</span> TRACKING TESTS &nbsp; / &nbsp; 2 OF 3</div>
+<div class="reading">
+<section id="tests" class="chapter">
+<div class="kicker">03 &nbsp; / &nbsp; Evidence</div>
+<h2>When does an ID survive?</h2>
+<p>We gave two trackers the same synthetic detections at 10 frames per second. The simpler tracker compares each box with the previous frame. Covryn also keeps an estimate of motion across frames.</p>
+<p class="screen-only">Select a test and drag the timeline. A and B name the actual objects in the test. The numbers show the IDs each tracker assigned to them.</p>
+</section>
+</div>
+<div class="figure-wrap">__FIGURE__</div>
+<div class="reading">
+<div class="evidence">
+<h3>How often did the ID change?</h3>
+<p>A switch counts each time the same object reappears with a different ID. Lower is better. A gap alone counts as zero switches.</p>
+<table>
+<caption>Identity switches on the three synthetic sequences</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col">Previous-frame IoU</th><th scope="col">Covryn</th></tr></thead>
+<tbody>
+<tr><th scope="row">3 missed frames, then 8</th><td>2</td><td>0</td></tr>
+<tr><th scope="row">16 missed frames</th><td>1</td><td>1</td></tr>
+<tr><th scope="row">Two objects cross</th><td>2</td><td>2</td></tr>
+</tbody></table>
+<p class="minor">The baseline pairs boxes by highest overlap first, using an intersection over union (IoU) of at least 0.50. It loses a track after one empty frame. A and B are scoring labels. Neither tracker receives them.</p>
+<h3>Why eight missed frames worked</h3>
+<p>At 10 fps, eight misses leave 0.9 seconds between observations. Covryn kept the track active for 0.5 seconds and could recover it for up to 1.5 seconds from the last match. The returning box fit that track. Sixteen misses left a 1.7-second gap, so both methods started a new ID.</p>
+<h3>Why a perfect set of boxes still failed</h3>
+<p>In the crossing test, the detector supplied all 40 expected boxes. At frame 10, both trackers swapped the two IDs. The same box positions could also describe two objects turning back. Motion alone could not settle which path each object took.</p>
+<p class="limit"><strong>What the test tells us</strong> These results describe three controlled examples. Real counting accuracy still needs independent labels on representative video.</p>
+<details class="extra"><summary>What the confidence scores change</summary>
+<p>In this demo, boxes scoring at least 0.35 can match active tracks, restore eligible lost tracks or start new IDs. A box scoring at least 0.10 but below 0.35 can support a confirmed active track. It cannot start or restore one. A new track needs two observations for confirmation. Hiding a box with the display slider leaves the tracker input unchanged.</p>
+<p>Within each matching pass, Covryn uses the Hungarian algorithm for one-to-one assignment. The connector uses a distance that takes uncertainty into account. <a href="__REF__/docs/MULTI_OBJECT_TRACKING.md">Read the tracking method</a>.</p></details>
+</div>
+</div>
+</div>
+<div class="sheet">
+<div class="print-bar"><span>__LIGHT__</span> APPLICATIONS &nbsp; / &nbsp; 3 OF 3</div>
+<div class="reading">
+<section id="uses" class="chapter">
+<div class="kicker">04 &nbsp; / &nbsp; Applications</div>
+<h2>What can you build with it?</h2>
+<div class="case"><span class="tag">Working Python example</span>
+<h3>Count objects moving in each direction</h3>
+<p>Count a confirmed track once per direction when its observed centre crosses a line. On the same 120 frames of OpenCV’s <em>vtest.avi</em> clip, YOLOX-Nano produced four crossing events and NanoDet produced five. One NanoDet track crossed and returned in 0.2 seconds.</p>
+<p>We need independent labels to judge the two counts. On a production line, check misses and duplicates separately. One of each can hide behind a correct total.</p>
+<a href="__COUNT__">Run the directional counter <span aria-hidden="true">↗</span></a></div>
+<div class="case"><span class="tag">Measured sensor example</span>
+<h3>Check when to trust a pressure estimate</h3>
+<p>Show pressure beside the age of the last reading. In the SKAB water-circulation experiments, the Kalman filter beat the last reading for pressure prediction. For flow, the last reading did better.</p>
+<table>
+<caption>Prediction error on SKAB experiment recordings</caption>
+<thead><tr><th scope="col">Signal</th><th scope="col">Last reading</th><th scope="col">Kalman filter</th></tr></thead>
+<tbody><tr><th scope="row">Pressure (bar)</th><td>0.3524</td><td>0.2599</td></tr>
+<tr><th scope="row">Flow (L/min)</th><td>2.4585</td><td>2.9850</td></tr></tbody></table>
+<p class="minor">Root mean square error on 35,150 next readings per signal. Lower is better. This measures prediction error and cannot diagnose faults.</p>
+<a href="__REF__/docs/IIOT_SKAB.md">Inspect the sensor experiment <span aria-hidden="true">↗</span></a></div>
+<div class="case"><span class="tag">Proposed application</span>
+<h3>Measure how long a tote waits</h3>
+<p>Mark a loading bay in a fixed camera view. Record when a tote enters and leaves. If it disappears behind another tote, flag that interval as uncertain. Compare entry and exit times with a hand-timed recording before relying on the result.</p></div>
+</section>
+<section id="try" class="chapter">
+<div class="kicker">05 &nbsp; / &nbsp; Try it</div>
+<h2>Can you keep two cups apart?</h2>
+<p>Hold two cups in view of a webcam. Once both IDs lose their asterisks, slide the cups past each other. Stop and export JSONL. If an ID changed, did either box go missing?</p>
+<p class="minor">The browser processes media locally. It downloads runtime files and model weights. Keep footage and private metadata out of public reports. Without a camera, you can <a href="replay.html">watch the recorded test</a>.</p>
+<div class="actions"><a href="./" class="demo">Open the demo <span aria-hidden="true">↗</span></a><a href="https://github.com/Abinavmoto/Covryn/issues/new">Report a tracking problem</a></div>
+</section>
+<footer>
+<h3>Sources and reproduction</h3>
+<p>Sensor and ID tests at <a href="__REV__">03856a9</a> &nbsp; · &nbsp; <a href="__COUNT__">Video protocol</a> &nbsp; · &nbsp; MIT licence</p>
+<div class="refs"><a href="__REF__/benchmarks/detection/occlusion.md">ID tests</a><a href="__REF__/examples/connectors/replay.py">Tracking settings</a><a href="__REF__/benchmarks/detection/README.md">Detector benchmarks</a><a href="__REF__/docs/IIOT_SKAB.md">Sensor data</a></div>
+<p class="print-url"><a href="https://abinavmoto.github.io/Covryn/whitepaper.html">abinavmoto.github.io/Covryn/whitepaper.html</a></p>
+<details><summary>Typeface licences</summary><pre>__NOTICES__</pre></details>
+</footer>
+</div>
+</div>
+</article>
+</main>
+<script>/*PAPER_JS*/</script>
+</body></html>

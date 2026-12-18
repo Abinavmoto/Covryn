@@ -1,0 +1,179 @@
+<div class="cvfig" role="group" aria-label="Interactive comparison of tracker IDs on identical synthetic detections">
+<style>
+.cvfig{--cv-muted:#556576;--cv-rule:#EAEFF5;--cv-blue:#2C66DD;--cv-hover:#1E52BB;--cv-swap:#E53935;--cv-gap:#7A8A9A;--cv-font:Lato,sans-serif;background:#FAFCFF;color:#333D47;border:1px solid var(--cv-rule);border-radius:4px;padding:clamp(12px,2vw,24px);font:500 16px/1.5 var(--cv-font);container-type:inline-size;width:100%;max-width:900px;box-sizing:border-box;color-scheme:light}
+.cvfig *{box-sizing:border-box}
+.cvfig [hidden],.cvfig .cvfig-print{display:none!important}
+.cvfig .cvfig-top,.cvfig .cvfig-line,.cvfig .cvfig-controls,.cvfig .cvfig-legend{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.cvfig .cvfig-top{border-bottom:1px solid var(--cv-rule);padding-bottom:16px}
+.cvfig .cvfig-picker{display:flex;flex-wrap:wrap;gap:8px}
+.cvfig button{appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:0;padding:0 16px;height:32px;min-height:32px;letter-spacing:0;text-transform:none;white-space:nowrap;font:700 14px/1 var(--cv-font);border:1px solid var(--cv-blue);border-radius:4px;background:#FAFCFF;color:var(--cv-blue);box-shadow:none}
+.cvfig .cvfig-picker button{gap:0}.cvfig .cvfig-long-label{margin-left:4px}
+.cvfig button:hover{background:#EAF0FC}
+.cvfig button[aria-pressed="true"],.cvfig button.cvfig-play{background:var(--cv-blue);color:#FFFFFF}
+.cvfig button[aria-pressed="true"]:hover,.cvfig button.cvfig-play:hover,.cvfig button:active{background:var(--cv-hover);border-color:var(--cv-hover);color:#FFFFFF}
+.cvfig button:focus-visible,.cvfig input:focus-visible{outline:2px solid var(--cv-blue);outline-offset:3px}
+.cvfig .cvfig-rate,.cvfig .cvfig-score,.cvfig .cvfig-clock{font:500 14px/1.4 var(--cv-font);color:var(--cv-muted);font-variant-numeric:tabular-nums}
+.cvfig .cvfig-line,.cvfig .cvfig-print{margin:16px 0 4px;color:#242424;font:700 15px/1.4 var(--cv-font)}
+.cvfig .cvfig-score{display:inline-flex;align-items:center;gap:8px}
+.cvfig .cvfig-score[data-switched="true"]::before{content:"";height:8px;width:8px;background:#E53935}
+.cvfig .cvfig-lane{display:flex;align-items:center;gap:8px;margin-top:4px}
+.cvfig .cvfig-label{font:700 15px/1.4 var(--cv-font);color:#424242;min-width:14px;text-align:left}
+.cvfig .cvfig-track{position:relative;height:37px;flex:1;min-width:0}
+.cvfig .cvfig-track svg{height:100%;width:100%;overflow:visible;display:block;margin:0}
+.cvfig .cvfig-track text{font:700 15px var(--cv-font);letter-spacing:0}
+.cvfig .cvfig-legend{color:var(--cv-muted);font:500 14px/1.4 var(--cv-font);justify-content:flex-start;gap:4px 16px;margin:12px 0 16px 22px}
+.cvfig .cvfig-legend span{display:inline-flex;align-items:center;gap:6px}
+.cvfig .cvfig-legend i{display:inline-block;width:14px;height:3px;background:var(--cv-blue)}
+.cvfig .cvfig-legend span:nth-child(2) i{background:var(--cv-swap)}
+.cvfig .cvfig-legend span:nth-child(3) i{height:0;border-top:2px dashed var(--cv-gap);background:none}
+.cvfig .cvfig-controls{gap:12px;border-top:1px solid var(--cv-rule);padding-top:12px}
+.cvfig .cvfig-play{min-width:104px}
+.cvfig .cvfig-play svg{width:14px;height:14px;display:block;fill:currentColor}
+.cvfig .cvfig-scrub{appearance:none;width:560px;max-width:100%;min-width:0;padding:8px;margin:0;height:40px;font:500 14px var(--cv-font);background:#FFFFFF;border:1px solid #D3D3D3;border-radius:4px;cursor:pointer;accent-color:var(--cv-blue)}
+.cvfig .cvfig-scrub:focus{border-color:var(--cv-blue)}
+.cvfig .cvfig-scrub::-webkit-slider-runnable-track{height:4px;background:#EAEDF5}
+.cvfig .cvfig-scrub::-moz-range-track{height:4px;background:#EAEDF5}
+.cvfig .cvfig-scrub::-webkit-slider-thumb{appearance:none;margin-top:-6px;width:16px;height:16px;border-radius:50%;background:#2C66DD}
+.cvfig .cvfig-scrub::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#2C66DD;border:0}
+.cvfig .cvfig-clock{min-width:98px;text-align:right}
+.cvfig .cvfig-note{font:500 14px/1.5 var(--cv-font);margin-top:12px;color:#556576;min-height:3em}
+.cvfig .cvfig-a11y{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+@container (max-width:790px){.cvfig .cvfig-scrub{width:480px}}
+@container (max-width:710px){.cvfig .cvfig-scrub{width:320px}}
+@container (max-width:550px){
+.cvfig .cvfig-top{padding-bottom:12px}
+.cvfig .cvfig-line{margin-top:12px}
+.cvfig .cvfig-legend{gap:4px 12px;margin:12px 0}
+.cvfig .cvfig-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;padding-top:12px;gap:8px}
+.cvfig .cvfig-scrub{grid-column:1/-1;grid-row:1;justify-self:center;width:480px}
+.cvfig .cvfig-play{justify-self:start}
+.cvfig .cvfig-note{min-height:4.5em}
+}
+@container (max-width:400px){.cvfig .cvfig-scrub{width:320px}}
+@container (max-width:310px){.cvfig .cvfig-long-label{display:none}.cvfig .cvfig-picker{gap:4px}.cvfig .cvfig-legend{gap:4px 8px}}
+@media print{.cvfig .cvfig-top,.cvfig .cvfig-controls,.cvfig .cvfig-a11y{display:none!important}.cvfig .cvfig-print{display:block!important;margin-top:0}.cvfig{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<noscript>Enable JavaScript to explore the recorded IDs one frame at a time.</noscript>
+<div class="cvfig-app" hidden>
+<div class="cvfig-top">
+  <div class="cvfig-picker" role="group" aria-label="Choose a tracking test">
+    <button type="button" data-scene="short_gaps" aria-pressed="true" aria-label="Short gaps">Short<span class="cvfig-long-label">gaps</span></button>
+    <button type="button" data-scene="expired" aria-pressed="false" aria-label="Long gap">Long<span class="cvfig-long-label">gap</span></button>
+    <button type="button" data-scene="crossing" aria-pressed="false">Crossing</button>
+  </div>
+  <span class="cvfig-rate">10 fps · Half-speed replay</span>
+</div>
+<div class="cvfig-print"></div>
+<div class="cvfig-charts"></div>
+<div class="cvfig-legend"><span><i></i>Original ID</span><span><i></i>New ID</span><span><i></i>No detection</span></div>
+<div class="cvfig-controls">
+  <button class="cvfig-play" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8L3 15Z"/></svg><span>Replay</span></button>
+  <input class="cvfig-scrub" type="range" step="1" min="0" aria-label="Show tracking frame">
+  <span class="cvfig-clock"></span>
+</div>
+<div class="cvfig-note"></div>
+<div class="cvfig-a11y" aria-live="polite" aria-atomic="true"></div>
+</div>
+<script type="application/json" class="cvfig-data">__TRACE__</script>
+<script>
+(()=>{
+  const root=document.currentScript.parentElement, get=sel=>root.querySelector(sel),
+    source=JSON.parse(get('.cvfig-data').textContent), buttons=[...root.querySelectorAll('[data-scene]')],
+    range=get('.cvfig-scrub'), play=get('.cvfig-play'), output=get('.cvfig-charts'),
+    note=get('.cvfig-note'), spoken=get('.cvfig-a11y'), clock=get('.cvfig-clock');
+  let key,frames,rows,at,timer=0;
+  const pad=n=>String(n).padStart(2,'0');
+  const methods=[['iou','Previous-frame IoU'],['covryn','Covryn']];
+  const targets=(row,gt)=>row.detections.find(d=>d.gt===gt);
+  const count=n=>n+' ID switch'+(n===1?'':'es');
+  function setup(scene){
+    key=scene; frames=source.scenes[key]; at=frames.length-1; range.max=at;
+    for(const btn of buttons)btn.setAttribute('aria-pressed',String(btn.dataset.scene===key));
+    get('.cvfig-print').textContent=({short_gaps:'Short gaps',expired:'Long gap',crossing:'Crossing'})[key]+' · 10 fps';
+    output.replaceChildren(); rows=[];
+    const letters=[...new Set(frames.flatMap(f=>f.detections.map(d=>d.gt)))].sort();
+    for(const [method,title] of methods){
+      const line=document.createElement('div');line.className='cvfig-line';
+      line.innerHTML='<span>'+title+'</span><span class="cvfig-score"></span>';
+      output.append(line);
+      for(const letter of letters){
+        const groups=[];
+        frames.forEach((f,i)=>{
+          const id=targets(f,letter)?.[method]??null;
+          if(!groups.length||groups[groups.length-1].id!==id)groups.push({id,start:i,end:i});
+          groups[groups.length-1].end=i;
+        });
+        const lane=document.createElement('div'); lane.className='cvfig-lane';
+        lane.innerHTML='<span class="cvfig-label"></span><div class="cvfig-track"></div>';
+        lane.firstChild.textContent=letter;
+        const track=lane.lastChild;
+        track.setAttribute('role','img');
+        track.setAttribute('aria-label','Object '+letter+'. '+groups.map(g=>'Frames '+g.start+' to '+g.end+', '+(g.id===null?'no detection':'ID '+g.id)).join('. '));
+        output.append(lane);
+        rows.push({method,groups,track,score:line.lastChild});
+      }
+    }
+    draw();
+  }
+  function draw(){
+    const last=frames[at],n=frames.length;
+    for(const {method,groups,track,score} of rows){
+      const width=track.getBoundingClientRect().width;
+      if(!width)continue;
+      const unit=width/n, p=(at+.5)*unit;
+      let art='<svg aria-hidden="true" viewBox="0 0 '+width+' 37" preserveAspectRatio="none">';
+      const first=groups.find(g=>g.id!==null)?.id;
+      for(const g of groups){
+        const x=unit*g.start,w=unit*(g.end-g.start+1),mid=x+w/2;
+        const col=g.id===first?'#2C66DD':'#E53935', bg=g.id===first?'#EAF0FC':'#FAFCFF', ink=g.id===first?'#1E52BB':'#333D47';
+        if(g.id===null){
+          art+='<line x1="'+(x+2)+'" x2="'+(x+w-2)+'" y1="19" y2="19" stroke="#7A8A9A" stroke-width="2" stroke-dasharray="4 3"/>';
+        }else{
+          art+='<rect x="'+(x+1)+'" y="3" width="'+Math.max(1,w-2)+'" height="33" rx="4" fill="'+bg+'" stroke="'+col+'"/>';
+          art+='<text x="'+mid+'" y="24" text-anchor="middle" fill="'+ink+'">ID '+g.id+'</text>';
+        }
+      }
+      if(at<n-1)art+='<rect x="'+((at+1)*unit)+'" y="1" height="36" width="'+((n-at-1)*unit)+'" fill="#FAFCFF" opacity=".55"/>';
+      art+='<path d="M'+(p-4)+' 0h8l-4 6z" fill="#333D47"/><line x1="'+p+'" x2="'+p+'" y1="6" y2="36" stroke="#556576" stroke-dasharray="3 3"/>';
+      track.innerHTML=art+'</svg>';
+      score.textContent=count(last.switches[method]);score.dataset.switched=String(last.switches[method]>0);
+    }
+    range.value=at;
+    clock.textContent='Frame '+pad(at)+' / '+pad(n-1);
+    const a=targets(last,'A'), b=targets(last,'B');
+    const current=a?'Covryn ID '+a.covryn+', previous-frame IoU ID '+a.iou+'.':'No detection.';
+    let msg;
+    if(!a){
+      let start=at;
+      while(start>0&&!targets(frames[start-1],'A'))start--;
+      msg='No box for object A. Both trackers have missed '+(at-start+1)+' consecutive frame'+(at===start?'':'s')+' of input.';
+    }else if(b){
+      msg=last.switches.covryn?'At frame 10, A and B crossed. Both trackers now call A “ID '+a.covryn+'” and B “ID '+b.covryn+'”. Each swap counts as two ID switches.':'A and B are moving towards each other. Both trackers give A ID '+a.covryn+' and B ID '+b.covryn+'.';
+    }else if(!last.switches.iou){
+      msg='Both trackers assign ID '+a.covryn+' to object A. The detector will miss it starting at frame 8.';
+    }else if(key==='expired'){
+      msg='After 16 missing frames, both trackers assign ID '+a.covryn+' to A. The 1.7-second gap exceeds Covryn’s 1.5-second recovery window.';
+    }else{
+      msg=(last.switches.iou===1?'After 3 missed frames':'After gaps of 3 and 8 frames')+', Covryn still calls A “ID '+a.covryn+'”. The overlap tracker now calls it “ID '+a.iou+'”.';
+    }
+    note.textContent=msg;range.setAttribute('aria-valuetext','Frame '+at+' of '+(n-1)+'. '+(b?msg:current));
+    if(!timer)spoken.textContent='Frame '+at+'. '+msg;
+    get('.cvfig-play span').textContent=timer?'Pause':at===n-1?'Replay':'Play';
+    get('.cvfig-play path').setAttribute('d',timer?'M2 1h4v14H2zM10 1h4v14h-4z':'M3 1L15 8L3 15Z');
+  }
+  function stop(){clearInterval(timer);timer=0}
+  buttons.forEach(btn=>btn.addEventListener('click',()=>{stop();setup(btn.dataset.scene)}));
+  range.addEventListener('input',()=>{stop();at=Number(range.value);draw()});
+  play.addEventListener('click',()=>{
+    if(timer){stop();draw();return}
+    if(at===frames.length-1)at=0;
+    timer=setInterval(()=>{at++;if(at===frames.length-1)stop();draw()},2000/source.fps);
+    draw();
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer){stop();draw()}});
+  get('.cvfig-app').hidden=false;
+  setup('short_gaps');
+  new ResizeObserver(draw).observe(output);
+})();
+</script>
+</div>

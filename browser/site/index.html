@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FAFCFF">
+<meta name="description" content="Test two object detectors, follow track IDs on video and try the Covryn two-cup challenge. Your media stays on your device.">
+<link rel="icon" href="__FAVICON__">
+<title>Covryn · Object detection and tracking</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><nav aria-label="Main">
+  <a href="https://github.com/Abinavmoto/Covryn" class="brand" aria-label="Covryn on GitHub">__COVRYN_LOCKUP__</a>
+  <span class="page-name">Playground</span>
+  <span class="spacer"></span>
+  <a href="whitepaper.html">Whitepaper</a>
+  <a class="wide" href="replay.html">Replay</a>
+  <a class="wide" href="#benchmarks">Benchmarks</a>
+  <a class="wide" href="https://github.com/Abinavmoto/Covryn" target="_blank" rel="noopener">GitHub</a>
+</nav></header>
+<main>
+  <div class="intro" id="demo">
+    <div><h1>Object detection &amp; tracking</h1>
+      <p>Open a photo to detect objects. Follow IDs on video or try the <a href="#challenge">two-cup challenge</a>.</p></div>
+    <span id="status" role="status">Loading detector</span>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+  <div class="toolbar">
+    <div id="samples" role="group" aria-label="Sample scenes"></div>
+    <div class="actions">
+      <input id="file" type="file" accept="image/*,video/*" hidden>
+      <button id="open" class="primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 15v5h18v-5M12 16V3m-6 6 6-6 6 6"/></svg>Open file</button>
+      <button id="camera"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="2"/><path d="M15 10l7-4v12l-7-4"/></svg>Webcam</button>
+      <button id="stop" hidden>Stop</button>
+    </div>
+  </div>
+  <section class="workspace" aria-label="Live results">
+    <div class="stage">
+      <div id="screen"><canvas id="output" width="1024" height="576" aria-label="Image with detection boxes. Results are listed in Detections."></canvas></div>
+      <div class="strip"><strong id="source">Sample</strong><span id="dimensions"></span><span class="spacer"></span><span id="timer">Initializing…</span></div>
+    </div>
+    <aside aria-label="Detector settings and results">
+      <div class="settings">
+        <label id="detector-label" for="detector">Detector</label>
+        <div id="picker">
+          <select id="detector"><option value="yolo">YOLOX-Nano</option><option value="nano">NanoDet</option></select>
+          <button id="detector-button" aria-labelledby="detector-label detector-value" aria-expanded="false" aria-controls="detector-panel" aria-haspopup="dialog" hidden>
+            <span id="detector-value"></span>
+            <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg>
+          </button>
+          <div id="detector-panel" role="dialog" aria-label="Choose a detector" hidden>
+            <input id="model-search" type="text" role="combobox" aria-label="Search detectors" placeholder="Search detectors" autocomplete="off" aria-expanded="true" aria-autocomplete="list" aria-controls="model-options">
+            <ul id="model-options" role="listbox" aria-label="Detector models"></ul>
+            <p id="empty-models" role="status" hidden>No matching detectors</p>
+          </div>
+        </div>
+        <label for="threshold">Display confidence <output id="percent" for="threshold">35%</output></label>
+        <input id="threshold" type="range" min="10" max="95" step="1" value="35">
+      </div>
+      <div class="summary"><h2>Detections <span id="count">0</span></h2><span id="ids"></span></div>
+      <ul id="objects" aria-label="Visible detections" tabindex="0"></ul>
+      <button id="save" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16v5h18v-5M12 3v13m-6-6 6 6 6-6"/></svg>Export JSONL</button>
+    </aside>
+  </section>
+  <div class="footnote"><span id="credit"></span><span class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Processing runs in your browser. Media stays on this device.</span></div>
+
+  <section id="challenge" aria-labelledby="challenge-title">
+    <div>
+      <h2 id="challenge-title">The two-cup challenge</h2>
+      <p>Can each cup keep its ID when the cups cross?</p>
+      <a class="back" href="#demo">Back to the detector</a>
+    </div>
+    <div>
+      <ol>
+        <li>Place two cups in view and select <strong>Webcam</strong>. Wait until both cups have IDs without an asterisk.</li>
+        <li>Slide the cups past each other. Watch whether each ID follows the same cup.</li>
+        <li>Select <strong>Stop</strong>, then <strong>Export JSONL</strong>. If an ID changes, share the frame number, old and new IDs, detector and browser. Keep private footage off GitHub.</li>
+      </ol>
+      <div class="links">
+        <a href="replay.html" target="_blank" rel="noopener">Watch the replay</a>
+        <a href="https://github.com/Abinavmoto/Covryn/issues/new?title=Tracking%20report%20-%20two%20cups&amp;body=Browser%20and%20OS%3A%20%0AModel%3A%20%0AExported%20frame_id%20and%20time%3A%20%0AExpected%20ID%3A%20%0AObserved%20ID%3A%20%0ABoxes%20missing%20or%20duplicated%3F%20%0ASteps%20to%20reproduce%3A%20%0APlease%20omit%20private%20footage." target="_blank" rel="noopener">Report an ID switch </a>
+        <a href="https://github.com/Abinavmoto/Covryn/pull/6" target="_blank" rel="noopener">View connector source</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="benchmarks" aria-labelledby="benchmark-title">
+    <h2 id="benchmark-title">Detector benchmarks</h2>
+    <p>32 COCO validation images · 187 labeled objects · AMD EPYC 7763 · one CPU thread</p>
+    <div class="table" role="region" aria-label="Detector measurements" tabindex="0"><table>
+      <thead><tr><th>Detector / runtime</th><th>AP 50–95</th><th>AP 50</th><th>Precision</th><th>Recall</th><th>Median</th><th>p95</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table></div>
+    <p class="note">Precision and recall use a 35% score threshold and at least 50% box overlap. AP uses scores from 10%. These Python measurements exclude image decoding and tracking. This small sample does not establish full COCO performance.</p>
+    <h3>Tracking on video</h3>
+    <p id="videoStats"></p>
+    <p class="note">First 120 frames of OpenCV’s vtest.avi. Separate CPU runs exclude video decoding and rendering. This clip measures speed only. Your browser timing appears below the image.</p>
+  </section>
+  <details><summary>How to test and export</summary>
+    <p>Open a photo or a short video. Switch models to rerun the same file. Video runs at playback speed. The tracker waits for a new video frame and may skip frames while the detector is busy. Stop freezes the latest result and releases the camera. IDs restart for each new run.</p>
+    <p>The confidence slider only changes visible boxes. Export includes all processed detections from 10% confidence, in source pixels, plus video associations. A new track requires 35% and two observations confirm it. Export is limited to 600 processed frames per session.</p>
+    <p>Use only public material on shared previews. Webcam testing is enabled on Covryn’s own Pages domain, localhost and downloaded copies. The app fetches ONNX Runtime Web and the selected model over the network.</p>
+  </details>
+  <details><summary>Image credits and software licenses</summary><div id="credits"></div><pre>__LICENSES__</pre></details>
+</main>
+<script>
+'use strict';
+const data = __DATA__;
+/*DETECTOR*/
+/*FRAMES*/
+/*APP*/
+</script>
+</body>
+</html>

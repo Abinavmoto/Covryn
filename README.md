@@ -1,4 +1,9 @@
-# Covryn
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="browser/identity/covryn-lockup-night.svg">
+    <img alt="Covryn" width="258" height="60" src="browser/identity/covryn-lockup-light.svg">
+  </picture>
+</h1>
 
 **Streaming state estimation and object tracking in Rust and Python.**
 
@@ -10,6 +15,40 @@
 Covryn, formerly FliterRs, implements linear Kalman filtering and Rauch–Tung–Striebel smoothing for dense `f64` systems. It provides a persistent streaming API, an optional detector-independent object tracker, and a NumPy interface with a documented subset of [FilterPy 1.4.5](https://pypi.org/project/filterpy/1.4.5/) semantics.
 
 Use it to estimate trajectories, process timestamped sensor readings, or associate bounding boxes from an existing detector. The batch API processes complete measurement sequences in Rust. The project is alpha software; current development changes are listed in the [changelog](CHANGELOG.md).
+
+[**Read the whitepaper · What is Covryn?**](https://abinavmoto.github.io/Covryn/whitepaper.html)
+Follow one carton behind a conveyor guard. See why a second sighting can
+change a production count, why the project began with noisy sensor readings,
+and where motion alone fails to preserve an ID.
+
+## Try object detection and tracking
+
+[**Open the browser demo**](https://abinavmoto.github.io/Covryn/) · [Python connector](examples/connectors/README.md) · [Measured results](benchmarks/detection/README.md) · [Browser build](browser/README.md)
+
+Try the **Cups** image with YOLOX-Nano and NanoDet. Open a short video or
+enable the webcam to add Covryn track IDs, then export the detections as
+JSONL for replay. The browser runs detection and the Rust tracker locally.
+No signup, API key or GPU server is required. Python video and inference
+dependencies are optional.
+
+**The two-cup challenge.** Wait until both cups have confirmed IDs in the
+webcam view, then slide them past each other. Did either ID change? Stop
+and export a trace. [Report the first affected frame](https://github.com/Abinavmoto/Covryn/issues/new)
+with the original and new IDs, model and browser. Keep private footage off
+GitHub. The [interactive replay](https://abinavmoto.github.io/Covryn/replay.html)
+lets you inspect a known ID swap without a camera.
+
+**Count a crossing.** With Covryn installed, run
+`python -m examples.connectors.count --demo` from the repository root.
+A synthetic cup crosses the line once in each direction. The
+[directional counting guide](examples/connectors/COUNTING.md) shows how
+to replay a browser export and inspect both observations behind each event.
+
+[![YOLOX-Nano detecting buses, motorcycles and people in the Covryn browser demo](browser/demo.jpg)](https://abinavmoto.github.io/Covryn/)
+
+[London by spacedust2019](https://www.flickr.com/photos/ruben9/1313155495),
+[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), with detection overlay.
+The screenshot shows model predictions. A single bus can receive overlapping boxes.
 
 ## Features
 
@@ -99,9 +138,10 @@ stale-track failure, controls and limits; it is not a real-camera accuracy resul
 
 Use `tracker.associations()` to join original detection rows to their assigned
 track IDs, including births and reactivations. This avoids matching the detector
-boxes to the filtered output a second time. The [contributor task guide](docs/CONTRIBUTOR_TRACKING_TASKS.md)
-defines connector ownership, common stream metadata, evaluation tasks and the
-first counting/dwell applications.
+boxes to the filtered output a second time. The [counter](examples/connectors/count.py)
+uses these exact associations to produce directional events. See the
+[contributor guide](docs/CONTRIBUTOR_TRACKING_TASKS.md) for the stream
+contract, labeling protocol and proposed dwell-time extension.
 
 ## Batch estimation
 

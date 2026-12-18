@@ -4,6 +4,7 @@ Covryn provides native Rust and Python APIs for linear Kalman filtering, persist
 
 | Guide | Contents |
 | --- | --- |
+| [What is Covryn?](https://abinavmoto.github.io/Covryn/whitepaper.html) | Project background, interactive tracking examples, use cases and limitations |
 | [Installation](INSTALLATION.md) | Python wheels, source builds, platform requirements and Rust dependencies |
 | [API reference](API.md) | Constructors, model matrices, array shapes, filtering, controls and smoothing |
 | [Streaming](STREAMING.md) | Native state ownership, irregular intervals, innovation scoring and gated updates |
@@ -20,12 +21,13 @@ Covryn provides native Rust and Python APIs for linear Kalman filtering, persist
 | [Datasets](DATASETS.md) | Time-series inputs, reference measurements and real-data evaluation |
 | [Verification](../verification/README.md) | Numerical tests, native checks and recorded CI runs |
 | [Roadmap](ROADMAP.md) | Evaluation gates, planned work and application boundaries |
-| [Tracking contributor tasks](CONTRIBUTOR_TRACKING_TASKS.md) | Connector contract, volunteer assignments, evaluation gates and first applications |
+| [Tracking contributor tasks](CONTRIBUTOR_TRACKING_TASKS.md) | Connector contract, replay checks, counting errors and evaluation criteria |
 
 ## Examples
 
 - [Python tracking and smoothing](../examples/tracking_demo.py)
 - [Native Rust tracking](../examples/tracking.rs)
+- [Directional counting from detections](../examples/connectors/COUNTING.md)
 - [Multi-object detection replay](../examples/multi_object_tracking.py)
 - [Confidence matching and occlusion replay](../examples/two_stage_tracking.py)
 - [Uncertainty-aware association comparison](../examples/association_policy.py)
