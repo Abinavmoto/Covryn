@@ -12,6 +12,7 @@ import cv2
 import numpy as np
 
 from browser.replay import build as replay
+from browser.social import write_page
 from browser.paper import build as whitepaper
 from benchmarks.detection.appearance import SCENES, render
 from benchmarks.detection.occlusion import crossing
@@ -86,7 +87,7 @@ def build_crossing(dist, wasm, logo, favicon):
     template = template.replace("__NOTICES__", html.escape("\n".join(p.read_text(encoding="utf-8") for p in notes)))
     for name in ["tracking", "crossing"]:
         template = template.replace("/*" + name.upper() + "*/", (SOURCE / (name+".js")).read_text(encoding="utf-8"))
-    (dist / "crossing.html").write_text(template, encoding="utf-8")
+    write_page(dist / "crossing.html", template)
 
 
 def main():
@@ -128,7 +129,7 @@ def main():
     whitepaper.build(dist)
     page = page.replace("__LICENSES__", html.escape(notice))
     page = page.replace("__DATA__", json.dumps(data, separators=(",", ":")).replace("<", r"\u003c"))
-    (dist / "index.html").write_text(page, encoding="utf-8")
+    write_page(dist / "index.html", page)
     print(f"Wrote {len(page):,} characters to {dist / 'index.html'}")
 
 

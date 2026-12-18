@@ -5,289 +5,192 @@
   </picture>
 </h1>
 
-**Streaming state estimation and object tracking in Rust and Python.**
+**Auditable 2D object tracking for fixed cameras, in Rust and Python.**
 
-[![CI](https://github.com/Abinavmoto/Covryn/actions/workflows/ci.yml/badge.svg)](https://github.com/Abinavmoto/Covryn/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+Feed Covryn timestamped boxes from your detector. It assigns local track IDs
+and records which detection went to which track. If a conveyor count looks
+wrong, you can replay the detections and inspect the two observations behind
+each crossing.
 
-[Documentation](docs/README.md) · [API reference](docs/API.md) · [Benchmarks](BENCHMARKS.md) · [Examples](examples) · [Naming and compatibility](docs/NAMING.md)
+[**Watch the 30-second conveyor replay**](https://abinavmoto.github.io/Covryn/replay.html) · [Install](#installation) · [Try your video](https://abinavmoto.github.io/Covryn/#demo) · [Documentation](docs/README.md) · [Whitepaper](https://abinavmoto.github.io/Covryn/whitepaper.html)
 
-Covryn implements linear Kalman filtering and Rauch–Tung–Striebel smoothing for dense `f64` systems. It provides a persistent streaming API, an optional detector-independent object tracker, and a NumPy interface with a documented subset of [FilterPy 1.4.5](https://pypi.org/project/filterpy/1.4.5/) semantics.
+[![Synthetic conveyor replay comparing Covryn and a previous-frame overlap tracker when a carton disappears](browser/replay/conveyor.gif)](https://abinavmoto.github.io/Covryn/replay.html)
 
-Use it to estimate trajectories, process timestamped sensor readings, or associate bounding boxes from an existing detector. The batch API processes complete measurement sequences in Rust. The project is alpha software; current development changes are listed in the [changelog](CHANGELOG.md).
+**Will the carton keep its ID behind a guard?** In this synthetic replay at
+10 fps, Covryn kept the ID after 3 and 8 missed detections. After 16 misses
+it assigned a new ID. When two cartons crossed, both trackers swapped IDs
+even though the detector found every box. [Inspect the inputs and results](benchmarks/detection/occlusion.md).
 
-[**Read the whitepaper · What is Covryn?**](https://abinavmoto.github.io/Covryn/whitepaper.html)
-Follow one carton behind a conveyor guard. See why a second sighting can
-change a production count, why the project began with noisy sensor readings,
-and where motion alone fails to preserve an ID.
-
-## Try object detection and tracking
-
-[**Open the browser demo**](https://abinavmoto.github.io/Covryn/) · [Python connector](examples/connectors/README.md) · [Measured results](benchmarks/detection/README.md) · [Browser build](browser/README.md)
-
-Try the **Cups** image with YOLOX-Nano and NanoDet. Open a short video or
-enable the webcam to add Covryn track IDs, then export the detections as
-JSONL for replay. The browser runs detection and the Rust tracker locally.
-No signup, API key or GPU server is required. Python video and inference
-dependencies are optional.
-
-**[Can color prevent an ID swap?](https://abinavmoto.github.io/Covryn/crossing.html)**
-Compare motion with optional color samples on the same boxes. Jump to
-frame 10, then try **Swapped colors** to see the opposite result.
-[Measurements and limitations](benchmarks/detection/appearance.md).
-
-**The two-cup challenge.** Wait until both cups have confirmed IDs in the
-webcam view, then slide them past each other. Did either ID change? Stop
-and export a trace. [Report the first affected frame](https://github.com/Abinavmoto/Covryn/issues/new)
-with the original and new IDs, model and browser. Keep private footage off
-GitHub. The [interactive replay](https://abinavmoto.github.io/Covryn/replay.html)
-lets you inspect a known ID swap without a camera.
-
-**Count a crossing.** With Covryn installed, run
-`python -m covryn.count --demo` from any directory.
-A synthetic cup crosses the line once in each direction. The
-[directional counting guide](examples/connectors/COUNTING.md) shows how
-to replay a browser export and inspect both observations behind each event.
-
-[![YOLOX-Nano detecting buses, motorcycles and people in the Covryn browser demo](browser/demo.jpg)](https://abinavmoto.github.io/Covryn/)
-
-[London by spacedust2019](https://www.flickr.com/photos/ruben9/1313155495),
-[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), with detection overlay.
-The screenshot shows model predictions. A single bus can receive overlapping boxes.
-
-## Features
-
-- Linear prediction and measurement updates, control inputs and fading-memory covariance scaling.
-- Persistent native state with explicit model updates for irregular measurement intervals.
-- Caller-owned NumPy output buffers for streaming state and covariance reuse.
-- Nonmutating innovation scoring and optional gated updates with explicit outcomes.
-- Timestamped scalar sensor estimation with freshness diagnostics and opt-in, auditable reacquisition.
-- Optional class-compatible bounding-box association, local track IDs, confirmation and expiry.
-- Opt-in confidence-based association, low-confidence track maintenance and bounded lost-track recovery.
-- Optional Gaussian-likelihood association costs and exact detection-row to track-ID records.
-- Fixed-model batch filtering with missing observations and configurable update order.
-- Fixed-model RTS smoothing and discrete/continuous white-noise covariance helpers.
-- State and covariance histories, residuals, Kalman gain, likelihood and Mahalanobis diagnostics.
-- Cholesky solves, Joseph-form covariance updates and explicit numerical errors.
-- Native Rust use without Python; optional Python bindings built with PyO3 and maturin.
+**Scope** · Alpha software. Positions are in image pixels. IDs belong to one
+camera session and can switch. Covryn provides no camera-motion compensation,
+3D robot pose, cross-camera identification or hard real-time guarantees.
+Sensor filters use linear models. EKF and UKF fusion are outside the
+[current scope](docs/ROADMAP.md).
 
 ## Installation
 
 ### Python
 
-Use a fresh environment with standard CPython 3.10 or newer. For a
-**compiler-free install**, download the matching wheel from
-[GitHub Releases](https://github.com/Abinavmoto/Covryn/releases) if available,
-or use the [verified CI artifacts](https://github.com/Abinavmoto/Covryn/actions/workflows/ci.yml)
-for an unreleased commit. Replace the path below with the extracted wheel.
+Use a [fresh environment](docs/INSTALLATION.md) with standard CPython 3.10+.
+The [v0.1.0 release](https://github.com/Abinavmoto/Covryn/releases/tag/v0.1.0)
+includes the tracker, replay and counting commands. Pip installs NumPy.
+The demo runs without Rust, a camera, a model or a GPU.
+
+**Linux x86-64** (glibc 2.28+)
 
 ```sh
-python -m pip install /path/to/covryn-wheel.whl
+python -m pip install https://github.com/Abinavmoto/Covryn/releases/download/v0.1.0/covryn-0.1.0-cp310-abi3-manylinux_2_28_x86_64.whl
 python -m covryn.count --demo
 ```
 
-Expect one crossing in each direction. Replay a [browser export](https://abinavmoto.github.io/Covryn/)
-with `covryn-replay detections.jsonl`. The wheel includes both commands,
-the tracker and the `filterpy_rust` compatibility namespace. NumPy is the
-only runtime dependency.
+<details>
+<summary>Linux ARM64, Windows x86-64 and Apple Silicon</summary>
 
-The `cp310-abi3` wheels target Linux x86-64 and ARM64, Windows x86-64 and
-Apple Silicon. See [Installation](docs/INSTALLATION.md) for platform details.
-To build from a checkout with Rust 1.87+ and a native linker, run
-`python -m pip install .`. For an older `filterpy-rust` installation,
-[read the migration steps first](docs/NAMING.md#python).
+**Linux ARM64** (glibc 2.28+)
+
+```sh
+python -m pip install https://github.com/Abinavmoto/Covryn/releases/download/v0.1.0/covryn-0.1.0-cp310-abi3-manylinux_2_28_aarch64.whl
+python -m covryn.count --demo
+```
+
+**Windows x86-64**
+
+```powershell
+python -m pip install https://github.com/Abinavmoto/Covryn/releases/download/v0.1.0/covryn-0.1.0-cp310-abi3-win_amd64.whl
+python -m covryn.count --demo
+```
+
+**macOS 11+ on Apple Silicon**
+
+```sh
+python -m pip install https://github.com/Abinavmoto/Covryn/releases/download/v0.1.0/covryn-0.1.0-cp310-abi3-macosx_11_0_arm64.whl
+python -m covryn.count --demo
+```
+
+Linux ARM64 CI uses a hosted runner. Jetson performance remains unmeasured.
+See [source builds](docs/INSTALLATION.md#build-from-source) for other platforms.
+
+</details>
+
+The demo tracks one synthetic cup across the centre line and back. It writes
+two JSON events to stdout and a summary to stderr. Here are selected fields
+from the first event.
+
+```json
+{"track_id": 1, "direction": "left_to_right", "inferred_interval_s": [0.2, 0.5]}
+```
+
+On frame 2 the cup centre was at x = 196 px. On frame 5 it was at x = 220 px.
+Those observations bracket the line at x = 208 px. Each event includes both
+frame numbers, detection row indices, the counting rule and a reproducible
+event ID. The exact crossing time is unknown.
 
 ### Rust
 
-Add the Git dependency to `Cargo.toml` for an unreleased build.
+Add this dependency to `Cargo.toml` with Rust 1.87+.
 
 ```toml
 [dependencies]
-covryn = { git = "https://github.com/Abinavmoto/Covryn.git", features = ["tracking"] }
-nalgebra = "=0.34.1"
+covryn = { git = "https://github.com/Abinavmoto/Covryn.git", tag = "v0.1.0", features = ["tracking"] }
 ```
 
-Use `covryn::KalmanFilter` or `covryn::tracking::MultiObjectTracker`.
-The native crate requires Rust 1.87+ and has no default features. Omit
-`features = ["tracking"]` for estimation only. Tracking adds no dependencies.
-See the [Rust API](docs/API.md#native-rust) and [migration guide](docs/NAMING.md#rust).
+The [native tracker](examples/multi_object_tracking.rs) runs without Python.
+The `tracking` feature adds no dependencies. The crate uses `std` and heap
+allocation. Omit the feature for [estimation only](docs/API.md#native-rust).
 
-## Object tracking from detections
+## Track your detector's boxes
+
+Use one tracker per camera session. Pass increasing source timestamps in
+seconds and boxes in `[left, top, right, bottom]` order. Send an empty list
+when a frame contains no detections.
 
 ```python
-from covryn import MultiObjectTracker, TwoStageConfig
+from covryn import MultiObjectTracker
 
-tracker = MultiObjectTracker(
-    max_tracks=64,
-    max_detections=64,
-    max_age_s=1.0,
-    two_stage=TwoStageConfig(max_lost_age_s=3.0),
-)
+tracker = MultiObjectTracker(min_hits=2)
+frames = [
+    (0.0, [[10, 20, 30, 60]]),
+    (0.1, [[11, 20, 31, 60]]),
+    (0.2, []),
+    (0.3, [[13, 20, 33, 60]]),
+]
 
-# Boxes are [x_min, y_min, x_max, y_max] from an existing detector.
-tracker.update(0.0, [[10, 20, 30, 60]], scores=[0.9], class_ids=[0])
-tracks = tracker.update(0.1, [[11, 20, 31, 60]], scores=[0.92], class_ids=[0])
-for track in tracks:
-    print(track.id, track.bbox, track.confirmed, track.observed)
-
-# A weaker detection can maintain an already confirmed active track.
-tracker.update(0.2, [[12, 20, 32, 60]], scores=[0.35], class_ids=[0])
-
-# An empty frame predicts surviving tracks; it does not invent observations.
-predictions = tracker.update(0.3, [])
+for time_s, boxes in frames:
+    tracks = tracker.update(time_s, boxes)
+    links = [(a.detection_index, a.track_id) for a in tracker.associations()]
+    print(time_s, [(t.id, t.confirmed, t.observed) for t in tracks], links)
 ```
 
-The tracker combines a motion/size model, class-compatible innovation gating and global assignment. Confidence-based association is opt-in: high-confidence detections match first, and low-confidence detections can maintain confirmed active tracks. Confirmed lost tracks can retain their IDs through a bounded gap when a new high-confidence detection also passes motion, class and predicted-box overlap checks. Omitting `two_stage` preserves the existing single-stage behavior.
+Each line shows time, tracks `(id, confirmed, observed)` and assignments
+`(detection row, track ID)`.
 
-Tentative, predicted and retained lost tracks are explicit, and association diagnostics report recovery decisions. Motion-only association cannot guarantee real-world identity through crossings or prolonged occlusions. See the [tracking guide](docs/MULTI_OBJECT_TRACKING.md) for the input contract, tuning, capacity limits and JSONL replay.
-
-For uncertain predictions competing with recently observed tracks, opt in with
-`association_metric="gaussian_likelihood"`. This ranks eligible pairs using both
-innovation distance and covariance volume; the default remains NIS-only ranking.
-Both policies keep the same motion gate and maximize valid match count first.
-The [association comparison](examples/association_policy.py) records a synthetic
-stale-track failure, controls and limits; it is not a real-camera accuracy result.
-
-Use `tracker.associations()` to join original detection rows to their assigned
-track IDs, including births and reactivations. This avoids matching the detector
-boxes to the filtered output a second time. The [counter](python/covryn/count.py)
-uses these exact associations to produce directional events. See the
-[contributor guide](docs/CONTRIBUTOR_TRACKING_TASKS.md) for the stream
-contract, labeling protocol and proposed dwell-time extension.
-
-## Batch estimation
-
-Estimate position and velocity from a sequence of scalar position measurements:
-
-```python
-import numpy as np
-from covryn import KalmanFilter, Q_discrete_white_noise
-
-kf = KalmanFilter(dim_x=2, dim_z=1)
-kf.x = np.array([[0.0], [1.0]])       # position, velocity
-kf.P = np.eye(2) * 10.0
-kf.F = np.array([[1.0, 1.0], [0.0, 1.0]])
-kf.H = np.array([[1.0, 0.0]])
-kf.Q = Q_discrete_white_noise(dim=2, dt=1.0, var=0.01)
-kf.R = np.array([[0.25]])
-
-# None skips the measurement update while retaining the prediction.
-measurements = [0.9, 2.2, None, 4.1, 4.8]
-states, covariances, predicted_states, predicted_covariances = (
-    kf.batch_filter(measurements)
-)
-
-print(states[:, 0, 0])  # estimated positions
-print(states[:, 1, 0])  # estimated velocities
+```text
+0.0 [(1, False, True)] [(0, 1)]
+0.1 [(1, True, True)] [(0, 1)]
+0.2 [(1, True, False)] []
+0.3 [(1, True, True)] [(0, 1)]
 ```
 
-For incremental processing, call `kf.predict()` followed by `kf.update(measurement)`. The module-level `batch_filter` function accepts explicit model matrices. See the [API reference](docs/API.md) for signatures, shapes, controls and smoothing.
+At 0.2 s the tracker predicts a position for ID 1. The empty assignment
+list tells the counter there is no observation to count. At 0.3 s detection
+row 0 matches ID 1 again. The [tracking guide](docs/MULTI_OBJECT_TRACKING.md)
+covers class labels, confidence thresholds, recovery windows and capacity limits.
 
-For ongoing streams, use [`StreamingKalmanFilter`](docs/STREAMING.md), which keeps state in Rust and returns snapshots on request. Its `update_into` and `copy_state_into` methods write to reusable NumPy `float64` state/covariance buffers. Prediction remains explicit, and rejected measurements retain the current estimate. The [IIoT guide](docs/IIOT.md) demonstrates timestamped pressure measurements, missing readings, optional outlier gating and the tradeoff between noise and response delay.
+## Replay a disputed count
 
-### Timestamped scalar sensors
+Export video detections from the [browser demo](https://abinavmoto.github.io/Covryn/#demo)
+or the [Python connector](examples/connectors/README.md). Save the export as
+`detections.jsonl`. Both commands read the original detections.
 
-`ScalarSensorFilter` models one signal with `F=H=1` and `Q=q*dt`. It exposes
-the ages of the latest reading, accepted correction and incorporated observation.
-Gating and recovery are optional; missing prefixes have no estimate.
-
-```python
-from covryn import ScalarSensorFilter
-
-sensor = ScalarSensorFilter(
-    process_variance_rate=0.02,  # kPa²/s
-    measurement_variance=0.04,   # kPa²
-    stale_after_s=2.0,
-)
-sensor.observe(0.0, 50.0)
-result = sensor.observe(0.1, 50.2)
-print(result.estimate, result.health.freshness)
-print(sensor.health_at(3.0).freshness)  # read-only event-time query
+```sh
+covryn-replay detections.jsonl > tracks.jsonl
+covryn-count detections.jsonl > events.jsonl
 ```
 
-An explicit `ReacquisitionPolicy` can reinitialize the scalar estimate after a
-confirmed sequence of consistent rejected readings. The original rejection and
-NIS remain visible beside the recovery action. See [Sensor streams](docs/SENSOR_STREAMS.md)
-for policy limits, audit fields and the runnable recovery example. A sustained
-sensor bias can satisfy the same rule as a process change.
+The [default rule](examples/connectors/COUNTING.md) requires two confirmed
+observations on opposite sides of the centre band within 0.5 seconds.
+It counts each ID once per direction per session. A returning part can count
+in reverse. Repeated trips in the same direction need a different rule.
 
-### Real industrial sensor evaluation
+**Equal totals can hide different events.** On 120 frames of OpenCV's
+`vtest.avi`, motion alone and motion with colour each produced four crossings.
+Only two matched on direction and both supporting detections. The clip lacks
+independent crossing labels, so accuracy remains unknown.
+[Inspect the event differences](benchmarks/detection/appearance.md) · [Try the colour experiment](https://abinavmoto.github.io/Covryn/crossing.html)
 
-The [SKAB evaluation](docs/IIOT_SKAB.md) replays pressure, motor-temperature and
-flow measurements from a real water-circulation testbed. It compares persistence,
-a time-aware EMA, ordinary Kalman filtering and optional gating on a declared
-calibration/evaluation split. Downloaded data remains external to the library.
+## How does it compare on real detections?
 
-The report includes overlapping-record exclusions, ambiguous annotation handling,
-causal forecast errors, controlled-corruption recovery and same-equation runtime
-comparisons. It shows both useful behavior and failures: ordinary filtering is
-competitive with EMA, while a fixed gate can substantially delay process changes.
-These are recorded-observation results, not clean-state accuracy or fault diagnosis.
+We replayed the same 67,639 public Faster R-CNN detections from seven MOT17
+training sequences through each tracker. ByteTrack led on HOTA, MOTA and IDF1.
+OC-SORT had the fewest ID switches. Covryn trailed both on all four measures.
 
-## Performance
+| Tracker | HOTA ↑ | MOTA ↑ | IDF1 ↑ | ID switches ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| Covryn 0.1.0 | 38.10 | 39.88 | 43.93 | 925 |
+| ByteTrack | 47.42 | 49.42 | 55.28 | 625 |
+| OC-SORT | 46.97 | 48.06 | 54.40 | 463 |
 
-The [current optimization report](docs/PERFORMANCE_OPTIMIZATION.md) compares
-this development implementation with the previous PR revision. Common native
-ordinary predict/update cases improved by **1.68–4.88×** in the recorded run.
-The generic `(9,3)` case measured **10–18% slower**; the result is specific to
-small specialized configurations, not every valid matrix size. The report also
-includes Python output-buffer timings, OpenCV CV_64F, allocation counts, raw
-samples and source/build hashes. These are shared-host component measurements.
+These [local TrackEval results](BENCHMARKS.md#object-detection-and-tracking)
+measure pedestrian tracking. Conveyor counting accuracy still needs
+independently labelled line footage.
 
-The following **historical 0.1.0 baseline** was recorded under the FliterRs name, before the streaming/tracking milestone and current optimization work. It compares complete batch calls against FilterPy 1.4.5. Each call processes **5,000 observations** and returns all four state/covariance arrays. Values are median wall times from five repetitions after warmup; the recorded values are retained unchanged.
+## More ways to use Covryn
 
-| Workload | State / measurement dimensions | FilterPy | FliterRs baseline | Speedup |
-| --- | --- | ---: | ---: | ---: |
-| Scalar | 1 / 1 | 248.83 ms | 10.24 ms | 24.30× |
-| 1D position and velocity | 2 / 1 | 246.03 ms | 16.09 ms | 15.29× |
-| 2D position and velocity | 4 / 2 | 242.28 ms | 24.70 ms | 9.81× |
-| 3D position and velocity | 6 / 3 | 251.31 ms | 50.15 ms | 5.01× |
+| Task | Start here |
+| --- | --- |
+| Tune tracking through missed detections | [Two-stage example](examples/two_stage_tracking.py) · [Association policies](examples/association_policy.py) |
+| Measure tracker latency on your CPU | [Rust benchmark](examples/tracking_benchmark.rs) · [Measurements and limitations](BENCHMARKS.md) |
+| Filter sensor readings and check freshness | [Scalar sensors](docs/SENSOR_STREAMS.md) · [Pressure example](examples/iiot_sensor_stream.py) · [SKAB evaluation](docs/IIOT_SKAB.md) |
+| Estimate or smooth a trajectory | [Streaming Kalman filter](docs/STREAMING.md) · [Batch filtering and RTS smoothing](docs/API.md) · [Python example](examples/tracking_demo.py) |
 
-Measured on a shared Linux x86-64 host with an Intel Xeon Platinum 8573C, Python 3.12, one BLAS thread and a release-mode Rust build. Timing includes construction, input conversion and output allocation. These measurements cover synthetic small-state batch workloads; per-step Python calls showed overlapping timing ranges. Full methodology, variation, environment versions and raw data are in [Benchmarks](BENCHMARKS.md).
+The estimation API supports linear models. See [compatibility](docs/COMPATIBILITY.md)
+for the supported FilterPy subset and [migration](docs/NAMING.md) for older
+`filterpy_rust` imports.
 
-### Historical streaming and tracking measurements
+## Contribute
 
-The separate streaming baseline predates the current optimization work. It uses 5,000 online observations, state/covariance output at each step, one warmup and seven repetitions. The persistent API took **3.07–6.44× less time than FilterPy 1.4.5** across six fixed/variable-timestep workloads on the measured host. OpenCV CV_64F was faster in the 3D variable-timestep case; all cases and raw samples are retained in [Benchmarks](BENCHMARKS.md#persistent-streaming-api-development-measurements).
+Found a missed count or an ID switch? [Open an issue](https://github.com/Abinavmoto/Covryn/issues/new)
+with a minimal detection trace, the first affected frame, expected and actual
+IDs, version and settings. Remove confidential data before sharing.
 
-Native single-stage tracking median update times were **0.078 ms for 16 tracks, 0.645 ms for 64 tracks, and 1.882 ms for 128 tracks** in a separated synthetic scene. The update includes association and filtering. These historical measurements do not characterize the new two-stage mode. They are component measurements; crowded scenes, detector inference and complete camera pipelines require separate evaluation.
-
-## Compatibility
-
-The preferred Python namespace is `covryn`; `filterpy_rust` and its public submodules remain supported with identical class and function objects. The Python distribution and Cargo crate are both named `covryn`. See [Naming and compatibility](docs/NAMING.md) for migration steps.
-
-The documented subset is based on FilterPy **1.4.5**; CI also checks it against **2.0.0**, using numerical tolerances. This does not imply support for every feature in either release. Published performance comparisons retain their stated reference version. Batch models are fixed; Python incremental calls accept per-call matrix overrides. RTS smoothing requires a fixed, uncontrolled model with `alpha=1`.
-
-Version 0.1.0 implements linear filters. EKF, UKF, particle filters, time-varying batch models and embedded `no_std` support are outside its current API. See [Compatibility](docs/COMPATIBILITY.md) for numerical requirements, supported shapes and behavioral differences.
-
-## Development
-
-```bash
-python -m pip install ".[test]"
-python -m unittest discover -s tests -v
-cargo test --locked --no-default-features
-cargo test --locked --features tracking
-cargo fmt --all --check
-cargo clippy --locked --all-targets --features python,tracking -- -D warnings
-```
-
-CI runs the numerical suite and native checks on Linux, Windows and macOS, then installs and verifies each built wheel before upload. Test coverage and recorded runs are documented in [Verification](verification/README.md).
-
-Runnable examples:
-
-```bash
-python examples/tracking_demo.py
-python examples/multi_object_tracking.py
-python examples/association_policy.py
-python examples/detection_stream.py
-python examples/iiot_sensor_stream.py
-python examples/iiot_recovery.py
-cargo run --locked --release --example tracking
-cargo run --locked --release --features tracking --example multi_object_tracking
-```
-
-The [dataset guide](docs/DATASETS.md) describes measurement formats and real-data evaluation. See [Contributing](CONTRIBUTING.md) for numerical and performance reports. Issues and bug reports can be filed in [GitHub Issues](https://github.com/Abinavmoto/Covryn/issues).
-
-## License
-
-[MIT](LICENSE). FilterPy is authored by Roger R. Labbe Jr.; upstream attribution and dependency notices are retained in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The reference revision and package version are recorded in [upstream.lock.json](upstream.lock.json).
-
+[Contributor setup](CONTRIBUTING.md) · [Tracking tasks](docs/CONTRIBUTOR_TRACKING_TASKS.md) · [Verification](verification/README.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

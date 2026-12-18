@@ -4,6 +4,8 @@ import html
 import json
 from pathlib import Path
 
+from browser.social import write_page
+
 ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / 'fonts'
 IDENTITY = ROOT.parent / 'identity'
@@ -35,4 +37,4 @@ def build(destination):
     template = template.replace('__FAVICON__', uri(IDENTITY / 'favicon.svg','image/svg+xml'))
     template = template.replace('__PHOTO__',uri(ROOT / 'cups-detected.jpg','image/jpeg'))
     template = template.replace('/* script */',(ROOT / 'viewer.js').read_text(encoding='utf-8'))
-    destination.write_text(template, encoding='utf-8')
+    write_page(destination, template)

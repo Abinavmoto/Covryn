@@ -4,15 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#FAFCFF">
-<title>What is Covryn? From sensor readings to object tracking</title>
-<meta name="description" content="Why I built Covryn, an open-source Rust and Python library for estimating sensor values and following objects across video frames. Explore three tracking tests.">
-<meta property="og:title" content="What is Covryn?">
-<meta property="og:description" content="One carton disappears behind a guard. When it returns, is it still the same carton? Explore the tracking tests and the story behind Covryn.">
-<meta property="og:type" content="article">
-<meta property="og:image" content="https://abinavmoto.github.io/Covryn/poster.jpg">
-<meta property="og:image:alt" content="One carton goes behind a guard and then returns. Does it keep the same ID?">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://abinavmoto.github.io/Covryn/whitepaper.html">
+__PAGE_META__
 <link rel="icon" href="__FAVICON__">
 <style>/*FONTS*/
 /*PAPER_CSS*/</style>
@@ -49,7 +41,7 @@
 <h1>What is Covryn<span>?</span></h1>
 <p class="lede">Covryn is an open-source Rust and Python library for tracking objects and estimating changing sensor values. Is that the same carton I saw a moment ago? How much can I trust this pressure reading? Covryn uses earlier observations to help answer both questions.</p>
 <div class="byline">By Abinav &nbsp; · &nbsp; 18 December 2026</div>
-<div class="actions hero"><a class="demo" href="./">Try the demo</a><button id="print" type="button" hidden>Print / PDF</button></div>
+<div class="actions hero"><a class="demo" href="./#demo">Try the detector</a><button id="print" type="button" hidden>Print / PDF</button></div>
 </div>
 <figure class="movie">
 <video id="film" playsinline controls preload="metadata" aria-label="How Covryn tracks a missing box" poster="poster.jpg">
@@ -155,7 +147,7 @@
 <h2>Can you keep two cups apart?</h2>
 <p>Hold two cups in view of a webcam. Once both IDs lose their asterisks, slide the cups past each other. Stop and export JSONL. If an ID changed, did either box go missing?</p>
 <p class="minor">The browser processes media locally. It downloads runtime files and model weights. Keep footage and private metadata out of public reports. Without a camera, you can <a href="replay.html">watch the recorded test</a>.</p>
-<div class="actions"><a href="./" class="demo">Open the demo <span aria-hidden="true">↗</span></a><a href="https://github.com/Abinavmoto/Covryn/issues/new">Report a tracking problem</a></div>
+<div class="actions"><a href="./#demo" class="demo">Open the detector <span aria-hidden="true">↗</span></a><a href="https://github.com/Abinavmoto/Covryn/issues/new">Report a tracking problem</a></div>
 </section>
 <footer>
 <h3>Sources and reproduction</h3>
