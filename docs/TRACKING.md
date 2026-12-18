@@ -119,7 +119,10 @@ The example's position RMSE is `sqrt(mean(dx**2 + dy**2))`. Raw and filtered err
 
 For real data, calibrate the noise model on recordings separate from evaluation. Compare measurement error, estimated-position error, valid measurements rejected and behavior during missing observations. A smooth trajectory alone does not establish better accuracy.
 
-For a future complete-tracker evaluation, hold detections, association rules and lifecycle settings constant when comparing filter implementations. Measure association and identity quality alongside runtime. [TrackEval](https://github.com/JonathonLuiten/TrackEval) provides HOTA, IDF1 and CLEAR metrics. No TrackEval integration or dataset downloader is included in this example.
+The [MOT17 benchmark](../benchmarks/mot/README.md) compares complete trackers
+on fixed detections with TrackEval. It measures association and coverage.
+This example assumes the observations are already associated. To compare
+filter implementations in isolation, hold association and lifecycle rules fixed.
 
 The [MOT17 archive](https://motchallenge.net/data/MOT17/) offers externally supplied benchmark data, but the submission/evaluation service is closed. Local evaluation is possible. MOTChallenge data is published under [CC BY-NC-SA 3.0](https://motchallenge.net/), independently of this library's MIT license; obtain data separately under its applicable terms. See [Datasets](DATASETS.md) for the distinction between filtering with supplied associations and evaluating a complete tracker.
 

@@ -9,6 +9,7 @@ Covryn provides native Rust and Python APIs for linear Kalman filtering, persist
 | [API reference](API.md) | Constructors, model matrices, array shapes, filtering, controls and smoothing |
 | [Streaming](STREAMING.md) | Native state ownership, irregular intervals, innovation scoring and gated updates |
 | [Multi-object tracking](MULTI_OBJECT_TRACKING.md) | Unordered detection boxes, association, track IDs, expiry and bounded capacity |
+| [MOT17 comparison](../benchmarks/mot/README.md) | TrackEval results for Covryn, ByteTrack and OC-SORT on identical public detections |
 | [Detection measurements](TRACKING.md) | Estimating one already-associated trajectory from timestamped coordinates |
 | [Industrial sensors](IIOT.md) | Raw readings, units, uncertainty, missing data and response delay |
 | [Timestamped scalar sensors](SENSOR_STREAMS.md) | Freshness, atomic events, explicit reacquisition and audit records |

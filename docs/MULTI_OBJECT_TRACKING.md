@@ -423,6 +423,10 @@ This motion-based component has no appearance embedding, re-identification model
 
 Keep coordinate transforms consistent when crops or resolutions change. Use separate evaluation data to tune noise and lifecycle parameters. Compare tracking quality as well as runtime, and include prediction, gating, assignment and lifecycle processing in a complete-tracker timing. Detector inference and video decoding should be measured separately and included explicitly in any pipeline claim.
 
-[TrackEval](https://github.com/JonathonLuiten/TrackEval) provides standard tracking metrics for a separate evaluation harness. The [MOT17 archive](https://motchallenge.net/data/MOT17/) can support local research evaluation under its dataset terms; its submission service is closed. No dataset downloader or TrackEval adapter is included here.
+The [MOT17 benchmark](../benchmarks/mot/README.md) compares Covryn, ByteTrack
+and OC-SORT on identical public detections. It reports HOTA, IDF1, MOTA,
+switches, misses and false positives using TrackEval. The optional runner
+requires a separate dataset download. Treat these training-split results
+as a baseline and validate on recordings from your own use case.
 
 For broader appearance-based or detector-integrated workflows, see [Similari](https://github.com/insight-platform/Similari) and [Ultralytics Inference](https://docs.ultralytics.com/inference/). For a stream whose associations are already supplied, the lower-level [motion-estimation example](TRACKING.md) exposes direct control over state and covariance.

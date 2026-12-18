@@ -1,0 +1,469 @@
+{
+  "dataset": "MOT17 train / FRCNN public detections",
+  "sequences": {
+    "MOT17-02-FRCNN": {
+      "frames": 600,
+      "fps": 30,
+      "detections": 8186,
+      "detector_sha256": "1e46e773a7297b975291884266ca728f56347e700c44f10ad96f207e1f6995ae",
+      "metadata_sha256": "669c5135aa1b7f1726ee50ab6cec86780fc448dadaf93ea9c4fb6e2a0d4256aa",
+      "labels_sha256": "2e3ecb488da8886d3200d402b2b08890c6d2879923839444e9b74fa43a551440",
+      "output_sha256": {
+        "covryn": "b656a1ef2d0126a548ab77331d7ff340c87722c607840d78f98652aed6b3ef60",
+        "bytetrack": "8735c0d00fab4a0221b54f031b77c311075f4b3938c0ddf4822c0c87e2dcc71a",
+        "ocsort": "3622e5beab5edfaa03969c2d3ed86385c633b92677d1eaabdf6b7b859e5c14b8",
+        "ocsort_byte": "00d911769d07a26bd40ce8863a8461f711e30dc5bfdf0af8839851109d4cd72a"
+      }
+    },
+    "MOT17-04-FRCNN": {
+      "frames": 1050,
+      "fps": 30,
+      "detections": 28406,
+      "detector_sha256": "e1494db52e85cc13dad52ac01e7efe972e4e432f6ce788da8a4dfa0d38edce75",
+      "metadata_sha256": "f2d5bbe2c4d2a884422571987bc5363b61bb7e2c6748d1cff444e55b4886b888",
+      "labels_sha256": "f8cfbe36ef38a2e1857d7ebfe7d754b2355a3ffb9e1f9cedea435e86e4fbc948",
+      "output_sha256": {
+        "covryn": "746b69f6247860aebd908b5a211a5a74f0bd6a55d0fe55ecf844f27e0e5b0816",
+        "bytetrack": "e3a7b3c651d456ff2894196c4753d8c811e0909fa9b640ef3af2f77c9c385a18",
+        "ocsort": "d878dece4ade277d96b6707d4a9abb71b1a20c3cae1ace0228f97b7cdf147d47",
+        "ocsort_byte": "03662432c5af788b1c538a31965de26facf104867882e031f8013865266631c7"
+      }
+    },
+    "MOT17-05-FRCNN": {
+      "frames": 837,
+      "fps": 14,
+      "detections": 3848,
+      "detector_sha256": "6dfc37078b989f9e7f0e2f0492836ef28a2b51ffcf30ded428fd61d53e3aca98",
+      "metadata_sha256": "2f49de730bcdfcd684069aed291627d2e5f13f8524e5163129e4bac88af815d0",
+      "labels_sha256": "ed74c54176b21b38cb690eda79a4755cf16e4c4a9ca2f019b0ba8904636174f5",
+      "output_sha256": {
+        "covryn": "94514086f3f54d5fd09d322cf79c9fa3c4774b9c34109de81b18b2cb4643961d",
+        "bytetrack": "1c67fda2ceb041fa3c36bc87d32ad64318f91d328e458cf857c8601d3f929caf",
+        "ocsort": "8d685a3d26226cf01dfe7262d579611c3fa08c94581c7b04224ad97926c738a4",
+        "ocsort_byte": "895d150c363b6eded7f914aba54e8595ece55bc7bc8df49b3ad55418ac9cb28a"
+      }
+    },
+    "MOT17-09-FRCNN": {
+      "frames": 525,
+      "fps": 30,
+      "detections": 3049,
+      "detector_sha256": "d4bf28e2ccb4c46a5e36ecb6b35177ac27ad1ac3c74fc09a601c0a9d4cf9ec6d",
+      "metadata_sha256": "96cec357e5661afad673cc2259310d2c0fb93854ffe18b765fd973c38f3957d9",
+      "labels_sha256": "592f0d5b519c03b35bb1578c33d726460f63abb91ea0c515f87e8d6d76be001d",
+      "output_sha256": {
+        "covryn": "3f4cf39e2d6a56e6d2e2c080e756da53f8dccb5bb54ae06edf04fec235edb13c",
+        "bytetrack": "b2718b6ce34e2aa07234693fd26df5f1128f877048d112ed1c7dada437d2d6eb",
+        "ocsort": "0004557e9ac865882098351ae8cb48571a4e3762a87f76223eb4d3471c5b38dd",
+        "ocsort_byte": "c06a89e59104c65e08f10409f28d4a36ef6a555836407186a8d5f27ccbafa297"
+      }
+    },
+    "MOT17-10-FRCNN": {
+      "frames": 654,
+      "fps": 30,
+      "detections": 9701,
+      "detector_sha256": "4ad164363e6985e6ffbcae65963397d0d0f2cbb6313a33e0913fa8d1473e304c",
+      "metadata_sha256": "7af062d088f3b7a88522f8095246eb01a6113d89823a96b7099a09d54421ecbd",
+      "labels_sha256": "f8cca05d98fa36d8b6f2b807e03d32407d00d40299d679e4da320e42862677c0",
+      "output_sha256": {
+        "covryn": "f2017ba5b4ee26407034f3435b33e41696aea399948e0bff88228df779465273",
+        "bytetrack": "be27e8f8951498830764451862dcc7666956d106005a6a5e2fa45da305a9070f",
+        "ocsort": "1f463919248d4ffc0c34cf31767a3b594b780317d6e5575e34d533df00cd4b74",
+        "ocsort_byte": "c2d203db8a963eddb17d5ba14c8d98aa821f14761293e2f082dad10a61ebe33b"
+      }
+    },
+    "MOT17-11-FRCNN": {
+      "frames": 900,
+      "fps": 30,
+      "detections": 6007,
+      "detector_sha256": "0559214506fe189b4ebe81e38538c4fdc04cd0cde6b28d9ab6c8c94fb04b8b65",
+      "metadata_sha256": "5e376f2489be7c5c5e64456a3842e9f62aa79ce7455903820c9bd218ff0c806f",
+      "labels_sha256": "4952d6e4efc705c90688e434fd138a55ada2c0d5f576ba3847ee102fc18aff93",
+      "output_sha256": {
+        "covryn": "13bf42a784bdf0bc3fd71b0c4f09e3cdcd3c0e6134ae82444b8eb24c0bfc0ec3",
+        "bytetrack": "9764ceb55799fc915581956272af0eeae16a2bc86a8fbe2598dbb8123c28cd56",
+        "ocsort": "f0787b3d2ab74e182eb7b39664996e68da1ccbf2209a70d960264d4c99a3b785",
+        "ocsort_byte": "9adfabf7f317aabf9294a3e96aeb7030486384a36c8428ad006b43f4ec23477a"
+      }
+    },
+    "MOT17-13-FRCNN": {
+      "frames": 750,
+      "fps": 25,
+      "detections": 8442,
+      "detector_sha256": "d95a3a26b64a2164d6608ed5cc732fe7f63fc5157c884f218e43cd04507b9989",
+      "metadata_sha256": "a7a0f607a31e3f311be6e9836214e23d4642c088db56126f51f150f13fe7a3af",
+      "labels_sha256": "4827603ef87bbd61123cb4c5f194b3bf23531bd78ed9cd916084e53dca998013",
+      "output_sha256": {
+        "covryn": "19b95b74243223cb2618601e1655db259d1a92ffdde4ae61f154f85874e8475b",
+        "bytetrack": "d76c9c55ebbae4d6aaf6bd76bb15583337192258480541a52acc3876d7947e3a",
+        "ocsort": "640f8a39cdf58d1c46bb1f7e4e892f9529cb3914c4f55d2ade3194db330b91c3",
+        "ocsort_byte": "003ceb0ba377ee04c50faeb3e8d88e3e8755fe4e817b7f715993cc518462cd11"
+      }
+    }
+  },
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "packages": {
+    "covryn": "0.1.0",
+    "trackeval": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "lap": "0.5.12",
+    "cython-bbox": "0.1.5",
+    "filterpy": "1.4.5"
+  },
+  "commits": {
+    "bytetrack": "d1bf0191adff59bc8fcfeaa0b33d3d1642552a99",
+    "ocsort": "8462e7e729a93ccd3bd995c0a79a890336cb3a0b"
+  },
+  "covryn": {
+    "reference_pixels": 416,
+    "tracker": {
+      "max_tracks": 256,
+      "max_detections": 256,
+      "min_hits": 2,
+      "max_age_s": 0.5,
+      "measurement_variance": 100.0,
+      "initial_velocity_variance": 40000.0,
+      "acceleration_spectral_density": 900.0,
+      "size_spectral_density": 100.0,
+      "max_mahalanobis_squared": 25.0
+    },
+    "two_stage": {
+      "low_confidence_threshold": 0.1,
+      "high_confidence_threshold": 0.5,
+      "new_track_threshold": 0.5,
+      "max_lost_age_s": 1.5,
+      "min_reactivation_iou": 0.15
+    }
+  },
+  "scores": {
+    "covryn": {
+      "MOT17-02-FRCNN": {
+        "HOTA": 28.731896169141695,
+        "DetA": 26.465970203780564,
+        "AssA": 31.810873125798476,
+        "MOTA": 26.801571497766535,
+        "IDF1": 34.57851761271745,
+        "IDSW": 144,
+        "FP": 823,
+        "FN": 12634
+      },
+      "MOT17-04-FRCNN": {
+        "HOTA": 44.058346810386965,
+        "DetA": 46.050779702043535,
+        "AssA": 42.424627084434654,
+        "MOTA": 50.58140757406902,
+        "IDF1": 49.086041233470596,
+        "IDSW": 105,
+        "FP": 932,
+        "FN": 22465
+      },
+      "MOT17-05-FRCNN": {
+        "HOTA": 39.94163477066402,
+        "DetA": 37.131441966622006,
+        "AssA": 43.193905059783724,
+        "MOTA": 44.51351742084719,
+        "IDF1": 52.84746732805494,
+        "IDSW": 71,
+        "FP": 208,
+        "FN": 3559
+      },
+      "MOT17-09-FRCNN": {
+        "HOTA": 45.78722767849017,
+        "DetA": 45.95226018305514,
+        "AssA": 45.65740931687009,
+        "MOTA": 53.46478873239436,
+        "IDF1": 58.39556733317273,
+        "IDSW": 22,
+        "FP": 54,
+        "FN": 2402
+      },
+      "MOT17-10-FRCNN": {
+        "HOTA": 26.331691018750053,
+        "DetA": 33.31515536977695,
+        "AssA": 21.21748443724086,
+        "MOTA": 21.800763299322377,
+        "IDF1": 32.101734104046244,
+        "IDSW": 239,
+        "FP": 2874,
+        "FN": 6927
+      },
+      "MOT17-11-FRCNN": {
+        "HOTA": 39.81664473919608,
+        "DetA": 42.392593199926885,
+        "AssA": 37.4840831530406,
+        "MOTA": 47.72149215769394,
+        "IDF1": 48.79557720152692,
+        "IDSW": 71,
+        "FP": 592,
+        "FN": 4270
+      },
+      "MOT17-13-FRCNN": {
+        "HOTA": 29.667391321556657,
+        "DetA": 31.44502136694452,
+        "AssA": 28.621698440574146,
+        "MOTA": 21.611406974746608,
+        "IDF1": 35.01721568425921,
+        "IDSW": 273,
+        "FP": 2514,
+        "FN": 6339
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 38.10115552176022,
+        "DetA": 38.46959015480525,
+        "AssA": 38.40348096131815,
+        "MOTA": 39.87550869569089,
+        "IDF1": 43.933446363401245,
+        "IDSW": 925,
+        "FP": 7997,
+        "FN": 58596
+      }
+    },
+    "bytetrack": {
+      "MOT17-02-FRCNN": {
+        "HOTA": 33.655234524571675,
+        "DetA": 29.350977362334802,
+        "AssA": 38.71672621874335,
+        "MOTA": 32.3556320973037,
+        "IDF1": 39.94234465086483,
+        "IDSW": 59,
+        "FP": 162,
+        "FN": 12348
+      },
+      "MOT17-04-FRCNN": {
+        "HOTA": 52.971044200241714,
+        "DetA": 48.243896192069954,
+        "AssA": 58.2855004257648,
+        "MOTA": 54.02569548121202,
+        "IDF1": 62.12583828580775,
+        "IDSW": 42,
+        "FP": 36,
+        "FN": 21786
+      },
+      "MOT17-05-FRCNN": {
+        "HOTA": 43.24454659643986,
+        "DetA": 40.015898830917926,
+        "AssA": 46.81606084109049,
+        "MOTA": 48.2145438774035,
+        "IDF1": 55.11750599520384,
+        "IDSW": 47,
+        "FP": 63,
+        "FN": 3472
+      },
+      "MOT17-09-FRCNN": {
+        "HOTA": 47.29452467557525,
+        "DetA": 48.89903001448167,
+        "AssA": 45.765332651620646,
+        "MOTA": 54.4037558685446,
+        "IDF1": 56.770141321415636,
+        "IDSW": 17,
+        "FP": 20,
+        "FN": 2391
+      },
+      "MOT17-10-FRCNN": {
+        "HOTA": 40.10306918130758,
+        "DetA": 47.25826607262182,
+        "AssA": 34.26184172858251,
+        "MOTA": 51.3279850455643,
+        "IDF1": 44.84842670759785,
+        "IDSW": 221,
+        "FP": 599,
+        "FN": 5429
+      },
+      "MOT17-11-FRCNN": {
+        "HOTA": 53.87772533521284,
+        "DetA": 52.40781309706606,
+        "AssA": 55.44779890841919,
+        "MOTA": 57.05807545570158,
+        "IDF1": 59.92985242538548,
+        "IDSW": 41,
+        "FP": 125,
+        "FN": 3886
+      },
+      "MOT17-13-FRCNN": {
+        "HOTA": 46.092191007316416,
+        "DetA": 43.67687521229829,
+        "AssA": 49.01469220515264,
+        "MOTA": 48.02439443394606,
+        "IDF1": 56.178691949220635,
+        "IDSW": 198,
+        "FP": 619,
+        "FN": 5234
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 47.41512814807828,
+        "DetA": 44.32675176745817,
+        "AssA": 50.9587677633956,
+        "MOTA": 49.42429450475079,
+        "IDF1": 55.27634092921385,
+        "IDSW": 625,
+        "FP": 1624,
+        "FN": 54546
+      }
+    },
+    "ocsort": {
+      "MOT17-02-FRCNN": {
+        "HOTA": 34.434414287748815,
+        "DetA": 28.928406185194323,
+        "AssA": 41.275979642694054,
+        "MOTA": 31.257736397395185,
+        "IDF1": 39.38274111675127,
+        "IDSW": 44,
+        "FP": 96,
+        "FN": 12633
+      },
+      "MOT17-04-FRCNN": {
+        "HOTA": 52.72695088707496,
+        "DetA": 48.38019261332658,
+        "AssA": 57.57622783343781,
+        "MOTA": 53.30025022604453,
+        "IDF1": 61.539937503426344,
+        "IDSW": 43,
+        "FP": 8,
+        "FN": 22158
+      },
+      "MOT17-05-FRCNN": {
+        "HOTA": 41.63873299449817,
+        "DetA": 37.21004017101598,
+        "AssA": 46.653510397455555,
+        "MOTA": 43.60271794130403,
+        "IDF1": 52.73017138302113,
+        "IDSW": 27,
+        "FP": 38,
+        "FN": 3836
+      },
+      "MOT17-09-FRCNN": {
+        "HOTA": 45.7488287400498,
+        "DetA": 48.656415259491105,
+        "AssA": 43.022150801530266,
+        "MOTA": 52.16901408450704,
+        "IDF1": 53.76767055931162,
+        "IDSW": 18,
+        "FP": 7,
+        "FN": 2522
+      },
+      "MOT17-10-FRCNN": {
+        "HOTA": 40.367098358100876,
+        "DetA": 45.69170007684676,
+        "AssA": 35.82494763226291,
+        "MOTA": 50.128514681828804,
+        "IDF1": 45.800616240930324,
+        "IDSW": 163,
+        "FP": 342,
+        "FN": 5898
+      },
+      "MOT17-11-FRCNN": {
+        "HOTA": 51.232098543382996,
+        "DetA": 51.40727392913034,
+        "AssA": 51.08700238428527,
+        "MOTA": 54.91733785502332,
+        "IDF1": 57.27984873041599,
+        "IDSW": 34,
+        "FP": 78,
+        "FN": 4142
+      },
+      "MOT17-13-FRCNN": {
+        "HOTA": 45.765136868866,
+        "DetA": 41.90793432258448,
+        "AssA": 50.21890272058337,
+        "MOTA": 46.383782855179525,
+        "IDF1": 54.461676781299175,
+        "IDSW": 134,
+        "FP": 310,
+        "FN": 5798
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 46.9734397146793,
+        "DetA": 43.70024556864923,
+        "AssA": 50.66955075427075,
+        "MOTA": 48.05827404115871,
+        "IDF1": 54.39977208788861,
+        "IDSW": 463,
+        "FP": 879,
+        "FN": 56987
+      }
+    },
+    "ocsort_byte": {
+      "MOT17-02-FRCNN": {
+        "HOTA": 34.766175867331874,
+        "DetA": 29.459351177197764,
+        "AssA": 41.34130167372785,
+        "MOTA": 31.59679242236693,
+        "IDF1": 39.87749838813669,
+        "IDSW": 50,
+        "FP": 157,
+        "FN": 12503
+      },
+      "MOT17-04-FRCNN": {
+        "HOTA": 53.265009390852356,
+        "DetA": 48.38324502540467,
+        "AssA": 58.75551604840844,
+        "MOTA": 53.75023655823538,
+        "IDF1": 61.95744215903193,
+        "IDSW": 41,
+        "FP": 29,
+        "FN": 21925
+      },
+      "MOT17-05-FRCNN": {
+        "HOTA": 42.07141027147135,
+        "DetA": 38.2170282267359,
+        "AssA": 46.36794047176767,
+        "MOTA": 44.499060286251265,
+        "IDF1": 53.36614173228347,
+        "IDSW": 29,
+        "FP": 68,
+        "FN": 3742
+      },
+      "MOT17-09-FRCNN": {
+        "HOTA": 46.10150373487839,
+        "DetA": 49.00520111423386,
+        "AssA": 43.37834583129195,
+        "MOTA": 53.12676056338028,
+        "IDF1": 54.10816750091564,
+        "IDSW": 19,
+        "FP": 9,
+        "FN": 2468
+      },
+      "MOT17-10-FRCNN": {
+        "HOTA": 40.31649257758819,
+        "DetA": 45.99604922219315,
+        "AssA": 35.52853607983395,
+        "MOTA": 49.80917516940572,
+        "IDF1": 45.568750613406614,
+        "IDSW": 178,
+        "FP": 483,
+        "FN": 5783
+      },
+      "MOT17-11-FRCNN": {
+        "HOTA": 51.31300876704385,
+        "DetA": 51.83130321579817,
+        "AssA": 50.83253803798694,
+        "MOTA": 54.93853327681221,
+        "IDF1": 56.8712765245331,
+        "IDSW": 37,
+        "FP": 141,
+        "FN": 4074
+      },
+      "MOT17-13-FRCNN": {
+        "HOTA": 45.79711647899005,
+        "DetA": 41.9062213840268,
+        "AssA": 50.32286083050551,
+        "MOTA": 45.49046555574643,
+        "IDF1": 54.314973706061444,
+        "IDSW": 137,
+        "FP": 495,
+        "FN": 5714
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 47.30697781141601,
+        "DetA": 43.936541010282006,
+        "AssA": 51.12713482456661,
+        "MOTA": 48.27822648868625,
+        "IDF1": 54.608964050728346,
+        "IDSW": 491,
+        "FP": 1382,
+        "FN": 56209
+      }
+    }
+  }
+}
