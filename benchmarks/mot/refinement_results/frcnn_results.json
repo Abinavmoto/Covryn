@@ -1,0 +1,267 @@
+{
+  "dataset": "MOT17 train / FRCNN public detections",
+  "group": "frcnn",
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "packages": {
+    "covryn": "0.1.0",
+    "trackeval": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "baseline": {
+    "file": "shared_motion_results.json",
+    "sha256": "74411e50d41776e0e844b70ce62d6e9b0dfa34fee19c04c18e908410971220da",
+    "tracker": "shared_motion"
+  },
+  "for_video": {
+    "shared_motion": true
+  },
+  "refinement": {
+    "profile": "shared_motion",
+    "boundary_guard": true,
+    "lookahead": 4,
+    "source_sha256": "8ff2abce88864a0e6bdb85dc8446dd49eda96e6d104c704f502becd2b7ad584a"
+  },
+  "sequences": {
+    "MOT17-02-FRCNN": {
+      "frames": 600,
+      "fps": 30,
+      "detections": 8186,
+      "detector_sha256": "1e46e773a7297b975291884266ca728f56347e700c44f10ad96f207e1f6995ae",
+      "metadata_sha256": "669c5135aa1b7f1726ee50ab6cec86780fc448dadaf93ea9c4fb6e2a0d4256aa",
+      "labels_sha256": "2e3ecb488da8886d3200d402b2b08890c6d2879923839444e9b74fa43a551440",
+      "output_sha256": {
+        "shared_motion": "d851a8a3f27146fb18583396fb281fcb19cebb39067c26dd73876ff837a8ff76",
+        "refined": "c5124701225bbe1e69298b13bd05e6157e95e8b2647044952ef70ae54db8e7d1"
+      },
+      "frame_id_sha256": "dbf95606627a8b9e44879cd71b101f5448ed0cc18e34d04d13a0b7b297715600",
+      "emitted": 7589,
+      "rows_by_future_frames": [
+        391,
+        142,
+        129,
+        123,
+        6804
+      ]
+    },
+    "MOT17-04-FRCNN": {
+      "frames": 1050,
+      "fps": 30,
+      "detections": 28406,
+      "detector_sha256": "e1494db52e85cc13dad52ac01e7efe972e4e432f6ce788da8a4dfa0d38edce75",
+      "metadata_sha256": "f2d5bbe2c4d2a884422571987bc5363b61bb7e2c6748d1cff444e55b4886b888",
+      "labels_sha256": "f8cfbe36ef38a2e1857d7ebfe7d754b2355a3ffb9e1f9cedea435e86e4fbc948",
+      "output_sha256": {
+        "shared_motion": "4dd54cb92e475fa5a1d5ddeeeedc5fd9e213d6c2c5e035698205e5b7c3ed157c",
+        "refined": "6fc732caa694617e831267a52f0e9399288ed04bec06ea60bb6758285162b6b5"
+      },
+      "frame_id_sha256": "122aa41ff6f68132293e1ce5b941a001eb85b9aeb5a53202dae0ca0496f73e07",
+      "emitted": 27887,
+      "rows_by_future_frames": [
+        2747,
+        249,
+        216,
+        189,
+        24486
+      ]
+    },
+    "MOT17-05-FRCNN": {
+      "frames": 837,
+      "fps": 14,
+      "detections": 3848,
+      "detector_sha256": "6dfc37078b989f9e7f0e2f0492836ef28a2b51ffcf30ded428fd61d53e3aca98",
+      "metadata_sha256": "2f49de730bcdfcd684069aed291627d2e5f13f8524e5163129e4bac88af815d0",
+      "labels_sha256": "ed74c54176b21b38cb690eda79a4755cf16e4c4a9ca2f019b0ba8904636174f5",
+      "output_sha256": {
+        "shared_motion": "5b1fe71366dbb187a85404802089045f07c604a612156a5e0c50edf669f34fba",
+        "refined": "2e2dc75ce956470887f2bc0cad52588a3b4627dc8bef769063f0e8fe72449cf2"
+      },
+      "frame_id_sha256": "8cedd4962d941774406d6ff6498a06ded7b2546aec5b58fefe4f1e9f8daa2197",
+      "emitted": 3528,
+      "rows_by_future_frames": [
+        1297,
+        149,
+        129,
+        113,
+        1840
+      ]
+    },
+    "MOT17-09-FRCNN": {
+      "frames": 525,
+      "fps": 30,
+      "detections": 3049,
+      "detector_sha256": "d4bf28e2ccb4c46a5e36ecb6b35177ac27ad1ac3c74fc09a601c0a9d4cf9ec6d",
+      "metadata_sha256": "96cec357e5661afad673cc2259310d2c0fb93854ffe18b765fd973c38f3957d9",
+      "labels_sha256": "592f0d5b519c03b35bb1578c33d726460f63abb91ea0c515f87e8d6d76be001d",
+      "output_sha256": {
+        "shared_motion": "e1cf9666e9a0fb2f1344821f97c657dba4d84f4f351d13e4b690b1cd2c140a9b",
+        "refined": "68b5fd4fb0566fe78a45ff130dee415690888bf8f1635ea0f0195fd8daabb63a"
+      },
+      "frame_id_sha256": "71d8fc16c453fb099135e8e976b6125711524d837f67b3cbbad599f618bae9bc",
+      "emitted": 2956,
+      "rows_by_future_frames": [
+        333,
+        57,
+        52,
+        49,
+        2465
+      ]
+    },
+    "MOT17-10-FRCNN": {
+      "frames": 654,
+      "fps": 30,
+      "detections": 9701,
+      "detector_sha256": "4ad164363e6985e6ffbcae65963397d0d0f2cbb6313a33e0913fa8d1473e304c",
+      "metadata_sha256": "7af062d088f3b7a88522f8095246eb01a6113d89823a96b7099a09d54421ecbd",
+      "labels_sha256": "f8cca05d98fa36d8b6f2b807e03d32407d00d40299d679e4da320e42862677c0",
+      "output_sha256": {
+        "shared_motion": "eeafd76bcd27680e2a5f3b154584b0bdfd29c35506cb76a985ecc351478a1f79",
+        "refined": "d2fb3a9bd2c631950e8c635e9755c526ba0f839503ef5011e4397a1356929f00"
+      },
+      "frame_id_sha256": "9976d7fe796633d26ffe8ef7ec164dfa94d29adc36dfa16cc394bc72ebf1f038",
+      "emitted": 8764,
+      "rows_by_future_frames": [
+        610,
+        246,
+        207,
+        193,
+        7508
+      ]
+    },
+    "MOT17-11-FRCNN": {
+      "frames": 900,
+      "fps": 30,
+      "detections": 6007,
+      "detector_sha256": "0559214506fe189b4ebe81e38538c4fdc04cd0cde6b28d9ab6c8c94fb04b8b65",
+      "metadata_sha256": "5e376f2489be7c5c5e64456a3842e9f62aa79ce7455903820c9bd218ff0c806f",
+      "labels_sha256": "4952d6e4efc705c90688e434fd138a55ada2c0d5f576ba3847ee102fc18aff93",
+      "output_sha256": {
+        "shared_motion": "30f1f2afe52ddfa43a937c431f63b43d46c7d7ecaf9df4373c5a25d4828bfb4b",
+        "refined": "a8b507308b834749c88f9cadfd9d51705d0a2593842879f69ba0acdc6329d110"
+      },
+      "frame_id_sha256": "71c8cca7925dc8c39f7d75cfb21d716623a1e837ffe1ffaf144489aa2267d83c",
+      "emitted": 5688,
+      "rows_by_future_frames": [
+        593,
+        105,
+        97,
+        92,
+        4801
+      ]
+    },
+    "MOT17-13-FRCNN": {
+      "frames": 750,
+      "fps": 25,
+      "detections": 8442,
+      "detector_sha256": "d95a3a26b64a2164d6608ed5cc732fe7f63fc5157c884f218e43cd04507b9989",
+      "metadata_sha256": "a7a0f607a31e3f311be6e9836214e23d4642c088db56126f51f150f13fe7a3af",
+      "labels_sha256": "4827603ef87bbd61123cb4c5f194b3bf23531bd78ed9cd916084e53dca998013",
+      "output_sha256": {
+        "shared_motion": "4022e1ce87f7d312c315a2582f10018fa7efd8fd03bbecf0fc0a4c79aa64888c",
+        "refined": "f6054cbcb1db5e4ebeb30e7989030cf690465505fb3a6e3e8419ec565d0c1950"
+      },
+      "frame_id_sha256": "7535de6b75202cf93120476d0e1d0a56c9d27496506b8cb3f2591553d3d9ce79",
+      "emitted": 7230,
+      "rows_by_future_frames": [
+        620,
+        325,
+        260,
+        212,
+        5813
+      ]
+    }
+  },
+  "scores": {
+    "refined": {
+      "MOT17-02-FRCNN": {
+        "HOTA": 35.093917428620216,
+        "DetA": 30.343312250869907,
+        "AssA": 41.03931895571003,
+        "MOTA": 32.85076153059577,
+        "IDF1": 40.76947688369861,
+        "IDSW": 49,
+        "FP": 135,
+        "FN": 12293,
+        "TP": 6288
+      },
+      "MOT17-04-FRCNN": {
+        "HOTA": 55.14318565388802,
+        "DetA": 48.83075234954508,
+        "AssA": 62.408706405225765,
+        "MOTA": 54.14975713354501,
+        "IDF1": 64.00468798975184,
+        "IDSW": 34,
+        "FP": 18,
+        "FN": 21753,
+        "TP": 25804
+      },
+      "MOT17-05-FRCNN": {
+        "HOTA": 46.92548912669441,
+        "DetA": 40.98454270744909,
+        "AssA": 53.80036612313237,
+        "MOTA": 48.53260083851381,
+        "IDF1": 59.77782034093085,
+        "IDSW": 34,
+        "FP": 67,
+        "FN": 3459,
+        "TP": 3458
+      },
+      "MOT17-09-FRCNN": {
+        "HOTA": 50.46233718564071,
+        "DetA": 50.43191133384581,
+        "AssA": 50.511122837542075,
+        "MOTA": 54.74178403755868,
+        "IDF1": 61.90073662601135,
+        "IDSW": 17,
+        "FP": 12,
+        "FN": 2381,
+        "TP": 2944
+      },
+      "MOT17-10-FRCNN": {
+        "HOTA": 45.569446797567295,
+        "DetA": 47.71380118650324,
+        "AssA": 43.756661199032436,
+        "MOTA": 52.80785107874445,
+        "IDF1": 53.8142264204952,
+        "IDSW": 134,
+        "FP": 604,
+        "FN": 5321,
+        "TP": 7518
+      },
+      "MOT17-11-FRCNN": {
+        "HOTA": 55.79376492147529,
+        "DetA": 53.74975245896658,
+        "AssA": 57.95894782514301,
+        "MOTA": 56.99448919033488,
+        "IDF1": 61.26686061888389,
+        "IDSW": 30,
+        "FP": 140,
+        "FN": 3888,
+        "TP": 5548
+      },
+      "MOT17-13-FRCNN": {
+        "HOTA": 49.41444108857772,
+        "DetA": 45.14792822914544,
+        "AssA": 54.47036086888847,
+        "MOTA": 49.29565366775468,
+        "IDF1": 59.25180161085205,
+        "IDSW": 131,
+        "FP": 680,
+        "FN": 5092,
+        "TP": 6550
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 50.07156835853186,
+        "DetA": 45.181067595224654,
+        "AssA": 55.75604108392075,
+        "MOTA": 49.890023776236234,
+        "IDF1": 58.26703009944032,
+        "IDSW": 429,
+        "FP": 1656,
+        "FN": 54187,
+        "TP": 58110
+      }
+    }
+  }
+}

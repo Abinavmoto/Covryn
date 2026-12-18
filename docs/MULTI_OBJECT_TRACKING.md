@@ -503,6 +503,34 @@ The remaining noise intensities, gate and age values must be finite and nonnegat
 
 Configured capacities bound state and assignment work. Storage is heap allocated and grows with retained tracks, including the lost pool. For one assignment pass with `T` candidate tracks and `D` candidate detections, the dense cost matrix contains `T * (D + T)` numbers. The rectangular solver has worst-case time proportional to `T² * (D + T)`; separated scenes can be substantially easier than crowded scenes. The confidence policy runs up to three passes and reuses the per-track innovation factors across them. Set limits for the expected scene and measure on the intended hardware; this component makes no allocation-free or hard real-time claim. Each camera or independent coordinate stream uses its own instance, leaving sharding and scheduling to the application.
 
+## Refine recorded boxes in Python
+
+With a [source build](INSTALLATION.md#build-from-source), replay a single
+session at its processed frame rate. Choose the command that fits the
+detector. Use the second only for preselected candidates with unreliable
+scores.
+
+```sh
+python -m covryn.replay detections.jsonl --video-fps 30 --shared-motion --refine > scored.jsonl
+python -m covryn.replay detections.jsonl --video-fps 25 --unscored --dense --refine > dense.jsonl
+```
+
+This experimental option delays output by up to four updates. That is
+160 ms at a steady 25 fps, plus processing time. Use it to review recorded
+tracks. The live tracker, velocity, detection links and counting command
+continue to use the original box.
+
+Each output frame carries `"refinement": "fixed_lag_4"`. Each confirmed,
+observed track keeps `bbox` and adds `refined_bbox` in source pixels and
+`refinement_frames` (0–4 later observations used). A zero means the two
+boxes are identical. Missing observations, large timing changes and
+possible image truncation stop the correction. Remaining frames flush
+at end of input. Boxes can still extend outside the image.
+
+A wrong assignment can affect earlier boxes. Check the
+[per-video results and failed recall check](../benchmarks/mot/LOCALIZATION.md)
+before using this on another detector.
+
 ## Replay JSONL detections
 
 The [reference example](../examples/multi_object_tracking.py) runs without a detector:

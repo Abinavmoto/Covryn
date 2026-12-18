@@ -73,7 +73,7 @@ def _add_video_option(parser):
     parser.add_argument(
         "--shared-motion", action="store_true",
         help="Estimate a common frame displacement from provisional matches. "
-             "Use with --video-fps alone. Groups moving together can bias the estimate.",
+             "Requires --video-fps and scored boxes. Groups moving together can bias the estimate.",
     )
 
 
@@ -159,16 +159,65 @@ class Session:
         )
 
 
+def _refinement_inputs(session, records):
+    """Pair each confirmed observation with its exact detection in source pixels."""
+    for record in records:
+        frame = session.update(record)
+        detections = record["detections"]
+        measured = {link["track_id"]: detections[link["detection_index"]]["bbox"]
+                    for link in frame["associations"]}
+        emitted = {
+            row["id"]: (tuple(row["bbox"]), tuple(measured[row["id"]]))
+            for row in frame["tracks"] if row["confirmed"] and row["observed"]
+        }
+        yield frame["timestamp_s"], emitted, frame
+
+
+def _refined_frames(session, records, *, fps, profile):
+    from itertools import chain
+
+    from .refinement import refine_frames
+
+    stream = _refinement_inputs(session, records)
+    first = next(stream, None)
+    if first is None:
+        return
+    for frame, mapping in refine_frames(
+        chain((first,), stream), fps=fps, profile=profile, frame_size=first[2]["frame_size"],
+    ):
+        frame["refinement"] = "fixed_lag_4"
+        for row in frame["tracks"]:
+            if row["confirmed"] and row["observed"]:
+                box, used = mapping[row["id"]]
+                row["refined_bbox"] = list(box)
+                row["refinement_frames"] = used
+        yield frame
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, help="One detection JSONL file")
     _add_video_option(parser)
+    parser.add_argument(
+        "--refine", action="store_true",
+        help="Add refined boxes using up to four later frames. Requires --video-fps "
+             "and either --shared-motion or --unscored --dense. Delays output.",
+    )
     args = parser.parse_args(argv)
+    can_refine = args.shared_motion or (args.unscored and args.dense)
+    if args.refine and (args.video_fps is None or not can_refine):
+        parser.error("--refine requires --video-fps and either --shared-motion or --unscored --dense")
     frames = 0
     try:
         session = Session(**_video_options(args))
-        for row in read_records(args.input):
-            print(json.dumps(session.update(row), allow_nan=False))
+        records = read_records(args.input)
+        if args.refine:
+            profile = "dense" if args.dense else "shared_motion"
+            outputs = _refined_frames(session, records, fps=args.video_fps, profile=profile)
+        else:
+            outputs = map(session.update, records)
+        for frame in outputs:
+            print(json.dumps(frame, allow_nan=False))
             frames += 1
         if not frames:
             raise ValueError("Empty detection stream")

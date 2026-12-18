@@ -180,6 +180,11 @@ OC-SORT produced fewer false positives on both datasets and fewer switches
 on five videos. See the [per-video results and reproduction steps](benchmarks/mot/IDENTITY.md).
 These pedestrian benchmarks cannot establish conveyor counting accuracy.
 
+For recorded detections, an [experimental replay option](benchmarks/mot/LOCALIZATION.md)
+uses up to four future frames to refine box coordinates. False positives fell
+on both primary benchmarks. One alternate detector stream lost seven matches.
+The table above uses the original online boxes.
+
 For scored boxes with common image motion, try `shared_motion=True`.
 For crowded scenes with preselected boxes, try `unscored=True, dense=True`.
 The latter accepts even zero-score rows. [Check what the scores mean](benchmarks/mot/ROBUSTNESS.md)
