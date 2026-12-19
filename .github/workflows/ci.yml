@@ -1,158 +1,55 @@
-name: verify
+# One-off publication for the reviewed PR #30 tree. This branch is never merged.
+name: Publish Covryn v0.2.0
 on:
   push:
-  pull_request:
-  workflow_dispatch:
-    inputs:
-      draft_release:
-        description: Attach verified packages to a draft release for the selected v* tag
-        type: boolean
-        default: false
+    branches: [publish/verified-v0.2.0]
 permissions:
-  contents: read
+  actions: read
+  contents: write
 jobs:
-  verify:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
-        python: ["3.12"]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-      - run: cargo fmt --all --check
-      - run: cargo test --locked --no-default-features
-      - run: cargo test --locked --features tracking
-      - run: cargo clippy --locked --all-targets --features python,tracking -- -D warnings
-      - name: Build platform wheel
-        uses: PyO3/maturin-action@v1
-        with:
-          maturin-version: "1.16.0"
-          command: build
-          args: --release --locked --out dist --interpreter ${{ runner.os == 'Windows' && 'python' || 'python3.12' }}
-          manylinux: ${{ runner.os == 'Linux' && '2_28' || 'off' }}
-      - name: Install and smoke-test the built wheel
-        run: python scripts/install_built_wheel.py --dist-dir dist
-      - name: Check stable ABI and optional connector tests on Linux x64
-        if: matrix.os == 'ubuntu-latest'
-        run: |
-          python -m pip install abi3audit -r examples/connectors/requirements.txt
-          abi3audit --strict --summary dist/*.whl
-      - name: Install independent numerical reference
-        run: python -m pip install filterpy==1.4.5
-      - name: Test installed wheel against FilterPy 1.4.5
-        env:
-          FILTERPY_UPSTREAM_PATH: ""
-        run: >-
-          python -c "import filterpy, unittest;
-          assert filterpy.__version__ == '1.4.5', filterpy.__file__;
-          unittest.main(module=None, argv=['unittest', 'discover', '-s', 'tests', '-v'])"
-      - name: Install isolated FilterPy 2.0.0 reference
-        run: >-
-          python -m pip install --no-deps
-          --target "${{ runner.temp }}/filterpy-2-reference" filterpy==2.0.0
-      - name: Test installed wheel against FilterPy 2.0.0
-        env:
-          # Scope the reference override to this step. Later examples retain
-          # the installed FilterPy 1.4.5 benchmark reference and the same wheel.
-          PYTHONPATH: ${{ runner.temp }}/filterpy-2-reference
-          FILTERPY_UPSTREAM_PATH: ""
-        run: >-
-          python -c "import filterpy, unittest;
-          assert filterpy.__version__ == '2.0.0', filterpy.__file__;
-          unittest.main(module=None, argv=['unittest', 'discover', '-s', 'tests', '-v'])"
-      - run: cargo run --locked --release --example tracking
-      - name: Run streaming examples
-        run: |
-          python examples/detection_stream.py
-          python examples/iiot_sensor_stream.py
-          python examples/iiot_recovery.py
-          python examples/multi_object_tracking.py
-          python examples/two_stage_tracking.py
-          python examples/association_policy.py
-      - name: Upload verified wheel
-        uses: actions/upload-artifact@v7
-        with:
-          name: wheel-cp310-abi3-${{ runner.os }}-${{ runner.arch }}
-          path: dist/*.whl
-          if-no-files-found: error
-          retention-days: 90
-
-  sources:
+  release:
+    if: github.repository == 'Abinavmoto/Covryn'
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - uses: dtolnay/rust-toolchain@master
-        with:
-          toolchain: "1.87.0"
-          targets: wasm32-unknown-unknown
-      - name: Verify native package and browser dependency at the MSRV
-        run: |
-          cargo check --locked --manifest-path browser/tracker/Cargo.toml --target wasm32-unknown-unknown
-          cargo package --locked
-      - name: Rebuild and install from the source archive
-        run: |
-          python -m pip install maturin==1.16.0 twine
-          maturin sdist --out dist
-          python -m twine check --strict dist/*.tar.gz
-          python -m pip wheel --no-deps --wheel-dir rebuilt dist/*.tar.gz
-          python scripts/install_built_wheel.py --dist-dir rebuilt
-      - uses: actions/upload-artifact@v7
-        with:
-          name: python-sdist
-          path: dist/*.tar.gz
-          if-no-files-found: error
-
-  python-versions:
-    needs: verify
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python: ["3.10", "3.11", "3.13", "3.14"]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-      - uses: actions/download-artifact@v8
-        with:
-          name: wheel-cp310-abi3-Linux-X64
-          path: dist
-      - run: python scripts/install_built_wheel.py --dist-dir dist
-
-  draft-release:
-    if: github.event_name == 'workflow_dispatch' && inputs.draft_release && startsWith(github.ref, 'refs/tags/v')
-    needs: [sources, python-versions]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          path: dist
-          merge-multiple: true
-      - name: Check release set and stage a GitHub draft
-        working-directory: dist
+      - name: Verify candidate, staged packages and GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          CANDIDATE: 56c9bb1e3f44a3664eaa1e586abdc204bc6f2616
+          TREE: 88a859005d568275e6faac93db9164580b63dea8
+          RUN_ID: '50419184573'
         run: |
           set -euo pipefail
-          shopt -s nullglob
-          version="${GITHUB_REF_NAME#v}"
-          wheels=("covryn-${version}-cp310-abi3-"*.whl)
-          source="covryn-${version}.tar.gz"
-          test "${#wheels[@]}" -eq 4
-          test -f "$source"
-          sha256sum "${wheels[@]}" "$source" > SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" --verify-tag --draft --generate-notes \
-            "${wheels[@]}" "$source" SHA256SUMS
+          repo="repos/$GH_REPO"
+          gh api "$repo/actions/runs/$RUN_ID" > run.json
+          jq -e --arg sha "$CANDIDATE" '.head_sha==$sha and .event=="push" and .conclusion=="success" and .name=="verify"' run.json
+          gh api "$repo/commits/main" > main.json
+          jq -e --arg tree "$TREE" --arg sha "$CANDIDATE" '.commit.tree.sha==$tree and any(.parents[]; .sha==$sha)' main.json
+          target=$(jq -r .sha main.json)
+          gh api "$repo/contents/docs/RELEASE-0.2.0.md?ref=$target" --jq .content | base64 -d > notes.md
+          echo "ad9adbfbcc910d89b11c227e35398e13e216a835d09c0732e9c343bb3b54de24  notes.md" | sha256sum --check
+          gh run download "$RUN_ID" --dir artifacts
+          mkdir packages
+          for platform in manylinux_2_28_x86_64 manylinux_2_28_aarch64 macosx_11_0_arm64 win_amd64; do
+            wheel="covryn-0.2.0-cp310-abi3-$platform.whl"
+            cp artifacts/*/"$wheel" packages/
+            unzip -tq "packages/$wheel"
+          done
+          cp artifacts/python-sdist/covryn-0.2.0.tar.gz packages/
+          cd packages
+          tar -tzf covryn-0.2.0.tar.gz > ../sdist.txt
+          grep -qx 'covryn-0.2.0/Cargo.toml' ../sdist.txt
+          sha256sum *.whl *.tar.gz > SHA256SUMS
+          echo "ba71bf0e900af8c6ce4416cd2704a404d274cd368c8c0dcdb03c4ae13a6c692e  SHA256SUMS" | sha256sum --check
+          sha256sum --check SHA256SUMS
+          gh api "$repo/tags" --jq '.[].name' > ../tags
+          if grep -qx v0.2.0 ../tags; then echo 'Tag already exists'; exit 1; fi
+          gh release create v0.2.0 --target "$target" --draft --title 'Covryn v0.2.0 · Video tracking and replay' --notes-file ../notes.md *.whl *.tar.gz SHA256SUMS
+          gh release view v0.2.0 --json assets,isDraft,targetCommitish | jq -e --arg target "$target" '.isDraft and .targetCommitish==$target and (.assets|length)==6'
+          gh release download v0.2.0 --dir ../staged
+          cmp SHA256SUMS ../staged/SHA256SUMS
+          (cd ../staged && sha256sum --check SHA256SUMS)
+          gh release edit v0.2.0 --draft=false --latest
+          test "$(gh api "$repo/commits/v0.2.0" --jq .sha)" = "$target"
+          gh release view v0.2.0 --json url,assets,isDraft
