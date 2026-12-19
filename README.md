@@ -7,18 +7,25 @@
 
 **Covryn is an open-source tracker for fixed cameras, written in Rust with Python bindings.**
 
-A carton disappears behind a conveyor guard. When it comes back, does it
-keep the same number? If a count looks wrong, Covryn lets you replay the
-detections and see the two observations that triggered each count.
+**Why did the counter go up?** Covryn links boxes from your detector, gives
+each track an ID and saves the two observations behind each crossing. Replay
+the same detections to find out which rule changed the count.
 
-[**Watch the 30-second demo**](https://abinavmoto.github.io/Covryn/) · [Step through the replay](https://abinavmoto.github.io/Covryn/replay.html) · [Install](#installation) · [Try your video](https://abinavmoto.github.io/Covryn/#demo) · [Research results](docs/TRACKING_RESULTS.md) · [Docs](docs/README.md)
+[**Try a real apple grader**](docs/RECORDING.md) · [Install](#installation) · [Try your video](https://abinavmoto.github.io/Covryn/#demo) · [Watch the 30-second simulation](https://abinavmoto.github.io/Covryn/) · [Research results](docs/TRACKING_RESULTS.md) · [Docs](docs/README.md)
 
-[![Synthetic conveyor replay comparing Covryn and a previous-frame overlap tracker when a carton disappears](browser/replay/conveyor.gif)](https://abinavmoto.github.io/Covryn/replay.html)
+[![ID 4 on the apple grader at x = 212 and x = 190 on opposite sides of the same line](docs/apple-crossing.jpg)](docs/RECORDING.md)
 
-**What happens in the simulation?** At 10 frames per second, Covryn kept
-the same ID through gaps of 3 and 8 frames. After 16 misses it gave the
-carton a new ID. When two cartons crossed, it swapped their IDs even with
-every box visible. [See the test inputs](benchmarks/detection/occlusion.md).
+**One crossing or zero?** The circle detector missed two nearly identical
+frames. Covryn v0.1.0 kept ID 4. The observations on opposite sides were
+117 ms apart, so the default 500 ms window counted one crossing. A 100 ms
+window counted zero. The camera moves, so this shows how to audit an image
+crossing. It cannot tell us how many apples the machine processed.
+
+[Reproduce both counts](docs/RECORDING.md#reproduce-the-event-with-v010) · [Film a fixed-camera test](docs/RECORDING.md#film-your-own-fixed-camera-test)
+
+*Frames from [Apple grading and packing](https://commons.wikimedia.org/wiki/File:Apple_grading_and_packing.webm)
+by Amanpanta1990. Cropped and annotated by Covryn. Image licensed under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
 
 **Where it fits.** Your detector supplies boxes. Covryn links them across
 frames, even when the detector briefly loses sight of an object. Positions
@@ -167,6 +174,18 @@ in reverse. Repeated trips in the same direction need a different rule.
 Only two matched on direction and both supporting detections. The clip lacks
 independent crossing labels, so accuracy remains unknown.
 [Inspect the event differences](benchmarks/detection/appearance.md) · [Try the colour experiment](https://abinavmoto.github.io/Covryn/crossing.html)
+
+### What happens behind a guard?
+
+[Step through the simulated conveyor](https://abinavmoto.github.io/Covryn/replay.html)
+and compare Covryn with a tracker that only checks the previous frame.
+
+[![Synthetic conveyor replay comparing Covryn and a previous-frame overlap tracker when a carton disappears](browser/replay/conveyor.gif)](https://abinavmoto.github.io/Covryn/replay.html)
+
+**What happens in the simulation?** At 10 frames per second, Covryn kept
+the same ID through gaps of 3 and 8 frames. After 16 misses it gave the
+carton a new ID. When two cartons crossed, it swapped their IDs even with
+every box visible. [See the test inputs](benchmarks/detection/occlusion.md).
 
 ## How well does it track?
 

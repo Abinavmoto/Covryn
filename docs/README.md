@@ -6,6 +6,7 @@ Covryn provides native Rust and Python APIs for linear Kalman filtering, persist
 | --- | --- |
 | [What is Covryn?](https://abinavmoto.github.io/Covryn/whitepaper.html) | Project background, interactive tracking examples, use cases and limitations |
 | [Installation](INSTALLATION.md) | Python wheels, source builds, platform requirements and Rust dependencies |
+| [Replay a real crossing](RECORDING.md) | Change the timing rule on apple-grading footage, then record a fixed-camera test |
 | [API reference](API.md) | Constructors, model matrices, array shapes, filtering, controls and smoothing |
 | [Streaming](STREAMING.md) | Native state ownership, irregular intervals, innovation scoring and gated updates |
 | [Multi-object tracking](MULTI_OBJECT_TRACKING.md) | Unordered detection boxes, association, track IDs, expiry and bounded capacity |
