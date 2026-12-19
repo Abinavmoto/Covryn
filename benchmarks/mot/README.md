@@ -7,6 +7,9 @@ compare equal weighting on MOT20 and test recovery after a hidden stop.
 The [dense video comparison](IDENTITY.md) measures ID switches and recall
 when active and recently lost tracks compete for the same detection.
 
+For worksite trucks and baggage, see the [industrial comparison](industrial/README.md).
+It tests recovery and score history on separate footage using source builds.
+
 **ByteTrack had the best overall tracking scores. OC-SORT switched identities
 least often.** Covryn 0.1.0 trailed both across the four headline measures.
 We replayed 67,639 public Faster R-CNN detections from all 5,316 frames of

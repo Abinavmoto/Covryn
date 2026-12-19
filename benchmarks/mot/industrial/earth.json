@@ -1,0 +1,34 @@
+{
+  "sequences": {
+    "earth104154": {
+      "digits": 8,
+      "width": 480,
+      "height": 272,
+      "frames": 3000,
+      "fps": 30,
+      "jpeg_sha256": "ae8e7e0760edeee621285af00cad59babf18abe7936ec5047c07dada5e068a9d",
+      "metadata_sha256": "003b074e89081d367ff5b4e38a224ec3785b0053e2128c9ba981c59ce1fe2431",
+      "labels_sha256": "cf6ed6241af6cdbc716eb85ca594c9734699060f0fe954783266a39ed8884936"
+    },
+    "earth152129": {
+      "digits": 8,
+      "width": 480,
+      "height": 272,
+      "frames": 3000,
+      "fps": 30,
+      "jpeg_sha256": "9a1432c4f29052c9b32cf78e99f4beaf3f93d13780dbc635dd66c44877920d53",
+      "metadata_sha256": "2b9f7b81b3cf22d50b2bd90ed4fc19653b872bacbe7877317ffbfa3ab330da76",
+      "labels_sha256": "b7c9d3855e8901608066b2b9010d4cc66b2e16fe38f3b2b41b0cbbedbb1b9782"
+    },
+    "earth134516": {
+      "digits": 8,
+      "width": 480,
+      "height": 272,
+      "frames": 3000,
+      "fps": 30,
+      "jpeg_sha256": "d4803612d1235c604d9de4babc60c70f830d7eb709a91231db0906cc62cdabfa",
+      "metadata_sha256": "26ef5076cb6978c3924e6e9e8e20faefe9f5245acb4ecedab8b1b0e17973b0d7",
+      "labels_sha256": "4c0668a02f2e286e4513eb4367ea99cd4207117d6189a1fb3e1cf4ef944e7317"
+    }
+  }
+}

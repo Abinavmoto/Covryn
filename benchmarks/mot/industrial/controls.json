@@ -1,0 +1,132 @@
+{
+  "post_hoc": true,
+  "checks": {
+    "earth104154": {
+      "sha256": "0b5b4ece85d271588427371ada2b9a7ed885438cdd707e3b7c4feb4e4675ded0",
+      "score_above_half": 101,
+      "prefix_frames": 2250,
+      "prefix_reports": {
+        "ocsort": 30,
+        "bytetrack": 239,
+        "covryn": 307,
+        "boost": 310,
+        "trust": 307,
+        "combined": 310,
+        "broad": 308,
+        "strict": 234
+      }
+    },
+    "earth152129": {
+      "sha256": "ddb077a211a02d1e94808bc62162f10783ed385d06934cfa53833672cafc750b",
+      "score_above_half": 919,
+      "prefix_frames": 2250,
+      "prefix_reports": {
+        "ocsort": 489,
+        "bytetrack": 791,
+        "covryn": 889,
+        "boost": 889,
+        "trust": 889,
+        "combined": 889,
+        "broad": 889,
+        "strict": 838
+      }
+    },
+    "earth134516": {
+      "sha256": "2f6ef15e7b6c94767f186cd6a8400d0240c6cdeca47e39ba45a194752339ac78",
+      "score_above_half": 1398,
+      "prefix_frames": 2250,
+      "prefix_reports": {
+        "ocsort": 741,
+        "bytetrack": 2956,
+        "covryn": 3312,
+        "boost": 3750,
+        "trust": 3312,
+        "combined": 3750,
+        "broad": 3750,
+        "strict": 2963
+      }
+    },
+    "bag": {
+      "sha256": "3422a083302bb9a1b5d64c73f74906028ccc7b4506d1e5d691adfda769014430",
+      "score_above_half": 721,
+      "prefix_frames": 860,
+      "prefix_reports": {
+        "ocsort": 514,
+        "bytetrack": 846,
+        "covryn": 865,
+        "boost": 872,
+        "trust": 865,
+        "combined": 872,
+        "broad": 872,
+        "strict": 783
+      }
+    }
+  },
+  "ocsort_byte": {
+    "earth104154": {
+      "HOTA": 15.238624470942957,
+      "DetA": 14.640978287169656,
+      "AssA": 15.906990100702348,
+      "MOTA": -16.86021505376344,
+      "IDF1": 26.86406460296097,
+      "IDSW": 0,
+      "FP": 891,
+      "FN": 1826,
+      "Frag": 1,
+      "TP": 499,
+      "recall": 21.462365591397848
+    },
+    "earth152129": {
+      "HOTA": 49.646324794928915,
+      "DetA": 49.63328251441715,
+      "AssA": 49.71073635625339,
+      "MOTA": 43.92466585662211,
+      "IDF1": 54.3236074270557,
+      "IDSW": 1,
+      "FP": 700,
+      "FN": 222,
+      "Frag": 10,
+      "TP": 1424,
+      "recall": 86.51275820170109
+    },
+    "earth134516": {
+      "HOTA": 67.28830446594633,
+      "DetA": 62.31167557820256,
+      "AssA": 73.27668508099453,
+      "MOTA": 63.800000000000004,
+      "IDF1": 81.76226101413134,
+      "IDSW": 2,
+      "FP": 1100,
+      "FN": 1070,
+      "Frag": 70,
+      "TP": 4930,
+      "recall": 82.16666666666667
+    },
+    "bag": {
+      "HOTA": 50.94271681608734,
+      "DetA": 41.95281274594183,
+      "AssA": 61.98244628563943,
+      "MOTA": 43.21203638908327,
+      "IDF1": 60.22020105313547,
+      "IDSW": 1,
+      "FP": 42,
+      "FN": 1580,
+      "Frag": 16,
+      "TP": 1278,
+      "recall": 44.71658502449265
+    },
+    "COMBINED_SEQ": {
+      "HOTA": 55.101357766118596,
+      "DetA": 46.643564964944936,
+      "AssA": 66.69032318820176,
+      "MOTA": 42.04536596772937,
+      "IDF1": 64.98965939306969,
+      "IDSW": 4,
+      "FP": 2733,
+      "FN": 4698,
+      "Frag": 97,
+      "TP": 8131,
+      "recall": 63.379842544235714
+    }
+  }
+}

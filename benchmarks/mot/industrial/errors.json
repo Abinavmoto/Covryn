@@ -1,0 +1,59 @@
+{
+  "earth104154": {
+    "covryn": {
+      "total": 213,
+      "categories": {
+        "overlaps_excavator": 213
+      },
+      "partial_width_ratio_median": null
+    },
+    "combined": {
+      "total": 274,
+      "categories": {
+        "overlaps_excavator": 274
+      },
+      "partial_width_ratio_median": null
+    },
+    "added": {
+      "total": 62,
+      "categories": {
+        "overlaps_excavator": 62
+      },
+      "partial_width_ratio_median": null
+    },
+    "removed_frames": [
+      882
+    ],
+    "added_by_id": {
+      "4": 3,
+      "21": 59
+    }
+  },
+  "earth152129": {
+    "covryn": {
+      "total": 346,
+      "categories": {
+        "partial_truck": 342,
+        "other": 3,
+        "overlaps_truck": 1
+      },
+      "partial_width_ratio_median": 0.4316045780487805
+    },
+    "combined": {
+      "total": 346,
+      "categories": {
+        "partial_truck": 342,
+        "other": 3,
+        "overlaps_truck": 1
+      },
+      "partial_width_ratio_median": 0.4316045780487805
+    },
+    "added": {
+      "total": 0,
+      "categories": {},
+      "partial_width_ratio_median": null
+    },
+    "removed_frames": [],
+    "added_by_id": {}
+  }
+}
