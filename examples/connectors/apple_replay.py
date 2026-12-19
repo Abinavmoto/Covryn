@@ -1,4 +1,4 @@
-"""Trace one image-line crossing in an apple grading video, using Covryn 0.1.0.
+"""Trace one image-line crossing in an apple grading video, using Covryn 0.2.0.
 
 Source: Apple grading and packing, Amanpanta1990, CC BY-SA 4.0.
 https://commons.wikimedia.org/wiki/File:Apple_grading_and_packing.webm

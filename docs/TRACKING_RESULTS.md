@@ -12,15 +12,25 @@ counts on an independently labelled production line.
 
 | If you want to… | Start here |
 | --- | --- |
-| Try tracking and counting with your own detections | [Download v0.1.0](../README.md#installation). It includes the Rust tracker, Python bindings, replay and counting tools. |
-| Try settings for crowded video or a moving image | [Build the current source](INSTALLATION.md#build-from-source). The optional [video settings](MULTI_OBJECT_TRACKING.md#video-profile-source-builds) can estimate a common shift across the image. They cannot recover a camera’s 3D motion. |
+| Try tracking and counting with your own detections | [Download v0.2.0](../README.md#installation). It includes the Rust tracker, Python bindings, replay and counting tools. |
+| Try settings for crowded video or a moving image | [Install v0.2.0](INSTALLATION.md#python-wheels). The optional [video settings](MULTI_OBJECT_TRACKING.md#video-profile) can estimate a common shift across the image. They cannot recover a camera’s 3D motion. |
 | Reproduce our experiments on people | [Read the frozen study](https://github.com/Abinavmoto/Covryn/tree/215d828952e9c7183ea0c070714c09a84b95c53e/benchmarks/mot/visual/adaptive). The experimental tracker is separate from the download and browser demo. |
 
-**How does the download compare?** On seven MOT17 training videos,
+**What changed in v0.2.0?** On seven MOT17 training videos,
 v0.1.0 changed IDs 925 times. ByteTrack changed them 625 times and
-OC-SORT 463 times. The [released tracker](../benchmarks/mot/README.md)
-trailed both. A [source-only setting](../benchmarks/mot/IDENTITY.md)
+OC-SORT 463 times. The [earlier release](../benchmarks/mot/README.md)
+trailed both. A [v0.2.0 shared-motion setting](../benchmarks/mot/IDENTITY.md)
 reduced Covryn’s switches to 442 on those videos. We used them for tuning.
+
+## What happened on industrial footage?
+
+The [first construction and baggage comparison](https://github.com/Abinavmoto/Covryn/tree/5a4266e666d2ad4fd6e842410064f6ad0a6df8e9/benchmarks/mot/industrial)
+used the same 19,497 detections for every method. The experimental combination
+found 473 more labelled boxes than shared motion, with 61 more false boxes.
+A [size check](../benchmarks/mot/holdout/AREA.md) reduced errors on the
+clips we used to choose the limits. We froze those limits before the
+[next 9,000 frames](../benchmarks/mot/holdout). Both changes stay experimental.
+The earlier 67% recall came from four DanceTrack development videos.
 
 ## What happened on 14 different videos?
 
@@ -76,9 +86,8 @@ would move it away from a nearby dancer. False positives fell from 483
 to 477, compared with 353 for OC-SORT. ID switches fell from 185 to 183,
 but interruptions rose from 339 to 342. We rejected that change.
 
-The next test needs to check which boxes we keep after an object disappears,
-as well as where we put them. We will need fresh videos to tell whether a
-change works beyond these two cases.
+Our [follow-up](../benchmarks/mot/holdout) tested which detections to keep
+after an object disappears on new construction footage.
 
 ## Help test a real use case
 

@@ -1,6 +1,6 @@
 # Video tracking accuracy
 
-[Video preset](../../docs/MULTI_OBJECT_TRACKING.md#video-profile-source-builds) · [Per-sequence results and SHA-256 hashes](video_results.json) · [Parameter trials](selection.tsv) · [Original benchmark](README.md)
+[Video preset](../../docs/MULTI_OBJECT_TRACKING.md#video-profile) · [Per-sequence results and SHA-256 hashes](video_results.json) · [Parameter trials](selection.tsv) · [Original benchmark](README.md)
 
 We compared Covryn's opt-in video profile with the v0.1.0 benchmark on
 the same detections. The new profile requires a plausible overlap with

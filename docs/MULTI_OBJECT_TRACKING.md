@@ -4,12 +4,12 @@
 
 The tracking component requires no neural runtime, model weights, video decoder, OpenCV or assignment-library dependency. Python uses the package's existing NumPy dependency. Native Rust users enable the optional `tracking` Cargo feature; it is disabled by default for the core crate. Standard Python wheels include it. The optional Gaussian-likelihood metric changes the ranking of gated pairs; the default metric remains normalized innovation squared (NIS).
 
-## Video profile (source builds)
+## Video profile
 
 Use this opt-in profile with a scored detector running at a fairly regular
-cadence. It expects the predicted and observed boxes to overlap. The v0.1.0
-release predates the profile. [Build from source](INSTALLATION.md#build-from-source)
-to try it.
+cadence. It expects the predicted and observed boxes to overlap. This profile
+ships in [v0.2.0](INSTALLATION.md#python-wheels). Existing callers keep the
+original settings until they select it.
 
 ```python
 from covryn import MultiObjectTracker

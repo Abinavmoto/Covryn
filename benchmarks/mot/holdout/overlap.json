@@ -1,0 +1,29 @@
+{
+  "post_hoc": true,
+  "method": "combined",
+  "clips": {
+    "earth153004": {
+      "truck_30_to_under_50": 311,
+      "excavator_at_least_50": 1900,
+      "other": 63
+    },
+    "earth143110": {
+      "excavator_at_least_50": 1548,
+      "truck_30_to_under_50": 956,
+      "other": 17,
+      "truck_at_least_50": 25
+    },
+    "earth151341": {
+      "other": 366,
+      "truck_30_to_under_50": 1545,
+      "truck_at_least_50": 1,
+      "excavator_at_least_50": 535
+    }
+  },
+  "total": {
+    "truck_30_to_under_50": 2812,
+    "excavator_at_least_50": 3983,
+    "other": 446,
+    "truck_at_least_50": 26
+  }
+}

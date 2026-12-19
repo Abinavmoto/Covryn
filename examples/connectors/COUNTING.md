@@ -15,7 +15,7 @@ and a JSON summary to stderr.
 
 ## Comparing the video profile
 
-With a [source build](../../docs/INSTALLATION.md#build-from-source), replay
+With [Covryn v0.2.0](../../docs/INSTALLATION.md#python-wheels), replay
 a saved trace at its expected processed frame rate. For a 10 Hz stream run
 
 ```sh
@@ -58,7 +58,7 @@ rule record `tracker_profile` and `video_fps`. Those fields affect event
 hashes, so compare crossings by direction and the two supporting detections
 when assessing a change. Keep evaluation runs separate from production
 counts. Omit the flag for the original browser-compatible settings.
-The [video profile](../../docs/MULTI_OBJECT_TRACKING.md#video-profile-source-builds)
+The [video profile](../../docs/MULTI_OBJECT_TRACKING.md#video-profile)
 requires overlapping predictions and consecutive observations to start a
 confirmed track. Independently label the crossings to measure accuracy.
 

@@ -1,5 +1,7 @@
 # Covryn, ByteTrack and OC-SORT on the same detections
 
+[Industrial holdout](holdout) · [Video profiles](IDENTITY.md)
+
 This page records the **v0.1.0 baseline**. See the [video profile
 experiment](VIDEO.md) for the follow-up on the same inputs and the
 separate MOT20 check. The [score and occlusion experiments](ROBUSTNESS.md)

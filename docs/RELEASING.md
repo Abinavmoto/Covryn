@@ -24,11 +24,11 @@ python -m twine check --strict dist/*
 ## Prepare a GitHub draft
 
 For an approved release tag, run the workflow manually at that tag. The
-example below assumes `v0.1.0` already exists on the remote and points to
+example below assumes `v0.2.0` already exists on the remote and points to
 the reviewed commit.
 
 ```sh
-gh workflow run ci.yml --ref v0.1.0 -f draft_release=true
+gh workflow run ci.yml --ref v0.2.0 -f draft_release=true
 ```
 
 The tag version must match the artifacts. After all jobs pass, the draft
@@ -44,7 +44,7 @@ Download the exact release files into an empty directory on Linux.
 
 ```sh
 mkdir release-files
-gh release download v0.1.0 --dir release-files
+gh release download v0.2.0 --dir release-files
 (cd release-files && sha256sum --check SHA256SUMS)
 python -m twine check --strict release-files/*.whl release-files/*.tar.gz
 ```
@@ -59,7 +59,7 @@ python -m twine upload release-files/*.whl release-files/*.tar.gz
 ```
 
 Verify the published release from a clean environment outside the repository
-with `python -m pip install --only-binary=:all: covryn==0.1.0` and
+with `python -m pip install --only-binary=:all: covryn==0.2.0` and
 `python -m covryn.count --demo`. In a new Rust project, run
-`cargo add covryn@=0.1.0 --features tracking` and `cargo check`.
+`cargo add covryn@=0.2.0 --features tracking` and `cargo check`.
 Update the README once the public installs work.

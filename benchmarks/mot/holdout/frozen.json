@@ -1,0 +1,323 @@
+{
+  "earth153004": {
+    "jpeg_sha256": "ed7758b8ec65682e830f4d0a18ee320c31f1b1beee053eb8586a6478e821755f",
+    "duplicates": [
+      [
+        3,
+        "153004",
+        2
+      ]
+    ],
+    "frames": 3000,
+    "detections": 5052,
+    "sha256": "f51179d9c40a2dd29a70860d5283a46e3b557fb7b58c2aa0b1cff2522d9b957e",
+    "methods": {
+      "ocsort": {
+        "sha256": "8b1499d8b5909597c205ddf7f1579ea6edd44eaaadfae918a4e3c36801348dad",
+        "prefix_reports": {
+          "120": 90,
+          "2250": 1204
+        },
+        "reported": 1574
+      },
+      "bytetrack": {
+        "sha256": "36a11c5ff836a0f5684e06baa2f2b8dc6fffd7b7bf93c8c63666143e13724e55",
+        "prefix_reports": {
+          "120": 118,
+          "2250": 1869
+        },
+        "reported": 2505
+      },
+      "covryn": {
+        "sha256": "2a1ffb5d1e10db694ccfa10f51d39f54515534ac273f867681f411ee0f57077f",
+        "prefix_reports": {
+          "120": 118,
+          "2250": 2091
+        },
+        "reported": 2808
+      },
+      "boost": {
+        "sha256": "6107bc69b826500cd73b6318c70aa04ae9853238724f7940f1b5f71e0b3b60a7",
+        "prefix_reports": {
+          "120": 118,
+          "2250": 2141
+        },
+        "promoted": 7,
+        "wrong_target": 0,
+        "reported": 2871
+      },
+      "trust": {
+        "sha256": "2a1ffb5d1e10db694ccfa10f51d39f54515534ac273f867681f411ee0f57077f",
+        "prefix_reports": {
+          "120": 118,
+          "2250": 2091
+        },
+        "withheld": 0,
+        "reported": 2808
+      },
+      "combined": {
+        "sha256": "6107bc69b826500cd73b6318c70aa04ae9853238724f7940f1b5f71e0b3b60a7",
+        "prefix_reports": {
+          "120": 118,
+          "2250": 2141
+        },
+        "promoted": 7,
+        "wrong_target": 0,
+        "withheld": 0,
+        "reported": 2871
+      },
+      "broad": {
+        "sha256": "6107bc69b826500cd73b6318c70aa04ae9853238724f7940f1b5f71e0b3b60a7",
+        "prefix_reports": {
+          "120": 118,
+          "2250": 2141
+        },
+        "promoted": 824,
+        "wrong_target": 0,
+        "reported": 2871
+      },
+      "strict": {
+        "sha256": "324be28e9e82bcec4e6d1ba914e3cda6a3f45a6e81f248f1779eaaa16e9c101d",
+        "prefix_reports": {
+          "120": 117,
+          "2250": 2067
+        },
+        "withheld": 36,
+        "reported": 2772
+      },
+      "area": {
+        "sha256": "0490ba1998e663d4cf4d6821a04fab866766a4e7ac49193c055a2bdb53cf21f9",
+        "prefix_reports": {
+          "120": 118,
+          "2250": 1952
+        },
+        "area_withheld": 139,
+        "reported": 2669
+      },
+      "combined_area": {
+        "sha256": "31bf32c718a5aa4e878a16c5b9aaefe330f23ee05d90c35436fad199cffd5d66",
+        "prefix_reports": {
+          "120": 118,
+          "2250": 1998
+        },
+        "promoted": 7,
+        "wrong_target": 0,
+        "withheld": 0,
+        "area_withheld": 143,
+        "reported": 2728
+      }
+    }
+  },
+  "earth143110": {
+    "jpeg_sha256": "16eac636d971274030f90bc9f0171bf18ab8e99c526815a559154592178a0740",
+    "duplicates": [],
+    "frames": 3000,
+    "detections": 4992,
+    "sha256": "8baec0c096530087f2a92e2b469076bc1b0d3ea62d87f8be30816dec4112e4b3",
+    "methods": {
+      "ocsort": {
+        "sha256": "d4dfe4cac2fa77a3ae833464448a3d8b1b7711ff9394568ef827b7e525c623e1",
+        "prefix_reports": {
+          "120": 56,
+          "2250": 702
+        },
+        "reported": 747
+      },
+      "bytetrack": {
+        "sha256": "8044679b76994c66e7cb6aa873c8c8e07296ea15f252d337369dce33d20ca538",
+        "prefix_reports": {
+          "120": 100,
+          "2250": 2121
+        },
+        "reported": 2288
+      },
+      "covryn": {
+        "sha256": "e43b0d75c5e835119396baafd05fa4454fd69b924774f1b46cb192c704475431",
+        "prefix_reports": {
+          "120": 121,
+          "2250": 2282
+        },
+        "reported": 2788
+      },
+      "boost": {
+        "sha256": "e5049536b0541fe7e5b75bcf7ac48dd948ccd257caf3dfa3a52b322e71e4f607",
+        "prefix_reports": {
+          "120": 121,
+          "2250": 2389
+        },
+        "promoted": 8,
+        "wrong_target": 0,
+        "reported": 2901
+      },
+      "trust": {
+        "sha256": "4dc8e20a31f2084b227ba0714b23b7bf11216f9cdfa36d2392f5f9179281a988",
+        "prefix_reports": {
+          "120": 121,
+          "2250": 2281
+        },
+        "withheld": 1,
+        "reported": 2787
+      },
+      "combined": {
+        "sha256": "757cbdf91ffd96a764bc8c99e920b8bfd6b9312b091a3883c76d19caffb7344f",
+        "prefix_reports": {
+          "120": 121,
+          "2250": 2388
+        },
+        "promoted": 8,
+        "wrong_target": 0,
+        "withheld": 1,
+        "reported": 2900
+      },
+      "broad": {
+        "sha256": "e5049536b0541fe7e5b75bcf7ac48dd948ccd257caf3dfa3a52b322e71e4f607",
+        "prefix_reports": {
+          "120": 121,
+          "2250": 2389
+        },
+        "promoted": 1336,
+        "wrong_target": 0,
+        "reported": 2901
+      },
+      "strict": {
+        "sha256": "d8c9c1e34d265ab0a6ef8b7d6255789a17d0bfda5e77d7499fa3fca173011a99",
+        "prefix_reports": {
+          "120": 119,
+          "2250": 2112
+        },
+        "withheld": 219,
+        "reported": 2569
+      },
+      "area": {
+        "sha256": "04614a8dd064553cc667597ff04b1b57290cd87a9d0ad3c8029a9861ceacc648",
+        "prefix_reports": {
+          "120": 53,
+          "2250": 1467
+        },
+        "area_withheld": 848,
+        "reported": 1940
+      },
+      "combined_area": {
+        "sha256": "85dbd1bc1c231bc40d49f9581b8842a0a5ab872503bc0a1d1092d4f555403711",
+        "prefix_reports": {
+          "120": 53,
+          "2250": 1543
+        },
+        "promoted": 8,
+        "wrong_target": 0,
+        "withheld": 1,
+        "area_withheld": 875,
+        "reported": 2025
+      }
+    }
+  },
+  "earth151341": {
+    "jpeg_sha256": "52d074e821b7dbfc0670202a4d6cd343c931c51907662976464f5f9234c2e910",
+    "duplicates": [
+      [
+        0,
+        "153004",
+        0
+      ]
+    ],
+    "frames": 3000,
+    "detections": 5439,
+    "sha256": "5417d8c04f5b8b03f432717a77bdb77eb8ee4ae793a0c35943969890e7152cef",
+    "methods": {
+      "ocsort": {
+        "sha256": "9154926e80161924ceb9378a5c537d4426884b6f0a634a3c7fc3e36829e8d29d",
+        "prefix_reports": {
+          "120": 0,
+          "2250": 1428
+        },
+        "reported": 1986
+      },
+      "bytetrack": {
+        "sha256": "def17cda8afa6fa7ae78bd9f9194a1eb2ff061d5300742533d98c7b20dc054bd",
+        "prefix_reports": {
+          "120": 0,
+          "2250": 2065
+        },
+        "reported": 2821
+      },
+      "covryn": {
+        "sha256": "dc0826d73b42774b6770701147e2add93959b8865e722748092dadb0a568682f",
+        "prefix_reports": {
+          "120": 0,
+          "2250": 2436
+        },
+        "reported": 3205
+      },
+      "boost": {
+        "sha256": "ac144b0251ed4574ebf062e46b4f53ce3b42a4c0e7638d2c524be0f5a207dfeb",
+        "prefix_reports": {
+          "120": 0,
+          "2250": 2449
+        },
+        "promoted": 2,
+        "wrong_target": 1,
+        "reported": 3219
+      },
+      "trust": {
+        "sha256": "c8383b89220915a9861e63e6aa370793aa340bade82ae5fc7017569e4f3b3edf",
+        "prefix_reports": {
+          "120": 0,
+          "2250": 2435
+        },
+        "withheld": 4,
+        "reported": 3201
+      },
+      "combined": {
+        "sha256": "43ab9eec6e636da11858400d3899ce9a5c5ae74dd3ee3f37e0cc69a4113e214c",
+        "prefix_reports": {
+          "120": 0,
+          "2250": 2448
+        },
+        "promoted": 2,
+        "wrong_target": 1,
+        "withheld": 4,
+        "reported": 3215
+      },
+      "broad": {
+        "sha256": "1fa90749a935dd14493579f02b4223ea1db4871789f9af3f4409fe576750353a",
+        "prefix_reports": {
+          "120": 0,
+          "2250": 2450
+        },
+        "promoted": 191,
+        "wrong_target": 3,
+        "reported": 3221
+      },
+      "strict": {
+        "sha256": "728cf8e75bc371060d4dcd237b9064ae8aa83e79e0e27b2053f84533b90d60b4",
+        "prefix_reports": {
+          "120": 0,
+          "2250": 2370
+        },
+        "withheld": 84,
+        "reported": 3121
+      },
+      "area": {
+        "sha256": "83158eaa5acb5271aba51176bc3ff58d7a80cd00cee2a17ed91ceb16ec34d3c7",
+        "prefix_reports": {
+          "120": 0,
+          "2250": 1882
+        },
+        "area_withheld": 1047,
+        "reported": 2158
+      },
+      "combined_area": {
+        "sha256": "021ffb15c1ab57dc0d7b5220cedd22c9f7ce471f318361f31d350702cc1404b6",
+        "prefix_reports": {
+          "120": 0,
+          "2250": 1916
+        },
+        "promoted": 2,
+        "wrong_target": 1,
+        "withheld": 4,
+        "area_withheld": 1026,
+        "reported": 2189
+      }
+    }
+  }
+}
