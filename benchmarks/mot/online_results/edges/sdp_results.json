@@ -1,0 +1,125 @@
+{
+  "dataset": "MOT17 train / SDP public detections",
+  "group": "sdp",
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "packages": {
+    "covryn": "0.1.0",
+    "trackeval": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "baseline": {
+    "file": "shared_motion_sdp_results.json",
+    "sha256": "8ac84801e9aa34274087bd9632e07abf251c4217a74cf949bc50a8afe76fdc4a",
+    "tracker": "shared_motion"
+  },
+  "for_video": {
+    "shared_motion": true
+  },
+  "extent": "full",
+  "lookahead": 0,
+  "source_sha256": "2ce22a9f82bbe4478509d3f6b0776c05939fae6652e47efb5193653f24f006db",
+  "sequences": {
+    "MOT17-05-SDP": {
+      "frames": 837,
+      "fps": 14,
+      "detections": 4767,
+      "detector_sha256": "56a8a252bae716726a7ea5189284f413ca878417926ca0f0787bc9cf7e16e921",
+      "metadata_sha256": "8bbcb68df2e6d7d391db3e30e382855688102cc22bc2ce4f9e231081168545ad",
+      "labels_sha256": "ed74c54176b21b38cb690eda79a4755cf16e4c4a9ca2f019b0ba8904636174f5",
+      "output_sha256": {
+        "shared_motion": "49bd3b7c9698b05c4451a65bd1a4a3357eb43aa53a281c1b9e6444456ffdd6df",
+        "online": "a82144a75b46e0f2c06383c8ab5fe47e5089e388f27e54ab8103b4e7b345c66c",
+        "measured": "5da19eec6df826b08425ee96ed26e39fbd2bc51ec96c86569d21a9be86d9c72b"
+      },
+      "frame_id_sha256": "8df8311c84850b9d46ee071853af5e0f5840773e85b6bca579be0ba7ab47cfae",
+      "emitted": 4463,
+      "changed": 71
+    },
+    "MOT17-09-SDP": {
+      "frames": 525,
+      "fps": 30,
+      "detections": 3607,
+      "detector_sha256": "15450580012941bde594c68d37d95211b985f6b298c867e2847e27973f064a78",
+      "metadata_sha256": "439c4e3f764fa6fdf1171f238602ba6b32dc7a71a5cf8d17603d91e896a34fa8",
+      "labels_sha256": "592f0d5b519c03b35bb1578c33d726460f63abb91ea0c515f87e8d6d76be001d",
+      "output_sha256": {
+        "shared_motion": "bba80a427ad482c921b826935283b495b600b25c9b62869e5388ce1f5dd8b2d3",
+        "online": "8ef7a0b459a4dba8ca6af936771cd347662380aec92a4d353d1267271e656765",
+        "measured": "5495d8b65a1302bb8f46a9da159e33fd62ebc1daf92bd949409d09fb8f2a9941"
+      },
+      "frame_id_sha256": "95aca1b21bd43d2fecbd3fd952b677d14caec2d2c5aa6c9b1a2a6b823609b45a",
+      "emitted": 3520,
+      "changed": 25
+    },
+    "MOT17-11-SDP": {
+      "frames": 900,
+      "fps": 30,
+      "detections": 7509,
+      "detector_sha256": "15bc0d64ecb4f1084f1ac8b237069cbf10643e1dafdbdd2d15a94cc8de2c735d",
+      "metadata_sha256": "b6487e5ae527741884ae30d3dd470c406f5b4aa8ed35381085941c421a43784b",
+      "labels_sha256": "4952d6e4efc705c90688e434fd138a55ada2c0d5f576ba3847ee102fc18aff93",
+      "output_sha256": {
+        "shared_motion": "d2587e2ab1cac0fbeeac1d6be27960fb0daa341a426908bf3e3421a7f0641c7a",
+        "online": "2177d713fbc7c3d6e8d91424c3e59bd3f99b56c870ce8ab9245c71f01572e246",
+        "measured": "97870130d05043251e25c852136c731c24dc73ff91d77a89d0dbf4452c76645e"
+      },
+      "frame_id_sha256": "0e7cacfafd81bdf53f98ab21a09b881af9a55589e34bffe284f0f47fe8f457ac",
+      "emitted": 7265,
+      "changed": 85
+    }
+  },
+  "scores": {
+    "online": {
+      "MOT17-05-SDP": {
+        "HOTA": 52.91235998952778,
+        "DetA": 50.982406963045825,
+        "AssA": 55.43312846489257,
+        "MOTA": 59.18750903570912,
+        "IDF1": 67.97742902486334,
+        "IDSW": 85,
+        "FP": 123,
+        "FN": 2615,
+        "TP": 4302
+      },
+      "MOT17-09-SDP": {
+        "HOTA": 49.8914084899763,
+        "DetA": 54.44470640507999,
+        "AssA": 45.82321021975376,
+        "MOTA": 63.43661971830986,
+        "IDF1": 61.17888496180595,
+        "IDSW": 30,
+        "FP": 19,
+        "FN": 1898,
+        "TP": 3427
+      },
+      "MOT17-11-SDP": {
+        "HOTA": 59.92148933437067,
+        "DetA": 61.7066814837403,
+        "AssA": 58.354348445677864,
+        "MOTA": 69.93429419245443,
+        "IDF1": 68.72470247085121,
+        "IDSW": 48,
+        "FP": 235,
+        "FN": 2554,
+        "TP": 6882
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 55.40985078113791,
+        "DetA": 56.4873055929712,
+        "AssA": 54.57858117461542,
+        "MOTA": 64.90912445797584,
+        "IDF1": 66.68848524518629,
+        "IDSW": 163,
+        "FP": 377,
+        "FN": 7067,
+        "TP": 14611
+      }
+    }
+  },
+  "failed_checks": [
+    "Pooled HOTA fell"
+  ],
+  "ablation": "edges_only"
+}

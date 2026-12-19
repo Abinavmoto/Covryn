@@ -1,0 +1,129 @@
+{
+  "dataset": "MOT17 train / SDP public detections",
+  "group": "sdp_extra",
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "packages": {
+    "covryn": "0.1.0",
+    "trackeval": "1.3.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3"
+  },
+  "archive": {
+    "file": "MOT17Labels.zip",
+    "sha256": "0aa79322e91583369f42f17c4d79a0b145380d8732487bba59272048dc82b2b9"
+  },
+  "source": {
+    "file": "benchmark-output/supplementary/summary.json",
+    "sha256": "c8a2d0c06ccd87835d46e7b84b27a2d0919bcb7f0c33c696dd9d6a93458bbe42",
+    "script_sha256": "3df8e7f421ca1554a493fa0102513c56ac701218db4d7619f536e071e738ca2d"
+  },
+  "for_video": {
+    "shared_motion": true
+  },
+  "sequences": {
+    "MOT17-02-SDP": {
+      "frames": 600,
+      "fps": 30,
+      "detections": 11639,
+      "detector_sha256": "aa082dbcdd3d9c233a20740482ebf5cd8531dee48d1c20e2da6b6448d10e85a9",
+      "metadata_sha256": "f58e8717a5edb67594497a46ca8aff6212fdef8cd04aa9d0c51c811a63d6539c",
+      "labels_sha256": "2e3ecb488da8886d3200d402b2b08890c6d2879923839444e9b74fa43a551440",
+      "output_sha256": {
+        "shared_motion": "a56acfc73f5be1384180d8a7b704240907eaf78baec66f8a1271f632aef112b0"
+      }
+    },
+    "MOT17-04-SDP": {
+      "frames": 1050,
+      "fps": 30,
+      "detections": 37150,
+      "detector_sha256": "84096c7dc210dd1071887d6c29ffa1dbc8600623901436162f8dad7219365da1",
+      "metadata_sha256": "13d2c4f151a6738d26c701f490c0d4858b8015dbcaa5b16dc26f9f1b257f50e1",
+      "labels_sha256": "f8cfbe36ef38a2e1857d7ebfe7d754b2355a3ffb9e1f9cedea435e86e4fbc948",
+      "output_sha256": {
+        "shared_motion": "df7fcdffe28112c153c34961f5eeebb462eed079eae12546f8968975f5fb63c7"
+      }
+    },
+    "MOT17-10-SDP": {
+      "frames": 654,
+      "fps": 30,
+      "detections": 10371,
+      "detector_sha256": "1f29a5614d40edaae331ae6c79be52c171d289f3fdf3016d54f4f2162ab7ded5",
+      "metadata_sha256": "6867998f66753629b7a4e4093d1e473131be0fa6a23fa7263b4f197bef9db3d8",
+      "labels_sha256": "f8cca05d98fa36d8b6f2b807e03d32407d00d40299d679e4da320e42862677c0",
+      "output_sha256": {
+        "shared_motion": "aa286effc6fb92c059d0113438b5b052d97889e2661d9e959349ec7fd0f7a2e0"
+      }
+    },
+    "MOT17-13-SDP": {
+      "frames": 750,
+      "fps": 25,
+      "detections": 7744,
+      "detector_sha256": "1d7ab7e3264600e8c73a741b6a54e4686014f32386217efdcbcdcbb1c431e716",
+      "metadata_sha256": "dc583f1ea7ace41f5ff4a8f3bd506fd92f20c5f3ccf78400eb02c69233d2283e",
+      "labels_sha256": "4827603ef87bbd61123cb4c5f194b3bf23531bd78ed9cd916084e53dca998013",
+      "output_sha256": {
+        "shared_motion": "5577f8533cefa3171cfcb5f5946215948797613e249380e0a67d0542ec29d026"
+      }
+    }
+  },
+  "scores": {
+    "shared_motion": {
+      "MOT17-02-SDP": {
+        "HOTA": 34.995322727193155,
+        "DetA": 37.560259706537174,
+        "AssA": 32.79225149645421,
+        "MOTA": 43.08164253807653,
+        "IDF1": 44.89123033365588,
+        "IDSW": 177,
+        "FP": 570,
+        "FN": 9829,
+        "TP": 8752
+      },
+      "MOT17-04-SDP": {
+        "HOTA": 64.37846656661331,
+        "DetA": 65.04399425290828,
+        "AssA": 63.77998307499653,
+        "MOTA": 74.6430599070589,
+        "IDF1": 76.16819626897006,
+        "IDSW": 98,
+        "FP": 101,
+        "FN": 11860,
+        "TP": 35697
+      },
+      "MOT17-10-SDP": {
+        "HOTA": 52.39577071659547,
+        "DetA": 57.28697777343276,
+        "AssA": 48.145456466714535,
+        "MOTA": 68.40096580730587,
+        "IDF1": 64.66516774677072,
+        "IDSW": 162,
+        "FP": 450,
+        "FN": 3445,
+        "TP": 9394
+      },
+      "MOT17-13-SDP": {
+        "HOTA": 49.62320419851423,
+        "DetA": 43.129500734233375,
+        "AssA": 57.32861027240636,
+        "MOTA": 50.180381377770146,
+        "IDF1": 58.427682985169824,
+        "IDSW": 95,
+        "FP": 617,
+        "FN": 5088,
+        "TP": 6554
+      },
+      "COMBINED_SEQ": {
+        "HOTA": 55.82348763770412,
+        "DetA": 55.20979993554956,
+        "AssA": 56.624625910516926,
+        "MOTA": 64.14438473167878,
+        "IDF1": 66.56192309203033,
+        "IDSW": 532,
+        "FP": 1738,
+        "FN": 30222,
+        "TP": 60397
+      }
+    }
+  }
+}

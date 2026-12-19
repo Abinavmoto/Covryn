@@ -1,0 +1,26 @@
+{
+  "group": "dense",
+  "run_sha256": "c30d6b119e1f5c12e95b89a39310fcdbf9cc2c3886ea84f39def26a703139845",
+  "fp_lower_bounds": {
+    "MOT20-01": {
+      "three_boxes": 50,
+      "also_translate_original_10pct": 49
+    },
+    "MOT20-02": {
+      "three_boxes": 353,
+      "also_translate_original_10pct": 339
+    },
+    "MOT20-03": {
+      "three_boxes": 1449,
+      "also_translate_original_10pct": 723
+    },
+    "MOT20-05": {
+      "three_boxes": 1190,
+      "also_translate_original_10pct": 982
+    },
+    "COMBINED_SEQ": {
+      "three_boxes": 3042,
+      "also_translate_original_10pct": 2093
+    }
+  }
+}

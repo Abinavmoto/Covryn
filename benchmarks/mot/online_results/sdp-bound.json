@@ -1,0 +1,22 @@
+{
+  "group": "sdp",
+  "run_sha256": "59d54ee79ed413065ea4fef360794aa76106c5782aec813c6b3c492e862356f0",
+  "fp_lower_bounds": {
+    "MOT17-05-SDP": {
+      "three_boxes": 107,
+      "also_translate_original_10pct": 87
+    },
+    "MOT17-09-SDP": {
+      "three_boxes": 17,
+      "also_translate_original_10pct": 10
+    },
+    "MOT17-11-SDP": {
+      "three_boxes": 211,
+      "also_translate_original_10pct": 188
+    },
+    "COMBINED_SEQ": {
+      "three_boxes": 335,
+      "also_translate_original_10pct": 285
+    }
+  }
+}

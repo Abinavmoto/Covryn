@@ -1,0 +1,38 @@
+{
+  "group": "frcnn",
+  "run_sha256": "4a2325fba19e0e76ec14b099ae83bb07acd93cb72723ae88e09326b50b042076",
+  "fp_lower_bounds": {
+    "MOT17-02-FRCNN": {
+      "three_boxes": 124,
+      "also_translate_original_10pct": 69
+    },
+    "MOT17-04-FRCNN": {
+      "three_boxes": 1,
+      "also_translate_original_10pct": 0
+    },
+    "MOT17-05-FRCNN": {
+      "three_boxes": 57,
+      "also_translate_original_10pct": 37
+    },
+    "MOT17-09-FRCNN": {
+      "three_boxes": 5,
+      "also_translate_original_10pct": 3
+    },
+    "MOT17-10-FRCNN": {
+      "three_boxes": 512,
+      "also_translate_original_10pct": 340
+    },
+    "MOT17-11-FRCNN": {
+      "three_boxes": 130,
+      "also_translate_original_10pct": 116
+    },
+    "MOT17-13-FRCNN": {
+      "three_boxes": 587,
+      "also_translate_original_10pct": 466
+    },
+    "COMBINED_SEQ": {
+      "three_boxes": 1416,
+      "also_translate_original_10pct": 1031
+    }
+  }
+}
