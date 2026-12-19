@@ -1,0 +1,322 @@
+{
+  "post_hoc": true,
+  "calibrated_on": [
+    "earth104154",
+    "earth152129",
+    "earth134516"
+  ],
+  "checks": {
+    "earth104154": {
+      "covryn": {
+        "sha256": "6a165d0568828f35b7f79edacc9fd8c8c3a724beeb32ae1200392cacc2aef727",
+        "prefix_frames": 2250,
+        "prefix_reports": 104
+      },
+      "combined": {
+        "sha256": "7ce577986448d3da23e61b60e2b172fe0dad7e3103d3f54fe42ca9d371846f00",
+        "prefix_frames": 2250,
+        "prefix_reports": 105
+      }
+    },
+    "earth152129": {
+      "covryn": {
+        "sha256": "cdc1e37e0d0a9e7424e907137ca7f608cb2ab49cf449252c760bf8808888f371",
+        "prefix_frames": 2250,
+        "prefix_reports": 748
+      },
+      "combined": {
+        "sha256": "307394da3440a2b0e7a6441de1374189d9233213ae4045536e06cb0cc1325224",
+        "prefix_frames": 2250,
+        "prefix_reports": 748
+      }
+    },
+    "earth134516": {
+      "covryn": {
+        "sha256": "e694deb1820c3ea1258f4e81400483b2deedee2d28d0b8a65d0a7b60621f1acd",
+        "prefix_frames": 2250,
+        "prefix_reports": 3312
+      },
+      "combined": {
+        "sha256": "b5985c580f18490276a2cd8fb93d5b110ea8b5df53818f97398a0945ddd74142",
+        "prefix_frames": 2250,
+        "prefix_reports": 3750
+      }
+    },
+    "bag": {
+      "covryn": {
+        "sha256": "8116b005a35e4f63411502347c3a9a59bc4e7fe2c7e556596407bf8363e7927f",
+        "prefix_frames": 860,
+        "prefix_reports": 865
+      },
+      "combined": {
+        "sha256": "5ea8e082073829a78f6726c688897d5bdbe472c39f08b3c6db61c299ba782df5",
+        "prefix_frames": 860,
+        "prefix_reports": 872
+      }
+    }
+  },
+  "results": {
+    "covryn_area": {
+      "metrics": {
+        "earth104154": {
+          "HOTA": 3.193405795301605,
+          "DetA": 3.18656639858962,
+          "AssA": 3.2002598718321096,
+          "MOTA": 4.043010752688172,
+          "IDF1": 8.528085280852808,
+          "IDSW": 0,
+          "FP": 10,
+          "FN": 2221,
+          "Frag": 0,
+          "TP": 104,
+          "recall": 4.473118279569892
+        },
+        "earth152129": {
+          "HOTA": 57.87715288556872,
+          "DetA": 72.97416150949473,
+          "AssA": 45.910775079999176,
+          "MOTA": 81.65249088699879,
+          "IDF1": 68.34039778284969,
+          "IDSW": 1,
+          "FP": 38,
+          "FN": 263,
+          "Frag": 1,
+          "TP": 1383,
+          "recall": 84.02187120291616
+        },
+        "earth134516": {
+          "HOTA": 44.09258792915505,
+          "DetA": 56.55111386181606,
+          "AssA": 34.439573110453736,
+          "MOTA": 65.31666666666666,
+          "IDF1": 57.24240915878547,
+          "IDSW": 8,
+          "FP": 59,
+          "FN": 2014,
+          "Frag": 17,
+          "TP": 3986,
+          "recall": 66.43333333333334
+        },
+        "bag": {
+          "HOTA": 49.04969485491667,
+          "DetA": 39.70240802360362,
+          "AssA": 60.711300580844785,
+          "MOTA": 41.25262421273618,
+          "IDF1": 58.061325420375866,
+          "IDSW": 1,
+          "FP": 3,
+          "FN": 1675,
+          "Frag": 3,
+          "TP": 1183,
+          "recall": 41.3925822253324
+        },
+        "COMBINED_SEQ": {
+          "HOTA": 43.776332948787086,
+          "DetA": 45.26873200559646,
+          "AssA": 43.785081472143176,
+          "MOTA": 50.94707303764907,
+          "IDF1": 53.08497065577954,
+          "IDSW": 10,
+          "FP": 110,
+          "FN": 6173,
+          "Frag": 21,
+          "TP": 6656,
+          "recall": 51.88245381557409
+        }
+      },
+      "versus_unfiltered_covryn": {
+        "earth104154": {
+          "gained": 0,
+          "lost": 0,
+          "retained": 104,
+          "people_with_any_loss": 0,
+          "people_worse_TP": 0,
+          "people_worse_Frag": 0,
+          "added_Frag": 0,
+          "removed_Frag": 0,
+          "people_worse_IDSW": 0,
+          "added_IDSW": 0,
+          "removed_IDSW": 0,
+          "split_ids": 0,
+          "merged_ids": 0
+        },
+        "earth152129": {
+          "gained": 0,
+          "lost": 0,
+          "retained": 1383,
+          "people_with_any_loss": 0,
+          "people_worse_TP": 0,
+          "people_worse_Frag": 0,
+          "added_Frag": 0,
+          "removed_Frag": 4,
+          "people_worse_IDSW": 0,
+          "added_IDSW": 0,
+          "removed_IDSW": 0,
+          "split_ids": 0,
+          "merged_ids": 0
+        },
+        "earth134516": {
+          "gained": 0,
+          "lost": 0,
+          "retained": 3986,
+          "people_with_any_loss": 0,
+          "people_worse_TP": 0,
+          "people_worse_Frag": 0,
+          "added_Frag": 0,
+          "removed_Frag": 0,
+          "people_worse_IDSW": 0,
+          "added_IDSW": 0,
+          "removed_IDSW": 0,
+          "split_ids": 0,
+          "merged_ids": 0
+        },
+        "bag": {
+          "gained": 0,
+          "lost": 0,
+          "retained": 1183,
+          "people_with_any_loss": 0,
+          "people_worse_TP": 0,
+          "people_worse_Frag": 0,
+          "added_Frag": 0,
+          "removed_Frag": 0,
+          "people_worse_IDSW": 0,
+          "added_IDSW": 0,
+          "removed_IDSW": 0,
+          "split_ids": 0,
+          "merged_ids": 0
+        }
+      }
+    },
+    "combined_area": {
+      "metrics": {
+        "earth104154": {
+          "HOTA": 3.18278811688429,
+          "DetA": 3.1366261730429965,
+          "AssA": 3.2296294420719374,
+          "MOTA": 1.5483870967741935,
+          "IDF1": 8.403361344537815,
+          "IDSW": 0,
+          "FP": 69,
+          "FN": 2220,
+          "Frag": 0,
+          "TP": 105,
+          "recall": 4.516129032258065
+        },
+        "earth152129": {
+          "HOTA": 58.61219140286755,
+          "DetA": 73.71689944956006,
+          "AssA": 46.60975607621457,
+          "MOTA": 82.80680437424058,
+          "IDF1": 69.15100453661698,
+          "IDSW": 1,
+          "FP": 38,
+          "FN": 244,
+          "Frag": 1,
+          "TP": 1402,
+          "recall": 85.17618469015795
+        },
+        "earth134516": {
+          "HOTA": 45.31806238052552,
+          "DetA": 63.143105823304126,
+          "AssA": 32.57524754051577,
+          "MOTA": 72.76666666666667,
+          "IDF1": 54.90420360308836,
+          "IDSW": 7,
+          "FP": 59,
+          "FN": 1568,
+          "Frag": 22,
+          "TP": 4432,
+          "recall": 73.86666666666666
+        },
+        "bag": {
+          "HOTA": 49.3629300081279,
+          "DetA": 39.94422722641401,
+          "AssA": 61.118463642608624,
+          "MOTA": 41.497550734779566,
+          "IDF1": 58.306590965193784,
+          "IDSW": 1,
+          "FP": 3,
+          "FN": 1668,
+          "Frag": 4,
+          "TP": 1190,
+          "recall": 41.63750874737579
+        },
+        "COMBINED_SEQ": {
+          "HOTA": 44.4657170634678,
+          "DetA": 48.32544765720974,
+          "AssA": 42.41910915066942,
+          "MOTA": 54.18193156130642,
+          "IDF1": 51.99980126198639,
+          "IDSW": 9,
+          "FP": 169,
+          "FN": 5700,
+          "Frag": 27,
+          "TP": 7129,
+          "recall": 55.56941304856185
+        }
+      },
+      "versus_unfiltered_covryn": {
+        "earth104154": {
+          "gained": 1,
+          "lost": 0,
+          "retained": 104,
+          "people_with_any_loss": 0,
+          "people_worse_TP": 0,
+          "people_worse_Frag": 0,
+          "added_Frag": 0,
+          "removed_Frag": 0,
+          "people_worse_IDSW": 0,
+          "added_IDSW": 0,
+          "removed_IDSW": 0,
+          "split_ids": 0,
+          "merged_ids": 0
+        },
+        "earth152129": {
+          "gained": 19,
+          "lost": 0,
+          "retained": 1383,
+          "people_with_any_loss": 0,
+          "people_worse_TP": 0,
+          "people_worse_Frag": 0,
+          "added_Frag": 0,
+          "removed_Frag": 4,
+          "people_worse_IDSW": 0,
+          "added_IDSW": 0,
+          "removed_IDSW": 0,
+          "split_ids": 0,
+          "merged_ids": 0
+        },
+        "earth134516": {
+          "gained": 446,
+          "lost": 0,
+          "retained": 3986,
+          "people_with_any_loss": 0,
+          "people_worse_TP": 0,
+          "people_worse_Frag": 1,
+          "added_Frag": 6,
+          "removed_Frag": 1,
+          "people_worse_IDSW": 0,
+          "added_IDSW": 0,
+          "removed_IDSW": 1,
+          "split_ids": 0,
+          "merged_ids": 1
+        },
+        "bag": {
+          "gained": 7,
+          "lost": 0,
+          "retained": 1183,
+          "people_with_any_loss": 0,
+          "people_worse_TP": 0,
+          "people_worse_Frag": 1,
+          "added_Frag": 2,
+          "removed_Frag": 1,
+          "people_worse_IDSW": 0,
+          "added_IDSW": 0,
+          "removed_IDSW": 0,
+          "split_ids": 0,
+          "merged_ids": 0
+        }
+      }
+    }
+  }
+}
