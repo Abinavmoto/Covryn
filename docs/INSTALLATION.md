@@ -24,11 +24,11 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Install v0.1.0
+### Install v0.2.0
 
 Use the [three commands in the quickstart](../README.md#installation) or
 download a single `.whl` file from the
-[GitHub release](https://github.com/Abinavmoto/Covryn/releases/tag/v0.1.0).
+[GitHub release](https://github.com/Abinavmoto/Covryn/releases/tag/v0.2.0).
 No sign-in is required. The file name ends in the platform listed below.
 
 | Your computer | File ending |
@@ -45,9 +45,9 @@ and NumPy. These instructions use the GitHub release directly.
 
 ### Try unreleased changes
 
-The optional video profiles require a [source build](#build-from-source)
-or a matching development wheel. The experimental box correction lives
-in a [separate research branch](TRACKING_RESULTS.md).
+The v0.2.0 wheels include [video profiles](MULTI_OBJECT_TRACKING.md#video-profile).
+The [experimental confidence and size filters](../benchmarks/mot/holdout)
+are separate benchmark code.
 
 For unreleased builds, open the [verify workflow](https://github.com/Abinavmoto/Covryn/actions/workflows/ci.yml),
 choose a successful run for your commit, sign in and extract the matching

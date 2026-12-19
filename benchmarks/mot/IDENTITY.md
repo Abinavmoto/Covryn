@@ -1,6 +1,6 @@
 # Fewer identity switches with the same detector input
 
-[Profiles and settings](../../docs/MULTI_OBJECT_TRACKING.md#video-profile-source-builds) · [MOT17 measurements](shared_motion_results.json) · [MOT20 measurements](dense_results.json)
+[Profiles and settings](../../docs/MULTI_OBJECT_TRACKING.md#video-profile) · [MOT17 measurements](shared_motion_results.json) · [MOT20 measurements](dense_results.json)
 
 We tested two opt-in profiles against two targets. Each profile had to
 produce fewer total ID switches than standard OC-SORT on its dataset,

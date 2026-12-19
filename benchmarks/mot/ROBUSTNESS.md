@@ -1,6 +1,6 @@
 # When to trust a detection score or a motion prediction
 
-[Usage](../../docs/MULTI_OBJECT_TRACKING.md#video-profile-source-builds) · [Scores and hashes](robustness_results.json) · [Runner](robustness.py) · [Earlier video profile](VIDEO.md)
+[Usage](../../docs/MULTI_OBJECT_TRACKING.md#video-profile) · [Scores and hashes](robustness_results.json) · [Runner](robustness.py) · [Earlier video profile](VIDEO.md)
 
 **Keep the scored video profile for a detector that provides meaningful
 confidence values.** Try `unscored=True` when the candidates have already

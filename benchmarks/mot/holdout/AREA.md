@@ -10,7 +10,7 @@ then allows changes in size until that ID has been absent for five
 consecutive frames. It never edits earlier decisions or fills gaps.
 We left the baggage clip unchanged.
 
-| Method on the original four clips | FP | Matches | Recall | ID switches | Breaks |
+| Method on the original four clips | FP | Matches | Recall | ID switches | CLEAR fragments |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Standard OC-SORT | 126 | 2,195 | 17.11% | 22 | 45 |
 | Covryn shared motion | 621 | 6,656 | 51.88% | 10 | 25 |

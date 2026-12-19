@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.2.0](https://github.com/Abinavmoto/Covryn/releases/tag/v0.2.0) · 19 December 2026
 
 ### Added
 
@@ -19,6 +19,11 @@
 - A [plain-language comparison](docs/TRACKING_RESULTS.md) separates published
   features from the experimental tracker. The website opens on the conveyor
   replay and includes a preview image for shared links.
+- A [real apple-grading replay](docs/RECORDING.md) with 60 saved detector
+  frames, two event windows and a regression test for the exact crossing.
+- A [new construction comparison](benchmarks/mot/holdout) for the released
+  shared-motion profile, OC-SORT and ByteTrack. BoostTrack++ and Frigate
+  ideas remain in research. The public tracker keeps its existing defaults.
 
 ## [0.1.0](https://github.com/Abinavmoto/Covryn/releases/tag/v0.1.0)
 
