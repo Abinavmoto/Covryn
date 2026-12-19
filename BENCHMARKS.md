@@ -14,6 +14,12 @@ Each profile improved recall on every video relative to its Covryn baseline.
 OC-SORT recorded 463 and 4,541 switches respectively, with fewer false
 positives on both datasets. These are training-split results.
 
+The [observation support experiment](benchmarks/mot/EVIDENCE.md)
+tests whether a questionable box can be withheld while its track stays
+alive. It measures interruptions separately from ID switches and includes
+two detector transfer checks. The experimental policies remain outside
+the library.
+
 ### Earlier video profiles
 
 The [opt-in video profile](benchmarks/mot/VIDEO.md) reached 48.20 HOTA,

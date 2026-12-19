@@ -123,3 +123,19 @@ class ReplayTests(unittest.TestCase):
             for tracker in [first, second]:
                 np.testing.assert_allclose(tracker(high), [[200, 35, 315, 185, 1]])
                 self.assertEqual(tracker(empty).shape, (0, 5))
+
+
+class SignedScoreTests(unittest.TestCase):
+    def test_signed_input_requires_explicit_mapping_and_finite_margins(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "det.txt"
+            path.write_text("".join(f"1,-1,1,1,15,20,{score}\n" for score in (-1, 0, 1)))
+            with self.assertRaises(ValueError):
+                list(load_frames(path, 1))
+            frame, = load_frames(path, 1, margins=True)
+            np.testing.assert_allclose(frame[:, 4], [1 / (1 + np.e), 0.5, np.e / (1 + np.e)])
+            np.testing.assert_array_equal(frame[:, :4], [[0, 0, 15, 20]] * 3)
+            for bad in ("-inf", "nan", "inf"):
+                path.write_text(f"1,-1,1,1,15,20,{bad}\n")
+                with self.assertRaises(ValueError):
+                    list(load_frames(path, 1, margins=True))

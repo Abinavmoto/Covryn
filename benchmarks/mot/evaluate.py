@@ -3,7 +3,7 @@
 from pathlib import Path
 
 
-def _summary(scores: dict, *, include_tp=False) -> dict[str, float | int]:
+def _summary(scores: dict, *, include_tp=False, include_frag=False) -> dict[str, float | int]:
     """Return percentages and integer counts as JSON-native numbers."""
     hota, clear = scores["HOTA"], scores["CLEAR"]
     return {
@@ -16,13 +16,14 @@ def _summary(scores: dict, *, include_tp=False) -> dict[str, float | int]:
         "IDSW": int(clear["IDSW"]),
         "FP": int(clear["CLR_FP"]),
         "FN": int(clear["CLR_FN"]),
+        **({"Frag": int(clear["Frag"])} if include_frag else {}),
         **({"TP": int(clear["CLR_TP"])} if include_tp else {}),
     }
 
 
 def evaluate(
     gt_root: Path, tracker_root: Path, sequences: list[str], trackers: list[str],
-    *, benchmark="MOT17", subsets=None, include_tp=False,
+    *, benchmark="MOT17", subsets=None, include_tp=False, include_frag=False,
 ) -> dict[str, dict[str, dict[str, float | int]]]:
     """Score each tracker with the requested MOTChallenge preprocessing rules."""
     from trackeval.datasets import MotChallenge2DBox
@@ -51,9 +52,13 @@ def evaluate(
             raw = dataset.get_raw_seq_data(tracker, seq)
             data = dataset.get_preprocessed_seq_data(raw, "pedestrian")
             scores[seq] = {metric.get_name(): metric.eval_sequence(data) for metric in metrics}
+            del raw, data
 
         # Pool TrackEval's sufficient statistics before computing percentages.
-        summaries = {seq: _summary(values, include_tp=include_tp) for seq, values in scores.items()}
+        summaries = {
+            seq: _summary(values, include_tp=include_tp, include_frag=include_frag)
+            for seq, values in scores.items()
+        }
         groups = {"COMBINED_SEQ": sequences, **(subsets or {})}
         for label, names in groups.items():
             summaries[label] = _summary({
@@ -61,6 +66,6 @@ def evaluate(
                     seq: scores[seq][metric.get_name()] for seq in sorted(names)
                 })
                 for metric in metrics
-            }, include_tp=include_tp)
+            }, include_tp=include_tp, include_frag=include_frag)
         results[tracker] = summaries
     return results
