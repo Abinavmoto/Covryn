@@ -50,6 +50,26 @@ video timing run per detector. The [synthetic continuity check](benchmarks/detec
 isolates missed observations and a difficult crossing. See the
 [browser demo](https://abinavmoto.github.io/Covryn/) to test your own inputs.
 
+### Browser WASM tracker
+
+`node browser/tracker/bench.mjs` timed the release WebAssembly tracker in
+Node.js 22.24.0 on a 4-vCPU Intel Xeon KVM guest. The default `for_video`
+profile ran 500 updates, seven times, after warmup. Every 12-frame cycle
+included three empty frames. Each sample is one `update()` after the rows
+were written. Instantiation and drawing are excluded.
+
+| Boxes | Predictions | Median p50 | Median p95 |
+| ---: | --- | ---: | ---: |
+| 1 | off | 0.009 ms | 0.010 ms |
+| 8 | off | 0.059 ms | 0.063 ms |
+| 32 | off | 0.253 ms | 0.265 ms |
+| 1 | on | 0.009 ms | 0.009 ms |
+| 8 | on | 0.058 ms | 0.070 ms |
+| 32 | on | 0.252 ms | 0.277 ms |
+
+The module was 211,163 bytes. These host timings are not detector latency or
+a MOT score. See the [tracker notes](browser/tracker/README.md).
+
 ## Current optimization and tracking measurements
 
 The [core and boundary report](docs/PERFORMANCE_OPTIMIZATION.md) compares the

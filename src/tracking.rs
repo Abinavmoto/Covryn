@@ -641,6 +641,55 @@ impl MultiObjectTracker {
         self.two_stage.as_ref()
     }
 
+    /// Current lifecycle, capacity and noise settings.
+    pub fn config(&self) -> &TrackerConfig {
+        &self.config
+    }
+
+    /// Replace lifecycle, noise and optional matching settings.
+    ///
+    /// Association metric and video policy are preserved. Tracks, IDs and the
+    /// last timestamp are cleared. Overlap matching still requires two-stage
+    /// confidence rules. Dense and shared-motion policies still require overlap.
+    pub fn reconfigure(
+        &mut self,
+        config: TrackerConfig,
+        two_stage: Option<TwoStageConfig>,
+        overlap: Option<OverlapConfig>,
+    ) -> Result<(), TrackingError> {
+        config.validate()?;
+        if let Some(stage) = two_stage {
+            stage.validate(&config)?;
+        } else if overlap.is_some() {
+            return Err(TrackingError::InvalidConfig(
+                "overlap matching requires two-stage confidence rules",
+            ));
+        }
+        if let Some(overlap) = overlap {
+            for floor in [overlap.high_min_iou, overlap.low_min_iou] {
+                if !(0.0..=1.0).contains(&floor) {
+                    return Err(TrackingError::InvalidConfig(
+                        "overlap floors must be finite and in [0, 1]",
+                    ));
+                }
+            }
+        } else if matches!(
+            self.video_policy,
+            VideoPolicy::Dense { .. }
+                | VideoPolicy::SharedMotion { .. }
+                | VideoPolicy::ObservationRecovery
+        ) {
+            return Err(TrackingError::InvalidConfig(
+                "this video policy requires overlap matching",
+            ));
+        }
+        self.config = config;
+        self.two_stage = two_stage;
+        self.overlap = overlap;
+        self.reset();
+        Ok(())
+    }
+
     pub fn diagnostics(&self) -> &AssociationDiagnostics {
         &self.diagnostics
     }
@@ -2012,6 +2061,45 @@ mod tests {
         tracker.reset();
         assert_eq!(tracker.overlap_config(), Some(&OverlapConfig::default()));
         assert!(tracker.update(0.0, &[weak]).unwrap().is_empty());
+    }
+
+    #[test]
+    fn reconfigure_keeps_overlap_policy_and_clears_session_state() {
+        let mut tracker = MultiObjectTracker::for_video(416, 416, 10.0).unwrap();
+        tracker
+            .update(0.0, &[detection(40.0, 160.0, 40.0, 80.0, Some(0))])
+            .unwrap();
+        assert_eq!(tracker.associations()[0].track_id, 1);
+        let mut config = tracker.config().clone();
+        config.max_age_s = 0.2;
+        let mut stage = *tracker.two_stage_config().unwrap();
+        stage.max_lost_age_s = 1.2;
+        stage.new_track_threshold = 0.55;
+        tracker
+            .reconfigure(config, Some(stage), tracker.overlap_config().copied())
+            .unwrap();
+        assert_eq!(tracker.config().max_age_s, 0.2);
+        assert_eq!(tracker.two_stage_config().unwrap().max_lost_age_s, 1.2);
+        assert_eq!(tracker.overlap_config(), Some(&OverlapConfig::default()));
+        tracker
+            .update(0.0, &[detection(40.0, 160.0, 40.0, 80.0, Some(0))])
+            .unwrap();
+        assert_eq!(tracker.associations()[0].track_id, 1);
+        assert!(tracker
+            .reconfigure(
+                TrackerConfig::default(),
+                Some(TwoStageConfig::default()),
+                None
+            )
+            .is_ok());
+        let mut dense = MultiObjectTracker::for_dense_video(416, 416, 10.0).unwrap();
+        assert!(dense
+            .reconfigure(
+                dense.config().clone(),
+                dense.two_stage_config().copied(),
+                None
+            )
+            .is_err());
     }
 
     #[test]
