@@ -50,12 +50,15 @@ Avoid sensitive footage and keep the Python CLI available for offline use.
   It verifies the model's SHA-256. Browser resampling, decoding and runtime
   versions can change boxes and scores relative to the Python CPU connector.
 - Each browser stream uses the actual Rust tracker compiled to WebAssembly.
-  Updates scale to 416 reference pixels. IDs are session-local. Changing
-  models restarts the stream. The browser uses each presented frame’s media
-  timestamp. On older browsers it samples the playback clock only when the
-  displayed-frame count increases. Processing can skip frames. Use the
-  [Python connector](../examples/connectors/) for sequential video analysis
-  and a source manifest.
+  Updates scale to 416 reference pixels. The default tracker profile is native
+  v0.2.0 `for_video` overlap matching at 10 processed frames per second.
+  IDs are session-local. Changing models restarts the stream. The browser uses
+  each presented frame’s media timestamp. On older browsers it samples the
+  playback clock only when the displayed-frame count increases. Processing can
+  skip frames. Use the [Python connector](../examples/connectors/) for
+  sequential video analysis and a source manifest. The
+  [tracker module notes](tracker/README.md) list profiles, predicted-box
+  output and the 256-box limit.
 - **Export JSONL** saves up to 600 processed records, including hidden
   detections down to 0.10 and up to 256 boxes per frame. Original pixel
   coordinates use left, top, right, bottom. Video records include associations
@@ -118,6 +121,7 @@ python -m pip install . -r examples/connectors/requirements.txt
 rustup target add wasm32-unknown-unknown
 RUSTFLAGS="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=/cargo --remap-path-prefix=$PWD=/covryn" \
   cargo build --manifest-path browser/tracker/Cargo.toml --target wasm32-unknown-unknown --release --locked
+cargo test --manifest-path browser/tracker/Cargo.toml --locked
 node browser/tracker/test.mjs
 node browser/test-frames.mjs
 python -m unittest browser.test_social

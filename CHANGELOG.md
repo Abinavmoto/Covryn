@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The browser WASM tracker now defaults to native v0.2.0 `for_video` overlap
+  matching at 416×416 and 10 processed frames per second. Existing
+  `update` / `reset` calls keep the same buffer layout. Birth and high-score
+  thresholds follow the video profile. Select the `legacy` profile to restore
+  the previous NIS-only browser settings.
+
+### Added
+
+- Browser tracker profile and parameter selection for `video`,
+  `shared_motion`, `dense`, `unscored` and `legacy`, including retention and
+  confidence overrides.
+- Opt-in predicted boxes for coasting tracks, with age and frames since the
+  last observation. Association IDs are unchanged by this output.
+- Native `MultiObjectTracker.config()` and `reconfigure()` so adapters can
+  apply bounded setting changes without dropping the video policy.
+- [Browser tracker notes](browser/tracker/README.md) for the JS API, limits
+  and a Node WASM timing run.
+
 ## [0.2.0](https://github.com/Abinavmoto/Covryn/releases/tag/v0.2.0) · 19 December 2026
 
 ### Added
