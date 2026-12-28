@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Optional `covryn-replay --refine` for recorded shared-motion or dense
+  tracks. It writes a separate `refined_bbox` using up to four later
+  frames, about 160 ms at 25 fps, and keeps original boxes, links and
+  track IDs. The flag is off by default; without it, replay output is
+  identical. This is for offline or recorded video only, not live
+  tracking. See the [localization report](benchmarks/mot/LOCALIZATION.md),
+  including the MOT17-04-SDP recall regression.
+
 ## [0.2.0](https://github.com/Abinavmoto/Covryn/releases/tag/v0.2.0) · 19 December 2026
 
 ### Added

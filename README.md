@@ -259,6 +259,21 @@ The estimation API supports linear models. See [compatibility](docs/COMPATIBILIT
 for the supported FilterPy subset and [migration](docs/NAMING.md) for older
 `filterpy_rust` imports.
 
+## Optional experimental replay refinement
+
+`covryn-replay --refine` is off by default. Without the flag, replay
+output is unchanged. With the flag, recorded shared-motion or dense
+tracks keep their original boxes, links and IDs, and gain a separate
+`refined_bbox`. The correction uses up to four future frames, about
+160 ms at 25 fps, so it is for offline or recorded video only.
+
+On the archived training runs, MOT17 Faster R-CNN false positives fell
+from 1,718 to 1,656 and measured switches from 442 to 429. MOT20 false
+positives fell from 4,542 to 4,259 and switches from 3,658 to 3,557.
+MOT17-04-SDP lost 7 matches and gained 4 false positives. Switch changes
+come from evaluation matching, not better association. See the
+[localization report](benchmarks/mot/LOCALIZATION.md).
+
 ## Contribute
 
 Found a missed count or an ID switch? [Open an issue](https://github.com/Abinavmoto/Covryn/issues/new)
